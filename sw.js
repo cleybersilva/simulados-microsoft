@@ -1,6 +1,6 @@
 // Service worker do Learning Hub: offline depois da primeira visita, sem prender conteúdo velho.
-// HTML e dados: rede primeiro (cache só se estiver offline). CSS, JS e ícones: cache com revalidação em segundo plano.
-const VERSION = "mslh-2026-12-01-4";
+// HTML, dados, CSS e JS: rede primeiro (cache só offline), para um deploy aparecer já na primeira visita. Ícones e imagens: cache com revalidação.
+const VERSION = "mslh-2026-12-01-5";
 const CORE = [
   "./", "index.html", "assets/hub.css", "assets/hub.js", "assets/lib.js", "assets/prefs.js",
   "data/catalog.json", "manifest.webmanifest", "icons/icon.svg", "ai-200/", "404.html",
@@ -21,7 +21,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin) return; // fontes e links externos: direto na rede
-  const fresh = req.mode === "navigate" || url.pathname.endsWith(".json") || url.pathname.endsWith(".html") || url.pathname.endsWith("/");
+  const fresh = req.mode === "navigate" || /(\.(json|html|css|js|mjs)|\/)$/.test(url.pathname);
   e.respondWith(fresh ? networkFirst(req) : staleWhileRevalidate(req, e));
 });
 

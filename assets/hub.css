@@ -201,7 +201,7 @@ code, kbd { font-family: var(--f-mono); font-size: .9em; font-variant-ligatures:
 @keyframes drop { from { opacity: 0; transform: translateY(-8px) scaleY(.98); } to { opacity: 1; transform: none; } }
 
 /* ---------- hero ---------- */
-.hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(20px, 3vw, 40px) 0 clamp(48px, 7vw, 88px); }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(12px, 1.6vw, 24px) 0 clamp(48px, 7vw, 88px); }
 .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(60% 55% at 12% 8%, var(--glow-1), transparent 70%),
@@ -224,7 +224,8 @@ html.a11y-contrast .grad-text { background: none; color: var(--primary); }
 .slogan { margin-top: 22px; font: 500 .82rem/1.4 var(--f-mono); color: var(--muted); letter-spacing: .02em; }
 
 .hero-visual { position: relative; aspect-ratio: 1 / .86; width: 100%; max-width: 560px; justify-self: center; }
-.hero-visual svg.net { width: 100%; height: 100%; overflow: visible; }
+/* diagrama recuado 8% em cada lado: os cards flutuantes ocupam essa margem sem sair da área visível */
+.hero-visual svg.net { position: absolute; inset: 8%; width: 84%; height: 84%; overflow: visible; }
 .net .link { stroke: var(--line-strong); stroke-width: 1.4; fill: none; }
 .net .flow { stroke: url(#flowGrad); stroke-width: 2.2; fill: none; stroke-dasharray: 6 14; animation: flow 2.8s linear infinite; }
 .net .node rect { fill: var(--surface); stroke: var(--line-strong); }
@@ -241,11 +242,11 @@ html.a11y-contrast .grad-text { background: none; color: var(--primary); }
 .float-card .dot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; flex: none; }
 .float-card .dot svg { width: 18px; height: 18px; }
 /* posições nas áreas livres do diagrama (topo ao centro e laterais), sem cobrir os nós */
-.fc-1 { top: -5%; left: 50%; translate: -50% 0; }
-.fc-2 { top: 40%; right: -6%; animation-delay: -2s; }
-.fc-3 { top: 40%; left: -6%; animation-delay: -4s; }
+.fc-1 { top: 0; left: 50%; translate: -50% 0; }
+.fc-2 { top: 44%; right: 0; animation-delay: -2s; }
+.fc-3 { top: 44%; left: 0; animation-delay: -4s; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-@media (max-width: 640px) { .fc-2 { right: 0; } .fc-3 { left: 0; } .float-card { font-size: .75rem; padding: 8px 10px; } .float-card .dot { width: 28px; height: 28px; } }
+@media (max-width: 640px) { .float-card { font-size: .75rem; padding: 8px 10px; } .float-card .dot { width: 28px; height: 28px; } }
 
 /* ---------- seções ---------- */
 .section { padding: clamp(56px, 8vw, 104px) 0; }
