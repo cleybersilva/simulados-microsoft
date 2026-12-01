@@ -1,6 +1,6 @@
 // Service worker do Learning Hub: offline depois da primeira visita, sem prender conteúdo velho.
 // HTML e dados: rede primeiro (cache só se estiver offline). CSS, JS e ícones: cache com revalidação em segundo plano.
-const VERSION = "mslh-2026-12-01-2";
+const VERSION = "mslh-2026-12-01-4";
 const CORE = [
   "./", "index.html", "assets/hub.css", "assets/hub.js", "assets/lib.js", "assets/prefs.js",
   "data/catalog.json", "manifest.webmanifest", "icons/icon.svg", "ai-200/", "404.html",

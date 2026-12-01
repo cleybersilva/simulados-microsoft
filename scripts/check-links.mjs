@@ -2,16 +2,21 @@
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { examDirs } from "./build-exams.mjs";
+import { loadSimData } from "./sync-catalog.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const PAGES = ["index.html", "ai-200/index.html", "404.html"];
+const EXAMS = ["ai-200", ...examDirs()];
+const PAGES = ["index.html", "404.html", ...EXAMS.map((e) => `${e}/index.html`)];
 const BASE = "/simulados-microsoft/";
 const errors = [];
 const external = new Set();
 
 function ids(html) { return new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])); }
 // âncoras de rota do motor do simulado (#plano, #d1...) e da Central de acessibilidade
-const ROUTES = { "ai-200/index.html": ["plano", "d1", "d2", "d3", "d4", "simulados", "pegadinhas", "marcadores", "relatos", "laboratorios"], "index.html": ["acessibilidade"] };
+const VIEWS = ["plano", "simulados", "pegadinhas", "marcadores", "relatos", "laboratorios"];
+const ROUTES = { "index.html": ["acessibilidade"] };
+for (const e of EXAMS) ROUTES[`${e}/index.html`] = [...VIEWS, ...Object.keys(loadSimData(`${e}/`).DN)];
 
 for (const page of PAGES) {
   const html = readFileSync(join(root, page), "utf8");

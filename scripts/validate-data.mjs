@@ -9,6 +9,21 @@ const errors = [];
 const err = (m) => errors.push(m);
 const cat = JSON.parse(readFileSync(`${root}data/catalog.json`, "utf8"));
 
+// --exam <slug>: valida só um pacote (sem depender do catálogo); usado ao criar um simulado novo
+const ei = process.argv.indexOf("--exam");
+const only = ei > 0 ? process.argv[ei + 1] : null;
+if (only) {
+  const meta = JSON.parse(readFileSync(`${root}${only}/src/meta.json`, "utf8"));
+  const d0 = loadSimData(`${only}/`);
+  if (!cat.certifications.some((c) => c.code === meta.code)) err(`${meta.code} não está no catálogo oficial`);
+  for (const k of ["code", "title", "exam", "description"]) if (!meta[k]) err(`meta.json sem ${k}`);
+  checkSim({ code: meta.code, path: `${only}/`, stats: { questions: d0.Q.length } });
+  if (errors.length) { console.error(`${errors.length} problema(s):\n- ` + errors.join("\n- ")); process.exit(1); }
+  const n = {}; d0.Q.forEach((q) => (n[q.d] = (n[q.d] || 0) + 1));
+  console.log(`${meta.code} ok: ${d0.Q.length} questões ${JSON.stringify(n)}, ${d0.LABS.length} labs, ${d0.PLAN.length} etapas no plano`);
+  process.exit(0);
+}
+
 const codes = new Set();
 for (const c of cat.certifications) {
   const where = `catálogo ${c.code}`;
@@ -55,6 +70,42 @@ function checkSim(c) {
     if (!(l.min > 0)) err(`${w}: duração inválida`);
   });
   for (const [dom, n] of Object.entries(d.WEIGHT)) if (!doms.has(dom) || !(n > 0)) err(`${c.code}: peso inválido para ${dom}`);
+  checkStructure(c, d);
+}
+
+// Coerência entre data.js e body.html: o motor quebra em silêncio se um alvo não existir.
+function checkStructure(c, d) {
+  const body = readFileSync(`${root}${c.path}src/body.html`, "utf8");
+  const ids = new Set([...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  const doms = Object.keys(d.DN);
+  const w = (m) => err(`${c.code}: ${m}`);
+  for (const k of doms) {
+    if (!body.includes(`data-view="${k}"`)) w(`body sem seção data-view="${k}"`);
+    if (!body.includes(`data-quiz="${k}"`)) w(`body sem botão data-quiz="${k}"`);
+    if (!body.includes(`data-nav="${k}"`)) w(`body sem link data-nav="${k}"`);
+    if (!ids.has(`${k}-peg`)) w(`body sem âncora ${k}-peg`);
+    if (!d.Q.some((q) => q.d === k)) w(`domínio ${k} sem questões`);
+    if (!(d.WEIGHT[k] > 0)) w(`domínio ${k} sem peso`);
+    if (!d.LINK[d.DLINK[k]]) w(`DLINK.${k} não aponta para LINK`);
+  }
+  for (const v of ["plano", "simulados", "pegadinhas", "laboratorios", "marcadores", "relatos"])
+    if (!body.includes(`data-view="${v}"`)) w(`body sem seção data-view="${v}"`);
+  for (const id of ["chooser", "quiz", "days", "lablist", "modlist", "history", "domsel"]) if (!ids.has(id)) w(`body sem #${id}`);
+  const opts = (body.match(/<select id="domsel"[\s\S]*?<\/select>/) || [""])[0].match(/<option/g) || [];
+  if (opts.length !== doms.length) w(`#domsel tem ${opts.length} opções para ${doms.length} domínios`);
+  const tgt = (t) => !t || d.GO[t] || /^d\dq$/.test(t) || ids.has(t);
+  const tids = new Set();
+  d.PLAN.forEach((p) => (p.tasks || []).forEach(([id, , t]) => {
+    if (!tgt(t)) w(`tarefa ${id} aponta para "${t}" inexistente`);
+    if (tids.has(id)) w(`tarefa ${id} duplicada`);
+    tids.add(id);
+  }));
+  d.LABS.forEach((l) => (l.tp || []).forEach((t) => { if (!ids.has(t)) w(`${l.id} aponta para tópico ${t} inexistente`); }));
+  d.LABS.forEach((l) => (l.ms || []).forEach((m) => { if (!d.MSMOD[m]) w(`${l.id} cita marcador ${m} inexistente`); }));
+  d.Q.forEach((q) => { if (q.r && !d.LINK[q.r]) w(`questão ${q.id} cita link ${q.r} inexistente`); });
+  for (const [k, v] of Object.entries(d.LINK)) if (!/^https:\/\/(learn\.microsoft\.com|docs\.github\.com|aka\.ms)\//.test(v[1])) w(`LINK.${k} fora das fontes oficiais`);
+  // ">—<" é o placar vazio do motor; travessão em texto é proibido (padrão de escrita do projeto)
+  if (/—/.test(body.replace(/>—</g, "")) || d.Q.some((q) => /—/.test(q.p + q.e + q.o.join("")))) w("contém travessão (—)");
 }
 
 if (errors.length) { console.error(`${errors.length} problema(s) nos dados:\n- ` + errors.join("\n- ")); process.exit(1); }

@@ -2,6 +2,19 @@
 
 Formato baseado em Keep a Changelog. Versões semânticas.
 
+## [2.1.0] - 2026-12-01 · Simulados para todo o catálogo
+
+### Adicionado
+- Gerador `scripts/build-exams.mjs`: cada exame é um pacote em `<slug>/src/` (meta.json, data.js, body.html) e a página usa o motor do AI-200.
+- Simulado AZ-900 (Azure Fundamentals): 128 questões, plano de 7 dias, 9 labs.
+- Validação por exame (`validate-data.mjs --exam <slug>`) com checagem cruzada entre plano, teoria, labs e links oficiais.
+- Teste E2E de fumaça para todos os simulados; seletor de exame nos laboratórios do hub.
+- Guia `docs/novo-simulado.md`.
+
+### Alterado
+- Catálogo marca como "Disponível" todo exame com pacote gerado; "Meu progresso" mostra só os exames começados.
+- Hero com menos espaço no topo; selo mostra quantos simulados estão disponíveis.
+
 ## [2.0.0] - 2026-12-01 · Microsoft Certification Learning Hub
 
 ### Adicionado

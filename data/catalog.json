@@ -45,7 +45,102 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-900",
-   "status": "soon"
+   "status": "available",
+   "path": "az-900/",
+   "storageKey": "az900-estudo-v1",
+   "exam": "Microsoft Azure Fundamentals",
+   "description": "Conceitos de nuvem, arquitetura e serviços principais do Azure (computação, rede, armazenamento, identidade e segurança) e gerenciamento e governança: custos, Azure Policy, ferramentas de implantação e monitoramento.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 9,
+    "simulados": 3,
+    "planDays": 7,
+    "planTasks": 34,
+    "labHours": 4,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Conceitos de nuvem",
+      "questions": 36
+     },
+     {
+      "id": "d2",
+      "name": "Arquitetura e serviços do Azure",
+      "questions": 49
+     },
+     {
+      "id": "d3",
+      "name": "Gerenciamento e governança",
+      "questions": 43
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 20,
+      "domain": "d0",
+      "cost": "Grátis"
+     },
+     {
+      "id": "l1",
+      "title": "Tags e resource locks",
+      "minutes": 20,
+      "domain": "d3",
+      "cost": "Custo baixo (conta de armazenamento vazia)"
+     },
+     {
+      "id": "l2",
+      "title": "Blob Storage: site estático, camadas e redundância",
+      "minutes": 30,
+      "domain": "d2",
+      "cost": "Custo baixo (Standard LRS, poucos KB)"
+     },
+     {
+      "id": "l3",
+      "title": "Entra ID e RBAC com menor privilégio",
+      "minutes": 25,
+      "domain": "d2",
+      "cost": "Grátis"
+     },
+     {
+      "id": "l4",
+      "title": "Serverless com Azure Functions",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Custo baixo (Flex Consumption e conta de armazenamento)"
+     },
+     {
+      "id": "l5",
+      "title": "Custos e Azure Policy",
+      "minutes": 30,
+      "domain": "d3",
+      "cost": "Grátis"
+     },
+     {
+      "id": "l6",
+      "title": "Service Health, alertas e Advisor",
+      "minutes": 25,
+      "domain": "d3",
+      "cost": "Grátis"
+     },
+     {
+      "id": "l7",
+      "title": "Cloud Shell, CLI, PowerShell e Bicep",
+      "minutes": 30,
+      "domain": "d3",
+      "cost": "Custo baixo (conta de armazenamento)"
+     },
+     {
+      "id": "l8",
+      "title": "VNet, sub-redes, peering e Azure DNS",
+      "minutes": 30,
+      "domain": "d2",
+      "cost": "Custo baixo (zona DNS pública; peering cobra só por tráfego)"
+     }
+    ]
+   }
   },
   {
    "code": "AI-901",

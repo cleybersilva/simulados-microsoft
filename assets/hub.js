@@ -263,17 +263,26 @@ function renderTracks(cat) {
 
 // ---------- labs ----------
 function renderLabs(cat) {
-  const c = cat.certifications.find((x) => x.code === "AI-200");
+  const av = cat.certifications.filter((x) => x.status === "available");
+  const sel = $("#labExam");
+  if (!sel.options.length) {
+    sel.innerHTML = av.map((x) => `<option value="${esc(x.code)}">${esc(x.code)} · ${esc(x.title)}</option>`).join("");
+    const started = av.find((x) => readProgress(x, localStorage).started);
+    sel.value = (started || av.find((x) => x.code === "AI-200") || av[0]).code;
+    sel.addEventListener("change", () => renderLabs(CATALOG));
+  }
+  const c = av.find((x) => x.code === sel.value) || av[0];
   const pr = readProgress(c, localStorage);
+  $("#labs").setAttribute("aria-label", `Laboratórios do ${c.code}`);
   $("#labs").innerHTML = c.stats.labList.map((l, i) => {
     const done = pr.labsDone.includes(l.id);
     const dom = l.domain === "d0" ? "Preparação" : c.stats.domains.find((d) => d.id === l.domain)?.name || "";
     return `<article class="card cert interactive reveal" style="--i:${Math.min(i, 8)}" aria-labelledby="lab-${esc(l.id)}">
       <div class="cert-top"><span class="cert-code" style="font-size:1.1rem">Lab ${esc(l.id.slice(1))}</span>
-        <div class="cert-badges">${done ? '<span class="badge badge-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Concluído</span>' : ""}<span class="badge">AI-200</span></div></div>
+        <div class="cert-badges">${done ? '<span class="badge badge-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Concluído</span>' : ""}<span class="badge">${esc(c.code)}</span></div></div>
       <h3 id="lab-${esc(l.id)}">${esc(l.title)}</h3>
       <div class="meta"><span>${esc(dom)}</span><span>${l.minutes} min</span><span>${esc(l.cost)}</span></div>
-      <div class="actions"><a class="btn btn-sm" href="ai-200/#laboratorios">Abrir roteiro <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      <div class="actions"><a class="btn btn-sm" href="${esc(c.path)}#laboratorios">Abrir roteiro <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </article>`;
   }).join("");
   observe($("#labs"));
@@ -287,7 +296,9 @@ function ring(pct) {
 function renderProgress(cat) {
   const av = cat.certifications.filter((c) => c.status === "available");
   let firstStarted = null;
-  $("#progressGrid").innerHTML = av.map((c) => {
+  const started = av.filter((c) => readProgress(c, localStorage).started);
+  const shown = started.length ? started : av.filter((c) => c.code === "AI-200").slice(0, 1);
+  $("#progressGrid").innerHTML = shown.map((c) => {
     const p = readProgress(c, localStorage);
     if (p.started && !firstStarted) firstStarted = c;
     const last = p.lastExam ? `${p.lastExam.pct}% em ${new Date(p.lastExam.when).toLocaleDateString("pt-BR")} (${esc(p.lastExam.mode)})` : "nenhum ainda";
@@ -298,8 +309,8 @@ function renderProgress(cat) {
         <div><b>${p.labsDone.length}/${c.stats.labs}</b><span>labs concluídos</span></div><div><b>${p.domainsStudied}/${c.stats.domains.length}</b><span>domínios estudados</span></div><div><b>${p.bookmarks}</b><span>marcadores</span></div></div>
       <a class="btn btn-sm ${p.started ? "btn-primary" : ""}" href="${esc(c.path)}">${p.started ? "Continuar estudando" : "Começar o plano"} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article>`;
-  }).join("") + '<p class="note">As notas dos simulados são estimativas educacionais e não equivalem à pontuação oficial dos exames Microsoft.</p>';
-  const target = firstStarted || av[0];
+  }).join("") + (started.length < av.length ? `<p class="note">Os outros ${av.length - started.length} simulados aparecem aqui assim que você começar o plano de cada um.</p>` : "") + '<p class="note">As notas dos simulados são estimativas educacionais e não equivalem à pontuação oficial dos exames Microsoft.</p>';
+  const target = firstStarted || shown[0] || av[0];
   const cont = $("#continueBtn");
   if (target) cont.href = target.path;
   if (!firstStarted) cont.textContent = "Começar pelo AI-200";

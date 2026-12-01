@@ -1,0 +1,3 @@
+{ "code": "AZ-900", "title": "Azure Fundamentals", "exam": "Microsoft Azure Fundamentals",
+  "description": "Conceitos de nuvem, arquitetura e serviços principais do Azure (computação, rede, armazenamento, identidade e segurança) e gerenciamento e governança: custos, Azure Policy, ferramentas de implantação e monitoramento.",
+  "guideUpdated": "2026-11-30" }

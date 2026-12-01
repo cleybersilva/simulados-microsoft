@@ -19,9 +19,14 @@ test("AI-200 preserva o banco original: 128 questões, 14 labs, 4 domínios", ()
   assert.equal(new Set(d.Q.map((q) => q.id)).size, 128);
 });
 
-test("só o AI-200 está disponível; o resto é Em breve sem conteúdo", () => {
+test("disponível = tem pacote de simulado; o resto é Em breve sem conteúdo", () => {
   const cat = build();
-  const av = cat.certifications.filter((c) => c.status === "available").map((c) => c.code);
-  assert.deepEqual(av, ["AI-200"]);
+  const av = cat.certifications.filter((c) => c.status === "available");
+  assert.ok(av.some((c) => c.code === "AI-200"));
+  for (const c of av) {
+    const d = loadSimData(c.path);
+    assert.equal(c.stats.questions, d.Q.length, c.code);
+    assert.ok(d.Q.length >= 100, `${c.code} tem só ${d.Q.length} questões`);
+  }
   for (const c of cat.certifications) if (c.status === "soon") assert.equal(c.stats, undefined);
 });

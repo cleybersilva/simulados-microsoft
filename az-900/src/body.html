@@ -1,0 +1,500 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">AZ-900</span><span class="sub">Azure Fundamentals · 3 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 7 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 7 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d2" data-nav="d2"><span>2 · Arquitetura e serviços<span class="done" data-done="d2"></span></span><span class="pct">35–40%</span><span class="wbar"><i style="left:87.5%;width:12.5%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Gerenciamento e governança<span class="done" data-done="d3"></span></span><span class="pct">30–35%</span><span class="wbar"><i style="left:75%;width:12.5%"></i></span></a>
+    <a href="#d1" data-nav="d1"><span>1 · Conceitos de nuvem<span class="done" data-done="d1"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:62.5%;width:12.5%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–40% do exame. Conteúdo baseado no guia oficial do AZ-900 (skills measured de 20/jul/2026, página atualizada em 30/nov/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Azure Fundamentals</div>
+  <h1>Plano de 7 dias</h1>
+  <p class="lead">Cerca de 1 a 2 horas por dia. O AZ-900 é a porta de entrada do Azure: conceitos de nuvem, os serviços principais (computação, rede, armazenamento, identidade e segurança) e as ferramentas de custo, governança e monitoramento. A prova é conceitual: pede para escolher o serviço certo para cada cenário, não para escrever código. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>45 min</b><span>para responder, segundo a página da certificação</span></div>
+    <div class="fact"><b>3</b><span>domínios; arquitetura e serviços pesa mais</span></div>
+    <div class="fact"><b>Não expira</b><span>certificações Fundamentals não precisam de renovação</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>A prova está em português do Brasil, mas os nomes dos serviços aparecem em inglês. Aprenda a diferença entre serviços parecidos: <b>Policy x RBAC x locks</b>, <b>VPN Gateway x ExpressRoute</b>, <b>Advisor x Service Health x Monitor</b>, <b>LRS x ZRS x GRS x GZRS</b>. Veja <a href="#relatos" style="color:var(--accent)">o formato e o que mudou em julho de 2026</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 25–30%</div>
+  <h1>Conceitos de nuvem</h1>
+  <p class="lead">O vocabulário da nuvem: o que é, quem é responsável por quê, os modelos de implantação, como se paga, quais benefícios ela traz e a diferença entre IaaS, PaaS e SaaS.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Computação em nuvem e responsabilidade compartilhada</h2>
+  <ul>
+    <li><b>Computação em nuvem</b> é a entrega de serviços de computação (servidores, armazenamento, rede, bancos, software) pela internet, com provisionamento rápido e pagamento conforme o uso.</li>
+    <li><b>Responsabilidade compartilhada:</b> a divisão de tarefas de segurança e operação entre provedor e cliente muda conforme o tipo de serviço.</li>
+    <li><b>Sempre do cliente:</b> informações e dados, dispositivos (celulares e PCs) e contas e identidades.</li>
+    <li><b>Sempre do provedor:</b> datacenter físico, rede física e hosts físicos.</li>
+    <li><b>Varia:</b> sistema operacional, controles de rede, aplicações, infraestrutura de identidade e diretório.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Responsabilidade</th><th>On-premises</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr>
+    <tr><td>Dados, dispositivos, contas</td><td>Cliente</td><td>Cliente</td><td>Cliente</td><td>Cliente</td></tr>
+    <tr><td>Aplicação</td><td>Cliente</td><td>Cliente</td><td>Compartilhada</td><td>Provedor</td></tr>
+    <tr><td>Sistema operacional</td><td>Cliente</td><td>Cliente</td><td>Provedor</td><td>Provedor</td></tr>
+    <tr><td>Hosts, rede e datacenter físicos</td><td>Cliente</td><td>Provedor</td><td>Provedor</td><td>Provedor</td></tr>
+  </table></div>
+
+  <h2 id="d1-2">2. Modelos de nuvem</h2>
+  <div class="tbl"><table>
+    <tr><th>Modelo</th><th>Características</th><th>Caso de uso</th></tr>
+    <tr><td><b>Pública</b></td><td>Recursos do provedor, compartilhados entre clientes com isolamento; sem gasto de capital; provisiona e desprovisiona rápido; paga pelo uso</td><td>Cargas variáveis, projetos temporários, começar rápido</td></tr>
+    <tr><td><b>Privada</b></td><td>Usada por uma só organização; controle total de recursos e segurança; a organização arca com hardware e manutenção</td><td>Requisitos rígidos de controle ou isolamento</td></tr>
+    <tr><td><b>Híbrida</b></td><td>Combina pública e privada (ou on-premises) conectadas; flexibilidade para decidir onde cada carga roda</td><td>Expandir para a nuvem em picos, manter sistemas locais por regulação, migração gradual</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Multicloud:</b> usar mais de um provedor de nuvem pública. <b>Azure Arc</b> gerencia recursos híbridos e multicloud pelo Azure; <b>Azure VMware Solution</b> roda cargas VMware no Azure.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Modelo de consumo, preços e serverless</h2>
+  <ul>
+    <li><b>CapEx</b> (despesa de capital): gasto antecipado em infraestrutura física, depreciado ao longo do tempo. <b>OpEx</b> (despesa operacional): pagar por serviços conforme o uso. A nuvem é, em geral, OpEx.</li>
+    <li><b>Modelo de consumo:</b> sem custo inicial, sem gerenciar infraestrutura cara, paga pelo que usar e para de pagar quando não precisar.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Modelo de preço</th><th>Quando usar</th></tr>
+    <tr><td><b>Pay-as-you-go</b></td><td>Uso variável ou imprevisível; sem compromisso</td></tr>
+    <tr><td><b>Azure Reservations</b></td><td>Recurso estável por <b>1 ou 3 anos</b> (tamanho e região definidos), em troca de desconto</td></tr>
+    <tr><td><b>Savings plan for compute</b></td><td>Compromisso de gasto por hora por 1 ou 3 anos, flexível entre tipos de computação e regiões</td></tr>
+    <tr><td><b>Spot VMs</b></td><td>Capacidade ociosa com desconto; podem ser despejadas. Só para cargas que toleram interrupção</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Serverless:</b> o provedor gerencia a infraestrutura e a escala; o código é disparado por eventos e cobrado pela execução. Os servidores existem, mas você não os vê. Exemplos: <b>Azure Functions</b> e <b>Logic Apps</b>.</li>
+  </ul>
+
+  <h2 id="d1-4">4. Benefícios da nuvem</h2>
+  <div class="tbl"><table>
+    <tr><th>Benefício</th><th>O que significa</th></tr>
+    <tr><td><b>Alta disponibilidade</b></td><td>Serviço no ar mesmo com falhas; garantido por <b>SLAs</b> de tempo de atividade</td></tr>
+    <tr><td><b>Escalabilidade</b></td><td><b>Vertical</b> (scale up/down: mais CPU e memória na mesma instância) e <b>horizontal</b> (scale out/in: mais ou menos instâncias). <b>Elasticidade</b> é escalar automaticamente conforme a demanda</td></tr>
+    <tr><td><b>Confiabilidade</b></td><td>Recuperar-se de falhas e continuar funcionando; desenho descentralizado, com recursos em várias regiões</td></tr>
+    <tr><td><b>Previsibilidade</b></td><td>De <b>desempenho</b> (escala automática, balanceamento) e de <b>custo</b> (estimar, acompanhar e prever gastos)</td></tr>
+    <tr><td><b>Segurança e governança</b></td><td>Modelos e políticas aplicam padrões; o tipo de serviço define quem aplica patches; proteção contra DDoS na plataforma</td></tr>
+    <tr><td><b>Gerenciabilidade</b></td><td><b>Da</b> nuvem: escala automática, implantação por modelos, monitoramento e alertas. <b>Na</b> nuvem: portal, CLI, APIs e PowerShell</td></tr>
+  </table></div>
+
+  <h2 id="d1-5">5. IaaS, PaaS e SaaS</h2>
+  <div class="tbl"><table>
+    <tr><th>Tipo</th><th>O cliente gerencia</th><th>Exemplos e casos de uso</th></tr>
+    <tr><td><b>IaaS</b></td><td>Sistema operacional, rede da VM, aplicações e dados. Máximo controle</td><td>Azure Virtual Machines; lift-and-shift, testes e desenvolvimento</td></tr>
+    <tr><td><b>PaaS</b></td><td>Aplicação e dados; o provedor cuida de SO, patches e plataforma</td><td>App Service, bancos gerenciados; desenvolvimento, analytics</td></tr>
+    <tr><td><b>SaaS</b></td><td>Dados, usuários e dispositivos; o resto é do provedor</td><td>Microsoft 365, e-mail, CRM; usar software pronto</td></tr>
+  </table></div>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Dados e identidades em SaaS</td><td>Continuam sendo do <b>cliente</b></td></tr>
+    <tr><td>Serverless não tem servidor?</td><td>Tem; o <b>provedor</b> gerencia</td></tr>
+    <tr><td>Mais instâncias iguais</td><td>Escala <b>horizontal</b>; mais CPU na mesma é vertical</td></tr>
+    <tr><td>Nuvem pública é CapEx?</td><td>Não: em geral <b>OpEx</b></td></tr>
+    <tr><td>Carga interrompível, menor preço</td><td><b>Spot VM</b></td></tr>
+    <tr><td>Mesmo uso por 3 anos</td><td><b>Reservation</b> (ou savings plan se o tipo varia)</td></tr>
+    <tr><td>Controle total do SO</td><td><b>IaaS</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 35–40% · o mais pesado</div>
+  <h1>Arquitetura e serviços do Azure</h1>
+  <p class="lead">Onde os recursos moram (regiões e zonas), como se organizam (recursos, grupos, assinaturas, management groups) e os serviços principais: computação, rede, armazenamento, migração, identidade e segurança.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Regiões, pares, regiões soberanas, zonas e datacenters</h2>
+  <ul>
+    <li><b>Datacenters:</b> instalações físicas com racks, energia, refrigeração e rede. Você não escolhe datacenter: escolhe região (e, quando quiser, zona).</li>
+    <li><b>Região:</b> área geográfica com um ou mais datacenters conectados por rede de baixa latência. Afeta latência, residência de dados, preço e disponibilidade de serviços (nem todo serviço existe em toda região).</li>
+    <li><b>Zonas de disponibilidade:</b> grupos de datacenters fisicamente separados dentro de uma região, com energia, refrigeração e rede independentes. A maioria das regiões com zonas tem três (Brazil South tem zonas). Recurso <b>zonal</b> fica numa zona escolhida; recurso <b>zone-redundant</b> é distribuído pelo serviço entre zonas.</li>
+    <li><b>Pares de regiões:</b> algumas regiões são associadas a outra, em geral na mesma geografia. Benefícios: atualizações planejadas escalonadas entre as duas e prioridade de recuperação em desastre amplo. Muitas regiões novas <b>não têm par</b> e usam zonas. Brazil South é pareada com South Central US (par assimétrico).</li>
+    <li><b>Regiões soberanas:</b> instâncias isoladas do Azure para requisitos legais ou de conformidade, como <b>Azure Government</b> (EUA) e o Azure na China operado pela 21Vianet.</li>
+  </ul>
+
+  <h2 id="d2-2">2. Recursos, resource groups, assinaturas e management groups</h2>
+  <ul>
+    <li><b>Recurso:</b> bloco básico (VM, VNet, conta de armazenamento). Pertence a <b>um único</b> resource group.</li>
+    <li><b>Resource group:</b> contêiner lógico; <b>não se aninha</b>; pode ter recursos de regiões diferentes; ações (RBAC, exclusão) valem para tudo dentro. Excluir o grupo exclui todos os recursos.</li>
+    <li><b>Assinatura:</b> unidade de gerenciamento, faturamento e escala. Duas fronteiras: <b>faturamento</b> e <b>controle de acesso</b>. Use várias para separar ambientes, departamentos ou limites.</li>
+    <li><b>Management groups:</b> organizam assinaturas; políticas e RBAC aplicados neles são <b>herdados</b>. Até <b>6 níveis</b> de profundidade (sem contar raiz e assinaturas), um único pai por grupo ou assinatura, um management group raiz por diretório.</li>
+  </ul>
+  <pre><code>Management group raiz (Tenant root group)
+ └─ Management group (ex.: Produção)
+     └─ Assinatura
+         └─ Resource group
+             └─ Recursos</code></pre>
+
+  <h2 id="d2-3">3. Computação e hospedagem de aplicações</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Quando usar</th></tr>
+    <tr><td><b>Azure Virtual Machines</b></td><td>IaaS com controle total do SO; software legado, lift-and-shift</td></tr>
+    <tr><td><b>Virtual Machine Scale Sets</b></td><td>Grupo de VMs idênticas com escala automática e balanceamento</td></tr>
+    <tr><td><b>Availability sets</b></td><td>Distribui VMs em <b>domínios de falha</b> (rack, energia, rede) e <b>domínios de atualização</b> (manutenção). Sem custo extra além das VMs</td></tr>
+    <tr><td><b>Azure Virtual Desktop</b></td><td>Desktops e apps Windows na nuvem, com sessão múltipla no Windows 11/10 Enterprise</td></tr>
+    <tr><td><b>Containers</b></td><td>Leves e rápidos (virtualizam o SO). <b>Azure Container Instances</b> para o mais simples; <b>Azure Container Apps</b> e <b>AKS</b> para microsserviços e orquestração</td></tr>
+    <tr><td><b>Azure Functions</b></td><td>Serverless orientado a eventos, cobrado por execução</td></tr>
+    <tr><td><b>Azure App Service</b></td><td>PaaS para web apps, APIs e back-ends móveis</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Recursos que uma VM exige:</b> tamanho (CPU e memória), discos (SO e dados), interface de rede ligada a uma VNet e sub-rede e, se necessário, IP público e NSG.</li>
+    <li><b>Hospedagem de aplicações:</b> web apps (App Service), containers ou VMs. Quanto mais gerenciado, menos controle e menos trabalho.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Rede virtual e conectividade</h2>
+  <ul>
+    <li><b>VNet:</b> isolamento e segmentação, comunicação com a internet, entre recursos do Azure e com redes locais, roteamento e filtragem. <b>Sub-redes</b> dividem o espaço de endereços.</li>
+    <li><b>Peering:</b> conecta VNets (também entre regiões); o tráfego vai pela rede da Microsoft, sem passar pela internet. Espaços de endereço não podem se sobrepor.</li>
+    <li><b>Azure DNS:</b> hospeda zonas DNS na infraestrutura do Azure, com RBAC e faturamento do Azure. Não registra (compra) domínios.</li>
+    <li><b>VPN Gateway:</b> túnel criptografado pela internet. <b>Site-to-site</b> (rede local), <b>point-to-site</b> (um dispositivo), VNet-to-VNet.</li>
+    <li><b>ExpressRoute:</b> conexão privada por um provedor de conectividade, <b>sem passar pela internet pública</b>, mais confiável e com latência previsível.</li>
+    <li><b>Endpoint público</b> é acessível por endereço público. <b>Private endpoint</b> (Private Link) dá ao serviço um IP privado dentro da sua VNet.</li>
+  </ul>
+
+  <h2 id="d2-5">5. Serviços, contas e redundância do Azure Storage</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Para quê</th></tr>
+    <tr><td><b>Blob Storage</b></td><td>Objetos não estruturados (imagens, vídeos, backups) por HTTP/HTTPS</td></tr>
+    <tr><td><b>Azure Files</b></td><td>Compartilhamentos gerenciados por <b>SMB e NFS</b>, montáveis na nuvem e on-premises</td></tr>
+    <tr><td><b>Queue Storage</b></td><td>Mensagens para processamento assíncrono</td></tr>
+    <tr><td><b>Table Storage</b></td><td>Dados NoSQL chave-atributo</td></tr>
+    <tr><td><b>Disk Storage</b></td><td>Discos gerenciados para VMs</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Camada (blob)</th><th>Uso</th><th>Retenção mínima</th></tr>
+    <tr><td><b>Hot</b></td><td>Acesso frequente; maior custo de armazenamento, menor de acesso</td><td>Nenhuma</td></tr>
+    <tr><td><b>Cool</b></td><td>Acesso pouco frequente, leitura imediata</td><td>30 dias</td></tr>
+    <tr><td><b>Cold</b></td><td>Raramente acessado, leitura imediata</td><td>90 dias</td></tr>
+    <tr><td><b>Archive</b></td><td>Offline; reidratação pode levar até 15 horas. Não pode ser a camada padrão da conta</td><td>180 dias</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Redundância</th><th>Como replica</th><th>Durabilidade anual</th></tr>
+    <tr><td><b>LRS</b></td><td>Um datacenter da região primária; a mais barata</td><td>11 noves</td></tr>
+    <tr><td><b>ZRS</b></td><td>Síncrona entre três ou mais zonas da região primária</td><td>12 noves</td></tr>
+    <tr><td><b>GRS</b></td><td>LRS na primária + cópia assíncrona na região secundária (par)</td><td>16 noves</td></tr>
+    <tr><td><b>GZRS</b></td><td>ZRS na primária + cópia assíncrona na secundária</td><td>16 noves</td></tr>
+  </table></div>
+  <ul>
+    <li>Em GRS e GZRS a secundária só é acessível após failover. <b>RA-GRS</b> e <b>RA-GZRS</b> permitem leitura na secundária a qualquer momento.</li>
+    <li><b>Contas:</b> <b>Standard general-purpose v2</b> é a recomendada para a maioria dos cenários (blobs, files, filas e tabelas, todas as redundâncias). Premium: block blobs, file shares e page blobs, para baixa latência. O nome da conta é único no Azure e forma o endpoint (ex.: <code>https://conta.blob.core.windows.net</code>).</li>
+  </ul>
+
+  <h2 id="d2-6">6. Mover arquivos e migrar</h2>
+  <div class="tbl"><table>
+    <tr><th>Ferramenta</th><th>Quando usar</th></tr>
+    <tr><td><b>AzCopy</b></td><td>Linha de comando para copiar e sincronizar blobs e arquivos</td></tr>
+    <tr><td><b>Azure Storage Explorer</b></td><td>Aplicativo gráfico (Windows, macOS, Linux); usa o AzCopy por baixo</td></tr>
+    <tr><td><b>Azure File Sync</b></td><td>Centraliza compartilhamentos no Azure Files e mantém Windows Server local como cache sincronizado</td></tr>
+    <tr><td><b>Azure Migrate</b></td><td>Hub para descobrir, avaliar e migrar servidores, bancos e aplicações para o Azure</td></tr>
+    <tr><td><b>Azure Data Box</b></td><td>Dispositivo físico para transferir grandes volumes offline quando a rede é limitada (importar ou exportar)</td></tr>
+  </table></div>
+
+  <h2 id="d2-7">7. Identidade e acesso</h2>
+  <ul>
+    <li><b>Microsoft Entra ID</b> (antigo Azure AD): diretório e identidade na nuvem, autenticação, SSO, gerenciamento de aplicações e dispositivos; sincroniza com o AD local (Entra Connect).</li>
+    <li><b>Microsoft Entra Domain Services:</b> domínio gerenciado com ingresso no domínio, Group Policy, LDAP e Kerberos/NTLM, sem manter controladores de domínio. Para apps legados na nuvem.</li>
+    <li><b>Autenticação:</b> <b>SSO</b> (entrar uma vez, acessar várias aplicações); <b>MFA</b> (algo que você sabe, tem ou é); <b>passwordless</b> (Windows Hello for Business, Microsoft Authenticator, chaves FIDO2).</li>
+    <li><b>Identidades externas:</b> parceiros, fornecedores e clientes acessam com as próprias identidades (colaboração B2B, por exemplo).</li>
+    <li><b>Conditional Access:</b> usa sinais (usuário, local, dispositivo, aplicativo, risco) para permitir, bloquear ou exigir MFA.</li>
+  </ul>
+
+  <h2 id="d2-8">8. RBAC, Zero Trust, defesa em profundidade e Defender for Cloud</h2>
+  <ul>
+    <li><b>Azure RBAC:</b> autoriza ações em recursos do Azure atribuindo <b>roles</b> a identidades num <b>escopo</b> (management group, assinatura, resource group, recurso), herdado para baixo. Entra ID autentica; RBAC autoriza.</li>
+    <li>Roles básicas: <b>Owner</b> (tudo, inclusive conceder acesso), <b>Contributor</b> (gerencia, mas não concede acesso), <b>Reader</b> (só lê), <b>User Access Administrator</b> (gerencia acessos).</li>
+    <li><b>Zero Trust:</b> verificar explicitamente, usar acesso de menor privilégio e assumir violação.</li>
+    <li><b>Defesa em profundidade:</b> camadas (segurança física, identidade e acesso, perímetro, rede, computação, aplicação, <b>dados</b> no centro) que desaceleram o ataque.</li>
+    <li><b>Microsoft Defender for Cloud:</b> gerenciamento de postura de segurança e proteção de cargas no Azure, on-premises e multicloud, com secure score e recomendações.</li>
+  </ul>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Falha de um datacenter inteiro</td><td><b>Zonas de disponibilidade</b>; availability set é dentro do datacenter</td></tr>
+    <tr><td>Toda região tem par?</td><td><b>Não</b>; muitas usam zonas</td></tr>
+    <tr><td>Resource group dentro de resource group</td><td><b>Não existe</b>; recurso em um só grupo</td></tr>
+    <tr><td>Fronteiras da assinatura</td><td><b>Faturamento</b> e <b>controle de acesso</b></td></tr>
+    <tr><td>Conexão que não passa pela internet</td><td><b>ExpressRoute</b>; VPN usa a internet criptografada</td></tr>
+    <tr><td>Arquivo raro, espera de horas aceitável</td><td><b>Archive</b> (180 dias)</td></tr>
+    <tr><td>Ler na secundária sem failover</td><td><b>RA-GRS</b> ou <b>RA-GZRS</b></td></tr>
+    <tr><td>Muitos TB com internet lenta</td><td><b>Azure Data Box</b></td></tr>
+    <tr><td>App legado com Kerberos e LDAP sem DC</td><td><b>Entra Domain Services</b></td></tr>
+    <tr><td>Bloquear login fora do país</td><td><b>Conditional Access</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 30–35%</div>
+  <h1>Gerenciamento e governança</h1>
+  <p class="lead">Quanto custa e como controlar o gasto, como impor regras e proteger recursos, com quais ferramentas gerenciar e implantar, e como saber se tudo está saudável.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Custos, calculadora de preços, Cost Management e tags</h2>
+  <ul>
+    <li><b>Fatores de custo:</b> tipo de recurso e SKU, consumo, manutenção (recursos esquecidos, como discos e IPs de VMs excluídas), <b>região</b>, tráfego de rede (a saída de dados é cobrada; a entrada em geral não), tipo de assinatura e itens do Azure Marketplace.</li>
+    <li><b>Reduzir:</b> reservas e savings plans, Spot, desalocar VMs paradas, escolher camada e região adequadas, excluir o que não usa.</li>
+    <li><b>Calculadora de preços:</b> estima o custo <b>antes</b> de criar (região, camada, opções de compra). É estimativa, não fatura.</li>
+    <li><b>Microsoft Cost Management:</b> <b>cost analysis</b> (gasto real por recurso, grupo, tag, com previsão), <b>budgets</b> (orçamentos com alertas em percentuais) e alertas de custo. Budget <b>avisa</b>; não desliga nada, a não ser que você ligue automação via action group.</li>
+    <li><b>Tags:</b> pares nome-valor em recursos, grupos e assinaturas para custo, operação, segurança e conformidade. <b>Não são herdadas</b> por padrão; Azure Policy pode exigir ou herdar.</li>
+  </ul>
+
+  <h2 id="d3-2">2. Purview, Azure Policy e resource locks</h2>
+  <ul>
+    <li><b>Microsoft Purview:</b> governança de dados, risco e conformidade; descobre, classifica e cataloga dados em ambientes híbridos e multicloud.</li>
+    <li><b>Azure Policy:</b> define regras sobre as <b>propriedades dos recursos</b> (regiões permitidas, SKUs, tags obrigatórias), avalia novos e existentes, mostra conformidade, pode <b>negar</b> criação e corrigir por remediação. Atribuída em management group, assinatura ou resource group. <b>Initiative</b> agrupa várias políticas.</li>
+    <li><b>Policy x RBAC:</b> RBAC controla o que <b>usuários</b> podem fazer; Policy controla como os <b>recursos</b> devem estar.</li>
+    <li><b>Resource locks:</b> <b>Delete</b> (CanNotDelete: lê e altera, não exclui) e <b>Read-only</b> (ReadOnly: só lê). Valem para <b>todos</b>, inclusive Owner, e são herdados pelos recursos abaixo. Para excluir, remova o lock antes.</li>
+  </ul>
+  <pre><code>az lock create -n nao-excluir --lock-type CanNotDelete -g rg-producao
+az lock list -g rg-producao -o table</code></pre>
+
+  <h2 id="d3-3">3. Ferramentas de gerenciamento e implantação</h2>
+  <div class="tbl"><table>
+    <tr><th>Ferramenta</th><th>Característica</th></tr>
+    <tr><td><b>Portal do Azure</b></td><td>Interface web com dashboards; bom para tarefas pontuais e visuais</td></tr>
+    <tr><td><b>Azure Cloud Shell</b></td><td>Shell no navegador, já autenticado, com <b>Bash</b> ou <b>PowerShell</b> e ferramentas instaladas</td></tr>
+    <tr><td><b>Azure CLI</b></td><td>Comandos <code>az</code>, multiplataforma, comum em scripts Bash</td></tr>
+    <tr><td><b>Azure PowerShell</b></td><td>Cmdlets do módulo Az (<code>New-AzVM</code>, <code>Get-AzResource</code>), multiplataforma</td></tr>
+    <tr><td><b>Azure Arc</b></td><td>Projeta servidores, Kubernetes, serviços de dados e SQL Server fora do Azure no Azure Resource Manager, para Policy, RBAC, tags e monitoramento</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Infraestrutura como código (IaC):</b> descrever recursos em arquivos versionados; repetível e menos sujeito a erro.</li>
+    <li><b>Azure Resource Manager (ARM):</b> o serviço de implantação e gerenciamento. Portal, CLI, PowerShell e SDKs passam pela mesma API, com autenticação e autorização consistentes.</li>
+    <li><b>ARM templates:</b> JSON <b>declarativo</b>; o ARM resolve dependências e cria em paralelo quando possível; implantações são <b>idempotentes</b>. <b>Bicep</b> é a linguagem mais concisa que vira ARM template.</li>
+  </ul>
+  <pre><code>az deployment group what-if -g rg -f main.bicep    # mostra o que mudaria
+az deployment group create  -g rg -f main.bicep    # implanta</code></pre>
+
+  <h2 id="d3-4">4. Monitoramento</h2>
+  <ul>
+    <li><b>Azure Advisor:</b> recomendações personalizadas em cinco categorias: <b>Reliability, Security, Performance, Cost, Operational Excellence</b>. Recomenda; você decide aplicar.</li>
+    <li><b>Azure Service Health:</b> <b>Azure status</b> (visão global de todos os serviços), <b>Service Health</b> (incidentes, manutenções e avisos que afetam os serviços e regiões que você usa, com alertas) e <b>Resource Health</b> (saúde de cada recurso).</li>
+    <li><b>Azure Monitor:</b> coleta e analisa métricas e logs do Azure, on-premises e multicloud. <b>Log Analytics</b> consulta os logs com KQL; <b>alertas</b> do Azure Monitor (métrica, log, activity log) notificam e acionam action groups; <b>Application Insights</b> monitora desempenho, falhas e uso de aplicações (APM).</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Estimar antes de criar</td><td><b>Calculadora de preços</b>; gasto real é <b>Cost analysis</b></td></tr>
+    <tr><td>Budget estourou: recursos param?</td><td><b>Não</b>; só alerta</td></tr>
+    <tr><td>Tag do grupo vai para os recursos?</td><td><b>Não</b> por padrão; use Policy</td></tr>
+    <tr><td>Proibir regiões</td><td><b>Azure Policy</b> (Allowed locations), não RBAC</td></tr>
+    <tr><td>Owner exclui recurso com lock Delete?</td><td><b>Não</b>; remova o lock antes</td></tr>
+    <tr><td>Gerenciar servidores locais pelo Azure</td><td><b>Azure Arc</b></td></tr>
+    <tr><td>Incidente que afeta minhas regiões</td><td><b>Service Health</b>; recomendação de custo é Advisor</td></tr>
+    <tr><td>Consultar logs</td><td><b>Log Analytics</b> (KQL)</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Conceitos de nuvem</option><option value="2" selected>2 · Arquitetura e serviços</option><option value="3">3 · Gerenciamento e governança</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">A prova é conceitual, mas ver os serviços funcionando fixa a diferença entre eles. Os labs seguem os guided projects oficiais do Microsoft Learn, quase todos de graça ou de custo baixo, com o Cloud Shell no navegador.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-az900</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo, nunca a da empresa, e nenhum dado real. Ao terminar, rode <code>az group delete -n rg-az900 --yes --no-wait</code>.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Conceitos</button>
+    <button class="chipbtn" data-lf="d2">2 · Arquitetura</button>
+    <button class="chipbtn" data-lf="d3">3 · Governança</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">Os módulos são da série oficial <b>Introduction to Cloud Infrastructure</b> (partes 1 a 3), indicada no Microsoft Learn para o AZ-900, mais os guided projects da parte 4. Marque quando concluir cada um.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O AZ-900 (Microsoft Azure Fundamentals) leva à certificação <b>Microsoft Certified: Azure Fundamentals</b>. É um ponto de partida comum para quem vai seguir carreira em Azure e cobra conhecimento fundamental de nuvem e do Azure, sem exigir prática de administração.</p>
+  <h2>O que as páginas oficiais dizem</h2>
+  <ul>
+    <li><b>Público:</b> profissional de tecnologia que quer demonstrar conhecimento fundamental de conceitos de nuvem e do Azure, com experiência em alguma área de TI (infraestrutura, banco de dados ou desenvolvimento).</li>
+    <li><b>Duração:</b> a página da certificação informa <b>45 minutos</b> para responder. A prova é supervisionada (proctored) e pode ter componentes interativos.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idiomas:</b> inglês, japonês, chinês simplificado, coreano, espanhol, alemão, francês, indonésio, árabe, chinês tradicional, italiano, <b>português (Brasil)</b> e russo. Se a prova não estiver no seu idioma, dá para pedir 30 minutos extras. Versões traduzidas são atualizadas cerca de oito semanas depois da versão em inglês.</li>
+    <li><b>Validade:</b> certificações Fundamentals <b>não expiram</b>; não há renovação.</li>
+    <li><b>Preço:</b> varia conforme o país ou região onde a prova é aplicada. Estudantes e educadores podem agendar pela Certiport.</li>
+    <li><b>Reprovação:</b> a primeira nova tentativa pode ser feita 24 horas depois; as seguintes seguem a política de retake.</li>
+    <li><b>Practice assessment:</b> nova experiência no AI Skills Navigator (<code>aka.ms/AZ900-PA</code>), recomendada; a versão antiga no Microsoft Learn (<code>aka.ms/AZ900-LearnPA</code>) não está mais sendo atualizada. Sandbox do exame: <code>aka.ms/examdemo</code>.</li>
+  </ul>
+  <h2>O que mudou em 20 de julho de 2026</h2>
+  <div class="tbl"><table>
+    <tr><th>Grupo de habilidades</th><th>Mudança no guia</th></tr>
+    <tr><td>Describe Azure compute and networking services</td><td>Pequena (minor)</td></tr>
+    <tr><td>Describe features and tools for managing and deploying Azure resources</td><td>Pequena (minor)</td></tr>
+    <tr><td>Describe monitoring tools in Azure</td><td>Pequena (minor)</td></tr>
+    <tr><td>Demais grupos e pesos</td><td>Sem mudança</td></tr>
+  </table></div>
+  <div class="note"><b>Atenção:</b> o guia não detalha o que mudou dentro de cada grupo marcado como minor. Estude pela lista atual de habilidades, que é a que vale: por exemplo, monitoramento cita explicitamente Log Analytics, alertas do Azure Monitor e Application Insights. Material de terceiros anterior a julho de 2026 pode estar desatualizado: confira o guia antes de agendar.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano; o Domínio 2 é o mais pesado.</li>
+    <li>Faça o practice assessment oficial no dia 7 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e costumam trazer respostas desatualizadas. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900" target="_blank" rel="noopener">Guia oficial de estudo do AZ-900 (Microsoft Learn, skills measured de 20/jul/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/" target="_blank" rel="noopener">Página da certificação Microsoft Certified: Azure Fundamentals</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification" target="_blank" rel="noopener">Renovação de certificações Microsoft</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/" target="_blank" rel="noopener">Introduction to Cloud Infrastructure: Describe cloud concepts (parte 1 de 4)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é uma confusão comum entre conceitos ou serviços parecidos.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>O que é sempre do cliente</td><td><b>Dados, dispositivos, contas e identidades</b></td></tr>
+    <tr><td>Nuvem com hardware próprio e controle total</td><td><b>Privada</b>; misturar com pública é <b>híbrida</b></td></tr>
+    <tr><td>Escala vertical x horizontal</td><td>Vertical = maior; horizontal = mais instâncias</td></tr>
+    <tr><td>Desconto por compromisso de 1 ou 3 anos</td><td><b>Reservations</b> ou <b>savings plan</b></td></tr>
+    <tr><td>Software pronto por assinatura</td><td><b>SaaS</b></td></tr>
+    <tr><td>Proteção contra falha de datacenter na região</td><td><b>Availability zones</b></td></tr>
+    <tr><td>Hierarquia</td><td>Management group &gt; assinatura &gt; resource group &gt; recurso</td></tr>
+    <tr><td>Desktops Windows na nuvem</td><td><b>Azure Virtual Desktop</b></td></tr>
+    <tr><td>VMs idênticas com escala automática</td><td><b>VM Scale Sets</b></td></tr>
+    <tr><td>Rede local ao Azure sem internet</td><td><b>ExpressRoute</b></td></tr>
+    <tr><td>Notebook conectado à VNet</td><td>VPN <b>point-to-site</b></td></tr>
+    <tr><td>Compartilhamento SMB gerenciado</td><td><b>Azure Files</b></td></tr>
+    <tr><td>Camada padrão da conta pode ser archive?</td><td><b>Não</b>: hot, cool ou cold</td></tr>
+    <tr><td>Réplicas em zonas + outra região</td><td><b>GZRS</b> (RA-GZRS para ler na secundária)</td></tr>
+    <tr><td>Autentica x autoriza</td><td><b>Entra ID</b> x <b>RBAC</b></td></tr>
+    <tr><td>Princípios do Zero Trust</td><td>Verificar explicitamente, menor privilégio, assumir violação</td></tr>
+    <tr><td>Postura de segurança multicloud</td><td><b>Defender for Cloud</b></td></tr>
+    <tr><td>Governança de dados e catálogo</td><td><b>Microsoft Purview</b></td></tr>
+    <tr><td>Regra sobre recursos x permissão de usuário</td><td><b>Azure Policy</b> x <b>RBAC</b></td></tr>
+    <tr><td>Recomendações de custo e segurança</td><td><b>Azure Advisor</b> (5 categorias)</td></tr>
+    <tr><td>Saúde dos meus serviços e regiões</td><td><b>Service Health</b>; de um recurso, <b>Resource Health</b></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>modelo de responsabilidade compartilhada</td><td>shared responsibility model</td></tr>
+    <tr><td>modelo baseado em consumo</td><td>consumption-based model</td></tr>
+    <tr><td>alta disponibilidade, escalabilidade</td><td>high availability, scalability</td></tr>
+    <tr><td>regiões emparelhadas, regiões soberanas</td><td>region pairs, sovereign regions</td></tr>
+    <tr><td>zonas de disponibilidade</td><td>availability zones</td></tr>
+    <tr><td>grupos de recursos, grupos de gerenciamento</td><td>resource groups, management groups</td></tr>
+    <tr><td>conjuntos de dimensionamento de máquinas virtuais</td><td>Virtual Machine Scale Sets</td></tr>
+    <tr><td>conjuntos de disponibilidade</td><td>availability sets</td></tr>
+    <tr><td>emparelhamento de rede virtual</td><td>virtual network peering</td></tr>
+    <tr><td>camadas de acesso, redundância</td><td>access tiers, redundancy</td></tr>
+    <tr><td>acesso condicional</td><td>Conditional Access</td></tr>
+    <tr><td>controle de acesso baseado em função</td><td>role-based access control (RBAC)</td></tr>
+    <tr><td>defesa em profundidade, confiança zero</td><td>defense in depth, Zero Trust</td></tr>
+    <tr><td>calculadora de preços, marcas</td><td>pricing calculator, tags</td></tr>
+    <tr><td>bloqueios de recursos</td><td>resource locks</td></tr>
+    <tr><td>infraestrutura como código</td><td>infrastructure as code (IaC)</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>45 min</b></td><td>Tempo de prova informado na página da certificação</td></tr>
+    <tr><td class="num"><b>1 ou 3 anos</b></td><td>Prazo de Reservations e savings plans</td></tr>
+    <tr><td class="num"><b>6 níveis</b></td><td>Profundidade máxima de management groups (sem raiz e assinaturas)</td></tr>
+    <tr><td class="num"><b>30 / 90 / 180 dias</b></td><td>Retenção mínima nas camadas Cool / Cold / Archive</td></tr>
+    <tr><td class="num"><b>até 15 h</b></td><td>Reidratação de um blob da camada Archive</td></tr>
+    <tr><td class="num"><b>11 / 12 / 16 noves</b></td><td>Durabilidade anual de LRS / ZRS / GRS e GZRS</td></tr>
+    <tr><td class="num"><b>7 camadas</b></td><td>Defesa em profundidade, com dados no centro</td></tr>
+    <tr><td class="num"><b>5 categorias</b></td><td>Azure Advisor: Reliability, Security, Performance, Cost, Operational Excellence</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Espera mínima para refazer a prova após a primeira reprovação</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: não trave em nenhuma questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>sem internet</i> → ExpressRoute; <i>datacenter inteiro</i> → zonas; <i>impedir criação</i> → Policy; <i>impedir exclusão</i> → lock; <i>estimar antes</i> → calculadora; <i>ver gasto real</i> → Cost Management; <i>recomendação</i> → Advisor.</li>
+    <li>Desconfie de alternativas absolutas como “sempre” e “nunca”, a não ser em regras que você decorou (dados são sempre do cliente; Fundamentals não expira).</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
