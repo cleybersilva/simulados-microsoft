@@ -1,0 +1,23 @@
+{
+  "name": "Microsoft Certification Learning Hub",
+  "short_name": "Cert Hub",
+  "description": "Simulados, laboratórios e trilhas gratuitos para certificações Microsoft, em português. Projeto independente.",
+  "lang": "pt-BR",
+  "id": "/simulados-microsoft/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070B14",
+  "theme_color": "#0078D4",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Simulado AI-200", "url": "ai-200/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Catálogo de certificações", "url": "./#certificacoes" }
+  ]
+}

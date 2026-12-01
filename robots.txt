@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /simulados-microsoft/
+
+Sitemap: https://cleybersilva.github.io/simulados-microsoft/sitemap.xml

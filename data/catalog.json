@@ -1,0 +1,1156 @@
+{
+ "version": 1,
+ "poster": {
+  "source": "https://aka.ms/CertificationsPoster",
+  "updated": "2026-11"
+ },
+ "areas": {
+  "cloud-ai": "Cloud & AI Platforms",
+  "business-solutions": "AI Business Solutions",
+  "security": "Security"
+ },
+ "types": {
+  "fundamentals": "Fundamentals",
+  "role": "Role-based",
+  "specialty": "Specialty",
+  "business": "Business"
+ },
+ "tech": {
+  "azure": "Azure",
+  "ai": "Inteligência Artificial",
+  "data": "Dados",
+  "fabric": "Microsoft Fabric",
+  "devops": "DevOps",
+  "security": "Segurança",
+  "m365": "Microsoft 365",
+  "power-platform": "Power Platform",
+  "dynamics": "Dynamics 365",
+  "github": "GitHub",
+  "windows": "Windows"
+ },
+ "certifications": [
+  {
+   "code": "AZ-900",
+   "title": "Azure Fundamentals",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "fundamentals",
+   "typeName": "Fundamentals",
+   "level": "Fundamentals",
+   "tech": [
+    "azure"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-900",
+   "status": "soon"
+  },
+  {
+   "code": "AI-901",
+   "title": "Azure AI Fundamentals",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "fundamentals",
+   "typeName": "Fundamentals",
+   "level": "Fundamentals",
+   "tech": [
+    "azure",
+    "ai"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-901",
+   "status": "soon"
+  },
+  {
+   "code": "DP-900",
+   "title": "Azure Data Fundamentals",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "fundamentals",
+   "typeName": "Fundamentals",
+   "level": "Fundamentals",
+   "tech": [
+    "azure",
+    "data"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-900",
+   "status": "soon"
+  },
+  {
+   "code": "AB-900",
+   "title": "Microsoft 365 Copilot and Agent Administration Fundamentals",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "fundamentals",
+   "typeName": "Fundamentals",
+   "level": "Fundamentals",
+   "tech": [
+    "m365",
+    "ai"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-900",
+   "status": "soon"
+  },
+  {
+   "code": "PL-900",
+   "title": "Power Platform Fundamentals",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "fundamentals",
+   "typeName": "Fundamentals",
+   "level": "Fundamentals",
+   "tech": [
+    "power-platform"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/pl-900",
+   "status": "soon"
+  },
+  {
+   "code": "SC-900",
+   "title": "Security, Compliance, and Identity Fundamentals",
+   "area": "security",
+   "areaName": "Security",
+   "type": "fundamentals",
+   "typeName": "Fundamentals",
+   "level": "Fundamentals",
+   "tech": [
+    "security"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-900",
+   "status": "soon"
+  },
+  {
+   "code": "AZ-104",
+   "title": "Azure Administrator Associate",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "azure"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-104",
+   "status": "soon"
+  },
+  {
+   "code": "AZ-305",
+   "title": "Azure Solutions Architect Expert",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Expert",
+   "tech": [
+    "azure"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": true,
+   "prerequisite": true,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-305",
+   "status": "soon"
+  },
+  {
+   "code": "AZ-400",
+   "title": "DevOps Engineer Expert",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Expert",
+   "tech": [
+    "azure",
+    "devops"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": true,
+   "prerequisite": true,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-400",
+   "status": "soon"
+  },
+  {
+   "code": "AZ-700",
+   "title": "Azure Network Engineer Associate",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "azure"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-700",
+   "status": "soon"
+  },
+  {
+   "code": "AZ-802",
+   "title": "Windows Server Administrator Associate",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "windows",
+    "azure"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-802",
+   "status": "soon"
+  },
+  {
+   "code": "AI-103",
+   "title": "Azure AI Apps and Agents Developer Associate",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "azure",
+    "ai"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-103",
+   "status": "soon"
+  },
+  {
+   "code": "AI-200",
+   "title": "Azure AI Cloud Developer Associate",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "azure",
+    "ai"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": true,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-200",
+   "status": "available",
+   "path": "ai-200/",
+   "storageKey": "ai200-estudo-v1",
+   "exam": "Developing AI Cloud Solutions on Azure",
+   "description": "Containers, dados para IA (Cosmos DB, PostgreSQL com pgvector, Redis), mensageria, Functions, identidade e observabilidade. Substitui o AZ-204.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 14,
+    "simulados": 3,
+    "planDays": 10,
+    "planTasks": 41,
+    "labHours": 9,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Containers",
+      "questions": 30
+     },
+     {
+      "id": "d2",
+      "name": "Dados para IA",
+      "questions": 38
+     },
+     {
+      "id": "d3",
+      "name": "Mensageria e Functions",
+      "questions": 31
+     },
+     {
+      "id": "d4",
+      "name": "Segurança e monitoramento",
+      "questions": 29
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 30,
+      "domain": "d0",
+      "cost": "Grátis"
+     },
+     {
+      "id": "l1",
+      "title": "ACR: build na nuvem, tags e purge agendado",
+      "minutes": 30,
+      "domain": "d1",
+      "cost": "Custo baixo (ACR Basic)"
+     },
+     {
+      "id": "l2",
+      "title": "App Service com container, identidade e Key Vault reference",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Custo baixo (plano B1)"
+     },
+     {
+      "id": "l3",
+      "title": "Container Apps: revisões e divisão de tráfego",
+      "minutes": 35,
+      "domain": "d1",
+      "cost": "Custo baixo (consumo)"
+     },
+     {
+      "id": "l4",
+      "title": "Escala a zero com KEDA e Service Bus",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Custo baixo (Service Bus Standard)"
+     },
+     {
+      "id": "l5",
+      "title": "AKS: manifesto, Service e diagnóstico",
+      "minutes": 50,
+      "domain": "d1",
+      "cost": "Custo por hora (AKS)"
+     },
+     {
+      "id": "l6",
+      "title": "Cosmos DB: point read, RU e busca vetorial",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Custo baixo (serverless)"
+     },
+     {
+      "id": "l7",
+      "title": "Change feed com o gatilho Cosmos DB do Functions",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l8",
+      "title": "PostgreSQL com pgvector, HNSW e RAG com filtro",
+      "minutes": 50,
+      "domain": "d2",
+      "cost": "Custo por hora (B1ms)"
+     },
+     {
+      "id": "l9",
+      "title": "Azure Managed Redis: cache-aside e busca vetorial",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Custo por hora"
+     },
+     {
+      "id": "l10",
+      "title": "Service Bus DLQ e Event Grid filtrado",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l11",
+      "title": "Functions: API HTTP, output binding e deploy no Flex Consumption",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l12",
+      "title": "Key Vault e App Configuration sem segredo no código",
+      "minutes": 40,
+      "domain": "d4",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l13",
+      "title": "OpenTelemetry no Application Insights e KQL",
+      "minutes": 40,
+      "domain": "d4",
+      "cost": "Custo baixo"
+     }
+    ]
+   }
+  },
+  {
+   "code": "AI-500",
+   "title": "Multi-Agent AI Solutions Expert",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Expert",
+   "tech": [
+    "azure",
+    "ai"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": true,
+   "expert": true,
+   "prerequisite": true,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-500",
+   "status": "soon"
+  },
+  {
+   "code": "AI-300",
+   "title": "Machine Learning Operations Engineer Associate",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "azure",
+    "ai"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-300",
+   "status": "soon"
+  },
+  {
+   "code": "DP-300",
+   "title": "Azure Database Administrator Associate",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "azure",
+    "data"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-300",
+   "status": "soon"
+  },
+  {
+   "code": "DP-600",
+   "title": "Fabric Analytics Engineer Associate",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "fabric",
+    "data"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-600",
+   "status": "soon"
+  },
+  {
+   "code": "DP-700",
+   "title": "Fabric Data Engineer Associate",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "fabric",
+    "data"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-700",
+   "status": "soon"
+  },
+  {
+   "code": "DP-750",
+   "title": "Azure Databricks Data Engineer Associate",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "azure",
+    "data"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-750",
+   "status": "soon"
+  },
+  {
+   "code": "DP-800",
+   "title": "SQL AI Developer Associate",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "data",
+    "ai"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-800",
+   "status": "soon"
+  },
+  {
+   "code": "PL-300",
+   "title": "Power BI Data Analyst Associate",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "power-platform",
+    "data"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/pl-300",
+   "status": "soon"
+  },
+  {
+   "code": "DP-420",
+   "title": "Azure Cosmos DB AI Developer Associate",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "azure",
+    "data",
+    "ai"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-420",
+   "status": "soon"
+  },
+  {
+   "code": "MD-102",
+   "title": "Endpoint Administrator Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "m365",
+    "windows"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/md-102",
+   "status": "soon"
+  },
+  {
+   "code": "MS-721",
+   "title": "Collaboration Communications Systems Engineer Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "m365"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ms-721",
+   "status": "soon"
+  },
+  {
+   "code": "MS-700",
+   "title": "Teams Administrator Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "m365"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ms-700",
+   "status": "soon"
+  },
+  {
+   "code": "MB-230",
+   "title": "Dynamics 365 Customer Service Functional Consultant Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "dynamics"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/mb-230",
+   "status": "soon"
+  },
+  {
+   "code": "MB-310",
+   "title": "Dynamics 365 Finance Functional Consultant Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "dynamics"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/mb-310",
+   "status": "soon"
+  },
+  {
+   "code": "MB-330",
+   "title": "Dynamics 365 Supply Chain Management Functional Consultant Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "dynamics"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/mb-330",
+   "status": "soon"
+  },
+  {
+   "code": "MB-500",
+   "title": "Dynamics 365: Finance and Operations Apps Developer Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "dynamics"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/mb-500",
+   "status": "soon"
+  },
+  {
+   "code": "MB-800",
+   "title": "Dynamics 365 Business Central Functional Consultant Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "dynamics"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/mb-800",
+   "status": "soon"
+  },
+  {
+   "code": "MB-820",
+   "title": "Dynamics 365 Business Central Developer Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "dynamics"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/mb-820",
+   "status": "soon"
+  },
+  {
+   "code": "AB-400",
+   "title": "Power Platform Developer Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "power-platform"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": true,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-400",
+   "status": "soon"
+  },
+  {
+   "code": "AB-100",
+   "title": "Agentic AI Business Solutions Architect Expert",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Expert",
+   "tech": [
+    "ai",
+    "dynamics",
+    "power-platform"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": true,
+   "prerequisite": true,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-100",
+   "status": "soon"
+  },
+  {
+   "code": "AB-620",
+   "title": "AI Agent Builder Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "ai",
+    "power-platform"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-620",
+   "status": "soon"
+  },
+  {
+   "code": "AB-210",
+   "title": "Dynamics 365 Sales AI Consultant Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "dynamics",
+    "ai"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": true,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-210",
+   "status": "soon"
+  },
+  {
+   "code": "AB-410",
+   "title": "Intelligent Applications Builder Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "power-platform",
+    "ai"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": true,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-410",
+   "status": "soon"
+  },
+  {
+   "code": "AB-250",
+   "title": "Dynamics 365 Contact Center AI Engineer Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "dynamics",
+    "ai"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": true,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-250",
+   "status": "soon"
+  },
+  {
+   "code": "AB-650",
+   "title": "Microsoft 365 and AI Services Administrator Associate",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "m365",
+    "ai"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": true,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-650",
+   "status": "soon"
+  },
+  {
+   "code": "SC-100",
+   "title": "Cybersecurity Architect Expert",
+   "area": "security",
+   "areaName": "Security",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Expert",
+   "tech": [
+    "security"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": true,
+   "prerequisite": true,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-100",
+   "status": "soon"
+  },
+  {
+   "code": "SC-200",
+   "title": "Security Operations Analyst Associate",
+   "area": "security",
+   "areaName": "Security",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "security"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-200",
+   "status": "soon"
+  },
+  {
+   "code": "SC-300",
+   "title": "Identity and Access Administrator Associate",
+   "area": "security",
+   "areaName": "Security",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "security"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-300",
+   "status": "soon"
+  },
+  {
+   "code": "SC-401",
+   "title": "Information Security Administrator Associate",
+   "area": "security",
+   "areaName": "Security",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "security",
+    "m365"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-401",
+   "status": "soon"
+  },
+  {
+   "code": "SC-500",
+   "title": "Cloud and AI Security Engineer Associate",
+   "area": "security",
+   "areaName": "Security",
+   "type": "role",
+   "typeName": "Role-based",
+   "level": "Associate",
+   "tech": [
+    "security",
+    "azure",
+    "ai"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": true,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-500",
+   "status": "soon"
+  },
+  {
+   "code": "AZ-120",
+   "title": "Azure for SAP Workloads Specialty",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "specialty",
+   "typeName": "Specialty",
+   "level": "Specialty",
+   "tech": [
+    "azure"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-120",
+   "status": "soon"
+  },
+  {
+   "code": "AZ-140",
+   "title": "Azure Virtual Desktop Specialty",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "specialty",
+   "typeName": "Specialty",
+   "level": "Specialty",
+   "tech": [
+    "azure",
+    "windows"
+   ],
+   "issuer": "microsoft-technical",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-140",
+   "status": "soon"
+  },
+  {
+   "code": "GH-900",
+   "title": "GitHub Foundations",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "specialty",
+   "typeName": "Specialty",
+   "level": "Specialty",
+   "tech": [
+    "github"
+   ],
+   "issuer": "github",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-900",
+   "status": "soon"
+  },
+  {
+   "code": "GH-100",
+   "title": "GitHub Administration",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "specialty",
+   "typeName": "Specialty",
+   "level": "Specialty",
+   "tech": [
+    "github"
+   ],
+   "issuer": "github",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-100",
+   "status": "soon"
+  },
+  {
+   "code": "GH-200",
+   "title": "GitHub Actions",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "specialty",
+   "typeName": "Specialty",
+   "level": "Specialty",
+   "tech": [
+    "github",
+    "devops"
+   ],
+   "issuer": "github",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-200",
+   "status": "soon"
+  },
+  {
+   "code": "GH-300",
+   "title": "GitHub Copilot",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "specialty",
+   "typeName": "Specialty",
+   "level": "Specialty",
+   "tech": [
+    "github",
+    "ai"
+   ],
+   "issuer": "github",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-300",
+   "status": "soon"
+  },
+  {
+   "code": "GH-600",
+   "title": "GitHub Agentic AI Developer",
+   "area": "cloud-ai",
+   "areaName": "Cloud & AI Platforms",
+   "type": "specialty",
+   "typeName": "Specialty",
+   "level": "Specialty",
+   "tech": [
+    "github",
+    "ai"
+   ],
+   "issuer": "github",
+   "isNew": true,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-600",
+   "status": "soon"
+  },
+  {
+   "code": "GH-500",
+   "title": "GitHub Advanced Security",
+   "area": "security",
+   "areaName": "Security",
+   "type": "specialty",
+   "typeName": "Specialty",
+   "level": "Specialty",
+   "tech": [
+    "github",
+    "security"
+   ],
+   "issuer": "github",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-500",
+   "status": "soon"
+  },
+  {
+   "code": "AB-730",
+   "title": "AI Business Professional",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "business",
+   "typeName": "Business",
+   "level": "Business",
+   "tech": [
+    "ai",
+    "m365"
+   ],
+   "issuer": "microsoft-business",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-730",
+   "status": "soon"
+  },
+  {
+   "code": "AB-731",
+   "title": "AI Transformation Leader",
+   "area": "business-solutions",
+   "areaName": "AI Business Solutions",
+   "type": "business",
+   "typeName": "Business",
+   "level": "Business",
+   "tech": [
+    "ai"
+   ],
+   "issuer": "microsoft-business",
+   "isNew": false,
+   "expert": false,
+   "prerequisite": false,
+   "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-731",
+   "status": "soon"
+  }
+ ]
+}

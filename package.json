@@ -1,0 +1,22 @@
+{
+  "name": "simulados-microsoft",
+  "private": true,
+  "description": "Microsoft Certification Learning Hub: simulados e trilhas para certificações Microsoft (site estático, sem build)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "sync": "node scripts/sync-catalog.mjs",
+    "validate": "node scripts/sync-catalog.mjs --check && node scripts/validate-data.mjs && node scripts/check-links.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "e2e": "playwright test",
+    "images": "node scripts/render-images.mjs",
+    "check": "npm run validate && npm test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1"
+  }
+}

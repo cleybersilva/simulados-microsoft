@@ -1,9 +1,18 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>AI-200 em 10 dias</title>
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8>
+<script src="../assets/prefs.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icons/icon.svg" type="image/svg+xml"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>AI-200 em 10 dias · Simulado e plano de estudo · Microsoft Certification Learning Hub</title>
+<meta name="description" content="Simulado gratuito para o exame AI-200 (Azure AI Cloud Developer Associate): plano de 10 dias, 128 questões comentadas em modo treino e prova, 14 laboratórios e pegadinhas. Material independente, em português.">
+<link rel="canonical" href="https://cleybersilva.github.io/simulados-microsoft/ai-200/">
+<meta property="og:title" content="Simulado AI-200 · Microsoft Certification Learning Hub">
+<meta property="og:description" content="Plano de 10 dias, 128 questões, 14 labs. Gratuito e em português.">
+<meta property="og:image" content="https://cleybersilva.github.io/simulados-microsoft/icons/og.png">
+<meta property="og:url" content="https://cleybersilva.github.io/simulados-microsoft/ai-200/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
 <style>
 /* Layout: study console — fixed blueprint sidebar (domains with weight bars) beside a single reading column; on phones the sidebar folds into a scrolling tab strip. */
 :root{
@@ -314,8 +323,26 @@ nav a:focus-visible{outline-color:var(--side-accent)}
 .score .big{color:var(--accent-ink)}
 details.lab summary .ln{color:var(--accent-ink)}
 
+/* Central de acessibilidade do hub aplicada ao simulado (classes definidas por ../assets/prefs.js) */
+html.a11y-font body{zoom:var(--a11y-scale,1)}
+html.a11y-spacing body{line-height:1.9;letter-spacing:.03em;word-spacing:.12em}
+html.a11y-spacing p,html.a11y-spacing li{margin-bottom:.8em}
+html.a11y-reading-font{--f-body:"Atkinson Hyperlegible","Lexend",Verdana,Tahoma,sans-serif;--f-display:"Atkinson Hyperlegible","Lexend",Verdana,Tahoma,sans-serif}
+html.a11y-reading-font body,html.a11y-reading-font .qtext{font-family:var(--f-body)}
+html.a11y-contrast{--ink:#000;--muted:#1a1a1a;--line:#000;--bg:#fff;--surface:#fff;--surface2:#fff;--accent:#002f87;--accent-ink:#002f87;--side-bg:#000;--side-ink:#fff;--side-muted:#f0f0f0;--side-accent:#9fd8ff;--side-line:#fff}
+html.a11y-contrast[data-theme="dark"]{--ink:#fff;--muted:#f0f0f0;--line:#fff;--bg:#000;--surface:#000;--surface2:#000;--accent:#9fd8ff;--accent-ink:#9fd8ff}
+@media (prefers-color-scheme:dark){html.a11y-contrast:not([data-theme="light"]){--ink:#fff;--muted:#f0f0f0;--line:#fff;--bg:#000;--surface:#000;--surface2:#000;--accent:#9fd8ff;--accent-ink:#9fd8ff}}
+html.a11y-contrast .opt,html.a11y-contrast .panel,html.a11y-contrast .mode,html.a11y-contrast .day{border-width:2px}
+html.a11y-reduce-motion *,html.a11y-reduce-motion *::before,html.a11y-reduce-motion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html.a11y-focus aside .side-foot,html.a11y-focus aside .count{display:none}
+/* WCAG 2.2: contraste do status de sincronização e alvo mínimo de 24px nos links soltos */
+aside #syncst{color:var(--side-muted)}
+aside .side-foot a,.bmrow a,.lablink{display:inline-block;min-height:24px;line-height:24px;padding-block:2px}
+
 </style>
 
+</head>
+<body>
 <div class="shell">
 <aside>
   <div class="brandrow">
@@ -336,7 +363,7 @@ details.lab summary .ln{color:var(--accent-ink)}
     <a href="#d3" data-nav="d3"><span>3 · Mensageria e Functions<span class="done" data-done="d3"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
     <a href="#d4" data-nav="d4"><span>4 · Segurança e monitoramento<span class="done" data-done="d4"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
   </nav>
-  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do AI-200 (página atualizada em 30/nov/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Portal de simulados Microsoft</a></div>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do AI-200 (página atualizada em 30/nov/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
 </aside>
 
 <main>
@@ -1417,7 +1444,7 @@ function pick(mode,dom,ver){
 function start(mode,dom,ver){
   var list=pick(mode,dom,ver);if(!list.length)return;
   Z={mode:mode,dom:dom,ver:ver,items:list.map(function(q){return {q:q,order:shuffle(q.o.map(function(_,i){return i;})),a:null,checked:false};}),i:0,exam:mode==="vp",endAt:null};
-  if(Z.exam){Z.endAt=Date.now()+Math.round(list.length*100/60)*60000;}
+  if(Z.exam&&!(window.MSLH&&MSLH.get("noTimer"))){Z.endAt=Date.now()+Math.round(list.length*100/60*(window.MSLH?MSLH.get("examTime"):1))*60000;}
   document.getElementById("chooser").hidden=true;document.getElementById("quiz").hidden=false;
   if(location.hash!=="#simulados")location.hash="#simulados";
   clearInterval(tick);if(Z.endAt){tick=setInterval(updTimer,1000);}
@@ -1631,7 +1658,12 @@ function route(){
 window.addEventListener("hashchange",route);
 
 [0,1,2].forEach(function(v){var card=document.querySelectorAll(".vers .mode")[v];if(!card)return;var n=VERS[v].length;
-  card.querySelector(".vn").textContent=n+" questões · peso da prova";card.querySelector(".vt").textContent="Prova · "+Math.round(n*100/60)+" min";});
+  card.querySelector(".vn").textContent=n+" questões · peso da prova";card.querySelector(".vt").textContent="Prova · "+(window.MSLH&&MSLH.get("noTimer")?"sem cronômetro":Math.round(n*100/60*(window.MSLH?MSLH.get("examTime"):1))+" min");});
 renderPlan();renderMeters();renderLabs();renderBM();route();
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});}
+function focusPre(){document.querySelectorAll("pre:not([tabindex])").forEach(function(p){p.tabIndex=0;});}
+focusPre();window.addEventListener("hashchange",function(){setTimeout(focusPre,0);});
 })();
 </script>
+</body>
+</html>
