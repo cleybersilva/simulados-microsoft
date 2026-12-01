@@ -15,7 +15,9 @@ const BASE = "https://cleybersilva.github.io/simulados-microsoft/";
 export function examDirs() {
   return readdirSync(root, { withFileTypes: true })
     .filter((e) => e.isDirectory() && e.name !== "ai-200" && existsSync(`${root}${e.name}/src/meta.json`) && existsSync(`${root}${e.name}/src/body.html`))
-    .map((e) => e.name).sort();
+    .map((e) => e.name)
+    .filter((n) => JSON.parse(readFileSync(`${root}${n}/src/meta.json`, "utf8")).published === true) // rascunhos ficam de fora
+    .sort();
 }
 
 function template() {

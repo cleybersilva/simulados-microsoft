@@ -159,7 +159,90 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-901",
-   "status": "soon"
+   "status": "available",
+   "path": "ai-901/",
+   "storageKey": "ai901-estudo-v1",
+   "exam": "Microsoft Azure AI Fundamentals",
+   "description": "Conceitos de IA (IA responsável, modelos generativos, cargas de trabalho de texto, fala, visão e extração de informação) e implementação prática no Microsoft Foundry: prompts, modelos, agentes, Azure Language, Azure Speech e Content Understanding com Python.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 8,
+    "simulados": 3,
+    "planDays": 7,
+    "planTasks": 32,
+    "labHours": 5,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Conceitos e capacidades de IA",
+      "questions": 54
+     },
+     {
+      "id": "d2",
+      "name": "Soluções de IA com o Microsoft Foundry",
+      "questions": 74
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 30,
+      "domain": "d0",
+      "cost": "Grátis (resource group e orçamento); o uso de modelos é cobrado por consumo"
+     },
+     {
+      "id": "l1",
+      "title": "Catálogo, implantação e parâmetros no playground",
+      "minutes": 30,
+      "domain": "d1",
+      "cost": "Custo baixo (pagamento por token)"
+     },
+     {
+      "id": "l2",
+      "title": "Chat client em Python com a Responses API",
+      "minutes": 30,
+      "domain": "d2",
+      "cost": "Custo baixo (pagamento por token)"
+     },
+     {
+      "id": "l3",
+      "title": "Agente no portal e cliente com o Foundry Projects SDK",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Custo baixo (pagamento por token)"
+     },
+     {
+      "id": "l4",
+      "title": "Análise de texto: modelo generativo, Azure Language SDK e MCP",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Custo baixo (pagamento por uso)"
+     },
+     {
+      "id": "l5",
+      "title": "Fala: reconhecimento, síntese e Voice Live",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Custo baixo (pagamento por uso); microfone e alto-falante"
+     },
+     {
+      "id": "l6",
+      "title": "Visão: analisar imagens e gerar imagens",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Custo baixo (pagamento por uso); modelos sujeitos a região e cota"
+     },
+     {
+      "id": "l7",
+      "title": "Content Understanding: fatura, áudio e app Python",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Custo baixo (pagamento por uso); exige implantações padrão de modelos no recurso"
+     }
+    ]
+   }
   },
   {
    "code": "DP-900",

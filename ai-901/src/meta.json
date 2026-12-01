@@ -1,0 +1,8 @@
+{
+ "code": "AI-901",
+ "title": "Azure AI Fundamentals",
+ "exam": "Microsoft Azure AI Fundamentals",
+ "description": "Conceitos de IA (IA responsável, modelos generativos, cargas de trabalho de texto, fala, visão e extração de informação) e implementação prática no Microsoft Foundry: prompts, modelos, agentes, Azure Language, Azure Speech e Content Understanding com Python.",
+ "guideUpdated": "2026-04-15",
+ "published": true
+}

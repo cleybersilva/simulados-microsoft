@@ -28,9 +28,9 @@ const IMPLEMENTED = {
 // Demais exames: cada pasta <slug>/src/meta.json gerada por scripts/build-exams.mjs.
 for (const e of readdirSync(root, { withFileTypes: true })) {
   const f = `${root}${e.name}/src/meta.json`;
-  // só pacote completo e já gerado (index.html): rascunho em andamento fica fora do catálogo
-  if (!e.isDirectory() || e.name === "ai-200" || !existsSync(f) || !existsSync(`${root}${e.name}/index.html`)) continue;
+  if (!e.isDirectory() || e.name === "ai-200" || !existsSync(f)) continue;
   const m = JSON.parse(readFileSync(f, "utf8"));
+  if (m.published !== true) continue; // rascunho: entra no catálogo só depois de revisado
   IMPLEMENTED[m.code] = { path: `${e.name}/`, storageKey: `${e.name.replace(/-/g, "")}-estudo-v1`, exam: m.exam, description: m.description, simulados: 3 };
 }
 
