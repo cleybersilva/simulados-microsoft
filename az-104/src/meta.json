@@ -1,0 +1,8 @@
+{
+ "code": "AZ-104",
+ "title": "Azure Administrator Associate",
+ "exam": "Microsoft Azure Administrator",
+ "description": "Administração do Azure no dia a dia: identidades e governança (Entra ID, RBAC, Policy, custos), armazenamento, computação (ARM e Bicep, VMs, containers, App Service), redes virtuais e monitoramento, backup e recuperação.",
+ "guideUpdated": "2026-04-17",
+ "published": true
+}

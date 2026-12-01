@@ -1,0 +1,8 @@
+{
+ "code": "DP-900",
+ "title": "Azure Data Fundamentals",
+ "exam": "Microsoft Azure Data Fundamentals",
+ "description": "Conceitos fundamentais de dados (estruturados, semiestruturados e não estruturados, cargas transacionais e analíticas, papéis), dados relacionais e não relacionais no Azure (Azure SQL, Storage e Cosmos DB) e análise de dados com Microsoft Fabric, Azure Databricks, tempo real e Power BI.",
+ "guideUpdated": "2026-07-21",
+ "published": true
+}

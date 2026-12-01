@@ -28,7 +28,7 @@ for (const page of PAGES) {
       if (url.startsWith("https://cleybersilva.github.io" + BASE)) url = url.slice("https://cleybersilva.github.io".length);
       else { external.add(url.replace(/&amp;/g, "&")); continue; }
     }
-    const [path, hash] = url.split("#");
+    const [path, hash] = url.split("?")[0].split("#").length > 1 ? [url.split("#")[0].split("?")[0], url.split("#")[1]] : [url.split("?")[0], undefined];
     let file;
     if (!path) file = join(root, page);
     else if (path.startsWith(BASE)) file = join(root, path.slice(BASE.length));

@@ -1,0 +1,525 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">DP-900</span><span class="sub">Azure Data Fundamentals · 4 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 7 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 7 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Conceitos de dados<span class="done" data-done="d1"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:83.3%;width:16.7%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Análise de dados<span class="done" data-done="d4"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:83.3%;width:16.7%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Dados relacionais<span class="done" data-done="d2"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Dados não relacionais<span class="done" data-done="d3"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:50%;width:16.7%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do DP-900 (skills measured de 21/jul/2026, página atualizada em 30/nov/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Azure Data Fundamentals</div>
+  <h1>Plano de 7 dias</h1>
+  <p class="lead">Cerca de 1 a 2 horas por dia. O DP-900 cobra os fundamentos de dados: tipos e formatos, cargas transacionais e analíticas, papéis, bancos relacionais e não relacionais no Azure e análise com Microsoft Fabric, Azure Databricks, tempo real e Power BI. A prova é conceitual: pede para escolher o conceito ou o serviço certo para cada cenário. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>45 min</b><span>para responder, segundo a página da certificação</span></div>
+    <div class="fact"><b>4</b><span>domínios; conceitos e análise pesam mais</span></div>
+    <div class="fact"><b>Não expira</b><span>certificações Fundamentals não precisam de renovação</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>A prova está em português do Brasil, mas os nomes dos serviços aparecem em inglês. Aprenda a diferença entre pares parecidos: <b>OLTP x OLAP</b>, <b>ETL x ELT</b>, <b>SQL Database x Managed Instance x SQL em VM</b>, <b>Lakehouse x Warehouse</b>, <b>batch x streaming</b> e as cinco <b>APIs do Cosmos DB</b>. Veja <a href="#relatos" style="color:var(--accent)">o formato e o que mudou em julho de 2026</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 25–30%</div>
+  <h1>Conceitos de dados</h1>
+  <p class="lead">O vocabulário de dados: como representar dados, formatos de arquivo, tipos de banco, cargas transacionais e analíticas e quem faz o quê no mundo dos dados.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Formas de representar dados</h2>
+  <ul>
+    <li><b>Entidades e atributos:</b> entidades são as coisas importantes para a organização (cliente, produto, aluno); atributos são as características de cada uma (nome, preço, matrícula).</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Tipo</th><th>Características</th><th>Exemplos</th></tr>
+    <tr><td><b>Estruturado</b></td><td>Esquema fixo: todas as linhas têm os mesmos campos; formato tabular</td><td>Tabelas de banco relacional, planilhas</td></tr>
+    <tr><td><b>Semiestruturado</b></td><td>Tem estrutura, mas os campos podem variar entre instâncias</td><td>JSON (documentos), pares chave-valor</td></tr>
+    <tr><td><b>Não estruturado</b></td><td>Sem estrutura definida</td><td>Documentos, imagens, áudio, vídeo, arquivos binários</td></tr>
+    <tr><td><b>Vetorial</b></td><td>Representação numérica (embeddings) de texto, imagens etc.</td><td>Busca por similaridade semântica em aplicações de IA</td></tr>
+  </table></div>
+
+  <h2 id="d1-2">2. Formatos de arquivo, bancos e armazenamentos</h2>
+  <div class="tbl"><table>
+    <tr><th>Formato</th><th>O que é</th></tr>
+    <tr><td><b>Texto delimitado</b> (CSV, TSV, largura fixa)</td><td>Dados estruturados em texto, legíveis por pessoas e aceitos por muitas aplicações</td></tr>
+    <tr><td><b>JSON</b></td><td>Documentos hierárquicos com objetos e arrays; muito usado para dados semiestruturados</td></tr>
+    <tr><td><b>XML</b></td><td>Tags que definem elementos e atributos; em grande parte substituído pelo JSON, menos verboso</td></tr>
+    <tr><td><b>BLOB</b></td><td>Binary Large Object: arquivos binários brutos (imagens, vídeo, documentos)</td></tr>
+    <tr><td><b>Parquet</b></td><td>Binário <b>colunar</b>, com row groups e metadados; leitura eficiente de colunas</td></tr>
+    <tr><td><b>Avro</b></td><td>Binário <b>orientado a linhas</b>, com cabeçalho em JSON que descreve a estrutura</td></tr>
+    <tr><td><b>Delta Lake</b></td><td>Parquet + log de transações: ACID, versionamento e updates confiáveis no data lake</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Banco</th><th>Modelo</th><th>No Azure</th></tr>
+    <tr><td><b>Relacional</b></td><td>Tabelas com chaves primárias e estrangeiras, consultadas com SQL</td><td>Azure SQL, MySQL, PostgreSQL</td></tr>
+    <tr><td><b>Chave-valor</b></td><td>Cada registro tem uma chave única e um valor em qualquer formato</td><td>Table storage, Cosmos DB for Table</td></tr>
+    <tr><td><b>Documentos</b></td><td>Valor é um documento JSON que o banco interpreta e consulta</td><td>Cosmos DB for NoSQL e for MongoDB</td></tr>
+    <tr><td><b>Column family</b></td><td>Linhas e colunas, com colunas agrupadas em famílias</td><td>Cosmos DB for Apache Cassandra</td></tr>
+    <tr><td><b>Grafos</b></td><td>Nós (entidades) e arestas (relacionamentos)</td><td>Cosmos DB for Apache Gremlin</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Qual armazenamento escolher:</b> relacional transacional → <b>Azure SQL Database</b>; documentos com distribuição global → <b>Cosmos DB</b>; arquivos e mídia → <b>Blob Storage</b>; data lake para Spark → <b>ADLS Gen2</b>; compartilhamento de rede → <b>Azure Files</b>.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Cargas transacionais e analíticas</h2>
+  <ul>
+    <li><b>OLTP (transacional):</b> grande volume de operações pequenas de criar, ler, atualizar e excluir (CRUD), com resposta rápida. Sustenta aplicações de linha de negócio.</li>
+    <li><b>ACID:</b> <b>Atomicidade</b> (tudo ou nada), <b>Consistência</b> (de um estado válido a outro), <b>Isolamento</b> (transações simultâneas não interferem) e <b>Durabilidade</b> (confirmada, persiste mesmo após falha).</li>
+    <li><b>Carga analítica:</b> sistemas só de leitura (ou quase) com grande volume de dados históricos. Fluxo típico: os dados operacionais são extraídos, transformados e carregados (<b>ETL</b>; ou <b>ELT</b>, transformando depois da carga) num data lake, lakehouse ou data warehouse.</li>
+    <li><b>Data lake:</b> arquivos em armazenamento distribuído, com esquema definido na leitura (schema-on-read). <b>Data warehouse:</b> tabelas relacionais otimizadas para leitura. <b>Lakehouse:</b> os dois combinados.</li>
+    <li><b>Modelo OLAP (modelo semântico):</b> agregações de medidas por dimensões em vários níveis, com drill up e drill down.</li>
+    <li><b>Quem consome:</b> cientistas de dados exploram os arquivos do lake; analistas consultam o warehouse; usuários de negócio usam o modelo semântico em relatórios.</li>
+    <li><b>Arquitetura medallion:</b> camadas <b>bronze</b> (bruto), <b>silver</b> (limpo) e <b>gold</b> (agregado para o negócio).</li>
+  </ul>
+
+  <h2 id="d1-4">4. Papéis e serviços de dados</h2>
+  <div class="tbl"><table>
+    <tr><th>Papel</th><th>Responsabilidades</th></tr>
+    <tr><td><b>Administrador de banco (DBA)</b></td><td>Implementação e manutenção de bancos, disponibilidade, desempenho, backup e recuperação, segurança e permissões</td></tr>
+    <tr><td><b>Engenheiro de dados</b></td><td>Pipelines de ingestão, limpeza e transformação; armazenamentos analíticos; regras de governança; privacidade entre local e nuvem; monitoramento dos pipelines</td></tr>
+    <tr><td><b>Analista de dados</b></td><td>Explora dados, identifica tendências, cria modelos analíticos, relatórios e visualizações</td></tr>
+  </table></div>
+  <ul>
+    <li>Papel não é pessoa: a mesma pessoa pode atuar como DBA e depois como engenheira de dados. O módulo oficial também cita o <b>engenheiro de IA</b>, que usa os dados em soluções com o Microsoft Foundry.</li>
+    <li><b>Serviços citados no módulo:</b> família Azure SQL, Azure Database for MySQL e PostgreSQL, Cosmos DB, Azure Storage, Azure Data Factory, Microsoft Fabric, Power BI, Azure Databricks, Azure Stream Analytics, Azure Data Explorer e Microsoft Purview (governança, mapa de dados e linhagem).</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>JSON com campos que variam</td><td><b>Semiestruturado</b></td></tr>
+    <tr><td>Parquet x Avro</td><td>Parquet é <b>colunar</b>; Avro é <b>por linha</b></td></tr>
+    <tr><td>ACID para Parquet no lake</td><td><b>Delta Lake</b></td></tr>
+    <tr><td>Débito sem crédito é desfeito</td><td><b>Atomicidade</b></td></tr>
+    <tr><td>Transação confirmada sobrevive a queda</td><td><b>Durabilidade</b></td></tr>
+    <tr><td>Carrega antes, transforma depois</td><td><b>ELT</b></td></tr>
+    <tr><td>Pipelines e limpeza de dados</td><td><b>Engenheiro de dados</b>, não DBA</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 20–25%</div>
+  <h1>Dados relacionais no Azure</h1>
+  <p class="lead">Conceitos relacionais (tabelas, chaves, normalização), SQL e objetos de banco, e os serviços relacionais do Azure: a família Azure SQL e os bancos open source gerenciados.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Conceitos relacionais e normalização</h2>
+  <ul>
+    <li><b>Tabela:</b> cada <b>linha</b> é uma instância da entidade; cada <b>coluna</b> é um atributo, com tipo de dado definido. Colunas <code>NOT NULL</code> são obrigatórias.</li>
+    <li><b>Chave primária:</b> identifica unicamente cada linha. <b>Chave estrangeira:</b> guarda a chave primária de uma linha relacionada em outra tabela. O banco pode impor <b>integridade referencial</b>.</li>
+    <li><b>Chave composta:</b> combinação única de várias colunas (por exemplo, número do pedido + número do item).</li>
+    <li><b>Normalização:</b> desenho de esquema que minimiza duplicação e impõe integridade. Regras simplificadas do Learn: cada entidade na sua tabela; cada atributo discreto na sua coluna; chave primária em cada linha; chaves estrangeiras ligando entidades.</li>
+    <li>Efeito prático: o endereço do cliente fica num só lugar; mudar o endereço altera uma linha. <b>Desnormalizar</b> (repetir dados) é comum em cargas analíticas e em bancos NoSQL.</li>
+  </ul>
+
+  <h2 id="d2-2">2. SQL e objetos de banco</h2>
+  <ul>
+    <li><b>Dialetos:</b> <b>Transact-SQL (T-SQL)</b> no SQL Server, Azure SQL Database, Managed Instance e SQL em VM; <b>PL/pgSQL</b> no PostgreSQL; <b>PL/SQL</b> na Oracle. Todos partem do padrão ANSI.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Grupo</th><th>Instruções</th><th>Para quê</th></tr>
+    <tr><td><b>DDL</b> (definição)</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>RENAME</code></td><td>Criar, alterar e remover tabelas, views e outros objetos</td></tr>
+    <tr><td><b>DCL</b> (controle)</td><td><code>GRANT</code>, <code>DENY</code>, <code>REVOKE</code></td><td>Conceder, negar ou retirar permissões</td></tr>
+    <tr><td><b>DML</b> (manipulação)</td><td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td><td>Ler e alterar linhas</td></tr>
+  </table></div>
+  <ul>
+    <li><code>UPDATE</code> e <code>DELETE</code> <b>sem WHERE</b> afetam todas as linhas, sem pedir confirmação. <code>ORDER BY</code> ordena; <code>JOIN ... ON</code> liga tabelas pela chave.</li>
+    <li><b>View:</b> tabela virtual baseada num SELECT. <b>Stored procedure:</b> instruções SQL com parâmetros, executadas sob demanda (<code>EXEC</code>). <b>Índice:</b> cópia ordenada de colunas, em árvore, que acelera consultas com WHERE; custa armazenamento e torna INSERT, UPDATE e DELETE mais lentos.</li>
+  </ul>
+
+  <h2 id="d2-3">3. Família Azure SQL</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Tipo</th><th>Quando usar</th></tr>
+    <tr><td><b>SQL Server em VMs do Azure</b></td><td>IaaS</td><td>Lift-and-shift sem mudanças; controle total do SO e do SQL Server; você gerencia patches e backups</td></tr>
+    <tr><td><b>Azure SQL Managed Instance</b></td><td>PaaS</td><td>Migrar uma instância local com compatibilidade de quase 100% e recursos de nível de instância, vários bancos, sem gerenciar SO</td></tr>
+    <tr><td><b>Azure SQL Database</b></td><td>PaaS</td><td>Novas aplicações na nuvem; banco único ou <b>elastic pool</b> (vários bancos dividem recursos)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Serverless:</b> o compute escala automaticamente dentro de uma faixa e é cobrado pelo uso; no General Purpose, pode pausar quando ocioso.</li>
+    <li><b>Hyperscale:</b> bancos muito grandes, com escala e backup e restore rápidos.</li>
+    <li><b>Recursos de PaaS:</b> atualizações e backups automáticos, <b>point-in-time restore</b>, replicação para outras regiões, Microsoft Defender for SQL, auditoria e criptografia.</li>
+    <li><b>Oferta gratuita do Azure SQL Database:</b> limite mensal por banco de 100.000 segundos de vCore e 32 GB de dados; ao atingir, pode pausar até o mês seguinte.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Bancos open source gerenciados</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Destaques</th></tr>
+    <tr><td><b>Azure Database for MySQL</b></td><td>PaaS baseado na Community Edition; popular no stack LAMP; backups com point-in-time restore por até 35 dias (7 por padrão)</td></tr>
+    <tr><td><b>Azure Database for PostgreSQL</b></td><td>Banco objeto-relacional: tipos personalizados, extensões e dados geométricos. Ferramentas como pgAdmin funcionam, mas backup e restore do servidor ficam com a Microsoft</td></tr>
+  </table></div>
+  <ul>
+    <li>Os dois rodam como <b>Flexible Server</b> e herdam benefícios de PaaS: alta disponibilidade, backups automáticos, escala e segurança gerenciadas.</li>
+  </ul>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td><code>CREATE</code> e <code>ALTER</code></td><td><b>DDL</b>, não DML</td></tr>
+    <tr><td><code>GRANT</code>, <code>REVOKE</code>, <code>DENY</code></td><td><b>DCL</b></td></tr>
+    <tr><td>UPDATE mudou a tabela inteira</td><td>Faltou o <b>WHERE</b></td></tr>
+    <tr><td>Integrante IaaS da família Azure SQL</td><td><b>SQL Server em VM</b></td></tr>
+    <tr><td>Migrar instância inteira, mínimo de mudança, PaaS</td><td><b>Managed Instance</b></td></tr>
+    <tr><td>Vários bancos com picos em horários diferentes</td><td><b>Elastic pool</b></td></tr>
+    <tr><td>Tipos geométricos e objeto-relacional</td><td><b>PostgreSQL</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 15–20%</div>
+  <h1>Dados não relacionais no Azure</h1>
+  <p class="lead">Os serviços do Azure Storage (blobs, Data Lake Storage Gen2, Files e Tables) e o Azure Cosmos DB, com seus casos de uso e APIs.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Blob Storage e Data Lake Storage Gen2</h2>
+  <div class="tbl"><table>
+    <tr><th>Tipo de blob</th><th>Uso</th></tr>
+    <tr><td><b>Block blob</b></td><td>Objetos binários grandes e discretos que mudam pouco (arquivos, mídia, backups)</td></tr>
+    <tr><td><b>Page blob</b></td><td>Páginas de 512 bytes com leitura e escrita aleatória; discos de VMs</td></tr>
+    <tr><td><b>Append blob</b></td><td>Só acrescenta blocos ao final; logs</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Camada de acesso</th><th>Quando usar</th><th>Permanência mínima</th></tr>
+    <tr><td><b>Hot</b> (padrão)</td><td>Acesso frequente</td><td>Nenhuma</td></tr>
+    <tr><td><b>Cool</b></td><td>Acesso pouco frequente, ainda em milissegundos</td><td>30 dias</td></tr>
+    <tr><td><b>Cold</b></td><td>Raramente acessado, mas recuperação rápida</td><td>90 dias</td></tr>
+    <tr><td><b>Archive</b></td><td>Offline; precisa reidratar (até 15 horas) mudando a camada</td><td>180 dias</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Lifecycle management:</b> regras que movem blobs entre camadas e excluem os antigos pelo número de dias desde a modificação.</li>
+    <li><b>Redundância:</b> LRS (3 cópias num datacenter), ZRS (3 zonas), GRS e GZRS (cópia em região secundária); prefixo RA- permite ler na secundária.</li>
+    <li><b>Data Lake Storage Gen2:</b> Blob Storage com <b>namespace hierárquico</b>: diretórios reais e ACLs no estilo POSIX, compatível com Spark e outros motores de análise. Sem HNS, as pastas são só virtuais. O upgrade de uma conta existente para HNS é de mão única.</li>
+    <li><b>OneLake</b> (Fabric) é construído sobre o ADLS Gen2.</li>
+  </ul>
+
+  <h2 id="d3-2">2. Azure Files e Table storage</h2>
+  <ul>
+    <li><b>Azure Files:</b> compartilhamentos de arquivos de rede na nuvem. <b>SMB</b> para Windows, Linux e macOS; <b>NFS</b> só para Linux, exigindo a camada SSD e acesso por private endpoint ou service endpoint. Camadas HDD e SSD.</li>
+    <li>Carga de arquivos com <b>AzCopy</b> ou portal; cópias locais em cache sincronizadas com <b>Azure File Sync</b>.</li>
+    <li><b>Table storage:</b> NoSQL chave-valor. Chave = <b>PartitionKey + RowKey</b>; a coluna <b>Timestamp</b> registra a última mudança. As colunas podem variar entre linhas.</li>
+    <li>Sem chaves estrangeiras, relacionamentos, views ou stored procedures: os dados costumam ser desnormalizados. Linhas da mesma partição ficam juntas em ordem de RowKey, o que torna rápidas as consultas pontuais e de faixa.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Azure Cosmos DB: casos de uso e APIs</h2>
+  <ul>
+    <li><b>O que é:</b> banco NoSQL PaaS, sem esquema fixo (schema-agnostic), que indexa automaticamente todas as propriedades. Hierarquia: conta &gt; banco &gt; container &gt; itens, distribuídos por chave de partição.</li>
+    <li><b>Distribuição global</b> com escrita multirregião; cinco níveis de consistência, sendo <b>Session</b> o mais usado.</li>
+    <li><b>Request Units (RU):</b> unidade de vazão; provisionada (dedicada ou compartilhada), autoscale ou serverless.</li>
+    <li><b>Bom para:</b> IoT e telemetria, jogos, varejo e catálogos, aplicações web e móveis. <b>Não é o melhor</b> para joins complexos (use Azure SQL Database) nem para análise em larga escala (use Microsoft Fabric).</li>
+    <li><b>Free tier:</b> 1000 RU/s e 25 GB, uma conta por assinatura, escolhido na criação.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>API</th><th>Modelo e linguagem</th><th>Quando usar</th></tr>
+    <tr><td><b>NoSQL</b> (nativa, antiga SQL API)</td><td>Documentos JSON; consulta parecida com SQL</td><td>Aplicações novas</td></tr>
+    <tr><td><b>MongoDB</b></td><td>BSON; drivers e MQL do MongoDB</td><td>Equipes e apps que já usam MongoDB</td></tr>
+    <tr><td><b>Table</b></td><td>Chave-valor, mesmo modelo do Table storage</td><td>Migrar do Table storage com distribuição global e índices secundários</td></tr>
+    <tr><td><b>Apache Cassandra</b></td><td>Column family; CQL</td><td>Cargas Cassandra</td></tr>
+    <tr><td><b>Apache Gremlin</b></td><td>Grafos: vértices e arestas</td><td>Relacionamentos complexos (redes sociais, antifraude)</td></tr>
+  </table></div>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Discos de VM</td><td><b>Page blob</b></td></tr>
+    <tr><td>Logs só com acréscimo</td><td><b>Append blob</b></td></tr>
+    <tr><td>Ler blob em Archive</td><td>Reidratar para Hot, Cool ou Cold (até 15 h)</td></tr>
+    <tr><td>Pastas reais e ACLs POSIX</td><td><b>ADLS Gen2</b> (namespace hierárquico)</td></tr>
+    <tr><td>NFS no Windows</td><td><b>Não</b>: NFS é para Linux; Windows usa SMB</td></tr>
+    <tr><td>Chave no Table storage</td><td><b>PartitionKey + RowKey</b></td></tr>
+    <tr><td>Antiga SQL API do Cosmos DB</td><td>Hoje é a API for <b>NoSQL</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 25–30%</div>
+  <h1>Análise de dados no Azure</h1>
+  <p class="lead">Análise em larga escala (ingestão, armazenamentos analíticos, Microsoft Fabric e Azure Databricks), dados em tempo real e visualização com Power BI.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Ingestão e processamento</h2>
+  <ul>
+    <li><b>ETL x ELT:</b> transformar antes de carregar ou carregar primeiro e transformar dentro da plataforma (comum em lakehouses).</li>
+    <li><b>Fabric Data Factory:</b> <b>pipelines</b> orquestram atividades (copiar dados, rodar notebooks, stored procedures) usando conexões; <b>Dataflows Gen2</b> fazem transformações low-code com Power Query.</li>
+    <li><b>Outras formas de trazer dados ao Fabric:</b> <b>shortcuts</b> do OneLake (referência viva a ADLS Gen2, Amazon S3, Google Cloud Storage, sem copiar), <b>Mirroring</b> (replicação contínua de bancos como Azure SQL Database, Cosmos DB e Snowflake), Eventstream e notebooks.</li>
+    <li><b>Azure Data Factory:</b> serviço de integração independente do Fabric, com linked services; indicado para cenários híbridos e fontes locais.</li>
+    <li><b>Azure Databricks:</b> notebooks e <b>Lakeflow pipelines</b> (declarativos, incrementais, sobre Delta Lake).</li>
+    <li><b>Microsoft Purview:</b> governança, catálogo, mapa de dados e linhagem.</li>
+  </ul>
+
+  <h2 id="d4-2">2. Armazenamentos analíticos</h2>
+  <ul>
+    <li><b>Data warehouse:</b> tabelas <b>fato</b> (valores numéricos, como vendas) ligadas a tabelas de <b>dimensão</b> (cliente, produto, tempo): esquema <b>estrela</b>. Se as dimensões se desdobram em outras tabelas (produto &gt; categoria), vira <b>snowflake</b>.</li>
+    <li><b>Data lake:</b> arquivos em armazenamento distribuído, processados com Spark; schema-on-read.</li>
+    <li><b>Lakehouse:</b> arquivos do lake em formato Delta com semântica de tabela e endpoint SQL.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Item do Fabric</th><th>Quando escolher</th></tr>
+    <tr><td><b>Lakehouse</b></td><td>Dados mistos ou semiestruturados, Spark, notebooks, machine learning; expõe um SQL analytics endpoint</td></tr>
+    <tr><td><b>Warehouse</b></td><td>Dados estruturados, T-SQL, forte imposição de esquema e muitos usuários simultâneos</td></tr>
+  </table></div>
+
+  <h2 id="d4-3">3. Microsoft Fabric e Azure Databricks</h2>
+  <ul>
+    <li><b>Microsoft Fabric:</b> plataforma de análise unificada entregue como <b>SaaS</b>: engenharia de dados, Data Factory, data warehouse, ciência de dados, Real-Time Intelligence e Power BI no mesmo workspace, sem servidores para gerenciar.</li>
+    <li><b>OneLake:</b> um data lake lógico por tenant do Fabric, construído sobre ADLS Gen2; guarda tabelas em Delta Parquet.</li>
+    <li><b>Azure Databricks:</b> plataforma de análise sobre <b>Apache Spark</b>, com Delta Lake nativo, notebooks code-first e portabilidade multicloud. O <b>Databricks SQL Warehouse</b> é o endpoint SQL para ferramentas de BI.</li>
+  </ul>
+
+  <h2 id="d4-4">4. Dados em tempo real</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>Batch</th><th>Streaming</th></tr>
+    <tr><td>Escopo</td><td>Todo o conjunto de dados</td><td>Dados recentes ou janela de tempo</td></tr>
+    <tr><td>Tamanho</td><td>Grandes lotes</td><td>Eventos individuais ou micro batches</td></tr>
+    <tr><td>Latência</td><td>Horas</td><td>Segundos ou milissegundos</td></tr>
+    <tr><td>Análise</td><td>Complexa</td><td>Funções simples (contagem, médias móveis)</td></tr>
+    <tr><td>Exemplo</td><td>Fatura mensal do cartão</td><td>Alarme de incêndio, telemetria</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Arquitetura lambda:</b> combina batch e streaming na mesma solução.</li>
+    <li><b>Fabric Real-Time Intelligence:</b> <b>Eventstream</b> (ingere, roteia e transforma), <b>Eventhouse</b> com bancos KQL (séries temporais), <b>Real-Time Dashboards</b>, <b>Activator</b> (dispara ações) e <b>Real-Time hub</b> (catálogo de fluxos).</li>
+    <li><b>Azure Stream Analytics:</b> PaaS de jobs de streaming com consulta perpétua, fora do Fabric. <b>Spark Structured Streaming:</b> biblioteca open source no Databricks e no Fabric.</li>
+    <li><b>Fontes:</b> <b>Event Hubs</b> (alto volume, ordem dentro da partição, entrega at-least-once), <b>IoT Hub</b> (dispositivos IoT), ADLS Gen2, Kafka.</li>
+  </ul>
+
+  <h2 id="d4-5">5. Power BI e modelos de dados</h2>
+  <ul>
+    <li><b>Fluxo típico:</b> <b>Power BI Desktop</b> (Windows) para importar, modelar e criar relatórios; publicar no <b>Power BI service</b> para agendar atualização, compartilhar, montar <b>dashboards</b> e <b>apps</b>; consumir no navegador ou no app de celular. No Fabric, o Power BI é uma das cargas de trabalho.</li>
+    <li><b>Modelo semântico:</b> <b>medidas</b> (valores numéricos agregados) por <b>dimensões</b> (entidades), em tabelas fato e dimensão; relacionamentos um para muitos.</li>
+    <li><b>Hierarquias</b> (ano &gt; mês &gt; dia; categoria &gt; produto) permitem drill up e drill down.</li>
+    <li><b>Direct Lake:</b> lê tabelas Delta do OneLake direto para a memória do modelo, sem copiar os dados.</li>
+  </ul>
+
+  <h2 id="d4-6">6. Qual visualização usar</h2>
+  <div class="tbl"><table>
+    <tr><th>Visual</th><th>Quando usar</th></tr>
+    <tr><td><b>Tabela</b> e <b>cartão</b></td><td>Muitos valores relacionados; um número em destaque</td></tr>
+    <tr><td><b>Barras e colunas</b></td><td>Comparar valores entre categorias</td></tr>
+    <tr><td><b>Linhas</b></td><td>Tendência ao longo do tempo</td></tr>
+    <tr><td><b>Pizza</b></td><td>Proporção de cada parte num total</td></tr>
+    <tr><td><b>Dispersão</b></td><td>Relação ou correlação entre duas medidas</td></tr>
+    <tr><td><b>Mapa</b></td><td>Dados geográficos</td></tr>
+  </table></div>
+  <ul>
+    <li>Relatórios do Power BI são interativos: clicar num visual filtra os outros.</li>
+  </ul>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Dimensão com tabela de categoria</td><td><b>Snowflake</b>, não estrela</td></tr>
+    <tr><td>T-SQL e esquema forte no Fabric</td><td><b>Warehouse</b>; Spark e dados mistos: <b>Lakehouse</b></td></tr>
+    <tr><td>Dados no S3 sem copiar</td><td><b>Shortcut</b> do OneLake</td></tr>
+    <tr><td>Replicar Azure SQL para o OneLake</td><td><b>Mirroring</b></td></tr>
+    <tr><td>Transformação low-code com Power Query</td><td><b>Dataflow Gen2</b></td></tr>
+    <tr><td>Disparar ação com dado em tempo real</td><td><b>Activator</b></td></tr>
+    <tr><td>Proporção de um total</td><td>Gráfico de <b>pizza</b>; tendência: <b>linhas</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia e dos módulos oficiais, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1" selected>1 · Conceitos de dados</option><option value="2">2 · Dados relacionais</option><option value="3">3 · Dados não relacionais</option><option value="4">4 · Análise de dados</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">A prova é conceitual, mas ver os serviços funcionando fixa a diferença entre eles. Os labs usam ofertas gratuitas sempre que existem (Azure SQL Database, Cosmos DB free tier, avaliação do Fabric, Power BI Desktop) e o Cloud Shell no navegador.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-dp900</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo, nunca a da empresa, e nenhum dado real. O Lab 2 cobra por hora: exclua o servidor no fim. Ao terminar, rode <code>az group delete -n rg-dp900 --yes --no-wait</code>.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d2">2 · Relacionais</button>
+    <button class="chipbtn" data-lf="d3">3 · Não relacionais</button>
+    <button class="chipbtn" data-lf="d4">4 · Análise</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">Os módulos são das quatro trilhas oficiais <b>Azure Data Fundamentals</b> do Microsoft Learn (conceitos de dados, dados relacionais, dados não relacionais e análise de dados), mais páginas da documentação dos serviços. Marque quando concluir cada um.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O DP-900 (Microsoft Azure Data Fundamentals) leva à certificação <b>Microsoft Certified: Azure Data Fundamentals</b>. Cobra conhecimento fundamental de conceitos de dados e de como eles são implementados com serviços de dados da Microsoft. Não é pré-requisito para as certificações de nível Associate da área de dados.</p>
+  <h2>O que as páginas oficiais dizem</h2>
+  <ul>
+    <li><b>Público:</b> quem está começando a trabalhar com dados na nuvem e quer demonstrar conhecimento de dados relacionais e não relacionais e de cargas transacionais e analíticas.</li>
+    <li><b>Duração:</b> a página da certificação informa <b>45 minutos</b> para responder. A prova é supervisionada (proctored) e pode ter componentes interativos.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idiomas:</b> inglês, japonês, chinês simplificado, coreano, francês, alemão, espanhol, <b>português (Brasil)</b>, russo, indonésio, árabe, chinês tradicional e italiano. Se a prova não estiver no seu idioma, dá para pedir 30 minutos extras. Versões traduzidas são atualizadas cerca de oito semanas depois da versão em inglês.</li>
+    <li><b>Validade:</b> certificações Fundamentals <b>não expiram</b>; não há renovação.</li>
+    <li><b>Preço:</b> varia conforme o país ou região onde a prova é aplicada. Agendamento pela Pearson VUE; estudantes e educadores podem agendar pela Certiport.</li>
+    <li><b>Reprovação:</b> a primeira nova tentativa pode ser feita 24 horas depois; as seguintes seguem a política de retake.</li>
+    <li><b>Practice assessment:</b> nova experiência no AI Skills Navigator (<code>aka.ms/DP900-PA</code>), recomendada; a versão antiga no Microsoft Learn (<code>aka.ms/DP900-LearnPA</code>) não está mais sendo atualizada. Sandbox do exame: <code>aka.ms/examdemo</code>.</li>
+  </ul>
+  <h2>O que mudou em 21 de julho de 2026</h2>
+  <div class="tbl"><table>
+    <tr><th>Grupo de habilidades</th><th>Mudança no guia</th></tr>
+    <tr><td>Describe ways to represent data</td><td>Pequena (minor)</td></tr>
+    <tr><td>Describe the capabilities of Azure storage</td><td>Pequena (minor)</td></tr>
+    <tr><td>Describe considerations for real-time data analytics</td><td>Pequena (minor)</td></tr>
+    <tr><td>Demais grupos e pesos</td><td>Sem mudança</td></tr>
+  </table></div>
+  <div class="note"><b>Atenção:</b> o guia não detalha o que mudou dentro de cada grupo marcado como minor. Estude pela lista atual de habilidades e pelos módulos atuais, que já tratam de dados vetoriais, Microsoft Fabric e Real-Time Intelligence. Material de terceiros anterior a julho de 2026 pode estar desatualizado: confira o guia antes de agendar.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano; os Domínios 1 e 4 são os mais pesados.</li>
+    <li>Faça o practice assessment oficial no dia 7 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e costumam trazer respostas desatualizadas. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900" target="_blank" rel="noopener">Guia oficial de estudo do DP-900 (Microsoft Learn, skills measured de 21/jul/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/" target="_blank" rel="noopener">Página da certificação Microsoft Certified: Azure Data Fundamentals</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification" target="_blank" rel="noopener">Renovação de certificações Microsoft</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-data-concepts/" target="_blank" rel="noopener">Azure Data Fundamentals: Explore core data concepts (trilha 1 de 4)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-data-warehouse-analytics/" target="_blank" rel="noopener">Azure Data Fundamentals: Explore data analytics in Azure (trilha 4 de 4)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é uma confusão comum entre conceitos ou serviços parecidos.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Estruturado x semiestruturado</td><td>Esquema fixo x campos que variam (JSON)</td></tr>
+    <tr><td>Colunar x por linha</td><td><b>Parquet</b> x <b>Avro</b></td></tr>
+    <tr><td>As quatro letras do ACID</td><td>Atomicidade, Consistência, Isolamento, Durabilidade</td></tr>
+    <tr><td>OLTP x analítico</td><td>Muitas transações pequenas x leitura de grandes volumes históricos</td></tr>
+    <tr><td>Quem cuida de backup e permissões</td><td><b>DBA</b></td></tr>
+    <tr><td>Quem cria pipelines</td><td><b>Engenheiro de dados</b></td></tr>
+    <tr><td>Quem cria relatórios</td><td><b>Analista de dados</b></td></tr>
+    <tr><td>DDL x DML x DCL</td><td>Objetos x linhas x permissões</td></tr>
+    <tr><td>Tabela virtual de um SELECT</td><td><b>View</b></td></tr>
+    <tr><td>IaaS x PaaS na família Azure SQL</td><td>SQL em VM x Managed Instance e SQL Database</td></tr>
+    <tr><td>Bancos open source gerenciados</td><td>Azure Database for <b>MySQL</b> e <b>PostgreSQL</b></td></tr>
+    <tr><td>Hot, Cool, Cold, Archive</td><td>Mínimos de 0 / 30 / 90 / 180 dias</td></tr>
+    <tr><td>Data lake no Blob Storage</td><td><b>ADLS Gen2</b> = namespace hierárquico</td></tr>
+    <tr><td>Compartilhamento de rede</td><td><b>Azure Files</b> (SMB ou NFS)</td></tr>
+    <tr><td>Cinco APIs do Cosmos DB</td><td>NoSQL, MongoDB, Table, Cassandra, Gremlin</td></tr>
+    <tr><td>Fato x dimensão</td><td>Valores numéricos x entidades para agregar</td></tr>
+    <tr><td>SaaS de análise unificada</td><td><b>Microsoft Fabric</b> (OneLake por tenant)</td></tr>
+    <tr><td>Spark code-first, multicloud</td><td><b>Azure Databricks</b></td></tr>
+    <tr><td>KQL e séries temporais no Fabric</td><td><b>Eventhouse</b></td></tr>
+    <tr><td>Construir x compartilhar relatórios</td><td>Power BI <b>Desktop</b> x Power BI <b>service</b></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>dados estruturados, semiestruturados, não estruturados</td><td>structured, semi-structured, unstructured data</td></tr>
+    <tr><td>processamento de transações online</td><td>online transaction processing (OLTP)</td></tr>
+    <tr><td>carga de trabalho analítica</td><td>analytical workload</td></tr>
+    <tr><td>administrador de banco de dados, engenheiro de dados, analista de dados</td><td>database administrator, data engineer, data analyst</td></tr>
+    <tr><td>chave primária, chave estrangeira</td><td>primary key, foreign key</td></tr>
+    <tr><td>normalização</td><td>normalization</td></tr>
+    <tr><td>exibição, procedimento armazenado, índice</td><td>view, stored procedure, index</td></tr>
+    <tr><td>pool elástico</td><td>elastic pool</td></tr>
+    <tr><td>camadas de acesso, namespace hierárquico</td><td>access tiers, hierarchical namespace</td></tr>
+    <tr><td>compartilhamento de arquivos</td><td>file share</td></tr>
+    <tr><td>tabela de fatos, tabela de dimensões</td><td>fact table, dimension table</td></tr>
+    <tr><td>esquema em estrela, floco de neve</td><td>star schema, snowflake schema</td></tr>
+    <tr><td>processamento em lote, processamento de fluxo</td><td>batch processing, stream processing</td></tr>
+    <tr><td>modelo semântico, hierarquia</td><td>semantic model, hierarchy</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>45 min</b></td><td>Tempo de prova informado na página da certificação</td></tr>
+    <tr><td class="num"><b>30 / 90 / 180 dias</b></td><td>Permanência mínima nas camadas Cool / Cold / Archive</td></tr>
+    <tr><td class="num"><b>até 15 h</b></td><td>Reidratação de um blob da camada Archive</td></tr>
+    <tr><td class="num"><b>512 bytes</b></td><td>Tamanho da página de um page blob</td></tr>
+    <tr><td class="num"><b>35 dias</b></td><td>Point-in-time restore máximo do Azure Database for MySQL (7 por padrão)</td></tr>
+    <tr><td class="num"><b>5 APIs</b></td><td>Cosmos DB: NoSQL, MongoDB, Table, Cassandra, Gremlin</td></tr>
+    <tr><td class="num"><b>5 níveis</b></td><td>Consistência do Cosmos DB; Session é o mais usado</td></tr>
+    <tr><td class="num"><b>1000 RU/s e 25 GB</b></td><td>Free tier do Cosmos DB (uma conta por assinatura)</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Espera mínima para refazer a prova após a primeira reprovação</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: não trave em nenhuma questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>mesmos campos</i> → estruturado; <i>tudo ou nada</i> → atomicidade; <i>controle total do SO</i> → SQL em VM; <i>pastas e ACLs</i> → ADLS Gen2; <i>grafo</i> → Gremlin; <i>sem copiar</i> → shortcut; <i>tendência</i> → linhas; <i>proporção</i> → pizza.</li>
+    <li>Desconfie de alternativas absolutas como “sempre” e “nunca”, a não ser em regras que você decorou (UPDATE sem WHERE afeta todas as linhas; Fundamentals não expira).</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>

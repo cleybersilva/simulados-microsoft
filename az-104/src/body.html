@@ -1,0 +1,709 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">AZ-104</span><span class="sub">Azure Administrator Associate · 5 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Identidades e governança<span class="done" data-done="d1"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Computação<span class="done" data-done="d3"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Armazenamento<span class="done" data-done="d2"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:50%;width:16.7%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Redes virtuais<span class="done" data-done="d4"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:50%;width:16.7%"></i></span></a>
+    <a href="#d5" data-nav="d5"><span>5 · Monitoramento e backup<span class="done" data-done="d5"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do AZ-104 (skills measured de 17/abr/2026, página atualizada em 30/nov/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Azure Administrator Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O AZ-104 cobra a administração do Azure no dia a dia: identidades e governança, armazenamento, computação, redes e monitoramento com backup. A prova é prática: pede o recurso certo, o escopo certo e a configuração certa, muitas vezes com comandos do Azure CLI, PowerShell, ARM ou Bicep. Comece por identidades e computação, os domínios mais pesados. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>100 min</b><span>para responder, segundo a página da certificação</span></div>
+    <div class="fact"><b>5</b><span>domínios; identidades e computação pesam mais</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>Os labs pesam tanto quanto a teoria: a prova pode ter componentes interativos e cobra detalhes de configuração (escopo de role, efeito de política, nome de sub-rede, next hop, tipo de vault). Faça os labs numa assinatura pessoal e apague os recursos no fim de cada dia. Veja <a href="#relatos" style="color:var(--accent)">o que mudou em abril de 2026</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 20–25%</div>
+  <h1>Identidades e governança</h1>
+  <p class="lead">Quem é o usuário (Microsoft Entra ID), o que ele pode fazer (Azure RBAC) e o que os recursos podem ser (Azure Policy, locks e tags), organizado em management groups, assinaturas e resource groups, com custos sob controle.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Usuários, grupos, licenças e usuários externos</h2>
+  <ul>
+    <li><b>Usuários:</b> criados no centro de administração do Microsoft Entra, por CLI/PowerShell ou em massa com <b>Bulk create</b> (modelo CSV). Contas sincronizadas do AD local são gerenciadas na origem.</li>
+    <li><b>Tipos de grupo:</b> <b>Security</b> (acesso a recursos e licenças) e <b>Microsoft 365</b> (colaboração: caixa de correio, Teams, SharePoint).</li>
+    <li><b>Associação:</b> <i>Assigned</i> (manual), <b>Dynamic User</b> ou <b>Dynamic Device</b> (regra sobre atributos, ex.: <code>(user.department -eq "Vendas")</code>). Uma regra é de usuários ou de dispositivos, nunca dos dois. Grupos dinâmicos exigem licença Microsoft Entra ID P1 ou superior.</li>
+    <li><b>Licenças:</b> o usuário precisa de <b>usage location</b>. O <b>licenciamento baseado em grupo</b> atribui licenças a todos os membros e as remove quando eles saem.</li>
+    <li><b>Usuários externos (B2B collaboration):</b> convidado entra com a própria identidade; aparece com <code>userType</code> Guest e recebe roles como qualquer usuário. As configurações de colaboração externa definem quem pode convidar e quais domínios são permitidos.</li>
+  </ul>
+  <pre><code>az ad user create --display-name "Ana" --user-principal-name ana@contoso.com \
+  --password '&lt;temporaria&gt;' --force-change-password-next-sign-in true
+az ad group create --display-name grp-vendas --mail-nickname grp-vendas
+az ad group member add -g grp-vendas --member-id &lt;objectId&gt;</code></pre>
+
+  <h2 id="d1-2">2. Self-service password reset (SSPR)</h2>
+  <ul>
+    <li><b>Escopo:</b> None, <b>Selected</b> (um grupo, ideal para piloto) ou All.</li>
+    <li><b>Métodos:</b> app autenticador, SMS, ligação, e-mail, perguntas de segurança e outros; você define quantos são exigidos (1 ou 2). <b>Administradores</b> seguem uma política própria da Microsoft que exige dois métodos.</li>
+    <li><b>Registro:</b> é possível exigir que o usuário registre os métodos no próximo login e pedir reconfirmação periódica.</li>
+    <li><b>Password writeback:</b> para usuários sincronizados do AD DS, grava a nova senha no AD local via Microsoft Entra Connect ou Cloud Sync.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Azure RBAC: roles, escopos e interpretação</h2>
+  <div class="tbl"><table>
+    <tr><th>Role interna</th><th>O que faz</th></tr>
+    <tr><td><b>Owner</b></td><td>Gerencia tudo, inclusive acesso de outros</td></tr>
+    <tr><td><b>Contributor</b></td><td>Gerencia todos os recursos, mas <b>não</b> atribui roles</td></tr>
+    <tr><td><b>Reader</b></td><td>Só leitura do plano de controle</td></tr>
+    <tr><td><b>User Access Administrator</b></td><td>Gerencia atribuições de roles</td></tr>
+    <tr><td><b>Role Based Access Control Administrator</b></td><td>Gerencia atribuições, podendo ter condições que limitam quais roles atribuir</td></tr>
+    <tr><td>Específicas: Virtual Machine Contributor, Network Contributor, Storage Account Contributor, Tag Contributor…</td><td>Menor privilégio por tipo de recurso</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Atribuição</b> = principal (usuário, grupo, service principal, identidade gerenciada) + role + <b>escopo</b>.</li>
+    <li><b>Escopos:</b> management group → assinatura → resource group → recurso. A atribuição é <b>herdada</b> pelos escopos filhos.</li>
+    <li>As permissões são <b>aditivas</b> (soma das atribuições). Só uma <i>deny assignment</i> bloqueia.</li>
+    <li><b>Plano de controle × plano de dados:</b> Owner não lê blobs nem segredos por si só; para dados use roles como Storage Blob Data Reader.</li>
+    <li><b>Check access</b> em Access control (IAM) mostra o acesso efetivo de um principal no escopo, incluindo herança e grupos.</li>
+    <li><b>Roles do Entra ID</b> (Global Administrator, User Administrator) não dão acesso a recursos do Azure. O Global Administrator pode <b>elevar o acesso</b> para User Access Administrator na raiz.</li>
+  </ul>
+  <pre><code>az role assignment create --assignee &lt;objectId&gt; --role "Virtual Machine Contributor" \
+  --scope /subscriptions/&lt;sub&gt;/resourceGroups/rg-app
+az role assignment list --assignee &lt;objectId&gt; --all --include-inherited -o table</code></pre>
+
+  <h2 id="d1-4">4. Azure Policy</h2>
+  <ul>
+    <li><b>Definição</b> (regra + efeito) → <b>initiative</b> (conjunto de definições) → <b>atribuição</b> num escopo, com exclusões e parâmetros.</li>
+    <li><b>Efeitos:</b> <code>Deny</code> (bloqueia), <code>Audit</code> (marca não conforme), <code>Append</code>, <code>Modify</code> (altera propriedades e tags), <code>DeployIfNotExists</code>, <code>AuditIfNotExists</code>, <code>Disabled</code>.</li>
+    <li>Modify e DeployIfNotExists precisam de <b>identidade gerenciada</b> na atribuição; recursos existentes são corrigidos por <b>remediation task</b>.</li>
+    <li>Exemplos internos: <i>Allowed locations</i>, <i>Allowed virtual machine size SKUs</i>, <i>Require a tag on resources</i>, <i>Inherit a tag from the resource group</i>.</li>
+    <li><b>Policy × RBAC:</b> RBAC decide se o usuário pode agir; Policy decide se o recurso resultante é permitido. Owner também é barrado por Deny.</li>
+  </ul>
+  <pre><code>DEF=$(az policy definition list --query "[?displayName=='Allowed locations'].name" -o tsv)
+az policy assignment create -n so-br --policy $DEF --scope &lt;escopo&gt; \
+  --params '{"listOfAllowedLocations":{"value":["brazilsouth"]}}'
+az policy state summarize --resource-group rg-app</code></pre>
+
+  <h2 id="d1-5">5. Locks, tags, resource groups, assinaturas e management groups</h2>
+  <ul>
+    <li><b>Locks:</b> <code>CanNotDelete</code> (lê e altera, não exclui) e <code>ReadOnly</code> (nem altera). Valem para todos, inclusive Owner, e são herdados. ReadOnly pode ter efeitos inesperados, como bloquear <code>listKeys</code> numa storage account.</li>
+    <li><b>Tags:</b> pares nome/valor para custo e organização; <b>não são herdadas</b> do grupo por padrão (use Policy para herdar). Role <b>Tag Contributor</b> gerencia tags sem acesso ao recurso.</li>
+    <li><b>Resource groups:</b> cada recurso pertence a um único grupo; recursos podem estar em regiões diferentes da do grupo (que guarda os metadados). Excluir o grupo exclui tudo dentro.</li>
+    <li><b>Mover recursos</b> entre grupos ou assinaturas muda o <b>resource ID</b>, não a região. Os dois grupos ficam bloqueados para escrita durante a movimentação.</li>
+    <li><b>Assinaturas:</b> fronteira de cobrança e de cotas, confiam em um único diretório do Entra ID. Ao transferir para outro diretório, <b>atribuições de roles são excluídas</b>.</li>
+    <li><b>Management groups:</b> agrupam assinaturas para aplicar Policy e RBAC em escala. Até <b>seis níveis</b> abaixo do root; cada assinatura tem um só pai.</li>
+  </ul>
+  <pre><code>az lock create -n nao-apagar -g rg-app --lock-type CanNotDelete
+az tag update --resource-id &lt;id&gt; --operation merge --tags CentroCusto=TI
+az resource move --destination-group rg-novo --ids &lt;id1&gt; &lt;id2&gt;
+az account management-group create -n mg-producao</code></pre>
+
+  <h2 id="d1-6">6. Custos: budgets, alertas e Azure Advisor</h2>
+  <ul>
+    <li><b>Cost analysis</b> mostra gasto por serviço, grupo, tag e período.</li>
+    <li><b>Budgets</b> definem um valor por período com alertas por porcentagem (real ou previsto). <b>Não param recursos</b>: notificam e podem acionar um <b>action group</b> (runbook, Logic App, Function).</li>
+    <li><b>Alertas de custo:</b> budget, anomalia (gasto fora do padrão), crédito e cota de departamento.</li>
+    <li><b>Azure Advisor:</b> recomendações em Reliability, Security, Performance, <b>Cost</b> (ex.: VMs subutilizadas, reservas) e Operational excellence.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Licença não atribui</td><td>Falta <b>usage location</b></td></tr>
+    <tr><td>Grupo dinâmico com usuários e dispositivos</td><td><b>Não dá</b>: uma regra é de um tipo só</td></tr>
+    <tr><td>Contributor dá acesso a outros?</td><td><b>Não</b>; use Owner, User Access Administrator ou RBAC Administrator</td></tr>
+    <tr><td>Reader na assinatura + Contributor no grupo</td><td><b>Contributor</b> no grupo (aditivo)</td></tr>
+    <tr><td>Global Administrator não vê assinaturas</td><td>Roles do Entra ≠ RBAC; <b>elevar acesso</b></td></tr>
+    <tr><td>Policy Modify não corrigiu o que existia</td><td><b>Remediation task</b></td></tr>
+    <tr><td>Owner exclui grupo com lock</td><td><b>Bloqueado</b> até remover o lock</td></tr>
+    <tr><td>Tags do grupo nos recursos</td><td>Não herdam; Policy <i>Inherit a tag</i></td></tr>
+    <tr><td>Budget estourou e nada parou</td><td>Budget <b>só avisa</b>; use action group</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 15–20%</div>
+  <h1>Armazenamento</h1>
+  <p class="lead">Storage accounts do jeito que a prova cobra: quem acessa (rede, SAS, chaves, identidade), como os dados são protegidos (redundância, criptografia, replicação) e como Blob e Azure Files guardam, versionam e expiram dados.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Acesso: firewall, SAS, stored access policy e chaves</h2>
+  <ul>
+    <li><b>Firewall e redes virtuais:</b> com <i>default action</i> <b>Deny</b>, só passam as sub-redes liberadas (com service endpoint), IPs públicos permitidos, instâncias de recursos e a exceção de <b>serviços confiáveis da Microsoft</b>. Private endpoint é a alternativa com IP privado.</li>
+    <li><b>SAS:</b> <b>user delegation SAS</b> (assinada com Entra ID, só Blob e Data Lake; recomendada), <b>service SAS</b> (um serviço) e <b>account SAS</b> (vários serviços), as duas últimas assinadas com a chave da conta.</li>
+    <li>Campos: <code>sp</code> permissões, <code>st</code>/<code>se</code> início e expiração, <code>sip</code> IPs, <code>spr=https</code> protocolo, <code>sv</code> versão.</li>
+    <li><b>Stored access policy</b> no container, share, fila ou tabela agrupa permissões e validade de service SAS; excluir ou alterar a política <b>revoga</b> as SAS ligadas a ela. Sem política, só trocando a chave.</li>
+    <li><b>Chaves de acesso:</b> duas (<code>key1</code> e <code>key2</code>) para rotação sem indisponibilidade; guarde no Key Vault. É possível desabilitar <i>Shared Key</i>: SAS assinadas com chave param, user delegation SAS continua.</li>
+    <li>Acesso anônimo ao Blob depende da configuração da conta (<i>Allow Blob anonymous access</i>); com ela desabilitada, nenhum container fica público.</li>
+  </ul>
+  <pre><code>az storage account update -g rg -n st --default-action Deny
+az storage account network-rule add -g rg --account-name st --vnet-name vnet1 --subnet app
+az storage blob generate-sas --account-name st -c dados -n a.txt --permissions r \
+  --expiry 2027-01-01T00:00Z --auth-mode login --as-user --https-only
+az storage account keys renew -g rg -n st --key key1</code></pre>
+
+  <h2 id="d2-2">2. Acesso por identidade no Azure Files</h2>
+  <ul>
+    <li>Fontes de identidade para SMB: <b>AD DS</b> local, <b>Microsoft Entra Domain Services</b> e <b>Microsoft Entra Kerberos</b> (identidades híbridas).</li>
+    <li><b>Nível de share:</b> roles <b>Storage File Data SMB Share Reader</b>, <b>Contributor</b> e <b>Elevated Contributor</b> (este também altera ACLs), ou uma permissão padrão para todos os usuários autenticados.</li>
+    <li><b>Nível de diretório e arquivo:</b> ACLs <b>NTFS</b> do Windows. As duas camadas precisam permitir.</li>
+    <li>SMB usa a porta <b>445</b>, frequentemente bloqueada por provedores e redes corporativas.</li>
+  </ul>
+
+  <h2 id="d2-3">3. Storage accounts, redundância, object replication e criptografia</h2>
+  <div class="tbl"><table>
+    <tr><th>Redundância</th><th>Cópias e proteção</th></tr>
+    <tr><td><b>LRS</b></td><td>3 cópias em um datacenter da região primária; mais barata</td></tr>
+    <tr><td><b>ZRS</b></td><td>3 cópias em zonas diferentes da primária</td></tr>
+    <tr><td><b>GRS</b> / <b>RA-GRS</b></td><td>LRS na primária + cópia assíncrona na região secundária; RA dá leitura na secundária</td></tr>
+    <tr><td><b>GZRS</b> / <b>RA-GZRS</b></td><td>ZRS na primária + secundária; o máximo de proteção</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Tipos de conta:</b> Standard general-purpose v2 (o mais comum) e Premium (block blobs, file shares ou page blobs) para baixa latência. Premium aceita só LRS ou ZRS.</li>
+    <li><b>Object replication:</b> cópia assíncrona de blobs de bloco entre containers de contas diferentes; exige <b>versionamento</b> nas duas contas e <b>change feed</b> na origem.</li>
+    <li><b>Criptografia:</b> sempre ligada (AES-256). Chaves gerenciadas pela Microsoft ou <b>customer-managed keys</b> no Key Vault ou Managed HSM. <b>Infrastructure encryption</b> (dupla) só pode ser habilitada na criação da conta. <b>Encryption scopes</b> separam chaves por container ou blob.</li>
+  </ul>
+  <pre><code>az storage account create -g rg -n st -l eastus2 --sku Standard_RAGZRS --kind StorageV2 \
+  --min-tls-version TLS1_2 --allow-blob-public-access false --require-infrastructure-encryption</code></pre>
+
+  <h2 id="d2-4">4. Storage Explorer e AzCopy</h2>
+  <ul>
+    <li><b>Azure Storage Explorer:</b> app desktop (Windows, macOS, Linux) para blobs, files, filas e tabelas, conectando por Entra ID, chave ou SAS. Usa AzCopy nas transferências.</li>
+    <li><b>AzCopy:</b> linha de comando. <code>azcopy copy</code> copia; <code>azcopy sync</code> transfere só diferenças (com <code>--delete-destination</code> remove o que sumiu na origem). Autentica com <code>azcopy login</code> (precisa de role de dados como Storage Blob Data Contributor) ou SAS na URL.</li>
+    <li>Cópia entre contas é feita no servidor, sem passar pela sua máquina.</li>
+  </ul>
+  <pre><code>azcopy login
+azcopy copy "./dados" "https://st.blob.core.windows.net/backup" --recursive
+azcopy sync "./site" "https://st.blob.core.windows.net/$web" --delete-destination=true</code></pre>
+
+  <h2 id="d2-5">5. Azure Files: shares, snapshots e soft delete</h2>
+  <ul>
+    <li>File shares SMB e NFS totalmente gerenciados, montáveis no Windows, Linux e macOS. Shares premium usam SSD; os padrões têm camadas como transaction optimized, hot e cool.</li>
+    <li><b>Snapshots de share:</b> cópias <b>somente leitura e incrementais</b> do share inteiro; restaure arquivos individuais (no Windows, por Previous versions).</li>
+    <li><b>Soft delete de shares:</b> um share excluído fica recuperável (Undelete) durante a retenção, de 1 a 365 dias, junto com seus snapshots.</li>
+    <li>Azure File Sync estende shares para servidores Windows locais com cache.</li>
+  </ul>
+
+  <h2 id="d2-6">6. Blob: containers, camadas, soft delete, lifecycle e versionamento</h2>
+  <div class="tbl"><table>
+    <tr><th>Camada</th><th>Uso</th><th>Retenção mínima</th></tr>
+    <tr><td><b>Hot</b></td><td>Acesso frequente</td><td>Nenhuma</td></tr>
+    <tr><td><b>Cool</b></td><td>Acesso infrequente</td><td>30 dias</td></tr>
+    <tr><td><b>Cold</b></td><td>Acesso raro, leitura imediata</td><td>90 dias</td></tr>
+    <tr><td><b>Archive</b></td><td>Offline; precisa de <b>reidratação</b> (horas) antes de ler</td><td>180 dias</td></tr>
+  </table></div>
+  <ul>
+    <li>A camada padrão da conta é Hot ou Cool; Archive é definida por blob. Excluir ou mover antes do mínimo gera cobrança de exclusão antecipada.</li>
+    <li><b>Soft delete</b> de blobs e de containers: retenção de 1 a 365 dias; restaure com Undelete.</li>
+    <li><b>Versionamento:</b> cada gravação preserva a versão anterior, que pode ser promovida. Use junto com soft delete.</li>
+    <li><b>Lifecycle management:</b> regras com filtros (<code>blobTypes</code>, <code>prefixMatch</code>, tags de índice) e ações (<code>tierToCool</code>, <code>tierToCold</code>, <code>tierToArchive</code>, <code>delete</code>) por dias desde modificação, criação ou último acesso (este exige rastreamento de acesso). Executa periodicamente.</li>
+  </ul>
+  <pre><code>az storage account blob-service-properties update -g rg -n st \
+  --enable-delete-retention true --delete-retention-days 14 --enable-versioning true
+az storage blob set-tier --account-name st -c dados -n relatorio.pdf --tier Archive --auth-mode login
+az storage account management-policy create -g rg --account-name st --policy @policy.json</code></pre>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Revogar uma SAS de serviço vazada</td><td>Stored access policy; sem ela, só trocando a chave</td></tr>
+    <tr><td>SAS assinada com Entra ID</td><td><b>User delegation SAS</b> (Blob)</td></tr>
+    <tr><td>Owner recebe 403 no azcopy login</td><td>Falta role de <b>dados</b> (Storage Blob Data …)</td></tr>
+    <tr><td>Sobreviver a zona e região, ler na secundária</td><td><b>RA-GZRS</b></td></tr>
+    <tr><td>Dupla criptografia numa conta existente</td><td>Só na criação: nova conta e migrar</td></tr>
+    <tr><td>Object replication</td><td>Versionamento nas duas + change feed na origem</td></tr>
+    <tr><td>Archive</td><td>Offline, reidratação, 180 dias mínimos</td></tr>
+    <tr><td>Acesso a share com role mas sem gravar na pasta</td><td>Confira as <b>ACLs NTFS</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 20–25%</div>
+  <h1>Computação</h1>
+  <p class="lead">Implantar com código (ARM e Bicep), criar e manter VMs com alta disponibilidade, rodar containers sem gerenciar servidor e publicar web apps no App Service com escala, TLS, domínio, backup, rede e slots.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. ARM templates e Bicep</h2>
+  <ul>
+    <li><b>ARM template (JSON):</b> <code>$schema</code>, <code>contentVersion</code>, <code>parameters</code> (valores na implantação), <code>variables</code> (valores calculados), <code>resources</code>, <code>outputs</code> e <code>functions</code>. Expressões entre colchetes: <code>[parameters('x')]</code>, <code>[resourceGroup().location]</code>, <code>[uniqueString(resourceGroup().id)]</code> (determinístico).</li>
+    <li><b>Bicep:</b> sintaxe declarativa mais curta que compila para ARM JSON. <code>param</code>, <code>var</code>, <code>resource nome 'Tipo@versao'</code>, <code>output</code>, <code>module</code>. Referenciar um nome simbólico cria dependência implícita.</li>
+    <li><b>Modos:</b> <b>Incremental</b> (padrão, não remove o que não está no template) e <b>Complete</b> (remove do grupo o que não está no template).</li>
+    <li><b>What-if</b> prevê criações, alterações e exclusões antes de aplicar.</li>
+    <li><b>Export template</b> (portal ou <code>az group export</code>) gera JSON do estado atual, geralmente com valores fixos para limpar. <code>az bicep decompile</code> converte JSON em Bicep; <code>az bicep build</code> faz o inverso.</li>
+  </ul>
+  <pre><code>param location string = resourceGroup().location
+param skuName string = 'Standard_LRS'
+resource st 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+  name: 'st${uniqueString(resourceGroup().id)}'
+  location: location
+  sku: { name: skuName }
+  kind: 'StorageV2'
+}
+output stId string = st.id
+
+az deployment group what-if -g rg -f main.bicep -p skuName=Standard_ZRS
+az deployment group create -g rg -f main.bicep --mode Incremental
+New-AzResourceGroupDeployment -ResourceGroupName rg -TemplateFile main.bicep</code></pre>
+
+  <h2 id="d3-2">2. Máquinas virtuais: criação, criptografia, movimentação e tamanhos</h2>
+  <ul>
+    <li><b>Criação:</b> imagem, tamanho, autenticação (chave SSH ou senha), discos, rede (VNet, sub-rede, IP público opcional, NSG), zona ou availability set, extensões e boot diagnostics.</li>
+    <li><b>Encryption at host:</b> criptografa no servidor físico também o <b>disco temporário</b> e os <b>caches</b>, sem agente no SO. Exige registrar o recurso <code>EncryptionAtHost</code> na assinatura e um tamanho suportado.</li>
+    <li>Por padrão, discos gerenciados já usam server-side encryption com chaves da Microsoft; customer-managed keys usam disk encryption set.</li>
+    <li><b>Mover:</b> para outro resource group ou assinatura com <code>az resource move</code> (muda o ID, não a região). Para <b>outra região</b>, use <b>Azure Resource Mover</b> (ou Site Recovery).</li>
+    <li><b>Tamanhos:</b> famílias por uso (B burstable, D uso geral, E memória, F computação, L armazenamento, N GPU). Redimensionar reinicia a VM; se o tamanho não aparece, <b>desaloque</b> antes.</li>
+  </ul>
+  <pre><code>az feature register --namespace Microsoft.Compute --name EncryptionAtHost
+az vm create -g rg -n vm1 --image Ubuntu2204 --size Standard_D2s_v5 --zone 1 \
+  --admin-username azureuser --generate-ssh-keys --encryption-at-host true
+az vm list-vm-resize-options -g rg -n vm1 -o table
+az vm deallocate -g rg -n vm1 && az vm resize -g rg -n vm1 --size Standard_D4s_v5</code></pre>
+
+  <h2 id="d3-3">3. Discos, availability zones, availability sets e scale sets</h2>
+  <ul>
+    <li><b>Discos:</b> SO, dados e <b>temporário</b> (no host, <b>não persistente</b>). Tipos: Standard HDD, Standard SSD, Premium SSD, Premium SSD v2 e <b>Ultra Disk</b> (maior desempenho, IOPS ajustáveis). Discos podem ser <b>aumentados</b>, nunca reduzidos; depois estenda a partição.</li>
+    <li><b>Snapshots</b> de disco gerenciado servem para cópia pontual e criação de novos discos.</li>
+    <li><b>Availability set:</b> distribui VMs em <b>fault domains</b> (rack, energia, rede) e <b>update domains</b> (manutenção). Definido <b>na criação</b> da VM.</li>
+    <li><b>Availability zones:</b> datacenters separados na região. Duas ou mais VMs em zonas diferentes: SLA de <b>99,99%</b>; em availability set: <b>99,95%</b>. Uma VM não fica em zona e availability set ao mesmo tempo.</li>
+    <li><b>Virtual Machine Scale Sets:</b> grupo de VMs com escala automática. Modos de orquestração <b>Flexible</b> (recomendado, permite VMs variadas) e <b>Uniform</b> (VMs idênticas). Autoscale por métrica ou agenda, com mínimo, máximo, regras de scale out e scale in. Distribuição entre zonas.</li>
+  </ul>
+  <pre><code>az vm disk attach -g rg --vm-name vm1 --name dados1 --new --size-gb 128 --sku Premium_LRS
+az vmss create -g rg -n vmss1 --image Ubuntu2204 --instance-count 2 --zones 1 2 3 \
+  --orchestration-mode Flexible --admin-username azureuser --generate-ssh-keys
+az monitor autoscale create -g rg -n as1 --resource vmss1 \
+  --resource-type Microsoft.Compute/virtualMachineScaleSets --min-count 2 --max-count 10 --count 2
+az monitor autoscale rule create -g rg --autoscale-name as1 --condition "Percentage CPU > 70 avg 10m" --scale out 1</code></pre>
+
+  <h2 id="d3-4">4. Containers: ACR, Container Instances e Container Apps</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Quando usar</th></tr>
+    <tr><td><b>Azure Container Registry</b></td><td>Guardar imagens privadas. SKUs Basic, Standard e <b>Premium</b> (geo-replicação, private link). <code>az acr import</code> copia imagens; <code>az acr build</code> constrói na nuvem</td></tr>
+    <tr><td><b>Azure Container Instances</b></td><td>Container ou container group rápido e simples, cobrado por segundo; sem autoscale; restart policy <code>Always</code>, <code>OnFailure</code> ou <code>Never</code></td></tr>
+    <tr><td><b>Azure Container Apps</b></td><td>Microsserviços e APIs com escala por HTTP, eventos (KEDA) ou CPU, incluindo <b>escala a zero</b>, revisões e ingress</td></tr>
+  </table></div>
+  <ul>
+    <li><b>ACI:</b> CPU e memória são definidas por container na criação. Mudar CPU, memória, GPU, restart policy, tipo de SO ou zona exige <b>excluir e recriar</b> o container group. Para mais capacidade, mais grupos.</li>
+    <li><b>Container Apps:</b> CPU e memória por container em combinações suportadas (ex.: 0,5 vCPU e 1,0 Gi); <code>minReplicas</code> e <code>maxReplicas</code>. Sem regra, escala por HTTP com <b>10 requisições concorrentes</b> por réplica, de <b>0 a 10</b> réplicas.</li>
+  </ul>
+  <pre><code>az container create -g rg -n aci1 --image mcr.microsoft.com/azuredocs/aci-helloworld \
+  --os-type Linux --cpu 1 --memory 1.5 --ports 80 --dns-name-label meuapp --restart-policy OnFailure
+az containerapp create -g rg -n api --environment env --image &lt;acr&gt;.azurecr.io/api:1 \
+  --target-port 80 --ingress external --cpu 0.5 --memory 1.0Gi --min-replicas 0 --max-replicas 10 \
+  --scale-rule-name http --scale-rule-type http --scale-rule-http-concurrency 50</code></pre>
+
+  <h2 id="d3-5">5. Azure App Service</h2>
+  <div class="tbl"><table>
+    <tr><th>Recurso</th><th>Ponto de prova</th></tr>
+    <tr><td><b>App Service plan</b></td><td>Define região, SO, tier e instâncias; todos os apps do plano compartilham as instâncias</td></tr>
+    <tr><td><b>Escala</b></td><td>Scale up = mudar tier; scale out = mais instâncias. Autoscale por regras a partir do <b>Standard</b></td></tr>
+    <tr><td><b>TLS</b></td><td>Bindings TLS a partir do Basic; App Service managed certificate gratuito, <b>sem wildcard</b>; HTTPS Only e TLS mínimo</td></tr>
+    <tr><td><b>Domínio</b></td><td>Subdomínio com <b>CNAME</b>, raiz com <b>registro A</b>, sempre com TXT <code>asuid</code> para verificar</td></tr>
+    <tr><td><b>Backup</b></td><td>Basic, Standard, Premium e Isolated. Automático: horário, 30 dias, sem configurar. Custom: storage account própria, agendável, até 10 GB</td></tr>
+    <tr><td><b>Rede</b></td><td><b>VNet integration</b> (saída), <b>private endpoint</b> (entrada privada), access restrictions, hybrid connections</td></tr>
+    <tr><td><b>Deployment slots</b></td><td>A partir do Standard; swap sem downtime, <b>slot settings</b> ficam presas ao slot, swap de volta para rollback</td></tr>
+  </table></div>
+  <pre><code>az appservice plan create -g rg -n plan --is-linux --sku S1
+az webapp create -g rg -p plan -n web --runtime "NODE:20-lts"
+az webapp config hostname add -g rg --webapp-name web --hostname www.contoso.com
+az webapp update -g rg -n web --https-only true
+az webapp vnet-integration add -g rg -n web --vnet vnet1 --subnet integracao
+az webapp deployment slot create -g rg -n web --slot staging
+az webapp deployment slot swap -g rg -n web --slot staging --target-slot production</code></pre>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Modo que exclui recursos fora do template</td><td><b>Complete</b> (padrão é Incremental)</td></tr>
+    <tr><td>Ver o efeito antes de implantar</td><td><b>what-if</b></td></tr>
+    <tr><td>ARM JSON para Bicep</td><td><code>az bicep decompile</code></td></tr>
+    <tr><td>Criptografar disco temporário e cache</td><td><b>Encryption at host</b></td></tr>
+    <tr><td>VM para outra região</td><td><b>Resource Mover</b>; mover de grupo não muda a região</td></tr>
+    <tr><td>Tamanho não aparece na lista</td><td><b>Desalocar</b> e redimensionar</td></tr>
+    <tr><td>VM existente em availability set</td><td><b>Recriar</b> a VM</td></tr>
+    <tr><td>ACI: mudar CPU</td><td>Excluir e recriar o container group</td></tr>
+    <tr><td>Autoscale e slots no App Service</td><td>A partir do <b>Standard</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 15–20%</div>
+  <h1>Redes virtuais</h1>
+  <p class="lead">Desenhar e conectar VNets, controlar rotas e filtrar tráfego, acessar VMs e serviços PaaS de forma privada, resolver nomes e balancear carga, e diagnosticar quando a conexão não acontece.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. VNets, sub-redes, peering, IPs públicos e rotas</h2>
+  <ul>
+    <li><b>VNet:</b> um ou mais espaços de endereço privados; <b>sub-redes</b> dentro deles. O Azure reserva <b>5 IPs</b> por sub-rede (um /29 deixa 3 utilizáveis).</li>
+    <li><b>Peering:</b> conecta VNets (mesma região ou global) pelo backbone. Espaços <b>não podem se sobrepor</b>. <b>Não é transitivo</b>. Gateway compartilhado: <i>Allow gateway transit</i> no hub e <i>Use remote gateways</i> no spoke. O peering é criado nos dois sentidos.</li>
+    <li><b>IP público:</b> SKU <b>Standard</b>, estático, zona-redundante quando disponível e <b>fechado por padrão</b> (precisa de NSG permitindo). Atribuição estática mantém o IP quando a VM é desalocada.</li>
+    <li><b>Rotas:</b> o Azure cria rotas de sistema; <b>UDR</b> (route table associada à sub-rede) sobrepõe. Next hops: Virtual network gateway, Virtual network, Internet, <b>Virtual appliance</b> (IP da NVA, com <b>IP forwarding</b> na NIC) e <b>None</b> (descarta).</li>
+    <li>Seleção: <b>prefixo mais longo</b>; em empate, rota do usuário, depois BGP, depois sistema.</li>
+    <li><b>Troubleshooting:</b> rotas efetivas da NIC, <b>next hop</b> e <b>IP flow verify</b> do Network Watcher.</li>
+  </ul>
+  <pre><code>az network vnet create -g rg -n hub --address-prefixes 10.0.0.0/16 --subnet-name app --subnet-prefixes 10.0.1.0/24
+az network vnet peering create -g rg -n hub-spoke --vnet-name hub --remote-vnet spoke \
+  --allow-vnet-access --allow-gateway-transit
+az network vnet peering create -g rg -n spoke-hub --vnet-name spoke --remote-vnet hub \
+  --allow-vnet-access --use-remote-gateways
+az network route-table route create -g rg --route-table-name rt -n padrao \
+  --address-prefix 0.0.0.0/0 --next-hop-type VirtualAppliance --next-hop-ip-address 10.0.100.4</code></pre>
+
+  <h2 id="d4-2">2. NSG, ASG e regras efetivas</h2>
+  <ul>
+    <li><b>NSG:</b> regras com prioridade de <b>100 a 4096</b>; a de <b>menor número</b> que casar decide. Campos: origem, destino (IP, <b>service tag</b> ou ASG), porta, protocolo, direção e ação.</li>
+    <li><b>Regras padrão</b> (65000+): <code>AllowVnetInBound</code>, <code>AllowAzureLoadBalancerInBound</code>, <code>DenyAllInBound</code>; na saída, <code>AllowVnetOutBound</code>, <code>AllowInternetOutBound</code>, <code>DenyAllOutBound</code>. A tag <code>VirtualNetwork</code> inclui VNets emparelhadas.</li>
+    <li>NSG pode ficar na <b>sub-rede</b> e na <b>NIC</b>. Entrada: sub-rede e depois NIC; saída: NIC e depois sub-rede. Os dois precisam permitir.</li>
+    <li><b>Application security groups:</b> agrupam NICs por função (web, banco) para usar como origem e destino das regras; NICs na mesma VNet.</li>
+    <li><b>Regras efetivas</b> da NIC e <b>IP flow verify</b> mostram qual regra permite ou bloqueia.</li>
+  </ul>
+  <pre><code>az network nsg rule create -g rg --nsg-name nsg-app -n web-para-banco --priority 200 \
+  --direction Inbound --access Allow --protocol Tcp --destination-port-ranges 1433 \
+  --source-asgs asg-web --destination-asgs asg-banco
+az network nic list-effective-nsg -g rg -n vm1VMNic
+az network watcher test-ip-flow -g rg --vm vm1 --direction Inbound --protocol TCP \
+  --local 10.0.1.4:1433 --remote 10.0.2.4:50000</code></pre>
+
+  <h2 id="d4-3">3. Azure Bastion, service endpoints e private endpoints</h2>
+  <ul>
+    <li><b>Azure Bastion:</b> RDP e SSH pelo portal sobre TLS (443), sem IP público nas VMs. SKUs <b>Developer</b> (gratuito, infraestrutura compartilhada, uma VM por vez, regiões selecionadas), <b>Basic</b>, <b>Standard</b> (cliente nativo, links compartilháveis, IP, portas customizadas, transferência de arquivos) e <b>Premium</b> (gravação de sessão, implantação só privada). Os dedicados exigem a sub-rede <code>AzureBastionSubnet</code> (/26 ou maior).</li>
+    <li><b>Service endpoint:</b> habilitado na sub-rede para um serviço (ex.: <code>Microsoft.Storage</code>); o tráfego vai pelo backbone e o serviço pode liberar a sub-rede no firewall. O serviço <b>continua com endpoint público</b>; não atende tráfego vindo do on-premises.</li>
+    <li><b>Private endpoint:</b> NIC com <b>IP privado</b> na sua VNet para um recurso específico (Private Link). Alcançável por peering e VPN/ExpressRoute. Precisa de DNS: zona privada <code>privatelink.&lt;serviço&gt;</code> ligada à VNet.</li>
+  </ul>
+  <pre><code>az network bastion create -g rg -n bastion1 --vnet-name vnet1 --public-ip-address pip-bastion --sku Standard
+az network bastion ssh -g rg -n bastion1 --target-resource-id &lt;vmId&gt; --auth-type AAD
+az network vnet subnet update -g rg --vnet-name vnet1 -n app --service-endpoints Microsoft.Storage
+az network private-endpoint create -g rg -n pe-blob --vnet-name vnet1 --subnet pe \
+  --private-connection-resource-id &lt;storageId&gt; --group-id blob --connection-name c1</code></pre>
+
+  <h2 id="d4-4">4. Azure DNS, Load Balancer e troubleshooting</h2>
+  <ul>
+    <li><b>Zonas públicas:</b> hospedam o domínio; delegue no registrador para os <b>name servers</b> da zona. Registros A, AAAA, CNAME, MX, TXT, NS, SRV; <i>alias records</i> apontam para recursos do Azure.</li>
+    <li><b>Zonas privadas:</b> resolução dentro de VNets ligadas (<i>virtual network link</i>), com <b>auto-registro</b> opcional dos registros das VMs.</li>
+    <li><b>Azure Load Balancer</b> (camada 4, TCP/UDP): <b>público</b> (IP público no frontend) ou <b>interno</b> (IP privado). Componentes: frontend, backend pool, <b>health probe</b>, regras de balanceamento, inbound NAT rules e outbound rules. SKU Standard, seguro por padrão (exige NSG permitindo).</li>
+    <li>Backend <b>não saudável</b>: probe na porta errada, serviço parado ou NSG bloqueando a service tag <code>AzureLoadBalancer</code> (origem <code>168.63.129.16</code>).</li>
+    <li>Roteamento por URL, host, TLS e WAF é do <b>Application Gateway</b> (camada 7).</li>
+  </ul>
+  <pre><code>az network dns zone create -g rg -n contoso.com
+az network dns record-set a add-record -g rg -z contoso.com -n www --ipv4-address 20.0.0.10
+az network private-dns link vnet create -g rg -z interno.contoso.com -n link1 -v vnet1 -e true
+az network lb create -g rg -n lb-int --sku Standard --vnet-name vnet1 --subnet app \
+  --frontend-ip-name fe --backend-pool-name pool
+az network lb probe create -g rg --lb-name lb-int -n hp --protocol Http --port 80 --path /health</code></pre>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>IPs utilizáveis num /29</td><td><b>3</b> (5 reservados)</td></tr>
+    <tr><td>Spoke1 fala com Spoke2 pelo hub?</td><td><b>Não</b>: peering não é transitivo</td></tr>
+    <tr><td>IP público Standard sem NSG</td><td><b>Fechado</b> na entrada</td></tr>
+    <tr><td>Deny 100 e Allow 200 na mesma porta</td><td>Vale o <b>Deny</b> (menor número)</td></tr>
+    <tr><td>NSG na sub-rede e na NIC</td><td>Os <b>dois</b> precisam permitir</td></tr>
+    <tr><td>Bastion com cliente SSH nativo</td><td><b>Standard</b> ou Premium</td></tr>
+    <tr><td>Acesso privado vindo do on-premises</td><td><b>Private endpoint</b>, não service endpoint</td></tr>
+    <tr><td>nslookup ainda dá IP público</td><td>Falta zona <code>privatelink</code> ligada à VNet</td></tr>
+    <tr><td>Roteamento por caminho de URL</td><td><b>Application Gateway</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D5 ============ -->
+<section data-view="d5" class="col" hidden>
+  <div class="eyebrow">Domínio 5 · 10–15%</div>
+  <h1>Monitoramento, backup e recuperação</h1>
+  <p class="lead">Enxergar o que acontece (métricas, logs, KQL, alertas, Insights, Network Watcher) e garantir que dá para voltar quando algo dá errado (Azure Backup e Azure Site Recovery).</p>
+  <div class="bm" data-d="d5"></div>
+
+  <h2 id="d5-1">1. Métricas, logs e consultas</h2>
+  <ul>
+    <li><b>Métricas de plataforma:</b> séries temporais coletadas automaticamente, vistas no Metrics Explorer, mantidas por <b>93 dias</b>.</li>
+    <li><b>Activity log:</b> operações do plano de controle (quem criou, alterou, excluiu), mantido por <b>90 dias</b>.</li>
+    <li><b>Resource logs</b> só são coletados com uma <b>diagnostic setting</b>, enviando para Log Analytics, Storage, Event Hubs ou parceiro.</li>
+    <li><b>Log Analytics</b> + <b>KQL</b>: <code>where</code> filtra, <code>project</code> escolhe colunas, <code>extend</code> calcula, <code>summarize … by</code> agrega, <code>bin()</code> agrupa no tempo, <code>render</code> desenha.</li>
+  </ul>
+  <pre><code>Heartbeat
+| summarize Ultimo = max(TimeGenerated) by Computer
+| where Ultimo &lt; ago(15m)
+
+AzureActivity
+| where OperationNameValue has "DELETE" and TimeGenerated &gt; ago(1d)
+| project TimeGenerated, Caller, ResourceGroup, OperationNameValue</code></pre>
+
+  <h2 id="d5-2">2. Alertas, action groups e alert processing rules</h2>
+  <ul>
+    <li><b>Tipos de regra:</b> <b>metric</b> (limiar fixo ou dinâmico), <b>log search</b> (consulta KQL periódica), <b>activity log</b> (eventos e Service Health).</li>
+    <li><b>Action groups:</b> quem é avisado e o que roda: e-mail, SMS, voz, push, webhook, Logic App, Function, runbook, ITSM. Reutilizáveis entre regras.</li>
+    <li><b>Alert processing rules:</b> atuam sobre alertas disparados: <b>suprimir notificações</b> numa janela de manutenção ou <b>adicionar action groups</b> em escala.</li>
+  </ul>
+  <pre><code>az monitor action-group create -g rg -n ag-plantao --short-name plantao --action email ops ops@contoso.com
+az monitor metrics alert create -g rg -n cpu-alta --scopes &lt;vmId&gt; \
+  --condition "avg Percentage CPU &gt; 80" --window-size 5m --evaluation-frequency 1m --action ag-plantao</code></pre>
+
+  <h2 id="d5-3">3. Azure Monitor Insights e Network Watcher</h2>
+  <ul>
+    <li><b>VM insights:</b> desempenho e mapa de dependências; usa o <b>Azure Monitor Agent</b> e uma <b>data collection rule</b>.</li>
+    <li><b>Storage insights</b> e <b>Network insights:</b> painéis prontos de capacidade, disponibilidade, transações e topologia.</li>
+    <li><b>Network Watcher:</b> <b>IP flow verify</b> (NSG permite?), <b>next hop</b> (para onde vai?), <b>connection troubleshoot</b> (teste ponta a ponta), <b>NSG diagnostics</b>, <b>packet capture</b>, <b>VPN troubleshoot</b>, <b>topology</b> e <b>flow logs</b>.</li>
+    <li><b>Connection monitor:</b> testes contínuos de alcance, latência e perda entre origens e destinos (Azure ou on-premises), com alertas.</li>
+  </ul>
+
+  <h2 id="d5-4">4. Azure Backup</h2>
+  <div class="tbl"><table>
+    <tr><th>Vault</th><th>Protege</th></tr>
+    <tr><td><b>Recovery Services vault</b></td><td>VMs do Azure, SQL Server e SAP HANA em VM, Azure Files, agente MARS, e também é usado pelo Site Recovery</td></tr>
+    <tr><td><b>Backup vault</b></td><td>Azure Blobs, Azure Managed Disks, Azure Database for PostgreSQL, AKS e outras cargas mais novas</td></tr>
+  </table></div>
+  <ul>
+    <li>Para backup de VM, o vault fica na <b>mesma região</b> da VM. A redundância do vault (LRS, ZRS, GRS) é escolhida antes do primeiro backup; GRS permite <b>cross region restore</b>.</li>
+    <li><b>Backup policy:</b> frequência, horário, retenção diária, semanal, mensal e anual e dias de <b>instant restore</b> (snapshots locais para restauração rápida).</li>
+    <li><b>Restore de VM:</b> criar nova VM, restaurar discos, substituir discos da VM existente ou <b>recuperar arquivos</b> (monta o ponto de recuperação por script).</li>
+    <li><b>Soft delete:</b> dados de backup excluídos ficam retidos por <b>14 dias</b> por padrão e podem ser recuperados.</li>
+    <li><b>Relatórios e alertas:</b> Backup reports usam dados enviados ao Log Analytics por diagnostic settings dos vaults; alertas de backup usam o Azure Monitor.</li>
+  </ul>
+  <pre><code>az backup vault create -g rg -n rsv1 -l eastus2
+az backup protection enable-for-vm -g rg --vault-name rsv1 --vm vm1 --policy-name DefaultPolicy
+az backup protection backup-now -g rg --vault-name rsv1 --container-name vm1 --item-name vm1 \
+  --backup-management-type AzureIaasVM
+az backup recoverypoint list -g rg --vault-name rsv1 --container-name vm1 --item-name vm1 \
+  --backup-management-type AzureIaasVM -o table</code></pre>
+
+  <h2 id="d5-5">5. Azure Site Recovery</h2>
+  <ul>
+    <li>Replica VMs para outra região (Recovery Services vault na região de destino) com política de replicação (retenção de pontos de recuperação e frequência de snapshots consistentes com a aplicação).</li>
+    <li><b>Test failover:</b> sobe as VMs numa VNet isolada sem afetar produção nem a replicação; depois faça <b>cleanup</b>.</li>
+    <li><b>Failover</b> para a secundária → <b>commit</b> → <b>re-protect</b> (replicar de volta) → <b>failback</b> quando a primária voltar.</li>
+    <li><b>Recovery plans</b> ordenam grupos de VMs e scripts no failover.</li>
+    <li>Backup protege contra perda de dados (pontos de restauração); Site Recovery protege a continuidade (RPO e RTO baixos).</li>
+  </ul>
+
+  <h2 id="d5-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Resource logs não aparecem no workspace</td><td>Falta <b>diagnostic setting</b></td></tr>
+    <tr><td>Quem excluiu o recurso</td><td><b>Activity log</b> (90 dias)</td></tr>
+    <tr><td>Alerta baseado em consulta KQL</td><td><b>Log search alert</b></td></tr>
+    <tr><td>Silenciar alertas na manutenção</td><td><b>Alert processing rule</b></td></tr>
+    <tr><td>Backup de Blobs ou Managed Disks</td><td><b>Backup vault</b></td></tr>
+    <tr><td>Vault em outra região que a VM</td><td>Não aparece: <b>mesma região</b></td></tr>
+    <tr><td>Um arquivo de uma VM com backup</td><td><b>File Recovery</b></td></tr>
+    <tr><td>Testar DR sem impacto</td><td><b>Test failover</b> em VNet isolada</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d5"></button><span class="spacer"></span><button data-quiz="d5">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1" selected>1 · Identidades e governança</option><option value="2">2 · Armazenamento</option><option value="3">3 · Computação</option><option value="4">4 · Redes virtuais</option><option value="5">5 · Monitoramento e backup</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada grupo de habilidades do guia, com Azure CLI e portal. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-az104</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo (conta gratuita ou créditos), nunca a da empresa, e nenhum dado real. VMs, scale sets, plano S1, Load Balancer e Site Recovery cobram enquanto existirem: crie, faça o lab e rode <code>az group delete -n rg-az104 --yes --no-wait</code>. Vaults de backup com soft delete ativo bloqueiam a exclusão até os dados expirarem: siga a limpeza do Lab 13.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Identidades</button>
+    <button class="chipbtn" data-lf="d2">2 · Armazenamento</button>
+    <button class="chipbtn" data-lf="d3">3 · Computação</button>
+    <button class="chipbtn" data-lf="d4">4 · Redes</button>
+    <button class="chipbtn" data-lf="d5">5 · Monitoramento</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">Páginas da documentação do Microsoft Learn ligadas às habilidades do guia. A página da certificação também oferece caminhos de aprendizagem autoguiados e o curso com instrutor. Marque quando concluir cada página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O AZ-104 (Microsoft Azure Administrator) leva à certificação <b>Microsoft Certified: Azure Administrator Associate</b>, de nível intermediário. Cobra quem implementa, gerencia e monitora o ambiente Azure de uma organização: redes virtuais, armazenamento, computação, identidade, segurança e governança.</p>
+  <h2>O que as páginas oficiais dizem</h2>
+  <ul>
+    <li><b>Público:</b> administrador que costuma trabalhar num time maior de infraestrutura em nuvem e coordena com redes, segurança, banco de dados, desenvolvimento e DevOps. Familiaridade com sistemas operacionais, redes, servidores e virtualização, e experiência com PowerShell, Azure CLI, portal, ARM templates ou Bicep e Microsoft Entra ID.</li>
+    <li><b>Duração:</b> a página da certificação informa <b>100 minutos</b> para responder. A prova é supervisionada (proctored) e pode ter <b>componentes interativos</b>.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idiomas:</b> inglês, chinês simplificado, coreano, japonês, francês, espanhol, alemão, <b>português (Brasil)</b>, chinês tradicional e italiano. Se a prova não estiver no seu idioma, dá para pedir 30 minutos extras. Versões traduzidas são atualizadas cerca de oito semanas depois da versão em inglês.</li>
+    <li><b>Renovação:</b> a certificação vale 12 meses; renova com avaliação online gratuita no Microsoft Learn.</li>
+    <li><b>Preço:</b> varia conforme o país ou região onde a prova é aplicada.</li>
+    <li><b>Reprovação:</b> a primeira nova tentativa pode ser feita 24 horas depois; as seguintes seguem a política de retake.</li>
+    <li><b>Practice assessment:</b> nova experiência no AI Skills Navigator (<code>aka.ms/AZ104-PA</code>), recomendada; a versão antiga no Microsoft Learn (<code>aka.ms/AZ104-LearnPA</code>) não está mais sendo atualizada. Vídeos de preparação: <code>aka.ms/AZ104-ExamPrep</code>. Sandbox do exame: <code>aka.ms/examdemo</code>.</li>
+  </ul>
+  <h2>O que mudou em 17 de abril de 2026</h2>
+  <div class="tbl"><table>
+    <tr><th>Área</th><th>Mudança no guia</th></tr>
+    <tr><td>Audience profile</td><td>Pequena (minor)</td></tr>
+    <tr><td>Configure Azure Files and Azure Blob Storage</td><td>Pequena (minor)</td></tr>
+    <tr><td>Create and configure virtual machines</td><td>Pequena (minor)</td></tr>
+    <tr><td>Provision and manage containers in the Azure portal</td><td>Pequena (minor)</td></tr>
+    <tr><td>Configure and manage virtual networks in Azure</td><td>Pequena (minor)</td></tr>
+    <tr><td>Monitor resources in Azure</td><td>Pequena (minor)</td></tr>
+    <tr><td>Os cinco grupos de habilidades e seus pesos</td><td>Sem mudança</td></tr>
+  </table></div>
+  <div class="note"><b>Atenção:</b> o guia não detalha o que mudou dentro de cada item marcado como minor. Estude pela lista atual de habilidades, que é a que vale: por exemplo, ela cita encryption at host para VMs, escala de Container Instances e Container Apps, Azure Monitor Insights e Connection monitor. Material de terceiros anterior a abril de 2026 pode estar desatualizado: confira o guia antes de agendar.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra escopos, parâmetros e comandos.</li>
+    <li>Faça o practice assessment oficial no dia 9 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e costumam trazer respostas desatualizadas. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104" target="_blank" rel="noopener">Guia oficial de estudo do AZ-104 (Microsoft Learn, skills measured de 17/abr/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/" target="_blank" rel="noopener">Página da certificação Microsoft Certified: Azure Administrator Associate</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification" target="_blank" rel="noopener">Renovação de certificações Microsoft</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem estuda administração do Azure por material genérico ou desatualizado.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Licença falha no usuário novo</td><td>Definir <b>usage location</b></td></tr>
+    <tr><td>Grupo que se mantém sozinho por atributo</td><td><b>Dynamic User</b> (exige P1)</td></tr>
+    <tr><td>Parceiro com a conta da empresa dele</td><td>Convite <b>B2B</b> (Guest)</td></tr>
+    <tr><td>Contributor atribui roles?</td><td><b>Não</b></td></tr>
+    <tr><td>Acesso em todas as assinaturas do departamento</td><td>Atribuir no <b>management group</b></td></tr>
+    <tr><td>Bloquear regiões</td><td>Policy <b>Allowed locations</b> (Deny)</td></tr>
+    <tr><td>Lock ReadOnly na storage account</td><td>Bloqueia <code>listKeys</code>; efeitos inesperados</td></tr>
+    <tr><td>Mover para outro grupo muda a região?</td><td><b>Não</b>; muda o resource ID</td></tr>
+    <tr><td>Transferir assinatura de diretório</td><td>Atribuições de roles são <b>excluídas</b></td></tr>
+    <tr><td>SAS mais segura para Blob</td><td><b>User delegation SAS</b></td></tr>
+    <tr><td>Object replication</td><td>Versionamento + change feed na origem</td></tr>
+    <tr><td>Dupla criptografia</td><td><b>Infrastructure encryption</b>, só na criação</td></tr>
+    <tr><td>Modo de implantação padrão</td><td><b>Incremental</b></td></tr>
+    <tr><td>Disco temporário</td><td><b>Não persistente</b></td></tr>
+    <tr><td>Zonas × availability set</td><td>99,99% × 99,95%</td></tr>
+    <tr><td>Autoscale e slots no App Service</td><td><b>Standard</b> ou superior</td></tr>
+    <tr><td>Managed certificate com wildcard</td><td><b>Não suporta</b></td></tr>
+    <tr><td>Peering transitivo?</td><td><b>Não</b></td></tr>
+    <tr><td>Sub-rede do Bastion</td><td><code>AzureBastionSubnet</code>, /26 ou maior</td></tr>
+    <tr><td>Acesso privado ao PaaS vindo do on-premises</td><td><b>Private endpoint</b></td></tr>
+    <tr><td>Backend do LB não saudável</td><td>Probe e NSG para <code>AzureLoadBalancer</code></td></tr>
+    <tr><td>Backup de Blobs e Disks</td><td><b>Backup vault</b>; VMs e Files no Recovery Services vault</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>redefinição de senha por autoatendimento</td><td>self-service password reset (SSPR)</td></tr>
+    <tr><td>controle de acesso baseado em função</td><td>role-based access control (RBAC)</td></tr>
+    <tr><td>bloqueio de recurso, marcas</td><td>resource lock, tags</td></tr>
+    <tr><td>grupos de gerenciamento</td><td>management groups</td></tr>
+    <tr><td>assinatura de acesso compartilhado, política de acesso armazenada</td><td>shared access signature (SAS), stored access policy</td></tr>
+    <tr><td>replicação de objeto, exclusão reversível</td><td>object replication, soft delete</td></tr>
+    <tr><td>gerenciamento do ciclo de vida, controle de versão</td><td>lifecycle management, versioning</td></tr>
+    <tr><td>conjunto de disponibilidade, zonas de disponibilidade</td><td>availability set, availability zones</td></tr>
+    <tr><td>conjuntos de dimensionamento de máquinas virtuais</td><td>Virtual Machine Scale Sets</td></tr>
+    <tr><td>slots de implantação</td><td>deployment slots</td></tr>
+    <tr><td>emparelhamento de rede virtual, rotas definidas pelo usuário</td><td>virtual network peering, user-defined routes</td></tr>
+    <tr><td>grupo de segurança de rede, grupo de segurança de aplicativo</td><td>network security group (NSG), application security group</td></tr>
+    <tr><td>ponto de extremidade de serviço, ponto de extremidade privado</td><td>service endpoint, private endpoint</td></tr>
+    <tr><td>balanceador de carga, investigação de integridade</td><td>load balancer, health probe</td></tr>
+    <tr><td>grupo de ações, regras de processamento de alertas</td><td>action group, alert processing rules</td></tr>
+    <tr><td>cofre dos Serviços de Recuperação, cofre de backup</td><td>Recovery Services vault, Backup vault</td></tr>
+    <tr><td>failover de teste</td><td>test failover</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>100 min</b></td><td>Tempo para responder, segundo a página da certificação</td></tr>
+    <tr><td class="num"><b>6</b></td><td>Níveis de management groups abaixo do root</td></tr>
+    <tr><td class="num"><b>5</b></td><td>IPs reservados pelo Azure em cada sub-rede</td></tr>
+    <tr><td class="num"><b>100–4096</b></td><td>Faixa de prioridade das regras de NSG (menor vence)</td></tr>
+    <tr><td class="num"><b>/26</b></td><td>Tamanho mínimo da AzureBastionSubnet</td></tr>
+    <tr><td class="num"><b>30 / 90 / 180 dias</b></td><td>Retenção mínima em Cool / Cold / Archive</td></tr>
+    <tr><td class="num"><b>1–365 dias</b></td><td>Retenção de soft delete de blobs, containers e file shares</td></tr>
+    <tr><td class="num"><b>99,95% / 99,99%</b></td><td>SLA de VMs em availability set / em duas ou mais zonas</td></tr>
+    <tr><td class="num"><b>10 · 0–10</b></td><td>Requisições concorrentes por réplica e faixa padrão de réplicas no Container Apps</td></tr>
+    <tr><td class="num"><b>10 GB / 30 dias</b></td><td>Limite do custom backup / retenção do backup automático no App Service</td></tr>
+    <tr><td class="num"><b>93 / 90 dias</b></td><td>Retenção de métricas de plataforma / do activity log</td></tr>
+    <tr><td class="num"><b>14 dias</b></td><td>Retenção padrão do soft delete no Azure Backup</td></tr>
+    <tr><td class="num"><b>168.63.129.16</b></td><td>Origem do health probe do Load Balancer (tag AzureLoadBalancer)</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: no máximo 90 segundos por questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>menor privilégio</i> → role específica no menor escopo; <i>bloquear</i> → Policy Deny ou lock; <i>sem IP público</i> → Bastion ou private endpoint; <i>outra região</i> → Resource Mover, GRS ou Site Recovery; <i>sem downtime</i> → slots ou zonas.</li>
+    <li>Em comandos, confira o escopo (<code>--scope</code>, <code>-g</code>) e o nome exato do parâmetro.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>

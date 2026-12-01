@@ -201,7 +201,7 @@ code, kbd { font-family: var(--f-mono); font-size: .9em; font-variant-ligatures:
 @keyframes drop { from { opacity: 0; transform: translateY(-8px) scaleY(.98); } to { opacity: 1; transform: none; } }
 
 /* ---------- hero ---------- */
-.hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(12px, 1.6vw, 24px) 0 clamp(48px, 7vw, 88px); }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding: 8px 0 clamp(48px, 7vw, 88px); }
 .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(60% 55% at 12% 8%, var(--glow-1), transparent 70%),
@@ -223,7 +223,7 @@ html.a11y-contrast .grad-text { background: none; color: var(--primary); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .slogan { margin-top: 22px; font: 500 .82rem/1.4 var(--f-mono); color: var(--muted); letter-spacing: .02em; }
 
-.hero-visual { position: relative; aspect-ratio: 1 / .86; width: 100%; max-width: 560px; justify-self: center; }
+.hero-visual { position: relative; aspect-ratio: 1 / .86; width: 100%; max-width: 520px; justify-self: start; margin-top: -8px; }
 /* diagrama recuado 8% em cada lado: os cards flutuantes ocupam essa margem sem sair da área visível */
 .hero-visual svg.net { position: absolute; inset: 8%; width: 84%; height: 84%; overflow: visible; }
 .net .link { stroke: var(--line-strong); stroke-width: 1.4; fill: none; }

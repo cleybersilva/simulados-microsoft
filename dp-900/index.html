@@ -1,0 +1,1478 @@
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8>
+<script src="../assets/prefs.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icons/icon.svg" type="image/svg+xml"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>DP-900 em 7 dias · Simulado e plano de estudo · Microsoft Certification Learning Hub</title>
+<meta name="description" content="Simulado gratuito para o exame DP-900 (Azure Data Fundamentals): plano de 7 dias, 128 questões comentadas em modo treino e prova, 8 laboratórios e pegadinhas. Material independente, em português.">
+<link rel="canonical" href="https://cleybersilva.github.io/simulados-microsoft/dp-900/">
+<meta property="og:title" content="Simulado DP-900 · Microsoft Certification Learning Hub">
+<meta property="og:description" content="Plano de 7 dias, 128 questões, 8 labs. Gratuito e em português.">
+<meta property="og:image" content="https://cleybersilva.github.io/simulados-microsoft/icons/og.png">
+<meta property="og:url" content="https://cleybersilva.github.io/simulados-microsoft/dp-900/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<style>
+/* Layout: study console — fixed blueprint sidebar (domains with weight bars) beside a single reading column; on phones the sidebar folds into a scrolling tab strip. */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#14202E; --muted:#576577; --line:#D7DEE7;
+  --accent:#0E6A87; --accent-soft:#DFEFF5; --warn:#A85107; --warn-soft:#FBEBD6;
+  --good:#1D7748; --good-soft:#DFF2E7; --bad:#B0233B; --bad-soft:#F8E1E6;
+  --code-bg:#E9EEF4;
+  --purple:#6B3FBF; --purple-soft:#EEE7FA; --accent-ink:#0E6A87; --surface2:#F7F9FB;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D131A; --surface:#141D27; --ink:#E4EAF1; --muted:#95A3B4; --line:#253140;
+  --accent:#55B6D4; --accent-soft:#11303B; --warn:#EFA650; --warn-soft:#382813;
+  --good:#52C38D; --good-soft:#11311F; --bad:#F27689; --bad-soft:#3A1720; --code-bg:#1C2733; --purple:#B794F6; --purple-soft:#2A2140; --accent-ink:#7FD0E8; --surface2:#18222E; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0D131A; --surface:#141D27; --ink:#E4EAF1; --muted:#95A3B4; --line:#253140;
+  --accent:#55B6D4; --accent-soft:#11303B; --warn:#EFA650; --warn-soft:#382813;
+  --good:#52C38D; --good-soft:#11311F; --bad:#F27689; --bad-soft:#3A1720; --code-bg:#1C2733; --purple:#B794F6; --purple-soft:#2A2140; --accent-ink:#7FD0E8; --surface2:#18222E; color-scheme:dark;}
+
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:15px/1.6 var(--f-body);margin:0}
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+aside{border-right:1px solid var(--line);padding-block:28px;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:20px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
+main{padding-block:32px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));min-width:0}
+.col{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+
+.brand{display:flex;flex-direction:column;gap:4px}
+.brand .code{font:700 34px/1 var(--f-display);letter-spacing:-.02em}
+.brand .sub{color:var(--muted);font-size:13px}
+.count{background:var(--accent-soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.count b{font:700 26px/1 var(--f-display);color:var(--accent)}
+.count span{font-size:12.5px;color:var(--muted)}
+.meter{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+
+nav{display:flex;flex-direction:column;gap:2px}
+.navlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px;font-weight:600}
+nav a{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:14px}
+nav a:hover{background:var(--code-bg)}
+nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav a .pct{font:500 11.5px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+nav a .wbar{grid-column:1/-1;height:4px;background:var(--line);border-radius:99px;position:relative}
+nav a .wbar i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:99px;opacity:.75}
+nav a .done{color:var(--good);font-size:12px;margin-left:4px}
+.side-foot{margin-top:auto;font-size:12px;color:var(--muted)}
+.side-foot a{color:var(--accent)}
+
+h1{font:700 clamp(28px,4vw,38px)/1.1 var(--f-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font:700 21px/1.25 var(--f-display);margin:8px 0 0;text-wrap:balance}
+h3{font:600 15px/1.3 var(--f-body);margin:4px 0 0}
+p{margin:0;max-width:68ch}
+.lead{font-size:16.5px;color:var(--ink)}
+.eyebrow{font:500 12px var(--f-mono);color:var(--accent);letter-spacing:.04em}
+.muted{color:var(--muted)}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:68ch}
+code{font:500 .88em var(--f-mono);background:var(--code-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font:13px/1.55 var(--f-mono);background:var(--code-bg);padding:14px 16px;border-radius:8px;margin:0;overflow-x:auto}
+pre code{background:none;padding:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px}
+.note b{color:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+
+button{font:600 14px var(--f-body);cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button.primary:hover{filter:brightness(1.08)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spacer{flex:1}
+
+/* day plan */
+.days{display:flex;flex-direction:column;gap:10px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 14px}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.day.past{opacity:.82}
+.day .dl{font:700 15px/1.2 var(--f-display);grid-row:span 3}
+.day .dl small{display:block;font:500 11px var(--f-mono);color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.day.today .dl small{color:var(--accent)}
+.day.exam{border-style:dashed}
+.day .dt{font-weight:600}
+.tasks{list-style:none;padding:0;gap:4px;margin-top:4px}
+.tasks label{display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:14px}
+.tasks input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.tasks input:checked+span{color:var(--muted);text-decoration:line-through}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font:700 24px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* steps (suggestion lifecycle) */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:s;max-width:none}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.steps li::before{content:counter(s);font:700 13px var(--f-mono);color:var(--muted);display:block}
+.steps li b{display:block}
+.steps li.filter{border-color:var(--accent);background:var(--accent-soft)}
+.steps li.filter::before{color:var(--accent)}
+
+/* quiz */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.mode h3{font:700 17px var(--f-display);margin:0}
+.mode p{font-size:13.5px;color:var(--muted)}
+.mode .row{margin-top:auto}
+select{font:14px var(--f-body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.qhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted)}
+.chip{font:500 11.5px var(--f-mono);padding:3px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.timer{font:600 15px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.low{color:var(--bad)}
+.qtext{font:600 17px/1.45 var(--f-body)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;font-weight:400;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:11px 14px;line-height:1.45}
+.opt .k{font:600 13px var(--f-mono);color:var(--muted);padding-top:1px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{opacity:1;cursor:default}
+.fb{border-radius:10px;padding:12px 14px;font-size:14.5px}
+.fb.ok{background:var(--good-soft)} .fb.ok b{color:var(--good)}
+.fb.no{background:var(--bad-soft)} .fb.no b{color:var(--bad)}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.score .big{font:700 52px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.pass{font:600 13px var(--f-mono);padding:4px 10px;border-radius:99px}
+.pass.y{background:var(--good-soft);color:var(--good)} .pass.n{background:var(--bad-soft);color:var(--bad)}
+.dbar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13.5px}
+.dbar .tr{height:8px;background:var(--line);border-radius:99px;position:relative;overflow:hidden}
+.dbar .tr i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:99px}
+.dbar .tr .line70{position:absolute;top:-2px;bottom:-2px;left:70%;width:2px;background:var(--ink);opacity:.5}
+.dbar span:last-child{font:500 12.5px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.review{display:flex;flex-direction:column;gap:10px}
+.rv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface);font-size:14px;display:flex;flex-direction:column;gap:6px}
+.rv.bad{border-left:3px solid var(--bad)} .rv.good{border-left:3px solid var(--good)}
+.history{font-size:13.5px}
+.empty{color:var(--muted);font-size:14px}
+
+.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mode .best{font:500 12.5px var(--f-mono);color:var(--muted)}
+.mode .best b{color:var(--ink)}
+.fb{display:flex;flex-direction:column;gap:8px;line-height:1.5}
+.fb .ans{font-size:15px}
+.fb a,.rv a{color:var(--accent);font-weight:600;text-decoration:none;font-size:14px}
+.fb a:hover,.rv a:hover{text-decoration:underline}
+/* recursos trazidos do GH-900 */
+.col>*{min-width:0}
+main .col>section.col,#chooser,#quiz{width:100%}
+.bm,.bmrow>div{min-width:0;overflow-wrap:anywhere}
+.count .sync{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+.count .sync.ok{color:var(--good)}
+.day.past .dl small{color:var(--good)}
+.day .dd{font-size:13px;color:var(--muted)}
+.tasks li{display:flex;align-items:flex-start;gap:4px;flex-wrap:wrap}
+.tasks li label{flex:1;min-width:0}
+.tasks .go{font-size:12.5px;color:var(--accent-ink);text-decoration:none;margin-left:6px;white-space:nowrap;padding-top:1px}
+.tasks button.go{border:0;background:none;padding:1px 0 0 6px;font:500 12.5px var(--f-body);cursor:pointer}
+.tasks .go:hover{text-decoration:underline}
+.exam-tip{border-left:3px solid var(--purple);background:var(--purple-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px;display:flex;flex-direction:column;gap:6px}
+.exam-tip b.t{color:var(--purple);font:600 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fact b{display:block;font:700 19px/1.15 var(--f-display);font-variant-numeric:tabular-nums}
+.fact span{font-size:12.5px;color:var(--muted)}
+.peg td:first-child{width:38%;font-weight:600}
+.bm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.bm .bmh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:600;font-size:14px}
+.bm .bmh span.muted{font-weight:400;font-size:12.5px}
+.bmrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;font-size:13.5px;padding:6px 0;border-top:1px solid var(--line)}
+.bmrow:first-of-type{border-top:0}
+.bmrow a{color:var(--ink);text-decoration:none}
+.bmrow a:hover{color:var(--accent-ink);text-decoration:underline}
+.bmrow label{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:12.5px;color:var(--muted);cursor:pointer}
+.bmrow label input,.ck{accent-color:var(--accent);width:15px;height:15px}
+.bmrow .ms{display:block;font-size:12px;color:var(--muted)}
+.bmrow .ms a{color:var(--accent-ink)}
+.bmrow .lablink{font-size:12px;color:var(--purple);font-weight:600;margin-left:6px}
+.chipbtn{font:500 13px var(--f-body);padding:6px 12px;border-radius:99px}
+.chipbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+details.lab{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0}
+details.lab[open]{border-color:var(--accent)}
+details.lab.done{opacity:.78}
+details.lab summary{cursor:pointer;list-style:none;padding:14px 16px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+details.lab summary::-webkit-details-marker{display:none}
+details.lab summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+details.lab summary .ln{font:700 13px var(--f-mono);color:var(--purple)}
+details.lab summary .lt{font:600 15.5px/1.3 var(--f-body)}
+details.lab summary .lm{font-size:12.5px;color:var(--muted);grid-column:2}
+details.lab summary .ok{font:600 12px var(--f-mono);color:var(--good)}
+details.lab .lb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)}
+details.lab ol{font-size:14.5px}
+details.lab .req{font:500 11.5px var(--f-mono);padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);margin-left:6px;display:inline-block;max-width:100%}
+details.lab .req.ent{background:var(--warn-soft);color:var(--warn)}
+details.lab .chk{background:var(--good-soft);border-radius:8px;padding:10px 12px;font-size:14px}
+details.lab .chk b{color:var(--good)}
+details.lab .pg{background:var(--purple-soft);border-radius:8px;padding:10px 12px;font-size:14px}
+details.lab .pg b{color:var(--purple)}
+details.lab .links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px}
+details.lab .links a{color:var(--accent-ink);text-decoration:none;font-weight:600}
+details.lab .links a:hover{text-decoration:underline}
+details.lab label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;font-weight:600}
+details.lab label input{accent-color:var(--good);width:17px;height:17px}
+.copyrow{display:flex;justify-content:flex-end}
+.copyrow button{font-size:12.5px;padding:5px 10px}
+@media (max-width:600px){.bmrow{grid-template-columns:minmax(0,1fr)}.bmrow label{white-space:normal}details.lab summary{grid-template-columns:44px minmax(0,1fr)}details.lab summary .ok{grid-column:2}}
+@media (max-width:700px){.vers{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding-block:18px 10px;padding-right:max(16px, env(safe-area-inset-right, 0px));padding-left:max(16px, env(safe-area-inset-left, 0px));gap:14px}
+  .brandrow{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+  nav{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:6px}
+  nav .navlabel{display:none}
+  nav a{white-space:nowrap;grid-template-columns:auto auto}
+  nav a .wbar{display:none}
+  .side-foot{display:none}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .modes,.stats{grid-template-columns:minmax(0,1fr)}
+  .dbar{grid-template-columns:110px minmax(0,1fr) 48px}
+  .day{grid-template-columns:minmax(0,1fr)}
+  .day .dl{grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Tema AI-200 · "cobalto": painel de controle escuro (sidebar fixa em tinta) ao lado de uma folha clara com
+   cantos retos, títulos marcados por régua lateral e blocos de código sempre escuros, como num terminal. */
+:root{
+  --bg:#F4F5FA; --surface:#FFFFFF; --surface2:#ECEEF7; --ink:#171A2B; --muted:#5A5F78; --line:#D9DCEA;
+  --accent:#3B3DCF; --accent-soft:#E5E6FB; --accent-ink:#3133B4;
+  --warn:#965800; --warn-soft:#FAEDD4; --good:#1C774A; --good-soft:#DCF0E4; --bad:#B0283A; --bad-soft:#F8DFE3;
+  --code-bg:#EAECF6; --purple:#0B7584; --purple-soft:#DAEFF1;
+  --side-bg:#14173A; --side-ink:#E8E9F8; --side-muted:#A4A8CC; --side-line:#2B2F5C; --side-hover:#1E2250; --side-accent:#A3A5FF; --side-good:#7EDDAA;
+  --pre-bg:#151832; --pre-ink:#E2E4FF; --pre-line:#2A2E55;
+  --f-display:"Sora", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
+  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF;
+  --warn:#EFAE55; --warn-soft:#38290F; --good:#58C991; --good-soft:#113121; --bad:#F27B8B; --bad-soft:#3A1620;
+  --code-bg:#1D2140; --purple:#5BC6D2; --purple-soft:#113139;
+  --side-bg:#090A17; --side-line:#1F2240; --side-hover:#161935;
+  --pre-bg:#0A0C1A; --pre-line:#22264A; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
+  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF;
+  --warn:#EFAE55; --warn-soft:#38290F; --good:#58C991; --good-soft:#113121; --bad:#F27B8B; --bad-soft:#3A1620;
+  --code-bg:#1D2140; --purple:#5BC6D2; --purple-soft:#113139;
+  --side-bg:#090A17; --side-line:#1F2240; --side-hover:#161935;
+  --pre-bg:#0A0C1A; --pre-line:#22264A; color-scheme:dark;}
+
+body{font:16px/1.6 var(--f-body)}
+h1{font-weight:700;letter-spacing:-.025em}
+h2{font:700 20px/1.3 var(--f-display);border-left:4px solid var(--accent);padding-left:12px;margin-top:14px}
+h3{font-family:var(--f-display);font-weight:600}
+.eyebrow{align-self:flex-start;background:var(--accent-soft);color:var(--accent-ink);padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.08em;font:600 11px var(--f-mono)}
+code{color:var(--accent-ink);background:var(--code-bg)}
+pre{background:var(--pre-bg);color:var(--pre-ink);border:1px solid var(--pre-line);border-radius:var(--r)}
+pre code{color:inherit}
+code,pre,.chip,.eyebrow{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0} /* <=> e <-> precisam aparecer literais */
+.tbl,.panel,.mode,.day,.stat,.fact,details.lab,.rv,.opt,.fb,.note,.exam-tip,button,select,.bm,.count{border-radius:var(--r)}
+th{background:var(--surface2);font-family:var(--f-mono);font-size:11px}
+.note,.exam-tip{border-left-width:4px}
+
+/* sidebar escura nos dois temas */
+aside{background:var(--side-bg);color:var(--side-ink);border-right:0}
+aside .brand .code{color:var(--side-ink);font-family:var(--f-mono);font-weight:500;letter-spacing:-.04em}
+aside .brand .code::before{content:"exam ";font:500 12px var(--f-mono);color:var(--side-accent);letter-spacing:.08em;vertical-align:super}
+aside .brand .sub,aside .navlabel,aside .side-foot{color:var(--side-muted)}
+aside .side-foot a{color:var(--side-accent)}
+aside .count{background:var(--side-hover);border:1px solid var(--side-line)}
+aside .count b{color:var(--side-accent)}
+aside .count span,aside .sync{color:var(--side-muted)}
+aside .sync{border-top-color:var(--side-line)}
+aside .sync.ok{color:var(--side-good)}
+aside .meter{background:var(--side-line)}
+aside .meter i{background:var(--side-accent)}
+nav a{color:var(--side-ink);border-radius:var(--r)}
+nav a:hover{background:var(--side-hover)}
+nav a[aria-current="page"]{background:var(--side-accent);color:var(--side-bg)}
+nav a .pct{color:var(--side-muted)}
+nav a[aria-current="page"] .pct{color:var(--side-bg)}
+nav a .wbar{background:var(--side-line)}
+nav a .wbar i{background:var(--side-accent);opacity:1}
+nav a .done{color:var(--side-good)}
+nav a[aria-current="page"] .done{color:var(--side-bg)}
+nav a:focus-visible{outline-color:var(--side-accent)}
+
+/* plano e cartões */
+.day{border-left:4px solid var(--line)}
+.day.today{border-color:var(--accent);border-left-color:var(--accent);box-shadow:none}
+.day.past{border-left-color:var(--good)}
+.day .dl{font-family:var(--f-mono);font-weight:500}
+.fact b,.stat b{color:var(--accent-ink);font-family:var(--f-display)}
+.mode h3{color:var(--accent-ink)}
+.chip{font-family:var(--f-mono);border-radius:4px}
+.qtext{font:600 18px/1.45 var(--f-body)}
+.opt .k{background:var(--surface2);border-radius:4px;text-align:center;padding:1px 0}
+.score .big{color:var(--accent-ink)}
+details.lab summary .ln{color:var(--accent-ink)}
+
+/* Central de acessibilidade do hub aplicada ao simulado (classes definidas por ../assets/prefs.js) */
+html.a11y-font body{zoom:var(--a11y-scale,1)}
+html.a11y-spacing body{line-height:1.9;letter-spacing:.03em;word-spacing:.12em}
+html.a11y-spacing p,html.a11y-spacing li{margin-bottom:.8em}
+html.a11y-reading-font{--f-body:"Atkinson Hyperlegible","Lexend",Verdana,Tahoma,sans-serif;--f-display:"Atkinson Hyperlegible","Lexend",Verdana,Tahoma,sans-serif}
+html.a11y-reading-font body,html.a11y-reading-font .qtext{font-family:var(--f-body)}
+html.a11y-contrast{--ink:#000;--muted:#1a1a1a;--line:#000;--bg:#fff;--surface:#fff;--surface2:#fff;--accent:#002f87;--accent-ink:#002f87;--side-bg:#000;--side-ink:#fff;--side-muted:#f0f0f0;--side-accent:#9fd8ff;--side-line:#fff}
+html.a11y-contrast[data-theme="dark"]{--ink:#fff;--muted:#f0f0f0;--line:#fff;--bg:#000;--surface:#000;--surface2:#000;--accent:#9fd8ff;--accent-ink:#9fd8ff}
+@media (prefers-color-scheme:dark){html.a11y-contrast:not([data-theme="light"]){--ink:#fff;--muted:#f0f0f0;--line:#fff;--bg:#000;--surface:#000;--surface2:#000;--accent:#9fd8ff;--accent-ink:#9fd8ff}}
+html.a11y-contrast .opt,html.a11y-contrast .panel,html.a11y-contrast .mode,html.a11y-contrast .day{border-width:2px}
+html.a11y-reduce-motion *,html.a11y-reduce-motion *::before,html.a11y-reduce-motion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html.a11y-focus aside .side-foot,html.a11y-focus aside .count{display:none}
+/* WCAG 2.2: contraste do status de sincronização e alvo mínimo de 24px nos links soltos */
+aside #syncst{color:var(--side-muted)}
+aside .side-foot a,.bmrow a,.lablink{display:inline-block;min-height:24px;line-height:24px;padding-block:2px}
+
+</style>
+
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">DP-900</span><span class="sub">Azure Data Fundamentals · 4 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 7 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 7 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Conceitos de dados<span class="done" data-done="d1"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:83.3%;width:16.7%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Análise de dados<span class="done" data-done="d4"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:83.3%;width:16.7%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Dados relacionais<span class="done" data-done="d2"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Dados não relacionais<span class="done" data-done="d3"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:50%;width:16.7%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do DP-900 (skills measured de 21/jul/2026, página atualizada em 30/nov/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Azure Data Fundamentals</div>
+  <h1>Plano de 7 dias</h1>
+  <p class="lead">Cerca de 1 a 2 horas por dia. O DP-900 cobra os fundamentos de dados: tipos e formatos, cargas transacionais e analíticas, papéis, bancos relacionais e não relacionais no Azure e análise com Microsoft Fabric, Azure Databricks, tempo real e Power BI. A prova é conceitual: pede para escolher o conceito ou o serviço certo para cada cenário. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>45 min</b><span>para responder, segundo a página da certificação</span></div>
+    <div class="fact"><b>4</b><span>domínios; conceitos e análise pesam mais</span></div>
+    <div class="fact"><b>Não expira</b><span>certificações Fundamentals não precisam de renovação</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>A prova está em português do Brasil, mas os nomes dos serviços aparecem em inglês. Aprenda a diferença entre pares parecidos: <b>OLTP x OLAP</b>, <b>ETL x ELT</b>, <b>SQL Database x Managed Instance x SQL em VM</b>, <b>Lakehouse x Warehouse</b>, <b>batch x streaming</b> e as cinco <b>APIs do Cosmos DB</b>. Veja <a href="#relatos" style="color:var(--accent)">o formato e o que mudou em julho de 2026</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 25–30%</div>
+  <h1>Conceitos de dados</h1>
+  <p class="lead">O vocabulário de dados: como representar dados, formatos de arquivo, tipos de banco, cargas transacionais e analíticas e quem faz o quê no mundo dos dados.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Formas de representar dados</h2>
+  <ul>
+    <li><b>Entidades e atributos:</b> entidades são as coisas importantes para a organização (cliente, produto, aluno); atributos são as características de cada uma (nome, preço, matrícula).</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Tipo</th><th>Características</th><th>Exemplos</th></tr>
+    <tr><td><b>Estruturado</b></td><td>Esquema fixo: todas as linhas têm os mesmos campos; formato tabular</td><td>Tabelas de banco relacional, planilhas</td></tr>
+    <tr><td><b>Semiestruturado</b></td><td>Tem estrutura, mas os campos podem variar entre instâncias</td><td>JSON (documentos), pares chave-valor</td></tr>
+    <tr><td><b>Não estruturado</b></td><td>Sem estrutura definida</td><td>Documentos, imagens, áudio, vídeo, arquivos binários</td></tr>
+    <tr><td><b>Vetorial</b></td><td>Representação numérica (embeddings) de texto, imagens etc.</td><td>Busca por similaridade semântica em aplicações de IA</td></tr>
+  </table></div>
+
+  <h2 id="d1-2">2. Formatos de arquivo, bancos e armazenamentos</h2>
+  <div class="tbl"><table>
+    <tr><th>Formato</th><th>O que é</th></tr>
+    <tr><td><b>Texto delimitado</b> (CSV, TSV, largura fixa)</td><td>Dados estruturados em texto, legíveis por pessoas e aceitos por muitas aplicações</td></tr>
+    <tr><td><b>JSON</b></td><td>Documentos hierárquicos com objetos e arrays; muito usado para dados semiestruturados</td></tr>
+    <tr><td><b>XML</b></td><td>Tags que definem elementos e atributos; em grande parte substituído pelo JSON, menos verboso</td></tr>
+    <tr><td><b>BLOB</b></td><td>Binary Large Object: arquivos binários brutos (imagens, vídeo, documentos)</td></tr>
+    <tr><td><b>Parquet</b></td><td>Binário <b>colunar</b>, com row groups e metadados; leitura eficiente de colunas</td></tr>
+    <tr><td><b>Avro</b></td><td>Binário <b>orientado a linhas</b>, com cabeçalho em JSON que descreve a estrutura</td></tr>
+    <tr><td><b>Delta Lake</b></td><td>Parquet + log de transações: ACID, versionamento e updates confiáveis no data lake</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Banco</th><th>Modelo</th><th>No Azure</th></tr>
+    <tr><td><b>Relacional</b></td><td>Tabelas com chaves primárias e estrangeiras, consultadas com SQL</td><td>Azure SQL, MySQL, PostgreSQL</td></tr>
+    <tr><td><b>Chave-valor</b></td><td>Cada registro tem uma chave única e um valor em qualquer formato</td><td>Table storage, Cosmos DB for Table</td></tr>
+    <tr><td><b>Documentos</b></td><td>Valor é um documento JSON que o banco interpreta e consulta</td><td>Cosmos DB for NoSQL e for MongoDB</td></tr>
+    <tr><td><b>Column family</b></td><td>Linhas e colunas, com colunas agrupadas em famílias</td><td>Cosmos DB for Apache Cassandra</td></tr>
+    <tr><td><b>Grafos</b></td><td>Nós (entidades) e arestas (relacionamentos)</td><td>Cosmos DB for Apache Gremlin</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Qual armazenamento escolher:</b> relacional transacional → <b>Azure SQL Database</b>; documentos com distribuição global → <b>Cosmos DB</b>; arquivos e mídia → <b>Blob Storage</b>; data lake para Spark → <b>ADLS Gen2</b>; compartilhamento de rede → <b>Azure Files</b>.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Cargas transacionais e analíticas</h2>
+  <ul>
+    <li><b>OLTP (transacional):</b> grande volume de operações pequenas de criar, ler, atualizar e excluir (CRUD), com resposta rápida. Sustenta aplicações de linha de negócio.</li>
+    <li><b>ACID:</b> <b>Atomicidade</b> (tudo ou nada), <b>Consistência</b> (de um estado válido a outro), <b>Isolamento</b> (transações simultâneas não interferem) e <b>Durabilidade</b> (confirmada, persiste mesmo após falha).</li>
+    <li><b>Carga analítica:</b> sistemas só de leitura (ou quase) com grande volume de dados históricos. Fluxo típico: os dados operacionais são extraídos, transformados e carregados (<b>ETL</b>; ou <b>ELT</b>, transformando depois da carga) num data lake, lakehouse ou data warehouse.</li>
+    <li><b>Data lake:</b> arquivos em armazenamento distribuído, com esquema definido na leitura (schema-on-read). <b>Data warehouse:</b> tabelas relacionais otimizadas para leitura. <b>Lakehouse:</b> os dois combinados.</li>
+    <li><b>Modelo OLAP (modelo semântico):</b> agregações de medidas por dimensões em vários níveis, com drill up e drill down.</li>
+    <li><b>Quem consome:</b> cientistas de dados exploram os arquivos do lake; analistas consultam o warehouse; usuários de negócio usam o modelo semântico em relatórios.</li>
+    <li><b>Arquitetura medallion:</b> camadas <b>bronze</b> (bruto), <b>silver</b> (limpo) e <b>gold</b> (agregado para o negócio).</li>
+  </ul>
+
+  <h2 id="d1-4">4. Papéis e serviços de dados</h2>
+  <div class="tbl"><table>
+    <tr><th>Papel</th><th>Responsabilidades</th></tr>
+    <tr><td><b>Administrador de banco (DBA)</b></td><td>Implementação e manutenção de bancos, disponibilidade, desempenho, backup e recuperação, segurança e permissões</td></tr>
+    <tr><td><b>Engenheiro de dados</b></td><td>Pipelines de ingestão, limpeza e transformação; armazenamentos analíticos; regras de governança; privacidade entre local e nuvem; monitoramento dos pipelines</td></tr>
+    <tr><td><b>Analista de dados</b></td><td>Explora dados, identifica tendências, cria modelos analíticos, relatórios e visualizações</td></tr>
+  </table></div>
+  <ul>
+    <li>Papel não é pessoa: a mesma pessoa pode atuar como DBA e depois como engenheira de dados. O módulo oficial também cita o <b>engenheiro de IA</b>, que usa os dados em soluções com o Microsoft Foundry.</li>
+    <li><b>Serviços citados no módulo:</b> família Azure SQL, Azure Database for MySQL e PostgreSQL, Cosmos DB, Azure Storage, Azure Data Factory, Microsoft Fabric, Power BI, Azure Databricks, Azure Stream Analytics, Azure Data Explorer e Microsoft Purview (governança, mapa de dados e linhagem).</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>JSON com campos que variam</td><td><b>Semiestruturado</b></td></tr>
+    <tr><td>Parquet x Avro</td><td>Parquet é <b>colunar</b>; Avro é <b>por linha</b></td></tr>
+    <tr><td>ACID para Parquet no lake</td><td><b>Delta Lake</b></td></tr>
+    <tr><td>Débito sem crédito é desfeito</td><td><b>Atomicidade</b></td></tr>
+    <tr><td>Transação confirmada sobrevive a queda</td><td><b>Durabilidade</b></td></tr>
+    <tr><td>Carrega antes, transforma depois</td><td><b>ELT</b></td></tr>
+    <tr><td>Pipelines e limpeza de dados</td><td><b>Engenheiro de dados</b>, não DBA</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 20–25%</div>
+  <h1>Dados relacionais no Azure</h1>
+  <p class="lead">Conceitos relacionais (tabelas, chaves, normalização), SQL e objetos de banco, e os serviços relacionais do Azure: a família Azure SQL e os bancos open source gerenciados.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Conceitos relacionais e normalização</h2>
+  <ul>
+    <li><b>Tabela:</b> cada <b>linha</b> é uma instância da entidade; cada <b>coluna</b> é um atributo, com tipo de dado definido. Colunas <code>NOT NULL</code> são obrigatórias.</li>
+    <li><b>Chave primária:</b> identifica unicamente cada linha. <b>Chave estrangeira:</b> guarda a chave primária de uma linha relacionada em outra tabela. O banco pode impor <b>integridade referencial</b>.</li>
+    <li><b>Chave composta:</b> combinação única de várias colunas (por exemplo, número do pedido + número do item).</li>
+    <li><b>Normalização:</b> desenho de esquema que minimiza duplicação e impõe integridade. Regras simplificadas do Learn: cada entidade na sua tabela; cada atributo discreto na sua coluna; chave primária em cada linha; chaves estrangeiras ligando entidades.</li>
+    <li>Efeito prático: o endereço do cliente fica num só lugar; mudar o endereço altera uma linha. <b>Desnormalizar</b> (repetir dados) é comum em cargas analíticas e em bancos NoSQL.</li>
+  </ul>
+
+  <h2 id="d2-2">2. SQL e objetos de banco</h2>
+  <ul>
+    <li><b>Dialetos:</b> <b>Transact-SQL (T-SQL)</b> no SQL Server, Azure SQL Database, Managed Instance e SQL em VM; <b>PL/pgSQL</b> no PostgreSQL; <b>PL/SQL</b> na Oracle. Todos partem do padrão ANSI.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Grupo</th><th>Instruções</th><th>Para quê</th></tr>
+    <tr><td><b>DDL</b> (definição)</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>RENAME</code></td><td>Criar, alterar e remover tabelas, views e outros objetos</td></tr>
+    <tr><td><b>DCL</b> (controle)</td><td><code>GRANT</code>, <code>DENY</code>, <code>REVOKE</code></td><td>Conceder, negar ou retirar permissões</td></tr>
+    <tr><td><b>DML</b> (manipulação)</td><td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td><td>Ler e alterar linhas</td></tr>
+  </table></div>
+  <ul>
+    <li><code>UPDATE</code> e <code>DELETE</code> <b>sem WHERE</b> afetam todas as linhas, sem pedir confirmação. <code>ORDER BY</code> ordena; <code>JOIN ... ON</code> liga tabelas pela chave.</li>
+    <li><b>View:</b> tabela virtual baseada num SELECT. <b>Stored procedure:</b> instruções SQL com parâmetros, executadas sob demanda (<code>EXEC</code>). <b>Índice:</b> cópia ordenada de colunas, em árvore, que acelera consultas com WHERE; custa armazenamento e torna INSERT, UPDATE e DELETE mais lentos.</li>
+  </ul>
+
+  <h2 id="d2-3">3. Família Azure SQL</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Tipo</th><th>Quando usar</th></tr>
+    <tr><td><b>SQL Server em VMs do Azure</b></td><td>IaaS</td><td>Lift-and-shift sem mudanças; controle total do SO e do SQL Server; você gerencia patches e backups</td></tr>
+    <tr><td><b>Azure SQL Managed Instance</b></td><td>PaaS</td><td>Migrar uma instância local com compatibilidade de quase 100% e recursos de nível de instância, vários bancos, sem gerenciar SO</td></tr>
+    <tr><td><b>Azure SQL Database</b></td><td>PaaS</td><td>Novas aplicações na nuvem; banco único ou <b>elastic pool</b> (vários bancos dividem recursos)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Serverless:</b> o compute escala automaticamente dentro de uma faixa e é cobrado pelo uso; no General Purpose, pode pausar quando ocioso.</li>
+    <li><b>Hyperscale:</b> bancos muito grandes, com escala e backup e restore rápidos.</li>
+    <li><b>Recursos de PaaS:</b> atualizações e backups automáticos, <b>point-in-time restore</b>, replicação para outras regiões, Microsoft Defender for SQL, auditoria e criptografia.</li>
+    <li><b>Oferta gratuita do Azure SQL Database:</b> limite mensal por banco de 100.000 segundos de vCore e 32 GB de dados; ao atingir, pode pausar até o mês seguinte.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Bancos open source gerenciados</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Destaques</th></tr>
+    <tr><td><b>Azure Database for MySQL</b></td><td>PaaS baseado na Community Edition; popular no stack LAMP; backups com point-in-time restore por até 35 dias (7 por padrão)</td></tr>
+    <tr><td><b>Azure Database for PostgreSQL</b></td><td>Banco objeto-relacional: tipos personalizados, extensões e dados geométricos. Ferramentas como pgAdmin funcionam, mas backup e restore do servidor ficam com a Microsoft</td></tr>
+  </table></div>
+  <ul>
+    <li>Os dois rodam como <b>Flexible Server</b> e herdam benefícios de PaaS: alta disponibilidade, backups automáticos, escala e segurança gerenciadas.</li>
+  </ul>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td><code>CREATE</code> e <code>ALTER</code></td><td><b>DDL</b>, não DML</td></tr>
+    <tr><td><code>GRANT</code>, <code>REVOKE</code>, <code>DENY</code></td><td><b>DCL</b></td></tr>
+    <tr><td>UPDATE mudou a tabela inteira</td><td>Faltou o <b>WHERE</b></td></tr>
+    <tr><td>Integrante IaaS da família Azure SQL</td><td><b>SQL Server em VM</b></td></tr>
+    <tr><td>Migrar instância inteira, mínimo de mudança, PaaS</td><td><b>Managed Instance</b></td></tr>
+    <tr><td>Vários bancos com picos em horários diferentes</td><td><b>Elastic pool</b></td></tr>
+    <tr><td>Tipos geométricos e objeto-relacional</td><td><b>PostgreSQL</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 15–20%</div>
+  <h1>Dados não relacionais no Azure</h1>
+  <p class="lead">Os serviços do Azure Storage (blobs, Data Lake Storage Gen2, Files e Tables) e o Azure Cosmos DB, com seus casos de uso e APIs.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Blob Storage e Data Lake Storage Gen2</h2>
+  <div class="tbl"><table>
+    <tr><th>Tipo de blob</th><th>Uso</th></tr>
+    <tr><td><b>Block blob</b></td><td>Objetos binários grandes e discretos que mudam pouco (arquivos, mídia, backups)</td></tr>
+    <tr><td><b>Page blob</b></td><td>Páginas de 512 bytes com leitura e escrita aleatória; discos de VMs</td></tr>
+    <tr><td><b>Append blob</b></td><td>Só acrescenta blocos ao final; logs</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Camada de acesso</th><th>Quando usar</th><th>Permanência mínima</th></tr>
+    <tr><td><b>Hot</b> (padrão)</td><td>Acesso frequente</td><td>Nenhuma</td></tr>
+    <tr><td><b>Cool</b></td><td>Acesso pouco frequente, ainda em milissegundos</td><td>30 dias</td></tr>
+    <tr><td><b>Cold</b></td><td>Raramente acessado, mas recuperação rápida</td><td>90 dias</td></tr>
+    <tr><td><b>Archive</b></td><td>Offline; precisa reidratar (até 15 horas) mudando a camada</td><td>180 dias</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Lifecycle management:</b> regras que movem blobs entre camadas e excluem os antigos pelo número de dias desde a modificação.</li>
+    <li><b>Redundância:</b> LRS (3 cópias num datacenter), ZRS (3 zonas), GRS e GZRS (cópia em região secundária); prefixo RA- permite ler na secundária.</li>
+    <li><b>Data Lake Storage Gen2:</b> Blob Storage com <b>namespace hierárquico</b>: diretórios reais e ACLs no estilo POSIX, compatível com Spark e outros motores de análise. Sem HNS, as pastas são só virtuais. O upgrade de uma conta existente para HNS é de mão única.</li>
+    <li><b>OneLake</b> (Fabric) é construído sobre o ADLS Gen2.</li>
+  </ul>
+
+  <h2 id="d3-2">2. Azure Files e Table storage</h2>
+  <ul>
+    <li><b>Azure Files:</b> compartilhamentos de arquivos de rede na nuvem. <b>SMB</b> para Windows, Linux e macOS; <b>NFS</b> só para Linux, exigindo a camada SSD e acesso por private endpoint ou service endpoint. Camadas HDD e SSD.</li>
+    <li>Carga de arquivos com <b>AzCopy</b> ou portal; cópias locais em cache sincronizadas com <b>Azure File Sync</b>.</li>
+    <li><b>Table storage:</b> NoSQL chave-valor. Chave = <b>PartitionKey + RowKey</b>; a coluna <b>Timestamp</b> registra a última mudança. As colunas podem variar entre linhas.</li>
+    <li>Sem chaves estrangeiras, relacionamentos, views ou stored procedures: os dados costumam ser desnormalizados. Linhas da mesma partição ficam juntas em ordem de RowKey, o que torna rápidas as consultas pontuais e de faixa.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Azure Cosmos DB: casos de uso e APIs</h2>
+  <ul>
+    <li><b>O que é:</b> banco NoSQL PaaS, sem esquema fixo (schema-agnostic), que indexa automaticamente todas as propriedades. Hierarquia: conta &gt; banco &gt; container &gt; itens, distribuídos por chave de partição.</li>
+    <li><b>Distribuição global</b> com escrita multirregião; cinco níveis de consistência, sendo <b>Session</b> o mais usado.</li>
+    <li><b>Request Units (RU):</b> unidade de vazão; provisionada (dedicada ou compartilhada), autoscale ou serverless.</li>
+    <li><b>Bom para:</b> IoT e telemetria, jogos, varejo e catálogos, aplicações web e móveis. <b>Não é o melhor</b> para joins complexos (use Azure SQL Database) nem para análise em larga escala (use Microsoft Fabric).</li>
+    <li><b>Free tier:</b> 1000 RU/s e 25 GB, uma conta por assinatura, escolhido na criação.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>API</th><th>Modelo e linguagem</th><th>Quando usar</th></tr>
+    <tr><td><b>NoSQL</b> (nativa, antiga SQL API)</td><td>Documentos JSON; consulta parecida com SQL</td><td>Aplicações novas</td></tr>
+    <tr><td><b>MongoDB</b></td><td>BSON; drivers e MQL do MongoDB</td><td>Equipes e apps que já usam MongoDB</td></tr>
+    <tr><td><b>Table</b></td><td>Chave-valor, mesmo modelo do Table storage</td><td>Migrar do Table storage com distribuição global e índices secundários</td></tr>
+    <tr><td><b>Apache Cassandra</b></td><td>Column family; CQL</td><td>Cargas Cassandra</td></tr>
+    <tr><td><b>Apache Gremlin</b></td><td>Grafos: vértices e arestas</td><td>Relacionamentos complexos (redes sociais, antifraude)</td></tr>
+  </table></div>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Discos de VM</td><td><b>Page blob</b></td></tr>
+    <tr><td>Logs só com acréscimo</td><td><b>Append blob</b></td></tr>
+    <tr><td>Ler blob em Archive</td><td>Reidratar para Hot, Cool ou Cold (até 15 h)</td></tr>
+    <tr><td>Pastas reais e ACLs POSIX</td><td><b>ADLS Gen2</b> (namespace hierárquico)</td></tr>
+    <tr><td>NFS no Windows</td><td><b>Não</b>: NFS é para Linux; Windows usa SMB</td></tr>
+    <tr><td>Chave no Table storage</td><td><b>PartitionKey + RowKey</b></td></tr>
+    <tr><td>Antiga SQL API do Cosmos DB</td><td>Hoje é a API for <b>NoSQL</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 25–30%</div>
+  <h1>Análise de dados no Azure</h1>
+  <p class="lead">Análise em larga escala (ingestão, armazenamentos analíticos, Microsoft Fabric e Azure Databricks), dados em tempo real e visualização com Power BI.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Ingestão e processamento</h2>
+  <ul>
+    <li><b>ETL x ELT:</b> transformar antes de carregar ou carregar primeiro e transformar dentro da plataforma (comum em lakehouses).</li>
+    <li><b>Fabric Data Factory:</b> <b>pipelines</b> orquestram atividades (copiar dados, rodar notebooks, stored procedures) usando conexões; <b>Dataflows Gen2</b> fazem transformações low-code com Power Query.</li>
+    <li><b>Outras formas de trazer dados ao Fabric:</b> <b>shortcuts</b> do OneLake (referência viva a ADLS Gen2, Amazon S3, Google Cloud Storage, sem copiar), <b>Mirroring</b> (replicação contínua de bancos como Azure SQL Database, Cosmos DB e Snowflake), Eventstream e notebooks.</li>
+    <li><b>Azure Data Factory:</b> serviço de integração independente do Fabric, com linked services; indicado para cenários híbridos e fontes locais.</li>
+    <li><b>Azure Databricks:</b> notebooks e <b>Lakeflow pipelines</b> (declarativos, incrementais, sobre Delta Lake).</li>
+    <li><b>Microsoft Purview:</b> governança, catálogo, mapa de dados e linhagem.</li>
+  </ul>
+
+  <h2 id="d4-2">2. Armazenamentos analíticos</h2>
+  <ul>
+    <li><b>Data warehouse:</b> tabelas <b>fato</b> (valores numéricos, como vendas) ligadas a tabelas de <b>dimensão</b> (cliente, produto, tempo): esquema <b>estrela</b>. Se as dimensões se desdobram em outras tabelas (produto &gt; categoria), vira <b>snowflake</b>.</li>
+    <li><b>Data lake:</b> arquivos em armazenamento distribuído, processados com Spark; schema-on-read.</li>
+    <li><b>Lakehouse:</b> arquivos do lake em formato Delta com semântica de tabela e endpoint SQL.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Item do Fabric</th><th>Quando escolher</th></tr>
+    <tr><td><b>Lakehouse</b></td><td>Dados mistos ou semiestruturados, Spark, notebooks, machine learning; expõe um SQL analytics endpoint</td></tr>
+    <tr><td><b>Warehouse</b></td><td>Dados estruturados, T-SQL, forte imposição de esquema e muitos usuários simultâneos</td></tr>
+  </table></div>
+
+  <h2 id="d4-3">3. Microsoft Fabric e Azure Databricks</h2>
+  <ul>
+    <li><b>Microsoft Fabric:</b> plataforma de análise unificada entregue como <b>SaaS</b>: engenharia de dados, Data Factory, data warehouse, ciência de dados, Real-Time Intelligence e Power BI no mesmo workspace, sem servidores para gerenciar.</li>
+    <li><b>OneLake:</b> um data lake lógico por tenant do Fabric, construído sobre ADLS Gen2; guarda tabelas em Delta Parquet.</li>
+    <li><b>Azure Databricks:</b> plataforma de análise sobre <b>Apache Spark</b>, com Delta Lake nativo, notebooks code-first e portabilidade multicloud. O <b>Databricks SQL Warehouse</b> é o endpoint SQL para ferramentas de BI.</li>
+  </ul>
+
+  <h2 id="d4-4">4. Dados em tempo real</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>Batch</th><th>Streaming</th></tr>
+    <tr><td>Escopo</td><td>Todo o conjunto de dados</td><td>Dados recentes ou janela de tempo</td></tr>
+    <tr><td>Tamanho</td><td>Grandes lotes</td><td>Eventos individuais ou micro batches</td></tr>
+    <tr><td>Latência</td><td>Horas</td><td>Segundos ou milissegundos</td></tr>
+    <tr><td>Análise</td><td>Complexa</td><td>Funções simples (contagem, médias móveis)</td></tr>
+    <tr><td>Exemplo</td><td>Fatura mensal do cartão</td><td>Alarme de incêndio, telemetria</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Arquitetura lambda:</b> combina batch e streaming na mesma solução.</li>
+    <li><b>Fabric Real-Time Intelligence:</b> <b>Eventstream</b> (ingere, roteia e transforma), <b>Eventhouse</b> com bancos KQL (séries temporais), <b>Real-Time Dashboards</b>, <b>Activator</b> (dispara ações) e <b>Real-Time hub</b> (catálogo de fluxos).</li>
+    <li><b>Azure Stream Analytics:</b> PaaS de jobs de streaming com consulta perpétua, fora do Fabric. <b>Spark Structured Streaming:</b> biblioteca open source no Databricks e no Fabric.</li>
+    <li><b>Fontes:</b> <b>Event Hubs</b> (alto volume, ordem dentro da partição, entrega at-least-once), <b>IoT Hub</b> (dispositivos IoT), ADLS Gen2, Kafka.</li>
+  </ul>
+
+  <h2 id="d4-5">5. Power BI e modelos de dados</h2>
+  <ul>
+    <li><b>Fluxo típico:</b> <b>Power BI Desktop</b> (Windows) para importar, modelar e criar relatórios; publicar no <b>Power BI service</b> para agendar atualização, compartilhar, montar <b>dashboards</b> e <b>apps</b>; consumir no navegador ou no app de celular. No Fabric, o Power BI é uma das cargas de trabalho.</li>
+    <li><b>Modelo semântico:</b> <b>medidas</b> (valores numéricos agregados) por <b>dimensões</b> (entidades), em tabelas fato e dimensão; relacionamentos um para muitos.</li>
+    <li><b>Hierarquias</b> (ano &gt; mês &gt; dia; categoria &gt; produto) permitem drill up e drill down.</li>
+    <li><b>Direct Lake:</b> lê tabelas Delta do OneLake direto para a memória do modelo, sem copiar os dados.</li>
+  </ul>
+
+  <h2 id="d4-6">6. Qual visualização usar</h2>
+  <div class="tbl"><table>
+    <tr><th>Visual</th><th>Quando usar</th></tr>
+    <tr><td><b>Tabela</b> e <b>cartão</b></td><td>Muitos valores relacionados; um número em destaque</td></tr>
+    <tr><td><b>Barras e colunas</b></td><td>Comparar valores entre categorias</td></tr>
+    <tr><td><b>Linhas</b></td><td>Tendência ao longo do tempo</td></tr>
+    <tr><td><b>Pizza</b></td><td>Proporção de cada parte num total</td></tr>
+    <tr><td><b>Dispersão</b></td><td>Relação ou correlação entre duas medidas</td></tr>
+    <tr><td><b>Mapa</b></td><td>Dados geográficos</td></tr>
+  </table></div>
+  <ul>
+    <li>Relatórios do Power BI são interativos: clicar num visual filtra os outros.</li>
+  </ul>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Dimensão com tabela de categoria</td><td><b>Snowflake</b>, não estrela</td></tr>
+    <tr><td>T-SQL e esquema forte no Fabric</td><td><b>Warehouse</b>; Spark e dados mistos: <b>Lakehouse</b></td></tr>
+    <tr><td>Dados no S3 sem copiar</td><td><b>Shortcut</b> do OneLake</td></tr>
+    <tr><td>Replicar Azure SQL para o OneLake</td><td><b>Mirroring</b></td></tr>
+    <tr><td>Transformação low-code com Power Query</td><td><b>Dataflow Gen2</b></td></tr>
+    <tr><td>Disparar ação com dado em tempo real</td><td><b>Activator</b></td></tr>
+    <tr><td>Proporção de um total</td><td>Gráfico de <b>pizza</b>; tendência: <b>linhas</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia e dos módulos oficiais, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1" selected>1 · Conceitos de dados</option><option value="2">2 · Dados relacionais</option><option value="3">3 · Dados não relacionais</option><option value="4">4 · Análise de dados</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">A prova é conceitual, mas ver os serviços funcionando fixa a diferença entre eles. Os labs usam ofertas gratuitas sempre que existem (Azure SQL Database, Cosmos DB free tier, avaliação do Fabric, Power BI Desktop) e o Cloud Shell no navegador.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-dp900</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo, nunca a da empresa, e nenhum dado real. O Lab 2 cobra por hora: exclua o servidor no fim. Ao terminar, rode <code>az group delete -n rg-dp900 --yes --no-wait</code>.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d2">2 · Relacionais</button>
+    <button class="chipbtn" data-lf="d3">3 · Não relacionais</button>
+    <button class="chipbtn" data-lf="d4">4 · Análise</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">Os módulos são das quatro trilhas oficiais <b>Azure Data Fundamentals</b> do Microsoft Learn (conceitos de dados, dados relacionais, dados não relacionais e análise de dados), mais páginas da documentação dos serviços. Marque quando concluir cada um.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O DP-900 (Microsoft Azure Data Fundamentals) leva à certificação <b>Microsoft Certified: Azure Data Fundamentals</b>. Cobra conhecimento fundamental de conceitos de dados e de como eles são implementados com serviços de dados da Microsoft. Não é pré-requisito para as certificações de nível Associate da área de dados.</p>
+  <h2>O que as páginas oficiais dizem</h2>
+  <ul>
+    <li><b>Público:</b> quem está começando a trabalhar com dados na nuvem e quer demonstrar conhecimento de dados relacionais e não relacionais e de cargas transacionais e analíticas.</li>
+    <li><b>Duração:</b> a página da certificação informa <b>45 minutos</b> para responder. A prova é supervisionada (proctored) e pode ter componentes interativos.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idiomas:</b> inglês, japonês, chinês simplificado, coreano, francês, alemão, espanhol, <b>português (Brasil)</b>, russo, indonésio, árabe, chinês tradicional e italiano. Se a prova não estiver no seu idioma, dá para pedir 30 minutos extras. Versões traduzidas são atualizadas cerca de oito semanas depois da versão em inglês.</li>
+    <li><b>Validade:</b> certificações Fundamentals <b>não expiram</b>; não há renovação.</li>
+    <li><b>Preço:</b> varia conforme o país ou região onde a prova é aplicada. Agendamento pela Pearson VUE; estudantes e educadores podem agendar pela Certiport.</li>
+    <li><b>Reprovação:</b> a primeira nova tentativa pode ser feita 24 horas depois; as seguintes seguem a política de retake.</li>
+    <li><b>Practice assessment:</b> nova experiência no AI Skills Navigator (<code>aka.ms/DP900-PA</code>), recomendada; a versão antiga no Microsoft Learn (<code>aka.ms/DP900-LearnPA</code>) não está mais sendo atualizada. Sandbox do exame: <code>aka.ms/examdemo</code>.</li>
+  </ul>
+  <h2>O que mudou em 21 de julho de 2026</h2>
+  <div class="tbl"><table>
+    <tr><th>Grupo de habilidades</th><th>Mudança no guia</th></tr>
+    <tr><td>Describe ways to represent data</td><td>Pequena (minor)</td></tr>
+    <tr><td>Describe the capabilities of Azure storage</td><td>Pequena (minor)</td></tr>
+    <tr><td>Describe considerations for real-time data analytics</td><td>Pequena (minor)</td></tr>
+    <tr><td>Demais grupos e pesos</td><td>Sem mudança</td></tr>
+  </table></div>
+  <div class="note"><b>Atenção:</b> o guia não detalha o que mudou dentro de cada grupo marcado como minor. Estude pela lista atual de habilidades e pelos módulos atuais, que já tratam de dados vetoriais, Microsoft Fabric e Real-Time Intelligence. Material de terceiros anterior a julho de 2026 pode estar desatualizado: confira o guia antes de agendar.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano; os Domínios 1 e 4 são os mais pesados.</li>
+    <li>Faça o practice assessment oficial no dia 7 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e costumam trazer respostas desatualizadas. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900" target="_blank" rel="noopener">Guia oficial de estudo do DP-900 (Microsoft Learn, skills measured de 21/jul/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/" target="_blank" rel="noopener">Página da certificação Microsoft Certified: Azure Data Fundamentals</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification" target="_blank" rel="noopener">Renovação de certificações Microsoft</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-core-data-concepts/" target="_blank" rel="noopener">Azure Data Fundamentals: Explore core data concepts (trilha 1 de 4)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/paths/azure-data-fundamentals-explore-data-warehouse-analytics/" target="_blank" rel="noopener">Azure Data Fundamentals: Explore data analytics in Azure (trilha 4 de 4)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é uma confusão comum entre conceitos ou serviços parecidos.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Estruturado x semiestruturado</td><td>Esquema fixo x campos que variam (JSON)</td></tr>
+    <tr><td>Colunar x por linha</td><td><b>Parquet</b> x <b>Avro</b></td></tr>
+    <tr><td>As quatro letras do ACID</td><td>Atomicidade, Consistência, Isolamento, Durabilidade</td></tr>
+    <tr><td>OLTP x analítico</td><td>Muitas transações pequenas x leitura de grandes volumes históricos</td></tr>
+    <tr><td>Quem cuida de backup e permissões</td><td><b>DBA</b></td></tr>
+    <tr><td>Quem cria pipelines</td><td><b>Engenheiro de dados</b></td></tr>
+    <tr><td>Quem cria relatórios</td><td><b>Analista de dados</b></td></tr>
+    <tr><td>DDL x DML x DCL</td><td>Objetos x linhas x permissões</td></tr>
+    <tr><td>Tabela virtual de um SELECT</td><td><b>View</b></td></tr>
+    <tr><td>IaaS x PaaS na família Azure SQL</td><td>SQL em VM x Managed Instance e SQL Database</td></tr>
+    <tr><td>Bancos open source gerenciados</td><td>Azure Database for <b>MySQL</b> e <b>PostgreSQL</b></td></tr>
+    <tr><td>Hot, Cool, Cold, Archive</td><td>Mínimos de 0 / 30 / 90 / 180 dias</td></tr>
+    <tr><td>Data lake no Blob Storage</td><td><b>ADLS Gen2</b> = namespace hierárquico</td></tr>
+    <tr><td>Compartilhamento de rede</td><td><b>Azure Files</b> (SMB ou NFS)</td></tr>
+    <tr><td>Cinco APIs do Cosmos DB</td><td>NoSQL, MongoDB, Table, Cassandra, Gremlin</td></tr>
+    <tr><td>Fato x dimensão</td><td>Valores numéricos x entidades para agregar</td></tr>
+    <tr><td>SaaS de análise unificada</td><td><b>Microsoft Fabric</b> (OneLake por tenant)</td></tr>
+    <tr><td>Spark code-first, multicloud</td><td><b>Azure Databricks</b></td></tr>
+    <tr><td>KQL e séries temporais no Fabric</td><td><b>Eventhouse</b></td></tr>
+    <tr><td>Construir x compartilhar relatórios</td><td>Power BI <b>Desktop</b> x Power BI <b>service</b></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>dados estruturados, semiestruturados, não estruturados</td><td>structured, semi-structured, unstructured data</td></tr>
+    <tr><td>processamento de transações online</td><td>online transaction processing (OLTP)</td></tr>
+    <tr><td>carga de trabalho analítica</td><td>analytical workload</td></tr>
+    <tr><td>administrador de banco de dados, engenheiro de dados, analista de dados</td><td>database administrator, data engineer, data analyst</td></tr>
+    <tr><td>chave primária, chave estrangeira</td><td>primary key, foreign key</td></tr>
+    <tr><td>normalização</td><td>normalization</td></tr>
+    <tr><td>exibição, procedimento armazenado, índice</td><td>view, stored procedure, index</td></tr>
+    <tr><td>pool elástico</td><td>elastic pool</td></tr>
+    <tr><td>camadas de acesso, namespace hierárquico</td><td>access tiers, hierarchical namespace</td></tr>
+    <tr><td>compartilhamento de arquivos</td><td>file share</td></tr>
+    <tr><td>tabela de fatos, tabela de dimensões</td><td>fact table, dimension table</td></tr>
+    <tr><td>esquema em estrela, floco de neve</td><td>star schema, snowflake schema</td></tr>
+    <tr><td>processamento em lote, processamento de fluxo</td><td>batch processing, stream processing</td></tr>
+    <tr><td>modelo semântico, hierarquia</td><td>semantic model, hierarchy</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>45 min</b></td><td>Tempo de prova informado na página da certificação</td></tr>
+    <tr><td class="num"><b>30 / 90 / 180 dias</b></td><td>Permanência mínima nas camadas Cool / Cold / Archive</td></tr>
+    <tr><td class="num"><b>até 15 h</b></td><td>Reidratação de um blob da camada Archive</td></tr>
+    <tr><td class="num"><b>512 bytes</b></td><td>Tamanho da página de um page blob</td></tr>
+    <tr><td class="num"><b>35 dias</b></td><td>Point-in-time restore máximo do Azure Database for MySQL (7 por padrão)</td></tr>
+    <tr><td class="num"><b>5 APIs</b></td><td>Cosmos DB: NoSQL, MongoDB, Table, Cassandra, Gremlin</td></tr>
+    <tr><td class="num"><b>5 níveis</b></td><td>Consistência do Cosmos DB; Session é o mais usado</td></tr>
+    <tr><td class="num"><b>1000 RU/s e 25 GB</b></td><td>Free tier do Cosmos DB (uma conta por assinatura)</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Espera mínima para refazer a prova após a primeira reprovação</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: não trave em nenhuma questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>mesmos campos</i> → estruturado; <i>tudo ou nada</i> → atomicidade; <i>controle total do SO</i> → SQL em VM; <i>pastas e ACLs</i> → ADLS Gen2; <i>grafo</i> → Gremlin; <i>sem copiar</i> → shortcut; <i>tendência</i> → linhas; <i>proporção</i> → pizza.</li>
+    <li>Desconfie de alternativas absolutas como “sempre” e “nunca”, a não ser em regras que você decorou (UPDATE sem WHERE afeta todas as linhas; Fundamentals não expira).</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY="dp900-estudo-v1";
+var S={tasks:{},studied:{},wrong:[],history:[],best:{},bm:{},mod:{},labs:{},updatedAt:0};
+function applyState(p){S.tasks=p.tasks||{};S.studied=p.studied||{};S.wrong=Array.isArray(p.wrong)?p.wrong:[];S.history=Array.isArray(p.history)?p.history:[];S.best=p.best||{};S.bm=p.bm||{};S.mod=p.mod||{};S.labs=p.labs||{};S.updatedAt=p.updatedAt||0;}
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")applyState(p);}}catch(e){}
+function save(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}scheduleRemote();}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function fmt(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var DN={d1:"Conceitos de dados",d2:"Dados relacionais no Azure",d3:"Dados não relacionais no Azure",d4:"Análise de dados no Azure"};
+
+/* ---------- Plano (sem datas) ---------- */
+var PLAN=[
+ {label:"Dia 1",title:"Diagnóstico e formas de representar dados",desc:"Simulado 1 + Lab 0 + Domínio 1, partes 1 e 2",tasks:[
+   ["n1","Fazer o Simulado 1 no modo treino como diagnóstico","simulados"],
+   ["n2","Ler Sobre a prova (formato, duração e o que mudou)","relatos"],
+   ["n3","Estudar dados estruturados, semiestruturados, não estruturados e vetores","d1-1"],
+   ["n4","Estudar formatos de arquivo, tipos de banco e qual armazenamento do Azure usar","d1-2"],
+   ["k0","Lab 0: conta, Cloud Shell, resource group e alerta de orçamento","laboratorios"]]},
+ {label:"Dia 2",title:"Cargas de trabalho e papéis",desc:"Domínio 1, partes 3 e 4",tasks:[
+   ["n5","Estudar OLTP, ACID, OLAP, data lake, data warehouse e lakehouse","d1-3"],
+   ["n6","Estudar os papéis de DBA, engenheiro de dados e analista de dados","d1-4"],
+   ["m1","Documentação: módulos Explore core data concepts e Explore data roles and services","marcadores"],
+   ["n7","Simulado do Domínio 1","d1q"]]},
+ {label:"Dia 3",title:"Dados relacionais no Azure",desc:"Domínio 2",tasks:[
+   ["n8","Estudar conceitos relacionais, chaves e normalização","d2-1"],
+   ["n9","Estudar DDL, DCL, DML, views, stored procedures e índices","d2-2"],
+   ["n10","Estudar a família Azure SQL e os bancos open source","d2-3"],
+   ["k1","Labs 1 e 2 (Azure SQL Database grátis, PostgreSQL)","laboratorios"],
+   ["n11","Simulado do Domínio 2","d2q"]]},
+ {label:"Dia 4",title:"Dados não relacionais no Azure",desc:"Domínio 3",tasks:[
+   ["n12","Estudar Blob Storage, camadas de acesso e Data Lake Storage Gen2","d3-1"],
+   ["n13","Estudar Azure Files e Table storage","d3-2"],
+   ["n14","Estudar Cosmos DB: casos de uso e APIs","d3-3"],
+   ["k2","Labs 3 e 4 (Azure Storage, Cosmos DB free tier)","laboratorios"],
+   ["n15","Simulado do Domínio 3","d3q"]]},
+ {label:"Dia 5",title:"Análise em larga escala",desc:"Domínio 4, partes 1 a 3",tasks:[
+   ["n16","Estudar ingestão e processamento (ETL, ELT, pipelines)","d4-1"],
+   ["n17","Estudar data warehouse, data lake, lakehouse e esquema estrela","d4-2"],
+   ["n18","Estudar Microsoft Fabric e Azure Databricks","d4-3"],
+   ["k3","Lab 5 (lakehouse no Microsoft Fabric)","laboratorios"]]},
+ {label:"Dia 6",title:"Tempo real e Power BI",desc:"Domínio 4, partes 4 a 6",tasks:[
+   ["n19","Estudar batch x streaming e os serviços de tempo real","d4-4"],
+   ["n20","Estudar Power BI e modelos de dados","d4-5"],
+   ["n21","Estudar qual visualização usar","d4-6"],
+   ["k4","Labs 6 e 7 (Real-Time Intelligence, Power BI Desktop)","laboratorios"],
+   ["n22","Simulado do Domínio 4","d4q"]]},
+ {label:"Dia 7",title:"Simulados completos e practice oficial",desc:"Fechamento",tasks:[
+   ["n23","Simulado 2 no modo prova","simulados"],
+   ["n24","Fazer o practice assessment oficial (AI Skills Navigator)","ms"],
+   ["n25","Simulado 3 no modo prova (meta: 85%)","simulados"],
+   ["n26","Revisar erros e ler Pegadinhas e cola","pegadinhas"],
+   ["n27","Testar a interface no sandbox do exame","sandbox"]]},
+ {label:"Prova",title:"Dia da prova",exam:true,desc:"",tasks:[
+   ["n28","Ler só a tabela Pegadinhas e cola","pegadinhas"],
+   ["n29","Fazer a prova: marcar e voltar nas difíceis",""]]}
+];
+var GO={simulados:["#simulados","Simulados"],pegadinhas:["#pegadinhas","Abrir"],marcadores:["#marcadores","Marcadores"],laboratorios:["#laboratorios","Labs"],relatos:["#relatos","Abrir"],
+ ms:["https://aka.ms/DP900-PA","Abrir ↗"],sandbox:["https://aka.ms/examdemo","Abrir ↗"]};
+
+/* ---------- Banco de questões ---------- */
+var Q=[
+ // D1 · Conceitos de dados
+ {id:"a1",d:"d1",r:"core",p:"Uma rede de farmácias guarda o cadastro de clientes em tabelas em que toda linha tem exatamente as mesmas colunas: nome, CPF, telefone e cidade. Como esses dados são classificados?",o:["Estruturados","Semiestruturados","Não estruturados","Vetoriais"],c:0,e:"Dados estruturados seguem um esquema fixo: todas as instâncias têm os mesmos campos, normalmente em formato tabular (linhas e colunas). Semiestruturados permitem variação de campos entre instâncias."},
+ {id:"a2",d:"d1",r:"core",p:"Uma loja on-line recebe pedidos em documentos JSON. Alguns clientes informam dois e-mails, outros nenhum, e o endereço pode ter ou não o campo complemento. Como classificar esses dados?",o:["Estruturados, porque usam JSON","Semiestruturados","Não estruturados","Binários (BLOB)"],c:1,e:"Semiestruturados têm alguma estrutura, mas permitem variação entre instâncias da entidade. JSON é um formato comum para esse tipo de dado. Estruturados exigem os mesmos campos em todas as linhas."},
+ {id:"a3",d:"d1",r:"core",p:"Uma clínica de diagnóstico armazena laudos em PDF, imagens de raio-X e gravações de áudio de consultas. Que tipo de dado predomina?",o:["Estruturado","Semiestruturado","Não estruturado","Relacional"],c:2,e:"Documentos, imagens, áudio, vídeo e arquivos binários sem estrutura definida são dados não estruturados."},
+ {id:"a4",d:"d1",r:"core",p:"No modelo de dados de uma escola, Aluno tem nome, matrícula e data de nascimento. Nessa descrição, o que são Aluno e matrícula?",o:["Aluno é um atributo; matrícula é uma entidade","Aluno é uma entidade; matrícula é um atributo","Os dois são entidades","Os dois são índices"],c:1,e:"Entidades representam coisas importantes para a organização (clientes, produtos, alunos); atributos são as características de cada entidade (nome, matrícula)."},
+ {id:"a5",d:"d1",r:"core",p:"Uma aplicação de IA precisa encontrar artigos semanticamente parecidos com a pergunta do usuário, comparando representações numéricas do texto. Que tipo de dado ela usa?",o:["Dados delimitados (CSV)","Dados vetoriais (embeddings)","Dados de chave composta","Dados XML"],c:1,e:"Dados vetoriais, também chamados embeddings, são representações numéricas de conteúdo como texto ou imagens. Aplicações de IA usam vetores para achar conteúdo semanticamente similar."},
+ {id:"a6",d:"d1",r:"formatos",p:"Uma prefeitura vai publicar dados abertos que precisam ser lidos por planilhas, scripts e sistemas diversos, e também por pessoas, num formato simples de texto. Qual formato é mais adequado para dados estruturados nesse caso?",o:["Parquet","Texto delimitado, como CSV","Avro","BLOB"],c:1,e:"Texto delimitado (CSV, TSV) é legível por humanos e aceito por uma grande variedade de aplicações e serviços. Parquet e Avro são formatos binários otimizados, não legíveis diretamente."},
+ {id:"a7",d:"d1",r:"formatos",p:"Um sistema legado de seguros troca dados usando tags entre sinais de menor e maior para definir elementos e atributos. O formato é popular desde os anos 1990 e foi em grande parte substituído por um formato menos verboso. Qual é o formato do sistema legado?",o:["JSON","XML","CSV","Parquet"],c:1,e:"XML usa tags para definir elementos e atributos. Foi largamente substituído pelo JSON, que é menos verboso."},
+ {id:"a8",d:"d1",r:"formatos",p:"Uma equipe de dados quer armazenar grandes tabelas no data lake num formato colunar, com compressão eficiente e metadados que permitem ler só as colunas necessárias. Qual formato?",o:["Avro","Parquet","CSV","XML"],c:1,e:"Parquet é colunar: guarda os dados de cada coluna juntos em row groups, com metadados para localizar rapidamente os chunks. Avro é orientado a linhas."},
+ {id:"a9",d:"d1",r:"formatos",p:"Um fluxo de mensagens precisa de um formato binário orientado a linhas, com cabeçalho em JSON que descreve a estrutura, para minimizar armazenamento e banda de rede. Qual formato?",o:["Parquet","Avro","Delta Lake","TSV"],c:1,e:"Avro é um formato do Apache orientado a linhas: o cabeçalho em JSON descreve a estrutura e os dados ficam em blocos binários. Parquet é colunar."},
+ {id:"a10",d:"d1",r:"formatos",p:"Uma empresa guarda arquivos Parquet no data lake e agora precisa de transações ACID, versionamento e atualizações confiáveis sobre esses arquivos. Qual formato open source acrescenta isso?",o:["Avro","Delta Lake","XML","CSV com cabeçalho"],c:1,e:"Delta Lake se apoia no Parquet e adiciona um log de transações, o que permite transações ACID, versionamento e updates confiáveis no data lake."},
+ {id:"a11",d:"d1",r:"formatos",p:"Imagens, vídeos e documentos de aplicativos são gravados como dados binários brutos, que precisam ser interpretados por um aplicativo. Como os profissionais de dados costumam chamar esses arquivos?",o:["Tabelas","BLOBs (Binary Large Objects)","Entidades","Column families"],c:1,e:"Arquivos binários como imagens, áudio e vídeo são chamados de BLOBs. É desse termo que vem o nome do Azure Blob Storage."},
+ {id:"a12",d:"d1",r:"nonrel",p:"Um carrinho de compras precisa gravar e ler valores rapidamente por um identificador único, e o valor pode estar em qualquer formato. Que tipo de banco não relacional é o mais simples para isso?",o:["Banco de grafos","Banco chave-valor","Banco column family","Banco relacional"],c:1,e:"Num banco chave-valor, cada registro tem uma chave única e um valor associado, em qualquer formato. Grafos servem para relacionamentos entre entidades."},
+ {id:"a13",d:"d1",r:"nonrel",p:"Um catálogo de produtos guarda cada produto como um documento JSON que o banco consegue interpretar e consultar por campo. Que tipo de banco não relacional é esse?",o:["Banco de documentos","Banco de grafos","Banco column family","Arquivo delimitado"],c:0,e:"Bancos de documentos são uma forma de chave-valor em que o valor é um documento JSON que o sistema é otimizado para interpretar e consultar."},
+ {id:"a14",d:"d1",r:"nonrel",p:"Um sistema guarda dados tabulares, mas divide as colunas em grupos de colunas logicamente relacionadas. Que tipo de banco não relacional é esse?",o:["Chave-valor","Documentos","Column family","Grafos"],c:2,e:"Bancos column family guardam linhas e colunas, com as colunas organizadas em famílias de colunas relacionadas. Apache Cassandra é o exemplo clássico."},
+ {id:"a15",d:"d1",r:"nonrel",p:"Uma rede social precisa responder rapidamente a perguntas como 'amigos de amigos que trabalham na mesma empresa'. Que tipo de banco é o mais adequado?",o:["Banco de grafos, com nós e relacionamentos","Banco chave-valor","Arquivos CSV no data lake","Banco column family"],c:0,e:"Bancos de grafos guardam entidades como nós e os relacionamentos como ligações entre eles, ideais quando as conexões são tão importantes quanto os dados."},
+ {id:"a16",d:"d1",r:"core",p:"Um sistema de pedidos guarda clientes e pedidos em tabelas separadas, usa chaves para referenciar um cliente em cada pedido e é consultado com uma linguagem padronizada pela ANSI. Que tipo de armazenamento é esse?",o:["Banco relacional","Banco de documentos","Data lake","Banco de grafos"],c:0,e:"Bancos relacionais guardam dados estruturados em tabelas, usam chaves primárias e estrangeiras para relacionar entidades e são consultados com SQL."},
+ {id:"a17",d:"d1",r:"datastores",p:"Um e-commerce global precisa de um catálogo com atributos que variam por produto, latência baixa em várias regiões e escrita na região mais próxima do usuário. Qual armazenamento do Azure atende melhor?",o:["Azure SQL Database","Azure Cosmos DB","Azure Files","Azure Data Lake Storage Gen2"],c:1,e:"Cosmos DB é um banco NoSQL gerenciado, sem esquema fixo, com distribuição global e escrita multirregião. Azure SQL Database é relacional, com esquema fixo."},
+ {id:"a18",d:"d1",r:"datastores",p:"Uma emissora de TV precisa guardar milhões de vídeos e imagens com o menor custo possível e acessá-los por URL a partir de aplicativos. Qual serviço do Azure?",o:["Azure Blob Storage","Azure SQL Managed Instance","Azure Table storage","Azure Cosmos DB for Apache Gremlin"],c:0,e:"Blob Storage guarda grandes volumes de dados não estruturados como blobs, com camadas de acesso para equilibrar custo e latência."},
+ {id:"a19",d:"d1",r:"datastores",p:"Uma startup vai criar do zero uma aplicação de linha de negócio na nuvem, com dados relacionais, transações e o mínimo de administração de servidor. Qual armazenamento do Azure?",o:["SQL Server em VM do Azure","Azure SQL Database","Azure Blob Storage","Azure Table storage"],c:1,e:"Azure SQL Database é um banco relacional PaaS totalmente gerenciado, indicado para novas soluções na nuvem. A VM exige gerenciar sistema operacional e SQL Server."},
+ {id:"a20",d:"d1",r:"datastores",p:"Um escritório de contabilidade quer substituir o servidor de arquivos local por compartilhamentos de rede na nuvem, acessados pelos computadores Windows da equipe. Qual serviço?",o:["Azure Files","Azure Blob Storage com pastas virtuais","Azure Cosmos DB","Azure SQL Database"],c:0,e:"Azure Files cria compartilhamentos de arquivos de rede na nuvem, acessíveis por SMB, como os servidores de arquivos locais."},
+ {id:"a21",d:"d1",r:"datastores",p:"A equipe de engenharia de dados precisa de um data lake com sistema de arquivos hierárquico, compatível com motores de análise como o Spark, aproveitando o custo do Blob Storage. Qual opção?",o:["Azure Files","Azure Data Lake Storage Gen2","Azure Table storage","Azure SQL Database Hyperscale"],c:1,e:"Data Lake Storage Gen2 é o Blob Storage com namespace hierárquico habilitado, compatível com os principais sistemas de análise."},
+ {id:"a22",d:"d1",r:"oltp",p:"Um banco processa milhões de transferências por dia, cada uma criando, lendo e atualizando poucos registros, com resposta rápida. Que tipo de carga de trabalho é essa?",o:["Analítica (OLAP)","Transacional (OLTP)","Processamento em lote noturno","Data lake"],c:1,e:"OLTP é a carga transacional: alto volume de operações pequenas de criar, ler, atualizar e excluir (CRUD), otimizada para leitura e escrita."},
+ {id:"a23",d:"d1",r:"oltp",p:"Numa transferência de R$ 40 entre duas contas, o débito foi feito, mas o crédito falhou. O sistema desfez o débito. Qual propriedade ACID garantiu isso?",o:["Atomicidade","Consistência","Isolamento","Durabilidade"],c:0,e:"Atomicidade trata a transação como uma unidade única: ou tudo dá certo, ou nada é aplicado."},
+ {id:"a24",d:"d1",r:"oltp",p:"Enquanto uma transferência está em andamento, outra transação consulta o saldo das duas contas e não pode ver uma conta antes e a outra depois da transferência. Qual propriedade ACID é essa?",o:["Atomicidade","Consistência","Isolamento","Durabilidade"],c:2,e:"Isolamento impede que transações simultâneas interfiram umas nas outras. Consistência trata de levar o banco de um estado válido a outro."},
+ {id:"a25",d:"d1",r:"oltp",p:"Depois de confirmada, uma transferência continua registrada mesmo que o servidor do banco desligue logo em seguida. Qual propriedade ACID garante isso?",o:["Atomicidade","Consistência","Isolamento","Durabilidade"],c:3,e:"Durabilidade: uma transação confirmada permanece confirmada e é persistida, sobrevivendo a falhas e reinícios."},
+ {id:"a26",d:"d1",r:"oltp",p:"Uma regra de negócio diz que uma transação só pode levar o banco de um estado válido a outro estado válido. A qual propriedade ACID isso corresponde?",o:["Atomicidade","Consistência","Isolamento","Durabilidade"],c:1,e:"Consistência garante que as transações só levem os dados de um estado válido para outro, como a soma dos saldos refletindo a transferência."},
+ {id:"a27",d:"d1",r:"olap",p:"A diretoria de uma rede varejista quer analisar cinco anos de vendas por região e produto. O sistema é quase só de leitura e guarda grandes volumes de dados históricos. Que tipo de carga é essa?",o:["Transacional (OLTP)","Analítica","Chave-valor","Streaming de baixa latência"],c:1,e:"Cargas analíticas usam sistemas de leitura (ou quase só leitura) com grandes volumes de dados históricos ou métricas de negócio."},
+ {id:"a28",d:"d1",r:"etl",p:"Um time copia os dados brutos dos sistemas de origem para o data lake e só depois aplica as transformações dentro da plataforma de análise. Como esse padrão é chamado?",o:["ETL","ELT","OLTP","CRUD"],c:1,e:"Em ELT os dados são extraídos e carregados primeiro, e transformados depois. Em ETL a transformação acontece antes da carga. ELT é comum em lakehouses modernos."},
+ {id:"a29",d:"d1",r:"olap",p:"Usuários de negócio precisam de respostas rápidas para totais de vendas por região, cidade e loja, com drill-down entre os níveis. Os valores são pré-agregados a partir de tabelas fato e dimensão. Que estrutura atende?",o:["Um modelo OLAP, hoje mais chamado de modelo semântico","Um banco chave-valor","Arquivos CSV no data lake","Uma fila de mensagens"],c:0,e:"Modelos OLAP (semantic models, antigamente cubos) guardam agregações de medidas por dimensões em vários níveis, permitindo drill up e drill down com consultas rápidas."},
+ {id:"a30",d:"d1",r:"olap",p:"Uma empresa coleta grandes volumes de arquivos de vários formatos e só define o esquema tabular no momento em que os dados são lidos para análise. Que tipo de armazenamento analítico é esse?",o:["Data warehouse relacional","Data lake","Banco OLTP","Modelo semântico"],c:1,e:"Data lakes guardam arquivos num sistema distribuído e costumam aplicar schema-on-read: o esquema é definido na leitura, sem restrições na gravação."},
+ {id:"a31",d:"d1",r:"olap",p:"Numa arquitetura de análise, quem normalmente consome dados pré-agregados no modelo analítico, na forma de relatórios e dashboards?",o:["Cientistas de dados","Usuários de negócio","Administradores de banco","Engenheiros de dados ao montar pipelines"],c:1,e:"Cientistas de dados costumam trabalhar direto nos arquivos do data lake, analistas consultam o data warehouse e usuários de negócio consomem o modelo analítico em relatórios e dashboards."},
+ {id:"a32",d:"d1",r:"papeis",p:"Quem é responsável por definir o plano de backup e recuperação de um banco de produção, garantir a disponibilidade e conceder ou negar acesso aos usuários?",o:["Administrador de banco de dados (DBA)","Engenheiro de dados","Analista de dados","Engenheiro de IA"],c:0,e:"O DBA cuida de implementação, manutenção, disponibilidade, desempenho, backup e recuperação, além da segurança e das permissões no banco."},
+ {id:"a33",d:"d1",r:"papeis",p:"Quem constrói e monitora os pipelines que levam dados dos sistemas transacionais para o armazenamento analítico, aplicando rotinas de limpeza e transformação?",o:["Administrador de banco de dados","Engenheiro de dados","Analista de dados","Usuário de negócio"],c:1,e:"O engenheiro de dados projeta e implementa pipelines de ingestão, limpeza e transformação e os armazenamentos para cargas analíticas."},
+ {id:"a34",d:"d1",r:"papeis",p:"Quem explora os dados para identificar tendências, desenha modelos analíticos e entrega relatórios e visualizações para apoiar decisões?",o:["Administrador de banco de dados","Engenheiro de dados","Analista de dados","Administrador de rede"],c:2,e:"O analista de dados transforma dados em insights para o negócio, com modelos analíticos, relatórios e visualizações."},
+ {id:"a35",d:"d1",r:"papeis",p:"Numa empresa pequena, a mesma pessoa provisiona o banco transacional e depois cria um pipeline que copia os dados para o data warehouse. Como o material oficial descreve essa situação?",o:["É um erro de governança: cada papel exige uma pessoa diferente","A mesma pessoa pode exercer vários papéis: primeiro o de DBA, depois o de engenheiro de dados","Provisionar o banco e criar o pipeline são tarefas do analista de dados","As duas tarefas são do papel de DBA"],c:1,e:"Papéis definem tarefas e responsabilidades, não pessoas. Uma pessoa pode atuar como DBA ao provisionar o banco e como engenheira de dados ao criar o pipeline."},
+ {id:"a36",d:"d1",r:"papeis",p:"Ao levar dados do ambiente local para a nuvem, quem é responsável por manter a privacidade dos dados nos armazenamentos e acompanhar se as cargas dos pipelines estão rodando como esperado?",o:["Analista de dados","Engenheiro de dados","Usuário de negócio","Designer de relatórios"],c:1,e:"O engenheiro de dados também garante a privacidade dos dados entre o ambiente local e a nuvem e é dono do gerenciamento e monitoramento dos pipelines."},
+ {id:"a37",d:"d1",r:"olap",p:"Num lakehouse, uma equipe organiza os dados em três camadas: dados brutos como chegaram, dados limpos e padronizados, e dados agregados prontos para relatórios. Qual é o nome desse padrão e das camadas?",o:["Arquitetura lambda: batch, speed e serving","Arquitetura medallion: bronze, silver e gold","Esquema estrela: fato, dimensão e hierarquia","ETL: extract, transform e load"],c:1,e:"A arquitetura medallion usa bronze (bruto), silver (limpo e padronizado) e gold (agregado para o negócio), e permite reprocessar a partir do bronze."},
+
+ // D2 · Dados relacionais no Azure
+ {id:"b1",d:"d2",r:"relacional",p:"Num banco relacional de uma escola, o que representa cada linha e cada coluna da tabela Aluno?",o:["Linha é um atributo; coluna é uma instância","Linha é uma instância da entidade; coluna é um atributo","Linha é uma tabela; coluna é um banco","Linha e coluna são índices"],c:1,e:"Em tabelas relacionais, cada linha representa uma instância da entidade (um aluno) e cada coluna representa um atributo (nome, matrícula), com tipo de dado definido."},
+ {id:"b2",d:"d2",r:"relacional",p:"Qual coluna identifica de forma única cada linha de uma tabela Produto?",o:["Chave estrangeira","Chave primária","Índice não único","Coluna NULL"],c:1,e:"A chave primária identifica unicamente cada instância (linha). A chave estrangeira guarda a chave primária de uma entidade relacionada."},
+ {id:"b3",d:"d2",r:"relacional",p:"O sistema deve impedir que um pedido seja gravado para um cliente que não existe. Que recurso do banco relacional garante isso?",o:["Uma view sobre Pedido","Chave estrangeira em Pedido referenciando a chave primária de Cliente (integridade referencial)","Um índice na coluna de data","Uma stored procedure de exclusão"],c:1,e:"O SGBD relacional pode impor integridade referencial: o valor da chave estrangeira precisa existir como chave primária na tabela relacionada."},
+ {id:"b4",d:"d2",r:"relacional",p:"Na tabela ItemPedido, nenhuma coluna sozinha é única, mas a combinação de NumeroPedido e NumeroItem é. Como se chama essa chave?",o:["Chave composta","Chave estrangeira simples","Chave de partição","Índice clusterizado"],c:0,e:"Uma chave (primária ou estrangeira) pode ser composta pela combinação única de várias colunas, como pedido mais item."},
+ {id:"b5",d:"d2",r:"relacional",p:"Uma planilha de vendas repete o nome e o endereço do cliente em cada item vendido. Ao migrar para um banco relacional, qual processo reduz essa duplicação e reforça a integridade?",o:["Desnormalização","Normalização","Indexação","Particionamento"],c:1,e:"Normalização é o processo de desenho de esquema que minimiza a duplicação de dados e impõe integridade: cada entidade em sua tabela, cada atributo em sua coluna, chaves primárias e estrangeiras."},
+ {id:"b6",d:"d2",r:"relacional",p:"Depois da normalização, um cliente muda de endereço. Quantas linhas precisam ser alteradas?",o:["Uma linha por pedido do cliente","Uma única linha, na tabela Cliente","Todas as linhas da tabela Pedido","Nenhuma, o endereço fica no índice"],c:1,e:"Com cada entidade em sua própria tabela, o endereço fica guardado uma única vez; os pedidos apenas referenciam o cliente pela chave."},
+ {id:"b7",d:"d2",r:"relacional",p:"Qual destas práticas faz parte da definição simplificada de normalização apresentada no Microsoft Learn?",o:["Guardar nome e endereço do cliente na mesma célula para facilitar a leitura","Separar cada atributo discreto em sua própria coluna","Repetir os dados do produto em cada pedido","Evitar chaves estrangeiras"],c:1,e:"As regras simplificadas são: cada entidade em sua tabela, cada atributo discreto em sua coluna, chave primária para cada linha e chaves estrangeiras para ligar entidades. Colunas separadas também permitem tipos de dados adequados e filtros mais finos."},
+ {id:"b8",d:"d2",r:"tsql",p:"Um desenvolvedor precisa criar a tabela Produto e, depois, acrescentar uma coluna Peso. A que categoria de instruções SQL pertencem `CREATE TABLE` e `ALTER TABLE`?",o:["DML","DDL","DCL","TCL de consulta"],c:1,e:"DDL (Data Definition Language) cria, altera, renomeia e remove objetos: `CREATE`, `ALTER`, `RENAME`, `DROP`. DML manipula linhas."},
+ {id:"b9",d:"d2",r:"tsql",p:"O DBA precisa permitir que o usuário `analista1` leia e insira dados na tabela Vendas. Qual instrução usar?",o:["`ALTER TABLE Vendas ADD analista1`","`GRANT SELECT, INSERT ON Vendas TO analista1`","`INSERT INTO Vendas VALUES ('analista1')`","`CREATE VIEW analista1 AS SELECT * FROM Vendas`"],c:1,e:"Permissões são DCL (Data Control Language): `GRANT`, `DENY` e `REVOKE`. GRANT concede ações específicas a usuários ou grupos."},
+ {id:"b10",d:"d2",r:"tsql",p:"Um permissão concedida por engano a um usuário precisa ser simplesmente retirada, voltando ao estado anterior. Qual instrução DCL faz isso?",o:["`DENY`","`REVOKE`","`DROP`","`DELETE`"],c:1,e:"`REVOKE` remove uma permissão concedida antes. `DENY` nega explicitamente a permissão; `DROP` remove objetos (DDL) e `DELETE` remove linhas (DML)."},
+ {id:"b11",d:"d2",r:"tsql",p:"Um analista executou `UPDATE Cliente SET Cidade = 'Recife'` e todas as linhas da tabela passaram a ter Recife. O que faltou?",o:["Um `ORDER BY`","Uma cláusula `WHERE` limitando as linhas","Um `GRANT` antes do UPDATE","Um índice na coluna Cidade"],c:1,e:"Sem `WHERE`, `UPDATE` e `DELETE` se aplicam a todas as linhas da tabela, e o SQL não pede confirmação."},
+ {id:"b12",d:"d2",r:"tsql",p:"Qual instrução retorna nome e cidade dos clientes de Seattle ordenados pelo sobrenome?",o:["`SELECT FirstName, City FROM Customer WHERE City = 'Seattle' ORDER BY LastName;`","`UPDATE Customer SET City = 'Seattle' ORDER BY LastName;`","`SELECT * FROM Customer ORDER BY City = 'Seattle';`","`GRANT SELECT ON Customer WHERE City = 'Seattle';`"],c:0,e:"SELECT lista as colunas, WHERE filtra as linhas e ORDER BY ordena o resultado. Sem ORDER BY, a ordem das linhas não é garantida."},
+ {id:"b13",d:"d2",r:"tsql",p:"Uma consulta precisa trazer a data de cada pedido junto com a cidade do cliente, que fica em outra tabela. Que cláusula conecta as tabelas pela chave estrangeira?",o:["`GROUP BY`","`JOIN ... ON`","`UNION`","`HAVING`"],c:1,e:"JOIN indica como as linhas de uma tabela se ligam às da outra; a condição típica casa a chave estrangeira com a chave primária relacionada."},
+ {id:"b14",d:"d2",r:"tsql",p:"Uma equipe migra stored procedures do SQL Server para o Azure SQL Database e quer saber qual dialeto de SQL continua usando. Qual é?",o:["PL/SQL","PL/pgSQL","Transact-SQL (T-SQL)","CQL"],c:2,e:"T-SQL é usado pelo SQL Server, Azure SQL Database, Azure SQL Managed Instance e SQL Server em VMs do Azure. PL/pgSQL é do PostgreSQL e PL/SQL é da Oracle."},
+ {id:"b15",d:"d2",r:"views",p:"A equipe de logística sempre consulta pedidos junto com o endereço do cliente. O DBA quer oferecer um único objeto, consultável como uma tabela, baseado num SELECT com JOIN. O que criar?",o:["Um índice","Uma view","Uma stored procedure","Uma chave composta"],c:1,e:"Uma view é uma tabela virtual baseada no resultado de um SELECT; pode ser consultada e filtrada como uma tabela."},
+ {id:"b16",d:"d2",r:"sprocs",p:"Várias aplicações precisam renomear produtos aplicando sempre a mesma lógica, passando o ID e o novo nome. Que objeto de banco encapsula essa lógica com parâmetros?",o:["View","Stored procedure","Índice","Tabela temporária"],c:1,e:"Stored procedures definem instruções SQL executadas sob demanda (`EXEC`), com parâmetros, encapsulando a lógica no banco."},
+ {id:"b17",d:"d2",r:"indexes",p:"Consultas que filtram produtos pelo nome numa tabela com milhões de linhas estão lentas porque o banco varre a tabela inteira. Qual objeto ajuda?",o:["Uma view sobre a tabela","Um índice na coluna Name","Uma chave estrangeira","Um GRANT de SELECT"],c:1,e:"O índice guarda uma cópia ordenada da coluna com ponteiros para as linhas, numa estrutura de árvore, e evita varrer a tabela quando a coluna aparece no WHERE."},
+ {id:"b18",d:"d2",r:"indexes",p:"Um DBA criou índices em quase todas as colunas de uma tabela que recebe muitas inserções. Qual efeito colateral é esperado?",o:["As consultas ficam mais lentas","Inserções, atualizações e exclusões ficam mais lentas e o armazenamento aumenta","A tabela deixa de aceitar chaves primárias","Nenhum: índices não têm custo"],c:1,e:"Índices consomem espaço e precisam ser mantidos a cada INSERT, UPDATE e DELETE. É preciso equilibrar ganho de consulta e custo de escrita."},
+ {id:"b19",d:"d2",r:"tables",p:"Na criação de uma tabela, a coluna Nome deve sempre ter valor. O que declarar na definição da coluna?",o:["`NULL`","`NOT NULL`","`DEFAULT NULL`","`INDEX`"],c:1,e:"Colunas `NOT NULL` são obrigatórias. Sem essa cláusula, uma linha pode ficar sem valor na coluna (valor NULL)."},
+ {id:"b20",d:"d2",r:"sqlmi",p:"Uma empresa quer migrar uma instância SQL Server local com vários bancos e recursos de nível de instância, com mudanças mínimas, sem administrar sistema operacional. Qual opção?",o:["Azure SQL Database single database","Azure SQL Managed Instance","SQL Server em VM do Azure","Azure Database for PostgreSQL"],c:1,e:"SQL Managed Instance é PaaS com compatibilidade de quase 100% com o SQL Server local e controle de nível de instância, sem gerenciar o SO."},
+ {id:"b21",d:"d2",r:"sqlvm",p:"Uma aplicação depende de recursos do sistema operacional não suportados em PaaS e a equipe quer controle total do SQL Server e do Windows. Qual opção da família Azure SQL?",o:["Azure SQL Database","Azure SQL Managed Instance","SQL Server em Máquinas Virtuais do Azure","Azure SQL Database Hyperscale"],c:2,e:"SQL Server em VM é IaaS: controle total do SO e do SQL Server, com toda a responsabilidade de gerenciamento. Ideal para lift-and-shift sem mudanças."},
+ {id:"b22",d:"d2",r:"sqlfamily",p:"Qual integrante da família Azure SQL é IaaS, e não PaaS?",o:["Azure SQL Database","Azure SQL Managed Instance","SQL Server em Máquinas Virtuais do Azure","Elastic pool do Azure SQL Database"],c:2,e:"SQL Server em VMs é IaaS; Managed Instance e SQL Database são PaaS, com atualizações, backups e recuperação automatizados."},
+ {id:"b23",d:"d2",r:"sqldb",p:"Uma empresa tem vários bancos no Azure SQL Database: a folha de pagamento pesa no fim do mês e os relatórios gerenciais no meio do mês. Como reduzir custo compartilhando recursos?",o:["Uma VM com SQL Server para cada banco","Elastic pool","Managed Instance com um banco","Hyperscale em cada banco"],c:1,e:"No elastic pool, vários bancos compartilham memória, armazenamento e processamento, útil quando a carga de cada um varia ao longo do tempo."},
+ {id:"b24",d:"d2",r:"sqldb",p:"Um banco de desenvolvimento do Azure SQL Database fica ocioso a maior parte do tempo. A equipe quer que o compute escale automaticamente dentro de uma faixa e seja cobrado pelo uso. Qual opção?",o:["Camada de compute serverless","Elastic pool com um banco","SQL Server em VM desligada","Managed Instance"],c:0,e:"No tier serverless, o banco escala o compute dentro da faixa configurada conforme a demanda e é cobrado pelo compute usado; no General Purpose, pode pausar quando inativo."},
+ {id:"b25",d:"d2",r:"sqldb",p:"Um sistema precisa de um banco do Azure SQL Database muito grande, com escala rápida sob demanda e backup e restore rápidos independentemente do tamanho. Qual camada de serviço?",o:["Basic","Hyperscale","Elastic pool","Serverless free tier"],c:1,e:"A camada Hyperscale suporta bancos muito grandes (até 128 TB, segundo o módulo oficial) com escala rápida e backup e restore rápidos."},
+ {id:"b26",d:"d2",r:"sqldb",p:"Qual recurso do Azure SQL Database permite recuperar o banco ao estado em que estava em um momento passado, por exemplo antes de um DELETE acidental?",o:["Elastic pool","Point-in-time restore","Índice clusterizado","Serverless"],c:1,e:"O Azure SQL Database oferece point-in-time restore, recuperando o banco a um ponto no passado. Também é possível replicar para outras regiões para recuperação de desastres."},
+ {id:"b27",d:"d2",r:"mysql",p:"Uma agência mantém sites em PHP no stack LAMP e quer levar o banco para um serviço gerenciado no Azure sem reescrever a aplicação. Qual serviço?",o:["Azure SQL Managed Instance","Azure Database for MySQL","Azure Cosmos DB for MongoDB","Azure Table storage"],c:1,e:"Azure Database for MySQL é o PaaS de MySQL (baseado na Community Edition), banco popular em aplicações LAMP."},
+ {id:"b28",d:"d2",r:"pg",p:"Um sistema de mapas precisa guardar tipos de dados personalizados e dados geométricos (linhas, círculos, polígonos) num banco objeto-relacional gerenciado. Qual serviço?",o:["Azure Database for PostgreSQL","Azure Database for MySQL","Azure SQL Database single database","Azure Table storage"],c:0,e:"PostgreSQL é objeto-relacional: aceita tipos personalizados, extensões e dados geométricos. No Azure, o serviço gerenciado é o Azure Database for PostgreSQL."},
+ {id:"b29",d:"d2",r:"mysql",p:"No Azure Database for MySQL, por quanto tempo é possível fazer point-in-time restore, segundo o módulo oficial?",o:["Até 7 dias, sem opção de aumentar","Até 35 dias (7 dias por padrão)","Até 90 dias (30 por padrão)","Não há backup automático"],c:1,e:"O serviço faz backups automáticos com point-in-time restore por até 35 dias, sendo 7 dias o padrão."},
+ {id:"b30",d:"d2",r:"pg",p:"Um DBA acostumado ao pgAdmin conecta a ferramenta ao Azure Database for PostgreSQL. Qual tarefa ele não consegue fazer por ela nesse serviço?",o:["Executar consultas","Monitorar o banco","Backup e restore do servidor","Criar tabelas"],c:2,e:"O pgAdmin continua funcionando, mas funções focadas no servidor, como backup e restore do servidor, não estão disponíveis porque a Microsoft gerencia e mantém o servidor."},
+
+ // D3 · Dados não relacionais no Azure
+ {id:"c1",d:"d3",r:"blob",p:"Uma empresa guarda arquivos de backup grandes e discretos que mudam pouco. Qual tipo de blob é o mais indicado?",o:["Block blob","Page blob","Append blob","Table entity"],c:0,e:"Block blobs são tratados como um conjunto de blocos e são os melhores para objetos binários grandes e discretos que mudam pouco."},
+ {id:"c2",d:"d3",r:"blob",p:"Que tipo de blob o Azure usa para implementar discos virtuais de máquinas virtuais, com leitura e escrita aleatória em páginas de 512 bytes?",o:["Block blob","Page blob","Append blob","Archive blob"],c:1,e:"Page blobs são coleções de páginas de 512 bytes otimizadas para leitura e escrita aleatória; o Azure os usa para discos de VMs."},
+ {id:"c3",d:"d3",r:"blob",p:"Uma aplicação grava logs continuamente, sempre acrescentando dados ao fim do arquivo, sem nunca alterar o que já foi escrito. Qual tipo de blob?",o:["Block blob","Page blob","Append blob","Blob na camada Archive"],c:2,e:"Append blobs são otimizados para operações de acréscimo: só é possível adicionar blocos ao final, sem atualizar ou excluir blocos existentes."},
+ {id:"c4",d:"d3",r:"tiers",p:"Qual é a camada de acesso padrão do Blob Storage, usada para dados acessados com frequência?",o:["Hot","Cool","Cold","Archive"],c:0,e:"Hot é a camada padrão, para dados acessados com frequência, guardados em mídia de alto desempenho."},
+ {id:"c5",d:"d3",r:"tiers",p:"Relatórios mensais são muito acessados no primeiro mês e quase nunca depois, mas precisam continuar disponíveis em milissegundos. Para reduzir custo, para qual camada movê-los e qual a permanência mínima para evitar multa por exclusão antecipada?",o:["Archive, 180 dias","Cool, 30 dias","Hot, sem mínimo","Cold, 7 dias"],c:1,e:"Cool tem custo de armazenamento menor e de acesso maior que Hot, com permanência mínima de 30 dias. Archive é offline e não atende acesso em milissegundos."},
+ {id:"c6",d:"d3",r:"tiers",p:"Backups de curto prazo raramente são lidos, mas, quando precisarem, devem estar disponíveis rapidamente, com custo de armazenamento menor que Cool. Qual camada e qual permanência mínima?",o:["Cold, 90 dias","Archive, 180 dias","Hot, 30 dias","Cool, 90 dias"],c:0,e:"Cold é para dados raramente acessados que ainda exigem recuperação rápida, com permanência mínima de 90 dias."},
+ {id:"c7",d:"d3",r:"tiers",p:"Uma auditoria precisa ler um blob guardado na camada Archive. O que é necessário?",o:["Ler direto; a latência é de milissegundos","Mudar a camada do blob para Hot, Cool ou Cold e aguardar a reidratação, que pode levar até 15 horas","Copiar o blob para o Azure Files","Habilitar o namespace hierárquico"],c:1,e:"Blobs em Archive ficam offline. É preciso mudar a camada para Hot, Cool ou Cold; o blob é reidratado e só pode ser lido quando o processo termina (até 15 horas)."},
+ {id:"c8",d:"d3",r:"tiers",p:"Uma empresa quer que blobs mudem sozinhos de Hot para Cool, depois Cold e Archive conforme envelhecem, e sejam excluídos após alguns anos. O que configurar?",o:["Política de lifecycle management na conta de armazenamento","Uma stored procedure agendada","Replicação GRS","Um índice por data"],c:0,e:"Políticas de lifecycle management movem blobs entre camadas e excluem blobs antigos com base no número de dias desde a modificação."},
+ {id:"c9",d:"d3",r:"adls",p:"Num container de blob comum, a equipe organizou arquivos em pastas com '/' no nome, mas não consegue definir permissões por pasta. O que permite ACLs no estilo POSIX em arquivos e pastas?",o:["Mudar a camada para Cool","Habilitar o namespace hierárquico (Data Lake Storage Gen2)","Criar um compartilhamento no Azure Files","Usar append blobs"],c:1,e:"Sem namespace hierárquico, as pastas são apenas virtuais. Com ele, o Data Lake Storage Gen2 oferece um sistema de arquivos hierárquico e ACLs compatíveis com POSIX."},
+ {id:"c10",d:"d3",r:"adls",p:"Um administrador habilitou o namespace hierárquico numa conta de armazenamento existente e agora quer voltar ao namespace plano. O que acontece?",o:["Basta desabilitar a opção","Não é possível: o upgrade é de mão única","É preciso mudar a redundância para LRS","É preciso excluir apenas os containers"],c:1,e:"É possível habilitar o namespace hierárquico na criação ou fazer upgrade de uma conta existente, mas o upgrade é irreversível."},
+ {id:"c11",d:"d3",r:"files",p:"Computadores Windows, Linux e macOS de um escritório precisam montar o mesmo compartilhamento de arquivos na nuvem. Qual protocolo do Azure Files atende os três?",o:["NFS","SMB","FTP","HTTP com SAS"],c:1,e:"SMB é usado em Windows, Linux e macOS. Compartilhamentos NFS são para clientes Linux e não são suportados no Windows."},
+ {id:"c12",d:"d3",r:"files",p:"Um time Linux quer um compartilhamento NFS no Azure Files. Quais requisitos o módulo oficial cita?",o:["Camada HDD e acesso público","Camada SSD e acesso controlado por private endpoint ou service endpoint numa rede virtual","Qualquer camada, desde que a conta seja GRS","Uma conta com namespace hierárquico"],c:1,e:"Para criar um compartilhamento NFS é preciso usar a camada SSD e controlar o acesso por private endpoint ou service endpoint numa VNet."},
+ {id:"c13",d:"d3",r:"files",p:"Filiais querem manter cópias locais em cache dos arquivos mais usados, sincronizadas com um compartilhamento no Azure Files. Qual serviço usar?",o:["AzCopy","Azure File Sync","Lifecycle management","Azure Data Factory"],c:1,e:"Azure File Sync sincroniza cópias em cache locais com o Azure Files. AzCopy é um utilitário de cópia, não de sincronização contínua com cache."},
+ {id:"c14",d:"d3",r:"tablestg",p:"No Azure Table storage, o que forma a chave única de cada linha?",o:["Apenas o RowKey","PartitionKey mais RowKey","Uma chave primária autoincremento","Timestamp mais RowKey"],c:1,e:"A chave é composta pela partition key (identifica a partição) e pela row key (única dentro da partição). A coluna Timestamp registra a última modificação."},
+ {id:"c15",d:"d3",r:"tablestg",p:"Um desenvolvedor espera criar chaves estrangeiras e views no Azure Table storage, como faria num banco relacional. O que ele vai descobrir?",o:["Funciona igual ao Azure SQL Database","Table storage é NoSQL chave-valor: não tem chaves estrangeiras, relacionamentos, views nem stored procedures, e as colunas podem variar entre linhas","Só views são suportadas","Só é possível com a API Gremlin"],c:1,e:"Table storage guarda dados semiestruturados chave-valor; além da chave e do Timestamp, as colunas podem variar. Não há objetos relacionais."},
+ {id:"c16",d:"d3",r:"tablestg",p:"No Table storage, uma aplicação busca todos os registros de uma mesma partição com RowKey entre dois valores. Por que essa consulta é eficiente?",o:["Porque o Table storage cria índices em todas as colunas","Porque as linhas da mesma partição ficam juntas, ordenadas pela row key, permitindo consultas de faixa","Porque os dados ficam normalizados","Porque usa JOIN"],c:1,e:"Linhas com a mesma partition key ficam armazenadas juntas e em ordem de row key, o que permite consultas pontuais e de faixa rápidas."},
+ {id:"c17",d:"d3",r:"cosmosapi",p:"Uma aplicação em Table storage precisa de distribuição global e índices secundários automáticos, com o mínimo de mudança no código. Qual é a opção?",o:["Azure SQL Database","Azure Cosmos DB for Table","Azure Files","Azure Cosmos DB for Apache Gremlin"],c:1,e:"Cosmos DB for Table usa o mesmo modelo de programação do Table storage e acrescenta maior escalabilidade, distribuição global e indexação automática de todas as propriedades."},
+ {id:"c18",d:"d3",r:"cosmos",p:"Para qual destes cenários o Cosmos DB não é a melhor escolha, segundo o material oficial?",o:["Telemetria de IoT de alta frequência","Perfis de jogadores e rankings com baixa latência","Aplicação que depende de joins complexos entre várias tabelas","Catálogo de produtos e carrinho de compras"],c:2,e:"Cosmos DB brilha em IoT, jogos, varejo e apps web e mobile. Para joins complexos entre tabelas, o Azure SQL Database é mais adequado; para análise em larga escala, Microsoft Fabric."},
+ {id:"c19",d:"d3",r:"cosmosapi",p:"Uma nova aplicação vai guardar documentos JSON e consultá-los com sintaxe parecida com SQL, usando a API nativa do Cosmos DB. Qual API escolher?",o:["Azure Cosmos DB for NoSQL","Azure Cosmos DB for Apache Cassandra","Azure Cosmos DB for Table","Azure Cosmos DB for Apache Gremlin"],c:0,e:"Cosmos DB for NoSQL é a API nativa: guarda JSON e consulta com sintaxe semelhante a SQL. Antes era chamada de SQL API."},
+ {id:"c20",d:"d3",r:"cosmosapi",p:"Uma equipe com experiência em MongoDB quer usar os mesmos drivers e a linguagem MQL com o modelo distribuído do Cosmos DB. Qual API?",o:["Azure Cosmos DB for NoSQL","Azure Cosmos DB for MongoDB","Azure Cosmos DB for Table","Azure Database for PostgreSQL"],c:1,e:"Cosmos DB for MongoDB é compatível com drivers e bibliotecas do MongoDB; os dados ficam em BSON e as consultas usam MQL."},
+ {id:"c21",d:"d3",r:"cosmosapi",p:"Uma empresa vai migrar uma carga Apache Cassandra, com modelo column family e consultas em CQL, para um banco totalmente gerenciado. Qual API do Cosmos DB?",o:["Azure Cosmos DB for Apache Cassandra","Azure Cosmos DB for Apache Gremlin","Azure Cosmos DB for Table","Azure Cosmos DB for NoSQL"],c:0,e:"Cosmos DB for Apache Cassandra é compatível com Cassandra (column family) e usa CQL, cuja sintaxe lembra SQL."},
+ {id:"c22",d:"d3",r:"cosmosapi",p:"Um sistema antifraude precisa navegar relacionamentos entre contas, dispositivos e transações, representados como vértices e arestas. Qual API do Cosmos DB?",o:["Azure Cosmos DB for Table","Azure Cosmos DB for Apache Gremlin","Azure Cosmos DB for MongoDB","Azure Cosmos DB for Apache Cassandra"],c:1,e:"Cosmos DB for Apache Gremlin é para dados de grafo: entidades como vértices e relacionamentos como arestas, consultados com Gremlin."},
+ {id:"c23",d:"d3",r:"cosmos",p:"Itens do mesmo container do Cosmos DB têm propriedades diferentes, e a equipe não criou nenhum índice. Como o Cosmos DB trata isso por padrão?",o:["Rejeita itens com estruturas diferentes","É schema-agnostic e indexa automaticamente todas as propriedades","Exige um índice composto para cada propriedade","Converte os itens para tabelas relacionais"],c:1,e:"O Cosmos DB não exige esquema fixo e, por padrão, cria e mantém índices em todas as propriedades dos itens."},
+ {id:"c24",d:"d3",r:"cosmoscons",p:"Num app global com Cosmos DB, cada usuário precisa ler as próprias escritas na sua sessão, com bom equilíbrio entre consistência, latência e disponibilidade. Qual nível de consistência é o mais usado para isso?",o:["Strong","Session","Eventual","Consistent prefix"],c:1,e:"Session garante consistência dentro da sessão do cliente e é o nível mais usado. Strong garante sempre a escrita mais recente, com mais custo de latência."},
+
+ // D4 · Análise de dados no Azure
+ {id:"e1",d:"d4",r:"batch",p:"Uma empresa de logística consolida os pedidos do dia e processa tudo de uma vez às 2h da manhã, aceitando receber os resultados horas depois. Que tipo de processamento é esse?",o:["Streaming","Batch (lote)","OLTP","Mirroring"],c:1,e:"Em batch, os dados são coletados e processados juntos num único job, por agenda ou volume. A latência costuma ser de horas."},
+ {id:"e2",d:"d4",r:"pbivis",p:"Um relatório precisa mostrar a participação de cada categoria de produto no total de vendas, como proporção de um todo. Qual visual é o mais comum para isso?",o:["Gráfico de linhas","Gráfico de pizza","Gráfico de dispersão","Mapa"],c:1,e:"Gráficos de pizza comparam valores categorizados como proporções de um total. Linhas mostram tendência; dispersão mostra correlação."},
+ {id:"e3",d:"d4",r:"realtime",p:"Um prédio monitora sensores de fumaça e calor e precisa disparar alarmes e destravar portas imediatamente em caso de incêndio. Qual abordagem de processamento?",o:["Batch noturno","Stream processing","Data warehouse com carga semanal","Modelo semântico importado"],c:1,e:"Stream processing é ideal para operações críticas no tempo, que exigem resposta imediata: cada evento é processado quando chega."},
+ {id:"e4",d:"d4",r:"batch",p:"Qual diferença entre batch e streaming é descrita corretamente?",o:["Streaming processa todo o conjunto de dados; batch só os últimos 30 segundos","Batch costuma ter latência de horas e analisar todo o conjunto; streaming tem latência de segundos ou milissegundos e trabalha com dados recentes ou janelas de tempo","Os dois têm a mesma latência","Batch é usado só para cálculos simples, como médias móveis"],c:1,e:"Batch processa todo o dataset, com latência de horas e análises complexas. Streaming trata registros individuais ou micro batches, em janelas de tempo, com latência baixa e cálculos simples."},
+ {id:"e5",d:"d4",r:"batch",p:"Uma solução captura eventos em tempo real para um dashboard ao vivo e, em paralelo, processa periodicamente em lote os dados históricos do data lake para um data warehouse. Que padrão combina as duas coisas?",o:["Arquitetura lambda","Esquema snowflake","Normalização","ACID"],c:0,e:"A arquitetura lambda combina processamento batch e streaming numa solução de análise em larga escala."},
+ {id:"e6",d:"d4",r:"star",p:"No data warehouse, uma tabela guarda quantidade e valor de cada venda e se relaciona com tabelas de Cliente, Produto, Loja e Data. Como se chamam esses tipos de tabela e o esquema?",o:["Tabelas de dimensão e fato num esquema relacional normalizado","Tabela fato e tabelas de dimensão num esquema estrela","Tabelas de lease e itens num container","Tabelas de partição e row key"],c:1,e:"Tabelas fato guardam valores numéricos; tabelas de dimensão representam as entidades para agregar. Fato ligado a dimensões é um esquema estrela."},
+ {id:"e7",d:"d4",r:"star",p:"No esquema estrela de vendas, a dimensão Produto passa a se relacionar com uma tabela Categoria para representar a hierarquia. Como o esquema passa a ser chamado?",o:["Esquema floco de neve (snowflake)","Esquema galáxia","Esquema normalizado OLTP","Esquema chave-valor"],c:0,e:"Quando dimensões se relacionam com tabelas adicionais para representar hierarquias, o esquema estrela vira snowflake."},
+ {id:"e8",d:"d4",r:"lakehouse",p:"Uma empresa quer guardar dados brutos como arquivos no data lake e, ao mesmo tempo, consultá-los como tabelas com SQL, com transações e imposição de esquema. Que abordagem atende?",o:["Data warehouse relacional puro","Data lakehouse com Delta Lake","Banco chave-valor","Azure Files"],c:1,e:"O lakehouse combina o armazenamento flexível do data lake com a semântica relacional do warehouse; Delta Lake acrescenta tabelas com esquema e transações sobre Parquet."},
+ {id:"e9",d:"d4",r:"fabricdw",p:"No Microsoft Fabric, os dados são estruturados, a equipe escreve T-SQL e precisa de forte imposição de esquema e concorrência para muitos usuários simultâneos. Qual item escolher?",o:["Fabric Lakehouse","Fabric Warehouse","Eventhouse","Dataflow Gen2"],c:1,e:"Fabric Warehouse é um data warehouse relacional totalmente gerenciado, consultado com T-SQL e apoiado no OneLake. Lakehouse é melhor para dados mistos ou semiestruturados e ML."},
+ {id:"e10",d:"d4",r:"lakehouse",p:"No Microsoft Fabric, o time trabalha com dados semiestruturados, notebooks Spark e fluxos de machine learning, mas também quer consultas SQL. Qual item escolher?",o:["Fabric Lakehouse","Fabric Warehouse","Azure SQL Database","Power BI dashboard"],c:0,e:"Fabric Lakehouse guarda os dados em Delta Lake no OneLake, suporta notebooks e Spark e expõe automaticamente um SQL analytics endpoint."},
+ {id:"e11",d:"d4",r:"onelake",p:"O que é o OneLake no Microsoft Fabric?",o:["Um banco relacional por workspace","Um data lake lógico único para toda a organização, provisionado automaticamente com cada tenant do Fabric e construído sobre o ADLS Gen2","Um serviço de mensageria","Uma camada do Blob Storage"],c:1,e:"OneLake é o data lake único da organização, que vem com cada tenant do Fabric e é construído sobre o Azure Data Lake Storage Gen2."},
+ {id:"e12",d:"d4",r:"onelake",p:"Dados de compliance precisam continuar num bucket do Amazon S3, mas devem ser consultáveis num lakehouse do Fabric, sem cópia nem pipeline. O que usar?",o:["Fabric Mirroring","Um shortcut do OneLake","Um pipeline de Copy data","AzCopy"],c:1,e:"Shortcut é uma referência viva a armazenamento externo (ADLS Gen2, S3, Google Cloud Storage ou outro local do OneLake): os dados aparecem no lakehouse sem movimentação nem duplicação."},
+ {id:"e13",d:"d4",r:"fabric",p:"Uma empresa quer replicar continuamente um banco Azure SQL Database para o OneLake, quase em tempo real, sem construir pipelines, e consultá-lo por um SQL analytics endpoint. Qual recurso do Fabric?",o:["Dataflow Gen2","Fabric Mirroring","Shortcut do OneLake","Activator"],c:1,e:"Mirroring replica continuamente bancos externos (Azure SQL Database, Cosmos DB, Snowflake e outros) para o OneLake, cuidando do rastreamento de mudanças."},
+ {id:"e14",d:"d4",r:"adf",p:"Uma analista sem experiência em programação precisa criar uma lógica reutilizável de transformação visual, low-code, com Power Query, dentro do Fabric Data Factory. O que usar?",o:["Notebook PySpark","Dataflows Gen2","Eventstream","Stored procedure"],c:1,e:"Dataflows Gen2 são a experiência low-code e visual, baseada em Power Query, para transformações reutilizáveis. Pipelines orquestram atividades."},
+ {id:"e15",d:"d4",r:"adf",p:"Uma equipe precisa orquestrar várias etapas: copiar dados, executar uma stored procedure e depois rodar um notebook, em sequência ou em paralelo. O que usar no Fabric Data Factory?",o:["Um pipeline com atividades","Um shortcut","Um semantic model","Um KQL queryset"],c:0,e:"Pipelines têm uma ou mais atividades e usam conexões para fontes e destinos, orquestrando movimentação e transformação de dados."},
+ {id:"e16",d:"d4",r:"adf",p:"O destino é um Azure SQL Database e as fontes estão em servidores locais, num cenário híbrido fora do Fabric. Qual serviço do Azure é o indicado para os pipelines?",o:["Azure Data Factory","Fabric Eventstream","Power BI Desktop","Azure Files"],c:0,e:"Azure Data Factory é o serviço independente de integração de dados fora do Fabric, inclusive para fontes locais em ambientes híbridos. Usa linked services no lugar das conexões do Fabric."},
+ {id:"e17",d:"d4",r:"databricks",p:"Uma equipe com experiência em Spark quer workflows code-first em notebooks, portabilidade multicloud e Delta Lake como formato nativo. Qual plataforma?",o:["Azure Databricks","Azure Table storage","Power BI service","Azure Stream Analytics"],c:0,e:"Azure Databricks é uma plataforma de análise em nuvem construída sobre Apache Spark, com Delta Lake nativo, comum quando se quer código, notebooks e portabilidade multicloud."},
+ {id:"e18",d:"d4",r:"databricks",p:"No Azure Databricks, qual recurso oferece um endpoint SQL dedicado, otimizado para ferramentas de BI e muitas consultas concorrentes?",o:["Databricks SQL Warehouse","Lakeflow pipeline","Delta Lake","Notebook Scala"],c:0,e:"Databricks SQL Warehouse é o endpoint SQL dedicado para relatórios de BI e cargas de consulta concorrentes."},
+ {id:"e19",d:"d4",r:"databricks",p:"No Azure Databricks, uma equipe quer um framework declarativo: define o que as tabelas de saída devem conter e a plataforma cuida da ordem de execução, dependências e processamento incremental sobre Delta Lake. O que usar?",o:["Lakeflow pipelines","Azure Data Factory","Dataflow Gen2","Activator"],c:0,e:"Lakeflow pipelines oferecem um framework declarativo para pipelines batch e streaming incrementais sobre Delta Lake."},
+ {id:"e20",d:"d4",r:"fabric",p:"Qual serviço é a plataforma unificada de análise entregue como SaaS, que reúne engenharia de dados, data warehouse, tempo real, ciência de dados e Power BI num único workspace no navegador?",o:["Azure Databricks","Microsoft Fabric","Azure SQL Managed Instance","Azure Stream Analytics"],c:1,e:"Microsoft Fabric é a plataforma SaaS unificada de análise, sobre o OneLake; não há servidores ou clusters para gerenciar."},
+ {id:"e21",d:"d4",r:"purview",p:"Um banco precisa mapear seus dados, rastrear a linhagem entre várias fontes e sistemas e aplicar governança corporativa. Qual serviço?",o:["Microsoft Purview","Azure Data Factory","Power BI","Azure Files"],c:0,e:"Microsoft Purview oferece governança de dados, descoberta, classificação, mapa de dados e linhagem entre fontes."},
+ {id:"e22",d:"d4",r:"rti",p:"No Fabric Real-Time Intelligence, qual item ingere, roteia, filtra e transforma eventos de fontes como Event Hubs, Kafka e IoT Hub?",o:["Eventstream","Eventhouse","Activator","Real-Time dashboard"],c:0,e:"Eventstreams ingerem, roteiam e transformam dados de streaming antes de gravá-los num lakehouse ou eventhouse."},
+ {id:"e23",d:"d4",r:"rti",p:"Uma equipe quer guardar telemetria num banco otimizado para séries temporais e eventos e consultá-la com KQL no Fabric. Qual item?",o:["Eventhouse (com bancos KQL)","Fabric Warehouse","Lakehouse com Delta","Semantic model"],c:0,e:"Eventhouse hospeda bancos KQL otimizados para séries temporais e eventos, consultados com Kusto Query Language."},
+ {id:"e24",d:"d4",r:"rti",p:"Quando a temperatura de uma câmara fria passar do limite nos dados de streaming, o sistema deve disparar uma ação automática. Qual componente do Fabric Real-Time Intelligence faz isso?",o:["Activator","Real-time hub","Dataflow Gen2","Shortcut"],c:0,e:"Activator dispara ações automáticas quando os dados de streaming atendem condições definidas."},
+ {id:"e25",d:"d4",r:"rti",p:"Uma organização quer um catálogo central para descobrir, acessar e compartilhar fluxos de dados de streaming entre equipes no Fabric. Qual recurso?",o:["Real-time hub","OneLake file explorer","Azure Data Explorer","Power BI app"],c:0,e:"O real-time hub do Fabric é o catálogo centralizado de dados de streaming da organização, para descobrir e compartilhar fluxos."},
+ {id:"e26",d:"d4",r:"asa",p:"Fora do Fabric, uma empresa quer um serviço PaaS que define jobs de streaming: lê de uma fonte, aplica uma consulta perpétua e grava o resultado numa saída. Qual serviço?",o:["Azure Stream Analytics","Azure Data Factory","Azure SQL Database","Azure Files"],c:0,e:"Azure Stream Analytics é PaaS para jobs de streaming com consulta perpétua, útil em cenários independentes ou híbridos fora do Fabric."},
+ {id:"e27",d:"d4",r:"realtime",p:"Uma equipe que já usa Azure Databricks quer desenvolver uma solução complexa de streaming com uma biblioteca open source do Spark. O que usar?",o:["Spark Structured Streaming","Azure Table storage","Dataflow Gen2","Power BI Q&A"],c:0,e:"Spark Structured Streaming é a biblioteca open source para streaming em serviços baseados em Spark, como Azure Databricks e Microsoft Fabric."},
+ {id:"e28",d:"d4",r:"eventhubs",p:"Uma plataforma precisa ingerir um volume muito alto de eventos, com entrega ordenada dentro de cada partição e garantia de pelo menos uma entrega, como fonte para processamento de streaming. Qual serviço?",o:["Azure Event Hubs","Azure Files","Azure SQL Managed Instance","Azure Table storage"],c:0,e:"Event Hubs ingere grandes volumes de eventos, entrega em ordem dentro da partição e garante at-least-once. IoT Hub é semelhante, mas otimizado para dispositivos IoT."},
+ {id:"e29",d:"d4",r:"realtime",p:"Milhares de dispositivos de campo precisam enviar telemetria e ser gerenciados como dispositivos de IoT. Qual serviço de ingestão é otimizado para esse caso?",o:["Azure IoT Hub","Azure Event Grid","Azure Files","Azure Data Factory"],c:0,e:"IoT Hub é um serviço de ingestão similar ao Event Hubs, mas otimizado para dados de dispositivos de Internet das Coisas."},
+ {id:"e30",d:"d4",r:"pbi",p:"Uma analista quer importar dados de várias fontes, montar o modelo analítico e criar relatórios interativos antes de publicar. Qual ferramenta do fluxo típico do Power BI ela usa primeiro?",o:["Power BI Desktop","Power BI phone app","Power BI dashboard","Azure Data Studio"],c:0,e:"O fluxo típico começa no Power BI Desktop (aplicativo Windows) para importar, modelar e criar relatórios; depois publica no Power BI service."},
+ {id:"e31",d:"d4",r:"pbi",p:"Depois de publicar, a equipe quer agendar a atualização dos dados, compartilhar relatórios e combinar relatórios relacionados em dashboards e apps. Onde isso é feito?",o:["Power BI service","Power BI Desktop","Azure Data Factory","SQL Server Management Studio"],c:0,e:"No Power BI service é possível agendar refreshes, compartilhar relatórios e criar dashboards e apps; usuários consomem pelo navegador ou pelo app de celular."},
+ {id:"e32",d:"d4",r:"pbimodel",p:"Num modelo semântico de vendas, receita e quantidade são somadas por produto, cliente e tempo. Como se chamam receita/quantidade e produto/cliente/tempo?",o:["Dimensões e medidas","Medidas e dimensões","Chaves e índices","Fatos e partições"],c:1,e:"Medidas são os valores numéricos analisados; dimensões são as entidades pelas quais eles são agregados."},
+ {id:"e33",d:"d4",r:"pbimodel",p:"Um gerente vê o total de vendas por ano e quer descer para os meses, sem criar outro relatório. O que o modelo precisa ter na dimensão Tempo?",o:["Uma hierarquia (ano, mês, dia) para drill-down","Uma chave composta","Um índice por mês","Uma tabela fato separada por mês"],c:0,e:"Hierarquias permitem drill up e drill down por níveis da dimensão, como dias em meses e meses em anos."},
+ {id:"e34",d:"d4",r:"pbimodel",p:"Os dados estão em tabelas Delta no OneLake e a equipe quer desempenho de consulta em memória no Power BI sem copiar os dados para o modelo semântico. Qual modo de armazenamento?",o:["Import","Direct Lake","DirectQuery para Excel","Live connection para CSV"],c:1,e:"Direct Lake carrega tabelas Delta do OneLake direto na memória do modelo semântico, sem copiar os dados para dentro dele."},
+ {id:"e35",d:"d4",r:"pbivis",p:"A diretoria quer ver como a receita de cada categoria evoluiu mês a mês nos últimos dois anos. Qual visual é o mais adequado?",o:["Gráfico de linhas","Gráfico de pizza","Cartão","Mapa"],c:0,e:"Gráficos de linhas são úteis para examinar tendências, geralmente ao longo do tempo, e podem comparar categorias."},
+ {id:"e36",d:"d4",r:"pbivis",p:"O marketing quer saber se existe relação entre o investimento em campanhas e a receita de cada loja. Qual visual ajuda a identificar correlação entre duas medidas numéricas?",o:["Gráfico de dispersão","Gráfico de pizza","Tabela","Cartão"],c:0,e:"Gráficos de dispersão comparam duas medidas numéricas e ajudam a identificar relação ou correlação entre elas."},
+ {id:"e37",d:"d4",r:"pbivis",p:"No topo de um relatório, o diretor quer ver só um número em destaque: a receita total do mês. Qual visual é o mais simples para isso?",o:["Cartão (card)","Gráfico de dispersão","Mapa","Gráfico de linhas"],c:0,e:"Valores de texto em cartões são uma boa forma de mostrar números ou métricas importantes; tabelas servem para muitos valores relacionados."}
+];
+
+/* ---------- Links oficiais ---------- */
+var LA="https://learn.microsoft.com/azure/";
+var LT="https://learn.microsoft.com/training/modules/";
+var ML="https://learn.microsoft.com/";
+var LINK={
+ core:["Explore core data concepts (Microsoft Learn)",LT+"explore-core-data-concepts/"],
+ formatos:["Formatos de arquivo e bancos (Microsoft Learn)",LT+"explore-core-data-concepts/"],
+ papeis:["Explore data roles and services (Microsoft Learn)",LT+"explore-roles-responsibilities-world-of-data/"],
+ nonrel:["Dados não relacionais (Azure Architecture Center)",LA+"architecture/data-guide/big-data/non-relational-data"],
+ datastores:["Escolher um armazenamento de dados (Azure Architecture Center)",LA+"architecture/guide/technology-choices/data-store-overview"],
+ oltp:["Online transaction processing (OLTP)",LA+"architecture/data-guide/relational-data/online-transaction-processing"],
+ olap:["Online analytical processing (OLAP)",LA+"architecture/data-guide/relational-data/online-analytical-processing"],
+ etl:["Extract, transform, load (ETL e ELT)",LA+"architecture/data-guide/relational-data/etl"],
+ batch:["Batch processing",LA+"architecture/data-guide/big-data/batch-processing"],
+ realtime:["Real-time processing",LA+"architecture/data-guide/big-data/real-time-processing"],
+ relacional:["Explore relational data concepts (Microsoft Learn)",LT+"explore-relational-data-offerings/"],
+ tsql:["Instruções Transact-SQL",ML+"sql/t-sql/statements/statements"],
+ tables:["Tabelas (SQL Server)",ML+"sql/relational-databases/tables/tables"],
+ views:["Views (SQL Server)",ML+"sql/relational-databases/views/views"],
+ sprocs:["Stored procedures (SQL Server)",ML+"sql/relational-databases/stored-procedures/stored-procedures-database-engine"],
+ indexes:["Índices (SQL Server)",ML+"sql/relational-databases/indexes/indexes"],
+ sqlfamily:["Família Azure SQL: IaaS x PaaS",LA+"azure-sql/azure-sql-iaas-vs-paas-what-is-overview"],
+ sqldb:["Azure SQL Database",LA+"azure-sql/database/sql-database-paas-overview"],
+ sqlmi:["Azure SQL Managed Instance",LA+"azure-sql/managed-instance/sql-managed-instance-paas-overview"],
+ sqlvm:["SQL Server em Máquinas Virtuais do Azure",LA+"azure-sql/virtual-machines/windows/sql-server-on-azure-vm-iaas-what-is-overview"],
+ sqlfree:["Azure SQL Database free offer",LA+"azure-sql/database/free-offer"],
+ mysql:["Azure Database for MySQL Flexible Server",LA+"mysql/flexible-server/overview"],
+ pg:["Azure Database for PostgreSQL Flexible Server",LA+"postgresql/flexible-server/overview"],
+ blob:["Azure Blob Storage",LA+"storage/blobs/storage-blobs-introduction"],
+ tiers:["Camadas de acesso do Blob Storage",LA+"storage/blobs/access-tiers-overview"],
+ adls:["Azure Data Lake Storage",LA+"storage/blobs/data-lake-storage-introduction"],
+ redund:["Redundância do Azure Storage",LA+"storage/common/storage-redundancy"],
+ files:["Azure Files",LA+"storage/files/storage-files-introduction"],
+ tablestg:["Azure Table storage",LA+"storage/tables/table-storage-overview"],
+ cosmos:["Azure Cosmos DB",LA+"cosmos-db/introduction"],
+ cosmosapi:["Escolher uma API do Cosmos DB",LA+"cosmos-db/choose-api"],
+ cosmoscons:["Níveis de consistência do Cosmos DB",LA+"cosmos-db/consistency-levels"],
+ cosmosfree:["Cosmos DB free tier",LA+"cosmos-db/free-tier"],
+ star:["Esquema estrela (Power BI)",ML+"power-bi/guidance/star-schema"],
+ lakehouse:["Lakehouse no Microsoft Fabric",ML+"fabric/data-engineering/lakehouse-overview"],
+ fabricdw:["Data warehousing no Microsoft Fabric",ML+"fabric/data-warehouse/data-warehousing"],
+ onelake:["OneLake",ML+"fabric/onelake/onelake-overview"],
+ fabric:["Microsoft Fabric",ML+"fabric/fundamentals/microsoft-fabric-overview"],
+ fabrictrial:["Avaliação gratuita do Fabric",ML+"fabric/fundamentals/fabric-trial"],
+ adf:["Azure Data Factory",LA+"data-factory/introduction"],
+ databricks:["Azure Databricks",LA+"databricks/introduction/"],
+ purview:["Microsoft Purview",ML+"purview/purview"],
+ rti:["Real-Time Intelligence no Fabric",ML+"fabric/real-time-intelligence/overview"],
+ rtitut:["Tutorial de Real-Time Intelligence",ML+"fabric/real-time-intelligence/tutorial-introduction"],
+ asa:["Azure Stream Analytics",LA+"stream-analytics/stream-analytics-introduction"],
+ eventhubs:["Azure Event Hubs",LA+"event-hubs/event-hubs-about"],
+ pbi:["O que é o Power BI",ML+"power-bi/fundamentals/power-bi-overview"],
+ pbidesk:["Introdução ao Power BI Desktop",ML+"power-bi/fundamentals/desktop-getting-started"],
+ pbimodel:["Relacionamentos de modelo no Power BI",ML+"power-bi/transform-model/desktop-relationships-understand"],
+ pbivis:["Tipos de visualização do Power BI",ML+"power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a"]
+};
+var DLINK={d1:"core",d2:"sqlfamily",d3:"cosmos",d4:"fabric"};
+var RMAP={};
+var WEIGHT={d1:6,d2:5,d3:3,d4:6};
+
+/* ---------- Documentação oficial (marcadores) ---------- */
+var MSMOD={
+ m_core:["Explore core data concepts","training/modules/explore-core-data-concepts/",1],
+ m_roles:["Explore data roles and services","training/modules/explore-roles-responsibilities-world-of-data/",1],
+ m_rel:["Explore fundamental relational data concepts","training/modules/explore-relational-data-offerings/",2],
+ m_relaz:["Explore relational database services in Azure","training/modules/explore-provision-deploy-relational-database-offerings-azure/",2],
+ m_stg:["Explore Azure Storage for non-relational data","training/modules/explore-provision-deploy-non-relational-data-services-azure/",3],
+ m_cosmos:["Explore fundamentals of Azure Cosmos DB","training/modules/explore-non-relational-data-stores-azure/",3],
+ m_lsa:["Explore fundamentals of large-scale analytics","training/modules/examine-components-of-modern-data-warehouse/",4],
+ m_rt:["Explore fundamentals of real-time analytics","training/modules/explore-fundamentals-stream-processing/",4],
+ m_viz:["Explore fundamentals of data visualization","training/modules/explore-fundamentals-data-visualization/",4],
+ d_sqlfamily:["Doc: Azure SQL (IaaS x PaaS)","azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview",2],
+ d_cosmosapi:["Doc: escolher uma API do Cosmos DB","azure/cosmos-db/choose-api",3],
+ d_fabric:["Doc: Microsoft Fabric","fabric/fundamentals/microsoft-fabric-overview",4],
+ d_rti:["Doc: Real-Time Intelligence","fabric/real-time-intelligence/overview",4],
+ d_pbi:["Doc: Power BI","power-bi/fundamentals/power-bi-overview",4]};
+var MODDOM={m_core:"1",m_roles:"1",m_rel:"2",m_relaz:"2",m_stg:"3",m_cosmos:"3",m_lsa:"4",m_rt:"4",m_viz:"4",d_sqlfamily:"2",d_cosmosapi:"3",d_fabric:"4",d_rti:"4",d_pbi:"4"};
+var MAPMS={
+ d1:[["m_core"],["m_core"],["m_core"],["m_roles"]],
+ d2:[["m_rel"],["m_rel"],["m_relaz","d_sqlfamily"],["m_relaz"]],
+ d3:[["m_stg"],["m_stg"],["m_cosmos","d_cosmosapi"]],
+ d4:[["m_lsa"],["m_lsa"],["m_lsa","d_fabric"],["m_rt","d_rti"],["m_viz","d_pbi"],["m_viz"]]};
+
+/* ---------- Laboratórios ---------- */
+var LABS=[
+ {id:"l0",d:"d0",tp:[],t:"Preparação do laboratório",min:20,req:"Grátis",goal:"Ter uma assinatura de estudo, o Cloud Shell funcionando, um alerta de orçamento e o Power BI Desktop instalado antes dos labs.",
+  steps:["Use uma assinatura pessoal ou de estudo, nunca a da empresa.","Abra o <b>Azure Cloud Shell</b> no portal (ícone <code>&gt;_</code>) e escolha <b>Bash</b>.","Crie o resource group <code>rg-dp900</code>.","Em <b>Cost Management</b> &gt; <b>Budgets</b>, crie um orçamento mensal baixo com alerta por e-mail.","Para o Lab 7: instale o <b>Power BI Desktop</b> (aplicativo Windows, gratuito) pela Microsoft Store ou pelo site oficial do Power BI."],
+  code:"az account show -o table\naz group create -n rg-dp900 -l brazilsouth\naz group list -o table\n\n# ao fim de cada dia de labs\naz group delete -n rg-dp900 --yes --no-wait",
+  check:["<code>az group show -n rg-dp900</code> responde.","O alerta de orçamento está criado."],peg:"",ms:[]},
+ {id:"l1",d:"d2",tp:["d2-1","d2-2","d2-3"],t:"Azure SQL Database grátis com AdventureWorksLT",min:40,req:"Grátis (oferta gratuita do Azure SQL Database)",goal:"Criar um banco Azure SQL Database pela oferta gratuita, com os dados de exemplo, e praticar SELECT, JOIN, view e índice.",
+  steps:["No portal, crie um <b>Azure SQL Database</b> e aplique a <b>oferta gratuita</b> no banner da página de criação (o limite mensal é de 100.000 segundos de vCore e 32 GB de dados por banco).","No comportamento ao atingir o limite gratuito, mantenha <b>pausar automaticamente</b>, para não gerar cobrança.","Crie um servidor lógico novo no resource group <code>rg-dp900</code>, com autenticação do Microsoft Entra.","Em <b>Configurações adicionais</b> &gt; <b>Usar dados existentes</b>, escolha <b>Exemplo</b> (AdventureWorksLT).","Abra o banco &gt; <b>Editor de consultas</b>, entre com sua conta do Entra e rode as consultas abaixo. Se pedir, libere seu IP no firewall do servidor.","Observe: a tabela <code>SalesLT.Product</code> tem a chave estrangeira <code>ProductCategoryID</code> apontando para <code>SalesLT.ProductCategory</code>."],
+  code:"-- consulta simples com filtro e ordenação\nSELECT TOP 10 Name, ListPrice FROM SalesLT.Product\nWHERE ListPrice > 1000 ORDER BY ListPrice DESC;\n\n-- JOIN pela chave estrangeira\nSELECT p.Name, c.Name AS Categoria\nFROM SalesLT.Product AS p\nJOIN SalesLT.ProductCategory AS c ON p.ProductCategoryID = c.ProductCategoryID;\n\n-- DDL: view e índice (rode cada bloco separado)\nCREATE VIEW SalesLT.vProdutoCategoria AS\nSELECT p.ProductID, p.Name, c.Name AS Categoria\nFROM SalesLT.Product AS p\nJOIN SalesLT.ProductCategory AS c ON p.ProductCategoryID = c.ProductCategoryID;\n\nSELECT * FROM SalesLT.vProdutoCategoria WHERE Categoria = 'Road Bikes';\n\nCREATE INDEX ix_Product_Color ON SalesLT.Product (Color);",
+  check:["O JOIN retornou o nome da categoria de cada produto.","A view responde como se fosse uma tabela.","O banco aparece com a oferta gratuita aplicada."],peg:"Azure SQL Database é PaaS e usa T-SQL; a view é uma tabela virtual baseada num SELECT.",ms:["m_rel","m_relaz"]},
+ {id:"l2",d:"d2",tp:["d2-4"],t:"PostgreSQL gerenciado: DDL, DML e DCL",min:30,req:"Custo por hora (Burstable B1ms); exclua no fim",goal:"Criar um Azure Database for PostgreSQL Flexible Server pequeno e praticar as três categorias de instruções SQL.",
+  steps:["No Cloud Shell, guarde a senha numa variável (ela não aparece na tela) e crie o servidor na camada <b>Burstable</b>.","O parâmetro <code>--public-access 0.0.0.0</code> libera o acesso a partir de serviços do Azure, como o Cloud Shell.","Conecte com <code>psql</code> e rode o script: DDL (<code>CREATE</code>, <code>ALTER</code>), DML (<code>INSERT</code>, <code>UPDATE</code>, <code>SELECT</code>) e DCL (<code>GRANT</code>, <code>REVOKE</code>).","Rode o UPDATE com WHERE e observe quantas linhas mudam; depois pense no que aconteceria sem WHERE.","Exclua o servidor no fim: ele cobra por hora."],
+  code:"read -s -p 'Senha do admin: ' PGPASS; echo\nPG=pg-dp900-$RANDOM\naz postgres flexible-server create -g rg-dp900 -n $PG -l brazilsouth \\\n  --tier Burstable --sku-name Standard_B1ms --storage-size 32 \\\n  --admin-user dp900admin --admin-password \"$PGPASS\" --public-access 0.0.0.0\n\npsql \"host=$PG.postgres.database.azure.com user=dp900admin dbname=postgres sslmode=require\"\n\n-- dentro do psql\nCREATE TABLE cliente (id INT PRIMARY KEY, nome VARCHAR(50) NOT NULL, cidade VARCHAR(30));\nALTER TABLE cliente ADD COLUMN email VARCHAR(80);\nINSERT INTO cliente VALUES (1,'Ana','Recife',NULL),(2,'Bruno','Natal',NULL);\nUPDATE cliente SET cidade = 'João Pessoa' WHERE id = 2;\nSELECT * FROM cliente ORDER BY nome;\nCREATE ROLE leitor NOLOGIN;\nGRANT SELECT ON cliente TO leitor;\nREVOKE SELECT ON cliente FROM leitor;\n\\q\n\naz postgres flexible-server delete -g rg-dp900 -n $PG --yes",
+  check:["O UPDATE alterou só uma linha.","GRANT e REVOKE executaram sem erro.","O servidor foi excluído."],peg:"DDL define objetos, DML manipula linhas, DCL controla permissões.",ms:["m_relaz"]},
+ {id:"l3",d:"d3",tp:["d3-1","d3-2"],t:"Azure Storage: blobs, camadas, Data Lake, Files e Tables",min:35,req:"Custo baixo (centavos de armazenamento)",goal:"Ver na prática blob e camada de acesso, namespace hierárquico, compartilhamento de arquivos e Table storage.",
+  steps:["Crie uma conta de armazenamento StorageV2 com LRS.","Crie um container, envie um arquivo e mude a camada do blob para <b>Cool</b>.","Crie um compartilhamento do Azure Files com cota de 1 GiB.","Crie uma tabela, insira entidades com PartitionKey e RowKey e consulte por partição. Note que a segunda entidade tem uma coluna a mais.","Crie uma segunda conta com <code>--hns true</code> (Data Lake Storage Gen2) e veja que ali os diretórios são reais.","Exclua o resource group no fim do dia."],
+  code:"ST=stdp900$RANDOM\naz storage account create -n $ST -g rg-dp900 -l brazilsouth --sku Standard_LRS --kind StorageV2\nKEY=$(az storage account keys list -n $ST -g rg-dp900 --query \"[0].value\" -o tsv)\n\n# Blob e camada\naz storage container create -n dados --account-name $ST --account-key $KEY\necho \"id,nome\" > clientes.csv\naz storage blob upload -c dados -f clientes.csv -n vendas/2026/clientes.csv --account-name $ST --account-key $KEY\naz storage blob set-tier -c dados -n vendas/2026/clientes.csv --tier Cool --account-name $ST --account-key $KEY\naz storage blob show -c dados -n vendas/2026/clientes.csv --query properties.blobTier --account-name $ST --account-key $KEY\n\n# Azure Files\naz storage share-rm create -g rg-dp900 --storage-account $ST -n arquivos --quota 1\n\n# Table storage\naz storage table create -n clientes --account-name $ST --account-key $KEY\naz storage entity insert -t clientes --entity PartitionKey=PB RowKey=001 Nome=Ana --account-name $ST --account-key $KEY\naz storage entity insert -t clientes --entity PartitionKey=PB RowKey=002 Nome=Bruno Email=bruno@exemplo.com --account-name $ST --account-key $KEY\naz storage entity query -t clientes --filter \"PartitionKey eq 'PB'\" --account-name $ST --account-key $KEY\n\n# Data Lake Storage Gen2\nDL=dldp900$RANDOM\naz storage account create -n $DL -g rg-dp900 -l brazilsouth --sku Standard_LRS --kind StorageV2 --hns true\nDKEY=$(az storage account keys list -n $DL -g rg-dp900 --query \"[0].value\" -o tsv)\naz storage fs create -n lake --account-name $DL --account-key $DKEY\naz storage fs directory create -f lake -n bronze/vendas --account-name $DL --account-key $DKEY",
+  check:["O blob mostra a camada Cool.","A consulta da tabela trouxe as duas entidades, com colunas diferentes.","O diretório bronze/vendas existe na conta com namespace hierárquico."],peg:"Sem namespace hierárquico, pastas de blob são virtuais; ADLS Gen2 é Blob Storage com HNS.",ms:["m_stg"]},
+ {id:"l4",d:"d3",tp:["d3-3"],t:"Cosmos DB for NoSQL no free tier",min:30,req:"Grátis (free tier: uma conta por assinatura)",goal:"Criar uma conta do Cosmos DB com o free tier, um container com chave de partição e consultar itens JSON com sintaxe parecida com SQL.",
+  steps:["Crie a conta com <code>--enable-free-tier true</code>: o free tier só pode ser escolhido na criação e vale para uma conta por assinatura (1000 RU/s e 25 GB).","Crie o banco <code>loja</code> e o container <code>produtos</code> com chave de partição <code>/categoria</code> e 400 RU/s.","No portal, abra <b>Data Explorer</b>, crie dois itens com propriedades diferentes e rode a consulta abaixo.","Observe que você não criou nenhum índice: todas as propriedades são indexadas automaticamente.","Exclua a conta no fim se não for usá-la mais."],
+  code:"C=cosmos-dp900-$RANDOM\naz cosmosdb create -n $C -g rg-dp900 --enable-free-tier true --default-consistency-level Session\naz cosmosdb sql database create -a $C -g rg-dp900 -n loja\naz cosmosdb sql container create -a $C -g rg-dp900 -d loja -n produtos -p /categoria --throughput 400\n\n# itens de exemplo para colar no Data Explorer\n{ \"id\": \"1\", \"categoria\": \"livros\", \"nome\": \"Banco de Dados\", \"preco\": 89.9 }\n{ \"id\": \"2\", \"categoria\": \"livros\", \"nome\": \"Python\", \"autores\": [\"Ana\", \"Bruno\"] }\n\n-- consulta no Data Explorer\nSELECT c.nome, c.preco FROM c WHERE c.categoria = \"livros\"",
+  check:["A conta mostra o free tier aplicado.","A consulta trouxe os dois itens, mesmo com propriedades diferentes."],peg:"API for NoSQL é a nativa, guarda JSON e consulta com sintaxe parecida com SQL.",ms:["m_cosmos","d_cosmosapi"]},
+ {id:"l5",d:"d4",tp:["d4-1","d4-2","d4-3"],t:"Lakehouse no Microsoft Fabric",min:40,req:"Avaliação gratuita do Fabric (60 dias, sujeita a disponibilidade)",goal:"Criar um lakehouse, carregar um CSV como tabela Delta e consultá-la pelo SQL analytics endpoint.",
+  steps:["Acesse o Microsoft Fabric e inicie a avaliação gratuita pelo gerenciador de contas. A disponibilidade não é garantida; se não houver, apenas leia o roteiro.","Crie um workspace com a capacidade de avaliação e, nele, um <b>Lakehouse</b>.","Em <b>Files</b>, faça upload de um CSV <code>vendas.csv</code> com o conteúdo abaixo.","No menu do arquivo, use <b>Load to Tables</b> para gerar uma tabela Delta em <b>Tables</b>.","Troque para o <b>SQL analytics endpoint</b> do lakehouse e rode a consulta abaixo.","Repare: os mesmos dados servem a Spark (arquivos e tabelas) e a SQL (endpoint), sem cópia."],
+  code:"data,loja,produto,quantidade,valor\n2026-11-01,Centro,Notebook,2,7000\n2026-11-01,Praia,Mouse,10,500\n2026-11-02,Centro,Mouse,5,250\n2026-11-02,Praia,Notebook,1,3500\n\n-- no SQL analytics endpoint\nSELECT loja, SUM(valor) AS total\nFROM vendas\nGROUP BY loja\nORDER BY total DESC;",
+  check:["A tabela vendas aparece em Tables.","A consulta pelo SQL analytics endpoint agregou por loja."],peg:"Lakehouse: arquivos Delta no OneLake com endpoint SQL; Warehouse: T-SQL completo e esquema forte.",ms:["m_lsa","d_fabric"]},
+ {id:"l6",d:"d4",tp:["d4-4"],t:"Real-Time Intelligence: eventstream e eventhouse",min:35,req:"Avaliação gratuita do Fabric",goal:"Ingerir dados de exemplo em streaming com um eventstream, gravá-los num eventhouse e consultá-los com KQL.",
+  steps:["No mesmo workspace do Lab 5, crie um <b>Eventhouse</b>; um banco KQL é criado junto.","Crie um <b>Eventstream</b> e escolha como fonte os <b>dados de exemplo</b> oferecidos pelo Fabric.","Adicione como destino o banco KQL do eventhouse, criando uma tabela nova.","Aguarde alguns minutos, abra o banco KQL e rode as consultas abaixo, trocando <code>MinhaTabela</code> e a coluna de data pelos nomes da sua tabela.","Opcional: veja o fluxo no <b>Real-Time hub</b>."],
+  code:"// últimas linhas recebidas\nMinhaTabela\n| take 10\n\n// contagem por minuto (troque Timestamp pela coluna de data da tabela)\nMinhaTabela\n| summarize eventos = count() by bin(Timestamp, 1m)\n| order by Timestamp desc",
+  check:["A tabela no eventhouse recebe linhas novas.","A consulta KQL agregou eventos por minuto."],peg:"Eventstream ingere e roteia; Eventhouse guarda e consulta com KQL; Activator dispara ações.",ms:["m_rt","d_rti"]},
+ {id:"l7",d:"d4",tp:["d4-5","d4-6"],t:"Power BI Desktop: modelo estrela e visuais",min:40,req:"Grátis (Power BI Desktop, Windows)",goal:"Montar um modelo com tabela fato e dimensão, criar uma hierarquia e ver o filtro cruzado entre visuais.",
+  steps:["Salve os dois CSVs abaixo (<code>vendas.csv</code> e <code>produtos.csv</code>).","No Power BI Desktop, use <b>Obter dados</b> &gt; <b>Texto/CSV</b> para importar os dois.","Na exibição de <b>Modelo</b>, confira (ou crie) o relacionamento de <code>produtos[produto_id]</code> (um) para <code>vendas[produto_id]</code> (muitos).","Crie uma hierarquia <b>categoria &gt; produto</b> na tabela produtos.","No relatório, crie um <b>cartão</b> com a soma de valor, um <b>gráfico de colunas</b> por categoria (use a hierarquia para drill-down) e um <b>gráfico de linhas</b> por data.","Clique numa coluna do gráfico e veja os outros visuais filtrarem: é a interatividade do relatório."],
+  code:"vendas.csv\ndata,produto_id,quantidade,valor\n2026-11-01,1,2,7000\n2026-11-01,2,10,500\n2026-11-02,2,5,250\n2026-11-03,3,4,1200\n2026-11-04,1,1,3500\n\nprodutos.csv\nproduto_id,produto,categoria\n1,Notebook,Computadores\n2,Mouse,Acessórios\n3,Monitor,Computadores",
+  check:["O relacionamento é um para muitos.","O drill-down da categoria mostra os produtos.","Clicar numa coluna filtra o cartão e a linha."],peg:"Tabela fato guarda medidas; dimensão guarda as entidades para agregar. Linha mostra tendência, pizza mostra proporção.",ms:["m_viz","d_pbi"]}
+];
+var VIEWS=["plano","d1","d2","d3","d4","simulados","pegadinhas","marcadores","relatos","laboratorios"];
+
+function dayDone(day){return day.tasks.every(function(t){return S.tasks[t[0]];});}
+function renderPlan(){
+  var cur=-1;PLAN.forEach(function(d,i){if(cur<0&&!dayDone(d))cur=i;});
+  var html="";
+  PLAN.forEach(function(day,i){
+    var done=dayDone(day),isCur=i===cur;
+    var cls="day"+(isCur?" today":"")+(done?" past":"")+(day.exam?" exam":"");
+    var tag=done?"concluído":(isCur?"agora":"");
+    html+='<div class="'+cls+'"><div class="dl">'+day.label+(tag?"<small>"+tag+"</small>":"")+'</div><div class="dt">'+esc(day.title)+'</div>'+(day.desc?'<div class="dd">'+esc(day.desc)+'</div>':'')+'<ul class="tasks">';
+    day.tasks.forEach(function(tk){
+      var go="",g=tk[2];
+      if(g){
+        if(/^d\d+q$/.test(g)){go='<button class="go" data-goquiz="'+g.slice(1,-1)+'">Fazer</button>';}
+        else if(GO[g]){var ext=GO[g][0].indexOf("http")===0;go='<a class="go" href="'+GO[g][0]+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+GO[g][1]+'</a>';}
+        else if(/^d\d(-\d+)?$/.test(g)){go='<a class="go" href="#'+g+'">Ler</a>';}
+      }
+      html+='<li><label><input type="checkbox" id="task-'+tk[0]+'" data-task="'+tk[0]+'"'+(S.tasks[tk[0]]?" checked":"")+'><span>'+esc(tk[1])+'</span></label>'+go+'</li>';
+    });
+    html+="</ul></div>";
+  });
+  document.getElementById("days").innerHTML=html;
+  var c=document.getElementById("cd"),cs=document.getElementById("cdsub");
+  if(cur<0){c.textContent="Pronto";cs.textContent="plano concluído · boa prova";}
+  else if(PLAN[cur].exam){c.textContent="Prova";cs.textContent="todos os 7 dias concluídos";}
+  else{c.textContent=PLAN[cur].label;cs.textContent="de 7 · "+PLAN[cur].title;}
+}
+function renderMeters(){
+  var all=0,done=0;PLAN.forEach(function(d){d.tasks.forEach(function(t){all++;if(S.tasks[t[0]])done++;});});
+  document.getElementById("planbar").style.width=(all?done/all*100:0)+"%";
+  document.getElementById("plantxt").textContent=done+" de "+all+" tarefas do plano";
+  var best=S.history.reduce(function(m,h){return Math.max(m,h.pct);},-1);
+  document.getElementById("stBest").textContent=best<0?"—":best+"%";
+  document.getElementById("stRuns").textContent=S.history.length;
+  var w=S.wrong.filter(function(id){return QI[id];}).length;
+  document.getElementById("stWrong").textContent=w;
+  document.getElementById("navwrong").textContent=w?w+" a revisar":"";
+  document.getElementById("errinfo").textContent=w?w+" questões que você errou e ainda não acertou.":"Nenhum erro pendente. Faça um simulado primeiro.";
+  document.getElementById("errbtn").disabled=!w;
+  Object.keys(DN).forEach(function(d){
+    var el=document.querySelector('[data-done="'+d+'"]');if(el)el.textContent=S.studied[d]?" ✓":"";
+    var b=document.querySelector('button.study[data-d="'+d+'"]');if(b)b.textContent=S.studied[d]?"Estudado ✓ (desmarcar)":"Marcar como estudado";
+  });
+  renderHistory();
+}
+document.addEventListener("change",function(e){
+  var t=e.target;if(t.dataset&&t.dataset.task){S.tasks[t.dataset.task]=t.checked;save();renderPlan();renderMeters();}
+});
+var QI={};Q.forEach(function(q){QI[q.id]=q;});
+document.getElementById("bankinfo").textContent="Banco com "+Q.length+" questões · 3 simulados";
+Q.forEach(function(q){if(!q.r)q.r=RMAP[q.id]||DLINK[q.d];});
+/* três simulados fixos: cada domínio dividido em três partes iguais, sem repetição */
+var VERS=[[],[],[]];(function(){var cnt={};Q.forEach(function(q){var k=cnt[q.d]||0;q.v=k%3;cnt[q.d]=k+1;VERS[q.v].push(q);});})();
+var Z=null,tick=null;
+function pick(mode,dom,ver){
+  if(mode==="v"||mode==="vp")return shuffle(VERS[ver].slice());
+  if(mode==="aleatorio"){var out=[];Object.keys(WEIGHT).forEach(function(d){out=out.concat(shuffle(Q.filter(function(q){return q.d===d;})).slice(0,WEIGHT[d]));});return shuffle(out);}
+  if(mode==="dominio"){var ds=String(dom).split("");return shuffle(Q.filter(function(q){return ds.indexOf(q.d.slice(1))>=0;}));}
+  if(mode==="erros")return shuffle(Q.filter(function(q){return S.wrong.indexOf(q.id)>=0;}));
+  return shuffle(Q.slice());
+}
+function start(mode,dom,ver){
+  var list=pick(mode,dom,ver);if(!list.length)return;
+  Z={mode:mode,dom:dom,ver:ver,items:list.map(function(q){return {q:q,order:shuffle(q.o.map(function(_,i){return i;})),a:null,checked:false};}),i:0,exam:mode==="vp",endAt:null};
+  if(Z.exam&&!(window.MSLH&&MSLH.get("noTimer"))){Z.endAt=Date.now()+Math.round(list.length*100/60*(window.MSLH?MSLH.get("examTime"):1))*60000;}
+  document.getElementById("chooser").hidden=true;document.getElementById("quiz").hidden=false;
+  if(location.hash!=="#simulados")location.hash="#simulados";
+  clearInterval(tick);if(Z.endAt){tick=setInterval(updTimer,1000);}
+  renderQ();window.scrollTo(0,0);
+}
+function modeName(){
+  if(Z.mode==="v")return "Simulado "+(Z.ver+1)+" · treino";
+  if(Z.mode==="vp")return "Simulado "+(Z.ver+1)+" · prova";
+  if(Z.mode==="aleatorio")return "Aleatório";
+  if(Z.mode==="erros")return "Revisar erros";
+  var ds=String(Z.dom).split("");return ds.length>1?"Domínios "+ds.join(", ").replace(/, (\d)$/," e $1"):"Domínio "+ds[0]+" · "+DN["d"+ds[0]];
+}
+function updTimer(){
+  if(!Z||!Z.endAt)return;var ms=Z.endAt-Date.now(),el=document.getElementById("tmr");
+  if(ms<=0){finish();return;}
+  var m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);
+  if(el){el.textContent=m+":"+String(s).padStart(2,"0");el.classList.toggle("low",ms<5*60000);}
+}
+function learnMore(q){var l=LINK[q.r];return l?'<a href="'+l[1]+'" target="_blank" rel="noopener">Saiba mais: '+esc(l[0])+' ↗</a>':'';}
+function explain(it){
+  var q=it.q,ok=it.a===q.c,letter="ABCD".charAt(it.order.indexOf(q.c));
+  return '<div class="fb '+(ok?"ok":"no")+'" role="status"><b>'+(it.a===null?"Sem resposta.":(ok?"Correto.":"Incorreto."))+'</b>'+
+    '<div class="ans">Resposta correta: <b>'+letter+'</b> · '+fmt(q.o[q.c])+'</div>'+
+    '<div><b>Por quê:</b> '+fmt(q.e)+'</div>'+learnMore(q)+'</div>';
+}
+function renderQ(){
+  var it=Z.items[Z.i],q=it.q,n=Z.items.length,last=Z.i===n-1;
+  var h='<div class="qhead"><span class="chip">'+esc(modeName())+'</span><span>Questão '+(Z.i+1)+' de '+n+'</span><span>Domínio '+q.d.slice(1)+' · '+DN[q.d]+'</span><span class="spacer"></span>'+(Z.endAt?'<span class="timer" id="tmr" aria-live="off"></span>':'')+'</div>';
+  h+='<div class="meter"><i style="width:'+((Z.i)/n*100)+'%"></i></div>';
+  h+='<div class="qtext">'+fmt(q.p)+'</div><div class="opts">';
+  it.order.forEach(function(oi,pos){
+    var cls="opt";
+    if(it.checked){if(oi===q.c)cls+=" right";else if(it.a===oi)cls+=" wrong";}
+    else if(it.a===oi)cls+=" sel";
+    h+='<button class="'+cls+'" data-opt="'+oi+'"'+(it.checked?" disabled":"")+' aria-pressed="'+(it.a===oi)+'"><span class="k">'+"ABCD".charAt(pos)+'</span><span>'+fmt(q.o[oi])+'</span></button>';
+  });
+  h+='</div>';
+  if(it.checked)h+=explain(it);
+  h+='<div class="row"><button data-act="sair">Sair</button><span class="spacer"></span>';
+  h+='<button data-act="prev"'+(Z.i===0?" disabled":"")+'>Anterior</button>';
+  if(Z.exam){
+    h+=last?'<button class="primary" data-act="fim">Entregar</button>':'<button class="primary" data-act="next">Próxima</button>';
+    h+='</div><p class="muted" style="font-size:13px">'+Z.items.filter(function(x){return x.a!==null;}).length+' de '+n+' respondidas. Modo prova: as respostas aparecem só no fim, como no exame.</p>';
+  }else{
+    if(!it.checked)h+='<button class="primary" data-act="check"'+(it.a===null?" disabled":"")+'>Verificar resposta</button>';
+    h+=last?'<button class="'+(it.checked?"primary":"")+'" data-act="fim">Ver resultado</button>':'<button class="'+(it.checked?"primary":"")+'" data-act="next">'+(it.checked||it.a!==null?"Próxima":"Pular")+'</button>';
+    h+='</div>';
+  }
+  document.getElementById("quiz").innerHTML=h;updTimer();
+}
+function finish(){
+  clearInterval(tick);tick=null;
+  var by={},right=0,n=Z.items.length;
+  Z.items.forEach(function(it){
+    var d=it.q.d;by[d]=by[d]||{r:0,t:0};by[d].t++;
+    var ok=it.a===it.q.c;if(ok){right++;by[d].r++;}
+    var k=S.wrong.indexOf(it.q.id);
+    if(ok&&k>=0)S.wrong.splice(k,1);
+    if(!ok&&k<0)S.wrong.push(it.q.id);
+  });
+  var pct=Math.round(right/n*100);
+  if(Z.mode==="v"||Z.mode==="vp"){S.best=S.best||{};var key="s"+Z.ver;S.best[key]=Math.max(S.best[key]||0,pct);}
+  S.history.unshift({when:new Date().toISOString(),mode:modeName(),r:right,t:n,pct:pct});S.history=S.history.slice(0,30);save();
+  var h='<div class="eyebrow">'+esc(modeName())+'</div><h1>Resultado</h1>';
+  h+='<div class="score"><span class="big">'+pct+'%</span><div><div>'+right+' de '+n+' corretas</div><span class="pass '+(pct>=70?"y":"n")+'">'+(pct>=70?"acima da linha de 70%":"abaixo da linha de 70%")+'</span></div></div>';
+  h+='<div class="panel"><h3>Por domínio</h3>';
+  Object.keys(DN).forEach(function(k){if(!by[k])return;var p=Math.round(by[k].r/by[k].t*100);
+    h+='<div class="dbar"><span>'+k.slice(1)+' · '+DN[k]+'</span><span class="tr"><i style="width:'+p+'%;background:'+(p>=70?"var(--good)":"var(--bad)")+'"></i><span class="line70"></span></span><span>'+by[k].r+'/'+by[k].t+'</span></div>';});
+  h+='<p class="muted" style="font-size:12.5px">A marca vertical indica 70%, aproximação da nota de corte.</p></div>';
+  var rv=Z.items.filter(function(it){return Z.exam||it.a!==it.q.c;});
+  h+='<h2>'+(Z.exam?"Correção completa":"Questões para revisar")+'</h2><div class="review">';
+  if(!rv.length)h+='<p class="empty">Nenhum erro neste simulado.</p>';
+  rv.forEach(function(it){var ok=it.a===it.q.c;
+    h+='<div class="rv '+(ok?"good":"bad")+'"><div><b>'+fmt(it.q.p)+'</b></div>';
+    if(!ok)h+='<div>Sua resposta: '+(it.a===null?"<i>em branco</i>":fmt(it.q.o[it.a]))+'</div>';
+    h+='<div>Correta: <b>'+fmt(it.q.o[it.q.c])+'</b></div><div class="muted"><b>Por quê:</b> '+fmt(it.q.e)+'</div>'+learnMore(it.q)+'</div>';});
+  h+='</div><div class="row"><button class="primary" data-act="sair">Voltar aos simulados</button>'+(S.wrong.length?'<button data-start="erros">Revisar erros ('+S.wrong.length+')</button>':'')+'</div>';
+  document.getElementById("quiz").innerHTML=h;window.scrollTo(0,0);
+  Z=null;renderMeters();
+}
+function exitQuiz(){clearInterval(tick);tick=null;Z=null;document.getElementById("quiz").hidden=true;document.getElementById("chooser").hidden=false;renderMeters();}
+function renderHistory(){
+  var b=S.best||{};
+  [0,1,2].forEach(function(v){var el=document.getElementById("best"+v);if(el)el.innerHTML=b["s"+v]!==undefined?'Melhor nota: <b>'+b["s"+v]+'%</b>':'Ainda não feito';});
+  var el=document.getElementById("history");
+  if(!S.history.length){el.innerHTML='<p class="empty">Nenhum simulado feito ainda. Comece pelo Simulado 1 no modo treino.</p>';return;}
+  var h='<div class="tbl"><table><tr><th>Quando</th><th>Modo</th><th>Acertos</th><th>Nota</th></tr>';
+  S.history.slice(0,12).forEach(function(x){var d=new Date(x.when);
+    h+='<tr><td class="num">'+String(d.getDate()).padStart(2,"0")+'/'+String(d.getMonth()+1).padStart(2,"0")+' '+String(d.getHours()).padStart(2,"0")+':'+String(d.getMinutes()).padStart(2,"0")+'</td><td>'+esc(x.mode)+'</td><td class="num">'+x.r+'/'+x.t+'</td><td class="num"><b style="color:'+(x.pct>=70?"var(--good)":"var(--bad)")+'">'+x.pct+'%</b></td></tr>';});
+  el.innerHTML=h+'</table></div>';
+}
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.start){var m=b.dataset.start;start(m,m==="dominio"?document.getElementById("domsel").value:null,b.dataset.ver!==undefined?Number(b.dataset.ver):null);return;}
+  if(b.dataset.quiz){start("dominio",b.dataset.quiz.slice(1),null);return;}
+  if(b.dataset.goquiz){start("dominio",b.dataset.goquiz,null);return;}
+  if(b.classList.contains("study")){var d=b.dataset.d;S.studied[d]=!S.studied[d];save();renderMeters();return;}
+  if(b.dataset.opt!==undefined&&Z){var it=Z.items[Z.i];if(it.checked)return;it.a=Number(b.dataset.opt);renderQ();return;}
+  var a=b.dataset.act;if(!a)return;
+  if(a==="sair"){exitQuiz();return;}
+  if(!Z)return;
+  if(a==="check"){var c=Z.items[Z.i];if(c.a===null)return;c.checked=true;renderQ();var f=document.querySelector("#quiz .fb");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"});}
+  else if(a==="next"){Z.i++;renderQ();window.scrollTo(0,0);}
+  else if(a==="prev"){Z.i--;renderQ();window.scrollTo(0,0);}
+  else if(a==="fim"){finish();}
+});
+
+var NMOD=Object.keys(MSMOD).length;
+function modLink(k){var m=MSMOD[k];return '<a href="'+ML+m[1]+'" target="_blank" rel="noopener">'+esc(m[0])+' ↗</a>';}
+function topics(d){var out=[];document.querySelectorAll('section[data-view="'+d+'"] h2[id]').forEach(function(h){if(/-peg$/.test(h.id))return;var i=Number(h.id.split("-")[1])-1;out.push({id:h.id,label:h.textContent.replace(/^\d+\.\s*/,"").trim(),ms:(MAPMS[d]&&MAPMS[d][i])||[]});});return out;}
+function bmRows(d){return topics(d).map(function(t){var b=S.bm[t.id]||{};
+  var lk=labsFor(t.id).map(function(x){return '<a class="lablink" href="#lab-'+x.id+'">'+(S.labs[x.id]?"✓ ":"")+'Lab '+x.id.slice(1)+'</a>';}).join("");
+  return '<div class="bmrow"><div><a href="#'+t.id+'">'+esc(t.label)+'</a>'+lk+'<span class="ms">Microsoft Learn: '+t.ms.map(modLink).join(" · ")+'</span></div>'+
+  '<label><input type="checkbox" data-bm="'+t.id+'" data-k="h"'+(b.h?" checked":"")+'>Estudei aqui</label>'+
+  '<label><input type="checkbox" data-bm="'+t.id+'" data-k="m"'+(b.m?" checked":"")+'>Li no MS Learn</label></div>';}).join("");}
+function bmCount(d){var t=topics(d),h=0,m=0;t.forEach(function(x){var b=S.bm[x.id]||{};if(b.h)h++;if(b.m)m++;});return {n:t.length,h:h,m:m};}
+function renderBM(){
+  var TH=0,TM=0,TN=0,all="";
+  Object.keys(DN).forEach(function(d){var c=bmCount(d);TH+=c.h;TM+=c.m;TN+=c.n;
+    var head='<div class="bmh">Marcadores · Domínio '+d.slice(1)+' · '+DN[d]+'<span class="muted">'+c.h+'/'+c.n+' aqui · '+c.m+'/'+c.n+' no MS Learn</span></div>';
+    var box=document.querySelector('.bm[data-d="'+d+'"]');if(box)box.innerHTML=head+bmRows(d);
+    all+='<div class="bm">'+head+bmRows(d)+'</div>';});
+  document.getElementById("bmall").innerHTML=all;
+  var md=Object.keys(MSMOD).filter(function(k){return S.mod[k];}).length;
+  document.getElementById("bmHere").textContent=TH+"/"+TN;document.getElementById("bmMs").textContent=TM+"/"+TN;document.getElementById("bmMod").textContent=md+"/"+NMOD;
+  document.getElementById("navbm").textContent=TN?Math.round((TH+TM)/(2*TN)*100)+"%":"";
+  var h='<table><tr><th>Dom.</th><th>Página oficial</th><th>Domínios</th><th>Concluído</th></tr>';
+  Object.keys(MSMOD).sort(function(a,b){return MSMOD[a][2]-MSMOD[b][2];}).forEach(function(k){
+    h+='<tr><td class="num">'+MSMOD[k][2]+'</td><td>'+modLink(k)+'</td><td class="num">'+MODDOM[k]+'</td><td><input type="checkbox" data-mod="'+k+'"'+(S.mod[k]?" checked":"")+' aria-label="Concluído" class="ck"></td></tr>';});
+  document.getElementById("modlist").innerHTML=h+'</table>';
+}
+document.addEventListener("change",function(e){var t=e.target;
+  if(t.dataset&&t.dataset.bm){var b=S.bm[t.dataset.bm]||{};b[t.dataset.k]=t.checked;S.bm[t.dataset.bm]=b;save();renderBM();}
+  else if(t.dataset&&t.dataset.mod){S.mod[t.dataset.mod]=t.checked;save();renderBM();}
+});
+var LF="all";
+function labsFor(topic){return LABS.filter(function(x){return x.tp.indexOf(topic)>=0;});}
+function labHTML(x){
+  var n=x.id.slice(1),done=!!S.labs[x.id],dn=x.d==="d0"?"Preparação":"Domínio "+x.d.slice(1)+" · "+DN[x.d];
+  var ent=/hora/.test(x.req);
+  var h='<details class="lab'+(done?" done":"")+'" id="lab-'+x.id+'"><summary><span class="ln">LAB '+n+'</span><span class="lt">'+x.t+'</span>'+(done?'<span class="ok">✓ feito</span>':'<span></span>')+
+   '<span class="lm">'+dn+' · ~'+x.min+' min<span class="req'+(ent?" ent":"")+'">'+x.req+'</span></span></summary><div class="lb">';
+  h+='<p><b>Objetivo:</b> '+x.goal+'</p><ol>'+x.steps.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ol>';
+  if(x.code)h+='<pre><code>'+esc(x.code)+'</code></pre><div class="copyrow"><button data-copy="'+x.id+'">Copiar código</button></div>';
+  h+='<div class="chk"><b>Confira:</b><ul>'+x.check.map(function(c){return "<li>"+c+"</li>";}).join("")+'</ul></div>';
+  if(x.peg)h+='<div class="pg"><b>Pegadinha que este lab fixa:</b> '+x.peg+'</div>';
+  h+='<div class="links">'+x.tp.map(function(t){var el=document.getElementById(t);return '<a href="#'+t+'">Teoria: '+esc(el?el.textContent.replace(/^\d+\.\s*/,"").trim():t)+'</a>';}).join("")+
+    x.ms.map(function(k){return '<a href="'+ML+MSMOD[k][1]+'" target="_blank" rel="noopener">MS Learn: '+esc(MSMOD[k][0])+' ↗</a>';}).join("")+'</div>';
+  h+='<label><input type="checkbox" data-lab="'+x.id+'"'+(done?" checked":"")+'>Fiz este lab e conferi o resultado</label></div></details>';
+  return h;
+}
+function renderLabs(){
+  var list=LABS.filter(function(x){if(LF==="all")return true;if(LF==="pend")return !S.labs[x.id];return x.d===LF||(LF==="d1"&&x.d==="d0");});
+  var open={};document.querySelectorAll("details.lab[open]").forEach(function(d){open[d.id]=1;});
+  document.getElementById("lablist").innerHTML=list.map(labHTML).join("")||'<p class="empty">Nenhum lab pendente aqui.</p>';
+  Object.keys(open).forEach(function(id){var d=document.getElementById(id);if(d)d.open=true;});
+  var done=LABS.filter(function(x){return S.labs[x.id];}),rest=LABS.filter(function(x){return !S.labs[x.id];}).reduce(function(m,x){return m+x.min;},0);
+  document.getElementById("labDone").textContent=done.length+"/"+LABS.length;
+  document.getElementById("labMin").textContent=(Math.round(rest/6)/10).toString().replace(".",",")+" h";
+  document.getElementById("navlab").textContent=done.length+"/"+LABS.length;
+}
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.lab){S.labs[t.dataset.lab]=t.checked;save();renderLabs();renderBM();}});
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-lf]");if(b){LF=b.dataset.lf;document.querySelectorAll("[data-lf]").forEach(function(x){x.classList.toggle("on",x===b);});renderLabs();return;}
+  var c=e.target.closest("[data-copy]");if(c){var x=LABS.filter(function(l){return l.id===c.dataset.copy;})[0];
+    var fail=function(){c.textContent="Selecione e copie manualmente";var pre=c.parentNode.previousElementSibling;if(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}};
+    try{navigator.clipboard.writeText(x.code).then(function(){c.textContent="Copiado ✓";setTimeout(function(){c.textContent="Copiar código";},1500);},fail);}catch(err){fail();}}
+});
+/* ---------- Sincronização com a conta Claude ---------- */
+var SY={ref:null,busy:false,again:false,t:null};
+function syncMsg(t,ok){var el=document.getElementById("syncst");if(el){el.textContent=t;el.className="sync"+(ok?" ok":"");}}
+function scheduleRemote(){if(!SY.ref)return;clearTimeout(SY.t);SY.t=setTimeout(pushRemote,1200);}
+function pushRemote(){if(!SY.ref)return;if(SY.busy){SY.again=true;return;}SY.busy=true;
+  SY.ref.set({state:JSON.stringify(S),updatedAt:S.updatedAt||Date.now()}).then(function(){syncMsg("Progresso salvo na sua conta Claude ✓",true);},function(e){syncMsg(e&&e.code==="quota_exceeded"?"Sem espaço na conta; salvo só neste navegador":"Não consegui salvar na conta agora; salvo neste navegador");}).then(function(){SY.busy=false;if(SY.again){SY.again=false;pushRemote();}});}
+function localHasData(){return Object.keys(S.tasks).length||S.history.length||Object.keys(S.labs).length||Object.keys(S.bm).length||Object.keys(S.mod).length||Object.keys(S.studied).length;}
+function rerenderAll(){renderPlan();renderMeters();renderLabs();renderBM();}
+(async function(){
+  try{
+    if(!window.claude||typeof window.claude.use!=="function"){syncMsg("Salvo só neste navegador");return;}
+    var db=await window.claude.use("db"),user=await window.claude.use("user");
+    if(!db||!user){syncMsg("Salvo só neste navegador (abra logado no claude.ai para sincronizar)");return;}
+    var id=await user.id();if(!id){syncMsg("Salvo só neste navegador");return;}
+    var ref=db.collection("data/users/"+id).doc("dp900");
+    var timer=setTimeout(function(){syncMsg("A conta ainda não respondeu; salvando neste navegador");},10000);
+    var snap;
+    try{snap=await ref.get();}catch(e){clearTimeout(timer);syncMsg("Não consegui ler a conta; salvo neste navegador");return;}
+    clearTimeout(timer);SY.ref=ref;
+    var remote=null;
+    if(snap.exists){try{var d=snap.data();remote=JSON.parse(d.state);remote.updatedAt=d.updatedAt||remote.updatedAt||0;}catch(e){remote=null;}}
+    var localT=S.updatedAt||0;
+    if(remote&&(!localHasData()||remote.updatedAt>=localT)){applyState(remote);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}rerenderAll();syncMsg("Progresso carregado da sua conta Claude ✓",true);}
+    else if(localHasData()){if(!S.updatedAt)S.updatedAt=Date.now();pushRemote();}
+    else syncMsg("Sincronização ativa: o progresso fica salvo na sua conta Claude",true);
+  }catch(e){syncMsg("Salvo só neste navegador");}
+})();
+/* ---------- Rotas ---------- */
+var cur=null;
+function route(){
+  var h=location.hash.slice(1),sub=null,mm=h.match(/^(d\d)-([a-z0-9]+)$/);if(mm){sub=h;h=mm[1];}
+  var lm=h.match(/^lab-(l\d+)$/);if(lm){sub=h;h="laboratorios";if(LF!=="all"){LF="all";document.querySelectorAll("[data-lf]").forEach(function(x){x.classList.toggle("on",x.dataset.lf==="all");});renderLabs();}var dd=document.getElementById(sub);if(dd)dd.open=true;}
+  if(h==="hoje")h="plano";
+  if(VIEWS.indexOf(h)<0)h="plano";
+  document.querySelectorAll("[data-view]").forEach(function(s){s.hidden=s.dataset.view!==h;});
+  document.querySelectorAll("[data-nav]").forEach(function(a){if(a.dataset.nav===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  if(h==="simulados"&&!Z){document.getElementById("quiz").hidden=true;document.getElementById("chooser").hidden=false;}
+  if(sub){var se=document.getElementById(sub);if(se)setTimeout(function(){se.scrollIntoView({block:"start"});},0);}
+  else if(cur!==null&&cur!==h)window.scrollTo(0,0);
+  cur=h;
+}
+window.addEventListener("hashchange",route);
+
+[0,1,2].forEach(function(v){var card=document.querySelectorAll(".vers .mode")[v];if(!card)return;var n=VERS[v].length;
+  card.querySelector(".vn").textContent=n+" questões · peso da prova";card.querySelector(".vt").textContent="Prova · "+(window.MSLH&&MSLH.get("noTimer")?"sem cronômetro":Math.round(n*100/60*(window.MSLH?MSLH.get("examTime"):1))+" min");});
+renderPlan();renderMeters();renderLabs();renderBM();route();
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});}
+function focusPre(){document.querySelectorAll("pre:not([tabindex])").forEach(function(p){p.tabIndex=0;});}
+focusPre();window.addEventListener("hashchange",function(){setTimeout(focusPre,0);});
+})();
+</script>
+</body>
+</html>
