@@ -1,0 +1,694 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">AI-200</span><span class="sub">Azure AI Cloud Developer · 4 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d2" data-nav="d2"><span>2 · Dados para IA<span class="done" data-done="d2"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:83.3%;width:16.7%"></i></span></a>
+    <a href="#d1" data-nav="d1"><span>1 · Containers<span class="done" data-done="d1"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Mensageria e Functions<span class="done" data-done="d3"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Segurança e monitoramento<span class="done" data-done="d4"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do AI-200 (página atualizada em 30/nov/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200" target="_blank" rel="noopener">Guia oficial de estudo</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Azure AI Cloud Developer Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O AI-200 substitui o AZ-204 com foco em back-end para soluções de IA: containers, bancos com vetores, mensageria, Functions, segredos e observabilidade, tudo com Python. Comece pelo Domínio 2, o mais pesado, logo depois dos containers. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>4</b><span>domínios; dados para IA pesa mais</span></div>
+    <div class="fact"><b>Python</b><span>linguagem esperada nos trechos de código</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>A prova é nova e o material de terceiros ainda está se ajustando. Confie no <b>guia oficial</b> e na documentação. Quem vem do AZ-204 precisa estudar do zero <b>Container Apps com KEDA, AKS, pgvector, vetores no Cosmos DB e no Redis, OpenTelemetry e KQL</b>. Veja <a href="#relatos" style="color:var(--accent)">o que muda em relação ao AZ-204</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 20–25%</div>
+  <h1>Containers no Azure</h1>
+  <p class="lead">Do registro ao orquestrador: guardar e construir imagens no ACR, hospedar no App Service, rodar em Container Apps com escala por eventos e em AKS com manifestos, e diagnosticar quando algo não sobe.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Azure Container Registry e ACR Tasks</h2>
+  <ul>
+    <li><b>SKUs:</b> Basic, Standard e <b>Premium</b>. Só o Premium tem <b>geo-replicação</b>, private endpoint e o maior throughput.</li>
+    <li><b>Autenticação:</b> o admin user vem desligado e não é recomendado. Use <b>Microsoft Entra</b> com identidade gerenciada e a role <code>AcrPull</code> (ler) ou <code>AcrPush</code> (publicar).</li>
+    <li><b>Versionamento:</b> <code>latest</code> é mutável. Em produção, use tag única por build (ex.: ID do pipeline) ou referencie o <b>digest</b> (<code>@sha256:…</code>), que é imutável.</li>
+    <li><b>Quick task:</b> <code>az acr build</code> envia o contexto e constrói na nuvem, sem Docker local. <code>az acr run</code> executa um comando ou um arquivo de tarefa uma vez.</li>
+    <li><b>Tarefas automáticas</b> (<code>az acr task create</code>) com gatilhos: <b>commit</b> no Git, <b>atualização da imagem base</b> (patch de SO e runtime) e <b>timer</b> (cron).</li>
+    <li><b>Multi-step task:</b> arquivo YAML (<code>acr-task.yaml</code>) com passos <code>build</code>, <code>cmd</code> e <code>push</code> em sequência, por exemplo construir, testar e só então publicar.</li>
+    <li><b>Limpeza:</b> o comando <code>acr purge</code>, agendado numa task com timer, apaga tags e manifestos antigos.</li>
+    <li><code>az acr import</code> copia imagens de outro registro (Docker Hub, outro ACR) sem baixar localmente.</li>
+  </ul>
+  <pre><code>az acr build -r meuacr -t api:{{.Run.ID}} .
+az acr task create -r meuacr -n api-base \
+  -c https://github.com/org/repo.git -f Dockerfile \
+  -t api:{{.Run.ID}} --git-access-token $PAT   # dispara em commit e em update da imagem base
+az acr task create -r meuacr -n purge --schedule "0 1 * * Sun" \
+  --cmd "acr purge --filter 'api:.*' --ago 30d --untagged" -c /dev/null</code></pre>
+
+  <h2 id="d1-2">2. Containers no Azure App Service</h2>
+  <ul>
+    <li><b>App settings viram variáveis de ambiente</b> dentro do container. Connection strings também, com prefixo (ex.: <code>CUSTOMCONNSTR_</code>).</li>
+    <li>Se o container escuta em porta diferente de 80, defina <code>WEBSITES_PORT</code> (ex.: 8080).</li>
+    <li><b>Pull do ACR sem senha:</b> ative a identidade gerenciada do app, dê <code>AcrPull</code> no registro e ligue <code>acrUseManagedIdentityCreds</code>.</li>
+    <li><b>Segredos:</b> app setting com <b>referência ao Key Vault</b>: <code>@Microsoft.KeyVault(SecretUri=https://kv.vault.azure.net/secrets/db-pass/)</code>. Exige identidade gerenciada com permissão de leitura de segredos. Sem versão na URI, o App Service pega a nova versão em até <b>24 h</b>.</li>
+    <li><b>Deployment slots</b> (Standard ou superior) permitem subir a nova imagem em staging e fazer <b>swap</b> sem downtime. Marque settings como <i>slot setting</i> quando não devem trocar no swap.</li>
+    <li>Logs do container: ative <i>App Service logs</i> e use <code>az webapp log tail</code> ou o Log stream.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Azure Container Apps: ambiente e revisões</h2>
+  <ul>
+    <li><b>Ambiente (environment):</b> fronteira segura que agrupa apps, compartilha a mesma rede virtual e o mesmo workspace do Log Analytics.</li>
+    <li><b>Revisão:</b> snapshot imutável da versão do app. Mudanças de <b>escopo de revisão</b> (imagem, variáveis de ambiente, recursos, regras de escala, todo o bloco <code>template</code>) criam nova revisão. Mudanças de <b>escopo de aplicação</b> (segredos, ingress, credenciais de registro, Dapr) não criam.</li>
+    <li><b>Modo de revisão:</b> <i>single</i> (padrão; a nova substitui a antiga) ou <b>multiple</b> (várias ativas ao mesmo tempo, com <b>divisão de tráfego por peso</b> e <b>labels</b> com URL própria). Base para blue/green e canário.</li>
+    <li><b>Ingress:</b> <i>external</i> (internet) ou <b>internal</b> (só dentro do ambiente). Apps do mesmo ambiente se chamam pelo nome.</li>
+    <li><b>Segredos</b> ficam no nível do app e entram no container por <code>secretRef</code>; podem referenciar o Key Vault com identidade gerenciada.</li>
+    <li><b>Jobs:</b> para tarefas finitas, com gatilho <b>manual</b>, <b>agendado</b> (cron) ou <b>por evento</b> (KEDA).</li>
+  </ul>
+  <pre><code>az containerapp revision set-mode -n api -g rg --mode multiple
+az containerapp update -n api -g rg --image meuacr.azurecr.io/api:42   # nova revisão
+az containerapp ingress traffic set -n api -g rg \
+  --revision-weight api--v41=80 api--v42=20</code></pre>
+
+  <h2 id="d1-4">4. Escala por eventos com KEDA em Container Apps</h2>
+  <ul>
+    <li>Container Apps usa <b>KEDA</b> por baixo. Regras: <b>HTTP</b> (requisições concorrentes), <b>TCP</b> e <b>custom</b> (qualquer scaler do KEDA: Service Bus, Event Hubs, Storage Queue, Kafka…).</li>
+    <li><b>Padrão sem regra:</b> escala por HTTP com <b>10 requisições concorrentes</b> por réplica, de <b>0 a 10 réplicas</b>.</li>
+    <li><code>minReplicas: 0</code> permite <b>escalar a zero</b> (sem custo de execução quando não há trabalho).</li>
+    <li>No scaler <code>azure-servicebus</code>, <code>messageCount</code> é o número alvo de mensagens por réplica.</li>
+    <li>Credencial do scaler: segredo do app referenciado na regra (<code>auth</code> com <code>secretRef</code>) ou identidade gerenciada. Nunca a connection string em texto puro no YAML.</li>
+  </ul>
+  <pre><code>az containerapp create -n worker -g rg --environment env \
+  --image meuacr.azurecr.io/worker:1 --min-replicas 0 --max-replicas 20 \
+  --secrets sb-conn="$SB_CONN" \
+  --scale-rule-name fila --scale-rule-type azure-servicebus \
+  --scale-rule-metadata queueName=pedidos namespace=meusb messageCount=5 \
+  --scale-rule-auth connection=sb-conn</code></pre>
+
+  <h2 id="d1-5">5. AKS com manifestos</h2>
+  <ul>
+    <li><code>az aks get-credentials</code> grava o kubeconfig; <code>kubectl apply -f</code> aplica o estado desejado de forma <b>declarativa</b> (cria ou atualiza).</li>
+    <li><b>Deployment</b> mantém N réplicas de pods e faz rolling update; <b>Service</b> dá IP estável: <code>ClusterIP</code> (interno), <code>LoadBalancer</code> (IP público), <code>NodePort</code>.</li>
+    <li>O Service encontra os pods pelo <b>selector de labels</b>: label errado = Service sem endpoints.</li>
+    <li><b>Pull do ACR:</b> <code>az aks update --attach-acr</code> dá <code>AcrPull</code> à identidade do kubelet.</li>
+    <li><b>Configuração:</b> ConfigMap para valores comuns; segredos do Key Vault via <b>Secrets Store CSI Driver</b> com <b>workload identity</b>.</li>
+    <li><b>Probes:</b> <code>readinessProbe</code> tira o pod do balanceamento sem reiniciar; <code>livenessProbe</code> reinicia o container travado.</li>
+    <li>Defina <code>resources.requests</code> e <code>limits</code>: o scheduler usa os requests para escolher o nó.</li>
+  </ul>
+  <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: api } }
+  template:
+    metadata: { labels: { app: api } }
+    spec:
+      containers:
+      - name: api
+        image: meuacr.azurecr.io/api:42
+        ports: [{ containerPort: 8080 }]
+        resources: { requests: { cpu: 250m, memory: 256Mi } }
+        readinessProbe: { httpGet: { path: /health, port: 8080 } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: api }
+spec:
+  type: LoadBalancer
+  selector: { app: api }
+  ports: [{ port: 80, targetPort: 8080 }]</code></pre>
+
+  <h2 id="d1-6">6. Monitorar e diagnosticar AKS e Container Apps</h2>
+  <div class="tbl"><table>
+    <tr><th>Sintoma</th><th>Causa provável</th><th>Como ver</th></tr>
+    <tr><td><code>ImagePullBackOff</code> / <code>ErrImagePull</code></td><td>Tag errada ou cluster sem permissão no ACR</td><td><code>kubectl describe pod</code> (Events)</td></tr>
+    <tr><td><code>CrashLoopBackOff</code></td><td>App quebra ao iniciar (config, segredo, porta)</td><td><code>kubectl logs POD --previous</code></td></tr>
+    <tr><td><code>Pending</code></td><td>Nenhum nó comporta os requests</td><td><code>describe</code> mostra <code>FailedScheduling</code></td></tr>
+    <tr><td>Service não responde</td><td>Selector sem pods ou readiness falhando</td><td><code>kubectl get endpoints</code></td></tr>
+    <tr><td>Revisão do Container App não provisiona</td><td>Imagem, porta do ingress ou probe</td><td>Tabela <code>ContainerAppSystemLogs_CL</code></td></tr>
+    <tr><td>Erro da aplicação em Container Apps</td><td>stdout/stderr do container</td><td><code>az containerapp logs show --follow</code> ou <code>ContainerAppConsoleLogs_CL</code></td></tr>
+  </table></div>
+  <ul>
+    <li>Conectividade ponta a ponta: entre no container (<code>kubectl exec</code>, <code>az containerapp exec</code>) e teste DNS e porta com <code>curl</code> ou <code>nslookup</code>.</li>
+    <li><code>kubectl get events --sort-by=.lastTimestamp</code> mostra a linha do tempo do namespace.</li>
+    <li><b>Container Insights</b> (Azure Monitor) coleta métricas e logs do AKS para o Log Analytics.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Geo-replicação do ACR</td><td>Só no <b>Premium</b></td></tr>
+    <tr><td>App Service puxa do ACR sem senha</td><td>Identidade gerenciada + <b>AcrPull</b></td></tr>
+    <tr><td>Container escuta na 8080 no App Service</td><td><code>WEBSITES_PORT=8080</code></td></tr>
+    <tr><td>Trocar um segredo cria revisão no Container Apps?</td><td><b>Não</b>; segredo é escopo de aplicação. Trocar imagem ou env var cria</td></tr>
+    <tr><td>Dividir tráfego 80/20 entre versões</td><td>Modo de revisão <b>multiple</b> + pesos</td></tr>
+    <tr><td>Escalar pela fila e zerar quando vazia</td><td>Regra KEDA <code>azure-servicebus</code> + <code>minReplicas 0</code></td></tr>
+    <tr><td>Ver o log da execução que quebrou</td><td><code>kubectl logs --previous</code></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 25–30% · o mais pesado</div>
+  <h1>Dados para soluções de IA</h1>
+  <p class="lead">Três bancos, a mesma pergunta de fundo: como guardar dados e embeddings, consultar rápido e barato, e montar busca semântica e RAG. Cosmos DB for NoSQL, PostgreSQL com pgvector e Azure Managed Redis.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Cosmos DB for NoSQL: SDK e consultas</h2>
+  <ul>
+    <li>Hierarquia: <b>conta → database → container → item</b>. Todo container tem <b>partition key</b>.</li>
+    <li><b>Point read</b> (<code>read_item</code> com <code>id</code> + partition key) é a operação mais barata: cerca de <b>1 RU para 1 KB</b>. Prefira a uma query <code>SELECT … WHERE c.id = …</code>.</li>
+    <li>Query que não filtra pela partition key é <b>cross-partition</b>: custa mais. No SDK Python, exige <code>enable_cross_partition_query=True</code>.</li>
+    <li>Use <b>parâmetros</b> (<code>@nome</code>) nas queries, nunca concatenação.</li>
+    <li><b>Partition key boa:</b> alta cardinalidade, distribui leituras e escritas e aparece nos filtros mais comuns (ex.: <code>/tenantId</code>, <code>/userId</code>).</li>
+    <li>Use um único <code>CosmosClient</code> por aplicação (singleton); autentique com Entra (<code>DefaultAzureCredential</code>) e role de dados do Cosmos.</li>
+  </ul>
+  <pre><code>from azure.cosmos import CosmosClient
+from azure.identity import DefaultAzureCredential
+client = CosmosClient(URL, credential=DefaultAzureCredential())
+c = client.get_database_client("ai").get_container_client("docs")
+doc = c.read_item(item="42", partition_key="tenant-a")          # point read
+itens = c.query_items(
+    query="SELECT c.id, c.titulo FROM c WHERE c.categoria = @cat",
+    parameters=[{"name": "@cat", "value": "faq"}],
+    enable_cross_partition_query=True)</code></pre>
+
+  <h2 id="d2-2">2. RUs, indexação e consistência</h2>
+  <ul>
+    <li><b>Request Unit (RU)</b> é a moeda de custo. Excedeu o provisionado: <b>HTTP 429</b>; o SDK faz retry. Opções: autoscale, serverless, otimizar a query.</li>
+    <li><b>Política de indexação:</b> por padrão indexa tudo. Em cargas de escrita pesada, inclua só os caminhos consultados (<code>includedPaths</code>) e exclua o resto (<code>"/*"</code> em <code>excludedPaths</code>): escrita fica mais barata.</li>
+    <li><code>ORDER BY</code> em <b>duas ou mais propriedades</b> exige <b>índice composto</b>.</li>
+    <li><code>indexingMode: none</code> só serve para uso chave-valor (point reads).</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Consistência</th><th>Garantia</th></tr>
+    <tr><td><b>Strong</b></td><td>Linearizável: sempre lê a última escrita confirmada. Não disponível com várias regiões de escrita.</td></tr>
+    <tr><td><b>Bounded staleness</b></td><td>Atraso máximo de K versões ou T segundos.</td></tr>
+    <tr><td><b>Session</b> (padrão)</td><td>Lê as próprias escritas dentro da sessão (token de sessão).</td></tr>
+    <tr><td><b>Consistent prefix</b></td><td>Nunca vê escritas fora de ordem.</td></tr>
+    <tr><td><b>Eventual</b></td><td>Sem garantia de ordem; menor latência e custo.</td></tr>
+  </table></div>
+  <p>Leituras em <b>Strong</b> e <b>Bounded staleness</b> custam cerca de <b>2 vezes mais RU</b> que nos níveis mais fracos. O cliente pode <b>relaxar</b> a consistência por requisição, nunca fortalecer acima da conta.</p>
+
+  <h2 id="d2-3">3. Vetores e busca por similaridade no Cosmos DB</h2>
+  <ul>
+    <li>Habilite o recurso de vector search na conta e defina no container uma <b>vector embedding policy</b>: <code>path</code>, <code>dataType</code> (ex.: float32), <code>dimensions</code> e <code>distanceFunction</code> (cosine, dotproduct, euclidean).</li>
+    <li>Na política de indexação, adicione <code>vectorIndexes</code>: <b>flat</b> (exato, até <b>505</b> dimensões), <b>quantizedFlat</b> e <b>diskANN</b> (aproximado, grande escala, até <b>4.096</b> dimensões).</li>
+    <li>Coloque o caminho do vetor em <code>excludedPaths</code> do índice comum: indexar o array como valores normais desperdiça RU na escrita.</li>
+    <li>Consulta com <code>VectorDistance()</code> + <code>ORDER BY</code> + <code>TOP k</code>; combine com <code>WHERE</code> para filtrar metadados.</li>
+  </ul>
+  <pre><code>vector_policy = {"vectorEmbeddings": [{"path": "/embedding", "dataType": "float32",
+                  "distanceFunction": "cosine", "dimensions": 1536}]}
+indexing = {"includedPaths": [{"path": "/*"}],
+            "excludedPaths": [{"path": "/embedding/*"}],
+            "vectorIndexes": [{"path": "/embedding", "type": "diskANN"}]}
+db.create_container("docs", partition_key=PartitionKey("/tenantId"),
+                    indexing_policy=indexing, vector_embedding_policy=vector_policy)
+
+q = """SELECT TOP 5 c.id, c.texto, VectorDistance(c.embedding, @v) AS score
+       FROM c WHERE c.tenantId = @t ORDER BY VectorDistance(c.embedding, @v)"""</code></pre>
+
+  <h2 id="d2-4">4. Change feed e change feed processor</h2>
+  <ul>
+    <li>O <b>change feed</b> é o log ordenado (por partição) de inserts e updates de um container. Caso clássico de IA: <b>gerar embeddings</b> ou atualizar um índice quando um documento muda.</li>
+    <li><b>Change feed processor</b> tem quatro peças: <b>container monitorado</b>, <b>container de leases</b> (guarda checkpoints e distribui partições), <b>instância de computação</b> e <b>delegate</b> (seu código).</li>
+    <li>Escala horizontal: várias instâncias com o <b>mesmo nome de processador</b> e o mesmo container de leases; as leases se redistribuem sozinhas.</li>
+    <li>No modo padrão (<i>latest version</i>) <b>deletes não aparecem</b>. Use <b>soft delete</b> (flag <code>deleted: true</code>) e TTL para remover depois.</li>
+    <li>Em Python, o caminho comum é o <b>gatilho Cosmos DB do Azure Functions</b>, que usa o change feed processor por baixo e também precisa de container de leases.</li>
+  </ul>
+
+  <h2 id="d2-5">5. Azure Database for PostgreSQL: conexão, schema e índices</h2>
+  <ul>
+    <li>Flexible server. Driver Python: <b>psycopg</b>. Use consultas parametrizadas (<code>%s</code>), nunca f-strings.</li>
+    <li><b>Sem senha:</b> autenticação Microsoft Entra; o token de acesso (escopo <code>https://ossrdbms-aad.database.windows.net/.default</code>) é usado como senha.</li>
+    <li><b>Tipos:</b> chaves com <code>bigint</code> ou <code>uuid</code>; texto com <code>text</code>; metadados flexíveis em <code>jsonb</code> com índice <b>GIN</b>; embeddings em <code>vector(n)</code>.</li>
+    <li>Colunas usadas em filtro (ex.: <code>tenant_id</code>) recebem índice <b>B-tree</b> comum.</li>
+    <li><b>Conexões:</b> abrir conexão é caro e o servidor tem limite (<code>max_connections</code>). Use <b>pool</b> na aplicação e o <b>PgBouncer embutido</b> do flexible server (porta <b>6432</b>), essencial com Functions e muitas instâncias.</li>
+    <li><b>Camadas de computação:</b> Burstable (dev/teste), General Purpose e <b>Memory Optimized</b> (mais RAM por vCore, ideal para manter índices vetoriais em memória).</li>
+  </ul>
+
+  <h2 id="d2-6">6. pgvector, desempenho e RAG com filtro</h2>
+  <ul>
+    <li>Habilitar: incluir <code>VECTOR</code> no parâmetro de servidor <code>azure.extensions</code> e depois <code>CREATE EXTENSION vector;</code>.</li>
+    <li>Operadores: <code>&lt;-&gt;</code> distância L2, <code>&lt;=&gt;</code> <b>distância de cosseno</b>, <code>&lt;#&gt;</code> produto interno negativo.</li>
+    <li><b>HNSW:</b> melhor relação velocidade/recall, pode ser criado com a tabela vazia, build mais lento e mais memória. Ajuste em consulta: <code>hnsw.ef_search</code>.</li>
+    <li><b>IVFFlat:</b> build rápido e menos memória, mas deve ser criado <b>depois</b> de carregar os dados (as listas vêm deles). Ajuste: <code>lists</code> no build e <code>ivfflat.probes</code> na consulta.</li>
+    <li>A <b>classe de operador</b> do índice precisa casar com o operador da consulta: índice <code>vector_cosine_ops</code> só atende <code>&lt;=&gt;</code>. Se não casar, o plano vira seq scan.</li>
+    <li>Build mais rápido: aumente <code>maintenance_work_mem</code> e <code>max_parallel_maintenance_workers</code> na sessão.</li>
+    <li>Sem índice vetorial a busca é <b>exata</b> (varre tudo); com HNSW/IVFFlat é <b>aproximada</b>.</li>
+    <li>A extensão <b>azure_ai</b> gera embeddings chamando o Azure OpenAI de dentro do SQL.</li>
+  </ul>
+  <pre><code>CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE chunks (
+  id bigserial PRIMARY KEY, tenant_id int NOT NULL,
+  meta jsonb, texto text, embedding vector(1536));
+CREATE INDEX ON chunks (tenant_id);
+CREATE INDEX ON chunks USING hnsw (embedding vector_cosine_ops) WITH (m = 16, ef_construction = 64);
+
+-- RAG: filtra por metadado e ordena por similaridade
+SET hnsw.ef_search = 100;
+SELECT id, texto FROM chunks
+WHERE tenant_id = %s AND meta->>'tipo' = 'manual'
+ORDER BY embedding &lt;=&gt; %s::vector LIMIT 5;</code></pre>
+
+  <h2 id="d2-7">7. Azure Managed Redis: cache e vetores</h2>
+  <ul>
+    <li><b>Cache-aside:</b> lê do cache; se faltar (miss), busca no banco e grava no cache com TTL.</li>
+    <li><b>Expiração:</b> <code>SET chave valor EX 300</code> grava e define TTL de forma atômica; <code>EXPIRE</code> e <code>TTL</code> ajustam e consultam.</li>
+    <li><b>Invalidação:</b> ao atualizar o dado na fonte, apague a chave (<code>DEL</code>) para a próxima leitura recarregar.</li>
+    <li><b>Eviction:</b> <code>volatile-lru</code> remove só chaves com TTL; <code>allkeys-lru</code> remove qualquer chave; <code>noeviction</code> retorna erro quando a memória enche.</li>
+    <li><b>Vetores:</b> módulo <b>RediSearch</b>, escolhido na <b>criação</b> do cache. <code>FT.CREATE</code> com campo <code>VECTOR</code> (algoritmo <code>HNSW</code> ou <code>FLAT</code>, <code>DIM</code>, <code>DISTANCE_METRIC COSINE</code>) e consulta KNN com <code>FT.SEARCH</code>.</li>
+    <li><b>Cache semântico de LLM:</b> guarda o embedding do prompt e a resposta; se um prompt novo for parecido acima de um limiar, devolve a resposta em cache e economiza tokens.</li>
+    <li>Conexão TLS na porta <b>10000</b>; prefira autenticação Entra às chaves de acesso.</li>
+  </ul>
+  <pre><code>FT.CREATE idx:docs ON HASH PREFIX 1 doc: SCHEMA
+  texto TEXT  tenant TAG
+  vec VECTOR HNSW 6 TYPE FLOAT32 DIM 1536 DISTANCE_METRIC COSINE
+FT.SEARCH idx:docs "(@tenant:{a})=>[KNN 5 @vec $v AS score]"
+  PARAMS 2 v &lt;bytes&gt; SORTBY score DIALECT 2</code></pre>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Ler um item com id e partition key</td><td><b>Point read</b>, não query</td></tr>
+    <tr><td>Consistência padrão do Cosmos DB</td><td><b>Session</b></td></tr>
+    <tr><td>ORDER BY em duas propriedades falha</td><td>Falta <b>índice composto</b></td></tr>
+    <tr><td>Change feed mostra deletes?</td><td><b>Não</b> no modo padrão; use soft delete + TTL</td></tr>
+    <tr><td>Onde o change feed processor guarda checkpoint</td><td><b>Container de leases</b></td></tr>
+    <tr><td>IVFFlat numa tabela vazia</td><td>Ruim: as listas vêm dos dados. Use <b>HNSW</b> ou crie depois da carga</td></tr>
+    <tr><td>Índice HNSW não é usado</td><td>Classe de operador não casa com o operador (<code>vector_cosine_ops</code> ↔ <code>&lt;=&gt;</code>)</td></tr>
+    <tr><td>Esgotou conexões do PostgreSQL com Functions</td><td><b>PgBouncer</b> (6432) + pool</td></tr>
+    <tr><td>Vetores no Redis</td><td>Módulo <b>RediSearch</b>, escolhido na criação</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 20–25%</div>
+  <h1>Mensageria, eventos e Azure Functions</h1>
+  <p class="lead">Desacoplar o back-end: filas e tópicos para trabalho que não pode se perder, eventos para reagir ao que acontece, e Functions para expor APIs e processar tudo isso sem gerenciar servidor.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Azure Service Bus</h2>
+  <ul>
+    <li><b>Fila:</b> um consumidor por mensagem (ponto a ponto). <b>Tópico + assinaturas:</b> publish/subscribe, cada assinatura recebe sua cópia.</li>
+    <li><b>Filtros de assinatura:</b> <b>SQL filter</b> (expressões sobre propriedades), <b>correlation filter</b> (igualdade, mais eficiente) e boolean (true/false). Podem ter <i>action</i> que altera propriedades.</li>
+    <li><b>Modos de recebimento:</b> <b>PeekLock</b> (padrão: bloqueia, você chama <code>complete</code>, <code>abandon</code>, <code>dead_letter</code> ou <code>defer</code>; garante pelo menos uma entrega) e <b>ReceiveAndDelete</b> (remove ao ler; pode perder a mensagem se o consumidor cair).</li>
+    <li><b>Dead-letter queue (DLQ):</b> subfila automática <code>&lt;fila&gt;/$deadletterqueue</code>. Mensagem vai para lá ao passar de <b>MaxDeliveryCount</b> (padrão <b>10</b>), por <code>dead_letter</code> explícito ou, se habilitado, ao <b>expirar o TTL</b> (desligado por padrão). A DLQ não é limpa sozinha: alguém precisa ler e tratar.</li>
+    <li><b>Sessões</b> (<code>session_id</code>): ordem FIFO garantida por grupo relacionado (ex.: por pedido ou cliente).</li>
+    <li><b>Detecção de duplicatas</b> pelo <code>message_id</code> dentro de uma janela; <b>mensagens agendadas</b> (<code>schedule_messages</code>); <b>transações</b>.</li>
+    <li><b>Camadas:</b> Basic (só filas, sem tópicos), Standard (tópicos, mensagens até <b>256 KB</b>) e Premium (isolamento, mensagens até <b>100 MB</b>). Para payload grande e barato: <b>claim check</b> (dado no Blob, referência na mensagem).</li>
+  </ul>
+  <pre><code>from azure.servicebus import ServiceBusClient, ServiceBusMessage, ServiceBusSubQueue
+with ServiceBusClient(FQDN, credential=DefaultAzureCredential()) as sb:
+    sb.get_queue_sender("pedidos").send_messages(
+        ServiceBusMessage('{"id": 1}', session_id="cliente-7", message_id="ped-1"))
+    with sb.get_queue_receiver("pedidos", sub_queue=ServiceBusSubQueue.DEAD_LETTER) as dlq:
+        for m in dlq.receive_messages(max_message_count=10, max_wait_time=5):
+            print(m.dead_letter_reason); dlq.complete_message(m)</code></pre>
+
+  <h2 id="d3-2">2. Azure Event Grid</h2>
+  <ul>
+    <li>Roteamento de <b>eventos discretos</b> (algo aconteceu) com entrega push. Fontes: <b>system topics</b> (eventos de recursos Azure, ex.: Blob criado) e <b>custom topics</b> (sua aplicação publica).</li>
+    <li><b>Esquemas:</b> Event Grid schema e <b>CloudEvents 1.0</b> (padrão aberto, recomendado para interoperabilidade).</li>
+    <li><b>Filtros da assinatura:</b> tipos de evento, <code>subjectBeginsWith</code>/<code>subjectEndsWith</code> e <b>advanced filters</b> sobre campos do <code>data</code> (ex.: <code>NumberGreaterThan</code>, <code>StringIn</code>); até 25 por assinatura.</li>
+    <li><b>Retry:</b> backoff exponencial, padrão até <b>30 tentativas</b> ou <b>24 h</b> (1440 min). Sem <b>dead-letter</b> configurado (container de Blob), o evento não entregue é descartado.</li>
+    <li><b>Webhook:</b> precisa provar que é dono do endpoint respondendo ao <code>SubscriptionValidationEvent</code> com o <code>validationCode</code> (ou abrindo a <code>validationUrl</code>). Handlers Azure (Functions, Service Bus, Storage Queue, Event Hubs) dispensam isso.</li>
+    <li>Entrega <b>pelo menos uma vez</b>: o handler precisa ser <b>idempotente</b>.</li>
+    <li>Publicar: <code>EventGridPublisherClient(endpoint, credential).send(CloudEvent(...))</code>.</li>
+  </ul>
+  <pre><code>az eventgrid event-subscription create -n so-jpg \
+  --source-resource-id $STORAGE_ID \
+  --endpoint-type storagequeue --endpoint $QUEUE_ID \
+  --included-event-types Microsoft.Storage.BlobCreated \
+  --subject-ends-with .jpg \
+  --max-delivery-attempts 10 --event-ttl 120 \
+  --deadletter-endpoint $STORAGE_ID/blobServices/default/containers/deadletter</code></pre>
+
+  <h2 id="d3-3">3. Qual serviço usar</h2>
+  <div class="tbl"><table>
+    <tr><th>Cenário</th><th>Serviço</th></tr>
+    <tr><td>Comando de alto valor que não pode se perder, com ordem, transação, DLQ</td><td><b>Service Bus</b></td></tr>
+    <tr><td>Reagir a algo que aconteceu (arquivo criado, recurso alterado), fan-out push</td><td><b>Event Grid</b></td></tr>
+    <tr><td>Telemetria e streaming de milhões de eventos por segundo, replay por offset</td><td><b>Event Hubs</b></td></tr>
+    <tr><td>Fila simples e barata, muito volume, sem recursos avançados</td><td><b>Storage Queue</b></td></tr>
+  </table></div>
+
+  <h2 id="d3-4">4. Azure Functions: triggers, bindings e APIs serverless</h2>
+  <ul>
+    <li>Cada função tem <b>exatamente um trigger</b> e zero ou mais <b>bindings</b> de entrada e saída.</li>
+    <li><b>Modelo Python v2:</b> tudo por decorators em <code>function_app.py</code>, sem <code>function.json</code>.</li>
+    <li><b>HTTP trigger:</b> <code>@app.route(route=..., methods=[...], auth_level=...)</code>. Níveis: <code>ANONYMOUS</code>, <code>FUNCTION</code> (exige chave em <code>x-functions-key</code> ou <code>?code=</code>) e <code>ADMIN</code> (chave mestra).</li>
+    <li><b>Output binding</b> grava em Service Bus, Cosmos DB, Blob, Queue sem escrever código de SDK.</li>
+    <li><b>Timer trigger</b> usa NCRONTAB com <b>6 campos</b> (segundo primeiro): <code>0 */5 * * * *</code> = a cada 5 minutos.</li>
+    <li>O gatilho <b>Cosmos DB</b> usa o change feed e exige container de leases.</li>
+  </ul>
+  <pre><code>import azure.functions as func, json
+app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
+
+@app.route(route="pedidos", methods=["POST"])
+@app.service_bus_queue_output(arg_name="msg", queue_name="pedidos",
+                              connection="ServiceBusConnection")
+def criar(req: func.HttpRequest, msg: func.Out[str]) -> func.HttpResponse:
+    msg.set(json.dumps(req.get_json()))
+    return func.HttpResponse(status_code=202)
+
+@app.service_bus_queue_trigger(arg_name="m", queue_name="pedidos",
+                               connection="ServiceBusConnection")
+def processar(m: func.ServiceBusMessage):
+    ...</code></pre>
+
+  <h2 id="d3-5">5. Configurar e implantar function apps</h2>
+  <div class="tbl"><table>
+    <tr><th>Plano</th><th>Quando</th></tr>
+    <tr><td><b>Flex Consumption</b></td><td>Recomendado para serverless novo: escala a zero, escala rápida, <b>VNet</b>, instâncias always-ready opcionais, paga por uso</td></tr>
+    <tr><td>Consumption (legado)</td><td>Escala a zero; timeout padrão 5 min, máximo 10 min; sem VNet</td></tr>
+    <tr><td><b>Premium</b></td><td>Instâncias pré-aquecidas (sem cold start), VNet, execução longa; custo mínimo fixo</td></tr>
+    <tr><td><b>Dedicated</b> (App Service plan)</td><td>Já existe plano ocioso ou custo previsível</td></tr>
+    <tr><td>Container Apps</td><td>Functions em container junto de outros microsserviços</td></tr>
+  </table></div>
+  <ul>
+    <li><code>local.settings.json</code> é <b>só local</b> e não é publicado. No Azure, os valores vão em <b>app settings</b>.</li>
+    <li><b>Conexão por identidade:</b> em vez da connection string, defina <code>ServiceBusConnection__fullyQualifiedNamespace</code> e dê a role (ex.: Azure Service Bus Data Receiver) à identidade do app.</li>
+    <li><code>host.json</code> configura o runtime e as extensões (ex.: concorrência do Service Bus, retry).</li>
+    <li>Implantação: <code>func azure functionapp publish &lt;app&gt;</code>, zip deploy, GitHub Actions ou <code>azd</code>. Toda function app precisa de uma <b>storage account</b>.</li>
+  </ul>
+  <pre><code>func init api --python && cd api && func new --name criar --template "HTTP trigger"
+func start                                  # roda local com local.settings.json
+az functionapp create -g rg -n fn-ai200 --storage-account stai200 \
+  --flexconsumption-location eastus2 --runtime python --runtime-version 3.11
+func azure functionapp publish fn-ai200</code></pre>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Ordem FIFO por cliente no Service Bus</td><td><b>Sessões</b></td></tr>
+    <tr><td>MaxDeliveryCount padrão</td><td><b>10</b>, depois vai para a DLQ</td></tr>
+    <tr><td>Mensagem expirada vai para a DLQ?</td><td>Só se habilitar dead-lettering na expiração</td></tr>
+    <tr><td>Tópicos no Basic</td><td><b>Não existem</b>; Standard ou Premium</td></tr>
+    <tr><td>Event Grid sem dead-letter</td><td>Depois das tentativas, o evento é <b>descartado</b></td></tr>
+    <tr><td>Webhook do Event Grid não recebe nada</td><td>Faltou responder à <b>validação</b> da assinatura</td></tr>
+    <tr><td>local.settings.json no Azure</td><td><b>Não é publicado</b>; use app settings</td></tr>
+    <tr><td>Timer a cada 5 min</td><td><code>0 */5 * * * *</code> (6 campos)</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 20–25%</div>
+  <h1>Segurança, monitoramento e troubleshooting</h1>
+  <p class="lead">Nenhum segredo no código, configuração centralizada e visibilidade ponta a ponta. A resposta certa quase sempre combina identidade gerenciada, Key Vault, App Configuration, OpenTelemetry e uma consulta KQL.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Identidade gerenciada e DefaultAzureCredential</h2>
+  <ul>
+    <li><b>System-assigned:</b> nasce e morre com o recurso, uma por recurso. <b>User-assigned:</b> recurso próprio, reutilizável em vários recursos, sobrevive à exclusão deles.</li>
+    <li><code>DefaultAzureCredential</code> tenta em cadeia: variáveis de ambiente, workload identity, <b>identidade gerenciada</b>, ferramentas de desenvolvedor (Azure CLI, azd, VS Code…). O <b>mesmo código</b> roda local com <code>az login</code> e no Azure com a identidade.</li>
+    <li>Com user-assigned, informe o client ID (<code>AZURE_CLIENT_ID</code> ou <code>managed_identity_client_id</code>).</li>
+    <li>Permissão no <b>plano de dados</b> vem de roles específicas (Key Vault Secrets User, App Configuration Data Reader, Azure Service Bus Data Sender…). Ser Owner/Contributor não dá leitura de dados.</li>
+  </ul>
+
+  <h2 id="d4-2">2. Azure Key Vault</h2>
+  <ul>
+    <li>Guarda <b>segredos</b> (strings), <b>chaves</b> (criptografia; a chave privada não sai do cofre) e <b>certificados</b>.</li>
+    <li><b>Acesso:</b> prefira <b>Azure RBAC</b>. Ler segredo: <b>Key Vault Secrets User</b>. Gerenciar segredos: Key Vault Secrets Officer.</li>
+    <li>Cada atualização cria uma <b>nova versão</b>. Pedir o segredo sem versão retorna a <b>atual</b>.</li>
+    <li><b>Soft delete</b> sempre ligado (retenção de <b>7 a 90 dias</b>, padrão 90): um segredo excluído pode ser recuperado e o nome fica reservado até ser purgado. <b>Purge protection</b> impede purgar antes do fim da retenção.</li>
+    <li><b>Rotação:</b> chaves têm <b>política de rotação automática</b> nativa. Para segredos (ex.: senha de banco), o padrão é o evento <code>SecretNearExpiry</code> no <b>Event Grid</b> disparando uma Function que gera a nova credencial e grava nova versão. Apps que leem sempre a versão atual pegam a troca sozinhos.</li>
+  </ul>
+  <pre><code>from azure.keyvault.secrets import SecretClient
+from azure.identity import DefaultAzureCredential
+kv = SecretClient(vault_url="https://kv-ai200.vault.azure.net", credential=DefaultAzureCredential())
+senha = kv.get_secret("db-pass").value          # versão atual
+kv.set_secret("db-pass", nova_senha)            # cria nova versão</code></pre>
+
+  <h2 id="d4-3">3. Azure App Configuration</h2>
+  <ul>
+    <li>Configuração central em <b>key-values</b>. <b>Labels</b> separam ambientes ou versões (<code>Dev</code>, <code>Prod</code>) para a mesma chave.</li>
+    <li><b>Feature flags</b> (chaves com prefixo <code>.appconfig.featureflag/</code>) ligam e desligam recursos sem novo deploy.</li>
+    <li><b>Referência ao Key Vault:</b> o App Configuration guarda só a URI do segredo; o cliente resolve no Key Vault com a própria credencial. O segredo nunca fica no App Configuration.</li>
+    <li><b>Refresh dinâmico:</b> registre uma <b>chave sentinela</b>; quando ela muda, o provider recarrega toda a configuração. Evita consultar cada chave.</li>
+    <li><b>Snapshots:</b> conjunto imutável de configuração para um release.</li>
+    <li>Leitura via Entra: role <b>App Configuration Data Reader</b>.</li>
+  </ul>
+  <pre><code>from azure.appconfiguration.provider import load, SettingSelector, WatchKey
+config = load(endpoint=APPCONFIG_URL, credential=cred,
+              selects=[SettingSelector(key_filter="chat:*", label_filter="Prod")],
+              keyvault_credential=cred,
+              refresh_on=[WatchKey("chat:sentinel")], refresh_interval=60)
+modelo = config["chat:modelo"]; config.refresh()</code></pre>
+
+  <h2 id="d4-4">4. Rastreamento distribuído com OpenTelemetry</h2>
+  <ul>
+    <li><b>Trace</b> = o caminho inteiro de uma requisição; <b>span</b> = uma operação dentro dele (chamada HTTP, query, mensagem). Spans têm atributos e eventos.</li>
+    <li><b>Azure Monitor OpenTelemetry Distro:</b> <code>pip install azure-monitor-opentelemetry</code> e <code>configure_azure_monitor()</code>, que lê <code>APPLICATIONINSIGHTS_CONNECTION_STRING</code> e instrumenta bibliotecas comuns.</li>
+    <li><b>Propagação:</b> o cabeçalho <b>W3C Trace Context</b> (<code>traceparent</code>) leva o trace ID entre serviços; no Application Insights todos compartilham o mesmo <code>operation_Id</code>.</li>
+    <li><b>Nome do serviço no Application Map</b> (cloud role name): <code>OTEL_SERVICE_NAME</code> ou o atributo de recurso <code>service.name</code>.</li>
+    <li><b>Spans próprios:</b> <code>tracer.start_as_current_span("nome")</code>. Custo e volume: <b>amostragem</b> (sampling).</li>
+  </ul>
+  <pre><code>from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
+configure_azure_monitor()                       # usa APPLICATIONINSIGHTS_CONNECTION_STRING
+tracer = trace.get_tracer(__name__)
+with tracer.start_as_current_span("gerar-embedding") as span:
+    span.set_attribute("doc.id", doc_id)</code></pre>
+
+  <h2 id="d4-5">5. KQL para logs e métricas</h2>
+  <ul>
+    <li>Pipeline com <code>|</code>: <code>where</code> filtra, <code>project</code> escolhe colunas, <code>extend</code> cria coluna calculada, <code>summarize … by</code> agrega, <code>order by</code>/<code>top</code> ordenam, <code>join</code> une tabelas, <code>render timechart</code> desenha.</li>
+    <li>Tempo: <code>ago(1h)</code>, <code>bin(timestamp, 5m)</code>. Agregações: <code>count()</code>, <code>avg()</code>, <code>percentile(duration, 95)</code>, <code>dcount()</code>.</li>
+    <li><code>has</code> procura <b>termo inteiro</b> e usa o índice (rápido); <code>contains</code> procura substring (mais lento). <code>==</code> diferencia maiúsculas; <code>=~</code> não.</li>
+    <li><b>Nomes de tabela:</b> no Application Insights (clássico) <code>requests</code>, <code>dependencies</code>, <code>exceptions</code>, <code>traces</code> com coluna <code>timestamp</code>; no workspace do Log Analytics <code>AppRequests</code>, <code>AppDependencies</code>, <code>AppExceptions</code>, <code>AppTraces</code> com <code>TimeGenerated</code>.</li>
+  </ul>
+  <pre><code>requests
+| where timestamp > ago(1h)
+| summarize falhas = countif(success == false), p95 = percentile(duration, 95)
+    by bin(timestamp, 5m), cloud_RoleName
+| render timechart
+
+exceptions
+| where timestamp > ago(24h) and outerMessage has "timeout"
+| join kind=inner (requests | project operation_Id, name, url) on operation_Id
+| summarize count() by name
+| top 5 by count_</code></pre>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Mesmo código local e no Azure, sem segredo</td><td><b>DefaultAzureCredential</b> + identidade gerenciada</td></tr>
+    <tr><td>Identidade compartilhada entre vários apps</td><td><b>User-assigned</b></td></tr>
+    <tr><td>Menor privilégio para ler segredo</td><td><b>Key Vault Secrets User</b></td></tr>
+    <tr><td>Recriar segredo com o mesmo nome falha</td><td>Está em <b>soft delete</b>: recupere ou purgue</td></tr>
+    <tr><td>Segredo dentro do App Configuration</td><td>Não: guarde uma <b>referência ao Key Vault</b></td></tr>
+    <tr><td>Recarregar config sem reiniciar</td><td><b>Chave sentinela</b> + refresh</td></tr>
+    <tr><td>Correlacionar logs de vários serviços</td><td><code>traceparent</code> / <code>operation_Id</code></td></tr>
+    <tr><td>Busca rápida por palavra no KQL</td><td><code>has</code>, não <code>contains</code></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Containers</option><option value="2" selected>2 · Dados para IA</option><option value="3">3 · Mensageria e Functions</option><option value="4">4 · Segurança e monitoramento</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema da prova, com Azure CLI e Python. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-ai200</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo (conta gratuita ou créditos), nunca a da empresa, e nenhum dado real. AKS, PostgreSQL e Redis cobram por hora enquanto existirem: crie, faça o lab e rode <code>az group delete -n rg-ai200 --yes --no-wait</code>.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Containers</button>
+    <button class="chipbtn" data-lf="d2">2 · Dados</button>
+    <button class="chipbtn" data-lf="d3">3 · Mensageria</button>
+    <button class="chipbtn" data-lf="d4">4 · Segurança</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">O guia do AI-200 ainda aponta o treinamento para a página do AZ-204, que foi aposentado. Por isso a leitura de referência aqui é a documentação de cada serviço citado nas skills. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e o que muda em relação ao AZ-204</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O AI-200 (Developing AI Cloud Solutions on Azure) leva à certificação <b>Microsoft Certified: Azure AI Cloud Developer Associate</b> e ocupa o lugar do AZ-204, aposentado em 31/jul/2026. O foco é o back-end que sustenta aplicações de IA, não o modelo em si.</p>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Público:</b> participa de todas as fases de soluções de IA no Azure com ênfase em <b>serviços de back-end</b>, do levantamento de requisitos ao monitoramento.</li>
+    <li><b>Proficiência esperada:</b> SDKs do Azure e de terceiros, serviços de dados, monitoramento e troubleshooting, mensageria e eventos, <b>bancos vetoriais</b>, <b>Python</b> e aplicações em containers.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idioma:</b> se a prova não estiver no seu idioma, dá para pedir <b>30 minutos extras</b>. Versões traduzidas chegam cerca de oito semanas depois de cada atualização em inglês.</li>
+    <li><b>Practice assessment</b> oficial no AI Skills Navigator (<code>aka.ms/AI200-PA</code>) e vídeo de preparação (<code>aka.ms/AI200-ExamPrep</code>).</li>
+    <li><b>Renovação:</b> associate expira em 1 ano; renova com avaliação online gratuita no Microsoft Learn.</li>
+  </ul>
+  <h2>O que muda para quem estudou AZ-204</h2>
+  <div class="tbl"><table>
+    <tr><th>Sai ou perde peso</th><th>Entra ou ganha peso</th></tr>
+    <tr><td>Blob Storage em detalhe, API Management, MSAL e Microsoft Graph, Event Hubs e Queue Storage como skill própria</td><td><b>Container Apps</b> (revisões, KEDA), <b>AKS</b> com manifestos, troubleshooting de containers</td></tr>
+    <tr><td>Web apps do App Service como tema central</td><td><b>Vetores</b>: Cosmos DB vector search, <b>pgvector</b>, Redis com RediSearch, RAG com filtro</td></tr>
+    <tr><td>C# como linguagem dominante dos exemplos</td><td><b>Python</b>, <b>OpenTelemetry</b> e <b>KQL</b></td></tr>
+  </table></div>
+  <div class="note"><b>Atenção a duas divergências:</b> (1) a lista de documentação no fim do guia ainda herda links do AZ-204 (API Management, Event Hubs, Blob); o que vale é a lista de skills medidas. (2) Alguns guias de terceiros citam 30–35% para o domínio de dados; a página oficial atual diz <b>25–30%</b>. Confira o guia antes de agendar.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra comandos, parâmetros e trechos de código Python.</li>
+    <li>Faça o practice assessment oficial no dia 9 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e, numa prova nova, costumam reciclar questões do AZ-204. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200" target="_blank" rel="noopener">Guia oficial de estudo do AI-200 (Microsoft Learn, atualizado em 30/nov/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://dev.to/epifive/az-204-retired-ai-200-study-guide-for-azure-ai-cloud-developers-1aa0" target="_blank" rel="noopener">AZ-204 Retired: AI-200 Study Guide (DEV Community)</a></li>
+    <li><a style="color:var(--accent)" href="https://www.mightybs.com/certifications/ai-200/domains/" target="_blank" rel="noopener">AI-200 Exam Domains (Brian Swiger)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem estudou por material do AZ-204 ou genérico.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Geo-replicação, private endpoint no ACR</td><td><b>Premium</b></td></tr>
+    <tr><td>Construir imagem sem Docker local</td><td><code>az acr build</code></td></tr>
+    <tr><td>Reconstruir quando a imagem base recebe patch</td><td>ACR Task com gatilho de <b>imagem base</b></td></tr>
+    <tr><td>Segredo no App Service sem código</td><td>Referência <code>@Microsoft.KeyVault(...)</code> + identidade gerenciada</td></tr>
+    <tr><td>O que cria revisão no Container Apps</td><td>Mudança no <b>template</b> (imagem, env, escala); segredo e ingress não</td></tr>
+    <tr><td>Padrão de escala do Container Apps</td><td>HTTP, <b>10</b> requisições concorrentes, <b>0 a 10</b> réplicas</td></tr>
+    <tr><td>AKS puxa do ACR</td><td><code>az aks update --attach-acr</code></td></tr>
+    <tr><td>Operação mais barata no Cosmos DB</td><td><b>Point read</b> (~1 RU por 1 KB)</td></tr>
+    <tr><td>Strong e Bounded staleness</td><td>Leitura custa ~<b>2x RU</b></td></tr>
+    <tr><td>Índice vetorial para milhões de vetores de 1536 dimensões</td><td><b>diskANN</b> (flat vai até 505)</td></tr>
+    <tr><td>Função de busca vetorial no Cosmos DB</td><td><code>VectorDistance()</code> + <code>ORDER BY</code> + <code>TOP</code></td></tr>
+    <tr><td>Distância de cosseno no pgvector</td><td><code>&lt;=&gt;</code> com índice <code>vector_cosine_ops</code></td></tr>
+    <tr><td>Habilitar pgvector</td><td><code>azure.extensions</code> + <code>CREATE EXTENSION vector</code></td></tr>
+    <tr><td>Service Bus: não perder mensagem se o consumidor cair</td><td><b>PeekLock</b></td></tr>
+    <tr><td>Igualdade em propriedade no filtro de assinatura</td><td><b>Correlation filter</b> (mais eficiente que SQL)</td></tr>
+    <tr><td>Event Grid: padrão interoperável</td><td><b>CloudEvents 1.0</b></td></tr>
+    <tr><td>Functions: serverless novo com VNet e escala a zero</td><td><b>Flex Consumption</b></td></tr>
+    <tr><td>Functions: conexão sem connection string</td><td><code>&lt;CONN&gt;__fullyQualifiedNamespace</code> + role</td></tr>
+    <tr><td>Rotação automática nativa no Key Vault</td><td><b>Chaves</b> (rotation policy); segredos via Event Grid + Function</td></tr>
+    <tr><td>Nome do serviço no Application Map</td><td><code>OTEL_SERVICE_NAME</code> / <code>service.name</code></td></tr>
+    <tr><td>Tabela de requisições no workspace</td><td><code>AppRequests</code> (<code>TimeGenerated</code>)</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>registro de contêiner, tarefas do ACR</td><td>container registry, ACR Tasks</td></tr>
+    <tr><td>revisão, divisão de tráfego</td><td>revision, traffic splitting</td></tr>
+    <tr><td>dimensionamento controlado por eventos</td><td>event-driven scaling</td></tr>
+    <tr><td>arquivo de manifesto</td><td>manifest file</td></tr>
+    <tr><td>unidades de solicitação</td><td>Request Units (RUs)</td></tr>
+    <tr><td>política de indexação, nível de consistência</td><td>indexing policy, consistency level</td></tr>
+    <tr><td>feed de alterações, contêiner de concessões</td><td>change feed, lease container</td></tr>
+    <tr><td>pesquisa de similaridade de vetor, inserções</td><td>vector similarity search, embeddings</td></tr>
+    <tr><td>geração aumentada por recuperação</td><td>retrieval-augmented generation (RAG)</td></tr>
+    <tr><td>fila de mensagens mortas</td><td>dead-letter queue</td></tr>
+    <tr><td>tópicos e assinaturas</td><td>topics and subscriptions</td></tr>
+    <tr><td>gatilhos e associações</td><td>triggers and bindings</td></tr>
+    <tr><td>identidade gerenciada</td><td>managed identity</td></tr>
+    <tr><td>rotação de segredos</td><td>secret rotation</td></tr>
+    <tr><td>rastreamento distribuído</td><td>distributed tracing</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>1 RU</b></td><td>Point read de item de 1 KB no Cosmos DB</td></tr>
+    <tr><td class="num"><b>505 / 4.096</b></td><td>Dimensões máximas: índice flat / quantizedFlat e diskANN</td></tr>
+    <tr><td class="num"><b>10 · 0–10</b></td><td>Requisições concorrentes por réplica e faixa de réplicas padrão no Container Apps</td></tr>
+    <tr><td class="num"><b>6432</b></td><td>Porta do PgBouncer embutido no PostgreSQL flexible server</td></tr>
+    <tr><td class="num"><b>10000</b></td><td>Porta TLS do Azure Managed Redis</td></tr>
+    <tr><td class="num"><b>10</b></td><td>MaxDeliveryCount padrão no Service Bus</td></tr>
+    <tr><td class="num"><b>256 KB / 100 MB</b></td><td>Mensagem máxima no Service Bus Standard / Premium</td></tr>
+    <tr><td class="num"><b>30 · 24 h</b></td><td>Tentativas e TTL padrão de entrega do Event Grid</td></tr>
+    <tr><td class="num"><b>25</b></td><td>Advanced filters por assinatura do Event Grid</td></tr>
+    <tr><td class="num"><b>5 / 10 min</b></td><td>Timeout padrão / máximo no Functions Consumption</td></tr>
+    <tr><td class="num"><b>6 campos</b></td><td>NCRONTAB do timer trigger (segundo primeiro)</td></tr>
+    <tr><td class="num"><b>7–90 dias</b></td><td>Retenção do soft delete no Key Vault (padrão 90)</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Atualização de referência ao Key Vault sem versão no App Service</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: no máximo 90 segundos por questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>sem senha</i> → identidade gerenciada; <i>não pode perder</i> → Service Bus PeekLock; <i>algo aconteceu</i> → Event Grid; <i>mais barato</i> → point read, correlation filter, claim check; <i>escalar a zero pela fila</i> → KEDA.</li>
+    <li>Em código Python, confira nome de parâmetro e método: <code>enable_cross_partition_query</code>, <code>sub_queue</code>, <code>get_secret(...).value</code>.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>

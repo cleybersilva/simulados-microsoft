@@ -1,0 +1,78 @@
+/* Tema AI-200 · "cobalto": painel de controle escuro (sidebar fixa em tinta) ao lado de uma folha clara com
+   cantos retos, títulos marcados por régua lateral e blocos de código sempre escuros, como num terminal. */
+:root{
+  --bg:#F4F5FA; --surface:#FFFFFF; --surface2:#ECEEF7; --ink:#171A2B; --muted:#5A5F78; --line:#D9DCEA;
+  --accent:#3B3DCF; --accent-soft:#E5E6FB; --accent-ink:#3133B4;
+  --warn:#965800; --warn-soft:#FAEDD4; --good:#1C774A; --good-soft:#DCF0E4; --bad:#B0283A; --bad-soft:#F8DFE3;
+  --code-bg:#EAECF6; --purple:#0B7584; --purple-soft:#DAEFF1;
+  --side-bg:#14173A; --side-ink:#E8E9F8; --side-muted:#A4A8CC; --side-line:#2B2F5C; --side-hover:#1E2250; --side-accent:#A3A5FF; --side-good:#7EDDAA;
+  --pre-bg:#151832; --pre-ink:#E2E4FF; --pre-line:#2A2E55;
+  --f-display:"Sora", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
+  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF;
+  --warn:#EFAE55; --warn-soft:#38290F; --good:#58C991; --good-soft:#113121; --bad:#F27B8B; --bad-soft:#3A1620;
+  --code-bg:#1D2140; --purple:#5BC6D2; --purple-soft:#113139;
+  --side-bg:#090A17; --side-line:#1F2240; --side-hover:#161935;
+  --pre-bg:#0A0C1A; --pre-line:#22264A; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
+  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF;
+  --warn:#EFAE55; --warn-soft:#38290F; --good:#58C991; --good-soft:#113121; --bad:#F27B8B; --bad-soft:#3A1620;
+  --code-bg:#1D2140; --purple:#5BC6D2; --purple-soft:#113139;
+  --side-bg:#090A17; --side-line:#1F2240; --side-hover:#161935;
+  --pre-bg:#0A0C1A; --pre-line:#22264A; color-scheme:dark;}
+
+body{font:16px/1.6 var(--f-body)}
+h1{font-weight:700;letter-spacing:-.025em}
+h2{font:700 20px/1.3 var(--f-display);border-left:4px solid var(--accent);padding-left:12px;margin-top:14px}
+h3{font-family:var(--f-display);font-weight:600}
+.eyebrow{align-self:flex-start;background:var(--accent-soft);color:var(--accent-ink);padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.08em;font:600 11px var(--f-mono)}
+code{color:var(--accent-ink);background:var(--code-bg)}
+pre{background:var(--pre-bg);color:var(--pre-ink);border:1px solid var(--pre-line);border-radius:var(--r)}
+pre code{color:inherit}
+code,pre,.chip,.eyebrow{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0} /* <=> e <-> precisam aparecer literais */
+.tbl,.panel,.mode,.day,.stat,.fact,details.lab,.rv,.opt,.fb,.note,.exam-tip,button,select,.bm,.count{border-radius:var(--r)}
+th{background:var(--surface2);font-family:var(--f-mono);font-size:11px}
+.note,.exam-tip{border-left-width:4px}
+
+/* sidebar escura nos dois temas */
+aside{background:var(--side-bg);color:var(--side-ink);border-right:0}
+aside .brand .code{color:var(--side-ink);font-family:var(--f-mono);font-weight:500;letter-spacing:-.04em}
+aside .brand .code::before{content:"exam ";font:500 12px var(--f-mono);color:var(--side-accent);letter-spacing:.08em;vertical-align:super}
+aside .brand .sub,aside .navlabel,aside .side-foot{color:var(--side-muted)}
+aside .side-foot a{color:var(--side-accent)}
+aside .count{background:var(--side-hover);border:1px solid var(--side-line)}
+aside .count b{color:var(--side-accent)}
+aside .count span,aside .sync{color:var(--side-muted)}
+aside .sync{border-top-color:var(--side-line)}
+aside .sync.ok{color:var(--side-good)}
+aside .meter{background:var(--side-line)}
+aside .meter i{background:var(--side-accent)}
+nav a{color:var(--side-ink);border-radius:var(--r)}
+nav a:hover{background:var(--side-hover)}
+nav a[aria-current="page"]{background:var(--side-accent);color:var(--side-bg)}
+nav a .pct{color:var(--side-muted)}
+nav a[aria-current="page"] .pct{color:var(--side-bg)}
+nav a .wbar{background:var(--side-line)}
+nav a .wbar i{background:var(--side-accent);opacity:1}
+nav a .done{color:var(--side-good)}
+nav a[aria-current="page"] .done{color:var(--side-bg)}
+nav a:focus-visible{outline-color:var(--side-accent)}
+
+/* plano e cartões */
+.day{border-left:4px solid var(--line)}
+.day.today{border-color:var(--accent);border-left-color:var(--accent);box-shadow:none}
+.day.past{border-left-color:var(--good)}
+.day .dl{font-family:var(--f-mono);font-weight:500}
+.fact b,.stat b{color:var(--accent-ink);font-family:var(--f-display)}
+.mode{border-top:3px solid var(--accent)}
+.chip{font-family:var(--f-mono);border-radius:4px}
+.qtext{font:600 18px/1.45 var(--f-body)}
+.opt .k{background:var(--surface2);border-radius:4px;text-align:center;padding:1px 0}
+.score .big{color:var(--accent-ink)}
+details.lab summary .ln{color:var(--accent-ink)}
