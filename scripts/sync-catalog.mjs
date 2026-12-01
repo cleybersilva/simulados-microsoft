@@ -1,7 +1,7 @@
 // Gera data/catalog.json a partir do pôster oficial (catalog-source.mjs) e dos dados reais de cada simulado.
 // Uso: node scripts/sync-catalog.mjs          (grava)
 //      node scripts/sync-catalog.mjs --check  (falha se o arquivo estiver desatualizado; usado no CI)
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { POSTER, ROWS } from "./catalog-source.mjs";
@@ -25,11 +25,19 @@ const IMPLEMENTED = {
     simulados: 3, // o motor divide o banco em 3 simulados (round-robin)
   },
 };
+// Demais exames: cada pasta <slug>/src/meta.json gerada por scripts/build-exams.mjs.
+for (const e of readdirSync(root, { withFileTypes: true })) {
+  const f = `${root}${e.name}/src/meta.json`;
+  // só pacote completo e já gerado (index.html): rascunho em andamento fica fora do catálogo
+  if (!e.isDirectory() || e.name === "ai-200" || !existsSync(f) || !existsSync(`${root}${e.name}/index.html`)) continue;
+  const m = JSON.parse(readFileSync(f, "utf8"));
+  IMPLEMENTED[m.code] = { path: `${e.name}/`, storageKey: `${e.name.replace(/-/g, "")}-estudo-v1`, exam: m.exam, description: m.description, simulados: 3 };
+}
 
 export function loadSimData(dir) {
   const code = readFileSync(`${root}${dir}src/data.js`, "utf8");
   const ctx = {};
-  vm.runInNewContext(code + "\n;this.__d={DN,PLAN,Q,LABS,WEIGHT};", ctx);
+  vm.runInNewContext(code + "\n;this.__d={DN,PLAN,Q,LABS,WEIGHT,GO,LINK,DLINK,MSMOD,MAPMS};", ctx);
   return ctx.__d;
 }
 

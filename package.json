@@ -8,8 +8,8 @@
   },
   "scripts": {
     "serve": "node scripts/serve.mjs",
-    "sync": "node scripts/sync-catalog.mjs",
-    "validate": "node scripts/sync-catalog.mjs --check && node scripts/validate-data.mjs && node scripts/check-links.mjs",
+    "sync": "node scripts/build-exams.mjs && node scripts/sync-catalog.mjs",
+    "validate": "node scripts/build-exams.mjs --check && node scripts/sync-catalog.mjs --check && node scripts/validate-data.mjs && node scripts/check-links.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "e2e": "playwright test",
     "images": "node scripts/render-images.mjs",

@@ -1,5 +1,10 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { readFileSync } from "node:fs";
+
+const CAT = JSON.parse(readFileSync(new URL("../data/catalog.json", import.meta.url), "utf8"));
+const AV = CAT.certifications.filter((c) => c.status === "available");
+const SUM = (k) => String(AV.reduce((n, c) => n + c.stats[k], 0));
 
 const errorsOf = (page) => {
   const errs = [];
@@ -14,8 +19,9 @@ test("hub carrega o catálogo completo, sem erros no console", async ({ page }) 
   await expect(page.locator("#resultCount")).toHaveText(/^53 de 53 certificações/);
   await expect(page.locator("#cards .cert")).toHaveCount(53);
   await expect(page.locator("#cards .cert").first()).toContainText("AI-200");
-  await expect(page.locator(".stat [data-count='questions']")).toHaveText("128");
-  await expect(page.locator(".stat [data-count='labs']")).toHaveText("14");
+  await page.locator(".stat [data-count='questions']").scrollIntoViewIfNeeded(); // contador anima ao entrar na tela
+  await expect(page.locator(".stat [data-count='questions']")).toHaveText(SUM("questions"));
+  await expect(page.locator(".stat [data-count='labs']")).toHaveText(SUM("labs"));
   await expect(page.locator("#labs .cert")).toHaveCount(14);
   expect(errs).toEqual([]);
 });
@@ -27,7 +33,7 @@ test("busca, filtros, URL compartilhável e visualização em lista", async ({ p
   await expect(page).toHaveURL(/q=az104/);
   await page.locator("#clearFilters").click();
   await page.locator('select[name=status]').selectOption("available");
-  await expect(page.locator("#cards .cert")).toHaveCount(1);
+  await expect(page.locator("#cards .cert")).toHaveCount(AV.length);
   await page.locator('select[name=status]').selectOption("");
   await page.locator('select[name=level]').selectOption("Expert");
   await expect(page.locator("#cards .cert")).toHaveCount(5);
