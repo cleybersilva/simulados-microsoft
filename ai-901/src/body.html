@@ -1,0 +1,420 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">AI-901</span><span class="sub">Azure AI Fundamentals · 2 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 7 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 7 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d2" data-nav="d2"><span>2 · Soluções com o Foundry<span class="done" data-done="d2"></span></span><span class="pct">55–60%</span><span class="wbar"><i style="left:91.7%;width:8.3%"></i></span></a>
+    <a href="#d1" data-nav="d1"><span>1 · Conceitos e capacidades de IA<span class="done" data-done="d1"></span></span><span class="pct">40–45%</span><span class="wbar"><i style="left:66.7%;width:8.3%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–60% do exame. Conteúdo baseado no guia oficial do AI-901 (skills measured de 15/abr/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Azure AI Fundamentals</div>
+  <h1>Plano de 7 dias</h1>
+  <p class="lead">Cerca de 1 a 2 horas por dia. O AI-901 cobre os conceitos de IA (IA responsável, modelos generativos, agentes e as cargas de trabalho de texto, fala, visão e extração de informação) e, com peso maior, a implementação dessas soluções no <b>Microsoft Foundry</b> com Python. Diferente de outras provas Fundamentals, aqui aparecem trechos de código: reconheça os SDKs e os parâmetros principais. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>2</b><span>domínios; o Foundry pesa 55–60%</span></div>
+    <div class="fact"><b>pt-BR</b><span>a prova tem versão em português do Brasil</span></div>
+    <div class="fact"><b>Python</b><span>os exemplos de implementação do guia usam Python</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>Aprenda a diferença entre coisas parecidas: <b>modelo x implantação</b>, <b>Azure Language x prompt num modelo generativo</b>, <b>Speech SDK x Voice Live</b>, <b>prebuilt-read/layout x prebuilt-invoice</b>, <b>Global Standard x Provisioned x Batch</b>. Veja <a href="#relatos" style="color:var(--accent)">o formato e as fontes oficiais</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 40–45%</div>
+  <h1>Conceitos e capacidades de IA</h1>
+  <p class="lead">O vocabulário da IA: os princípios de IA responsável, como os modelos generativos funcionam, como escolher e implantar um modelo e quais técnicas resolvem cada carga de trabalho (texto, fala, visão e extração de informação).</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. IA responsável</h2>
+  <div class="tbl"><table>
+    <tr><th>Princípio</th><th>O que significa</th><th>Exemplo de cenário</th></tr>
+    <tr><td><b>Justiça (fairness)</b></td><td>Tratar pessoas de forma igual, sem viés por gênero, etnia, idade etc.</td><td>Modelo de crédito que aprova menos um grupo com o mesmo perfil</td></tr>
+    <tr><td><b>Confiabilidade e segurança</b></td><td>Funcionar como esperado, inclusive em situações inesperadas, com testes rigorosos</td><td>IA de diagnóstico ou de veículo autônomo</td></tr>
+    <tr><td><b>Privacidade e segurança</b></td><td>Proteger dados pessoais usados no treino e no uso</td><td>Redigir PII antes de guardar conversas</td></tr>
+    <tr><td><b>Inclusão</b></td><td>Beneficiar todas as pessoas, incluindo pessoas com deficiência</td><td>Legendas, leitura em voz alta, interfaces acessíveis</td></tr>
+    <tr><td><b>Transparência</b></td><td>Usuários entendem o que o sistema faz, seus limites e quando falam com uma IA</td><td>Avisar que a resposta foi gerada por IA</td></tr>
+    <tr><td><b>Responsabilidade (accountability)</b></td><td>Pessoas e organizações respondem pelo sistema; governança e supervisão humana</td><td>Comitê que aprova e revisa o uso do modelo</td></tr>
+  </table></div>
+  <ul>
+    <li>Na prática, o risco de conteúdo nocivo é mitigado em camadas: escolher o modelo, aplicar filtros de conteúdo (<b>Azure AI Content Safety</b>), escrever instruções de sistema seguras e projetar a experiência do usuário com transparência.</li>
+  </ul>
+
+  <h2 id="d1-2">2. Como os modelos generativos funcionam</h2>
+  <ul>
+    <li><b>Tokens:</b> o texto é dividido em pedaços (palavras ou partes de palavras); modelos têm limite de tokens de entrada e saída e cobram por token.</li>
+    <li><b>Embeddings:</b> vetores numéricos que representam o significado; textos parecidos ficam próximos no espaço vetorial, base da busca semântica.</li>
+    <li><b>Transformers e atenção:</b> a arquitetura dos modelos de linguagem atuais; o modelo prevê o próximo token com base no contexto.</li>
+    <li><b>LLM x SLM:</b> modelos grandes são mais capazes e caros; modelos pequenos são mais rápidos e baratos para tarefas focadas.</li>
+    <li><b>RAG (retrieval-augmented generation):</b> busca dados relevantes (por exemplo, num índice) e os coloca no prompt para fundamentar a resposta, reduzindo invenções e usando dados próprios sem retreinar o modelo.</li>
+    <li><b>Agentes:</b> um modelo com instruções e ferramentas (busca, código, APIs) que decide e executa passos para cumprir uma tarefa.</li>
+    <li><b>Multimodal:</b> modelos que aceitam ou geram mais de um tipo de conteúdo (texto, imagem, áudio).</li>
+  </ul>
+
+  <h2 id="d1-3">3. Escolher um modelo</h2>
+  <ul>
+    <li>O <b>catálogo de modelos</b> do Foundry reúne modelos vendidos diretamente pelo Azure e de parceiros. Compare por <b>tarefa</b> (chat, raciocínio, embeddings, imagem, fala), <b>benchmarks</b> de qualidade, custo, latência, janela de contexto e região disponível.</li>
+    <li>O <b>model card</b> descreve o modelo, os usos pretendidos e as limitações.</li>
+    <li>Escolha o menor modelo que resolve a tarefa com qualidade suficiente; um modelo de raciocínio só compensa em problemas de várias etapas.</li>
+  </ul>
+
+  <h2 id="d1-4">4. Implantação e parâmetros</h2>
+  <div class="tbl"><table>
+    <tr><th>Tipo de implantação</th><th>Quando usar</th></tr>
+    <tr><td><b>Global Standard</b></td><td>Ponto de partida recomendado; pagamento por token, roteamento global</td></tr>
+    <tr><td><b>Data Zone</b> (Standard, Provisioned, Batch)</td><td>Processamento dentro de uma zona de dados (por exemplo, UE ou EUA)</td></tr>
+    <tr><td><b>Provisioned</b> (Global, Data Zone, Regional)</td><td>Vazão reservada e latência previsível para carga alta e constante</td></tr>
+    <tr><td><b>Global Batch</b></td><td>Grandes volumes assíncronos com desconto de 50%, retorno em até 24 h</td></tr>
+    <tr><td><b>Standard</b> (regional)</td><td>Processamento na região do recurso</td></tr>
+    <tr><td><b>Developer</b></td><td>Testar modelos ajustados (fine-tuned), sem SLA</td></tr>
+  </table></div>
+  <ul>
+    <li>A cota é medida em <b>TPM</b> (tokens por minuto); acima dela, as chamadas são limitadas (throttling, erro 429).</li>
+    <li><b>Temperature</b> controla a aleatoriedade: baixa = respostas mais estáveis; alta = mais criativas. <b>Max output tokens</b> limita o tamanho da resposta. <b>Instruções de sistema</b> definem papel, tom e limites.</li>
+  </ul>
+
+  <h2 id="d1-5">5. Cargas de trabalho de IA</h2>
+  <div class="tbl"><table>
+    <tr><th>Carga</th><th>Exemplos</th><th>No Azure</th></tr>
+    <tr><td>IA generativa e agentes</td><td>Chat, resumo, redação, assistentes que agem</td><td>Modelos do Foundry, Foundry Agent Service</td></tr>
+    <tr><td>Texto (NLP)</td><td>Idioma, sentimento, entidades, PII, frases-chave</td><td>Azure Language ou modelo generativo</td></tr>
+    <tr><td>Fala</td><td>Transcrição, síntese de voz, tradução falada, voz em tempo real</td><td>Azure Speech, Voice Live</td></tr>
+    <tr><td>Visão</td><td>Descrever imagens, detectar objetos, OCR, gerar imagem e vídeo</td><td>Modelos multimodais, GPT-Image, Sora</td></tr>
+    <tr><td>Extração de informação</td><td>Campos de faturas, recibos, formulários, áudio e vídeo</td><td>Azure Content Understanding</td></tr>
+  </table></div>
+
+  <h2 id="d1-6">6. Técnicas de análise de texto</h2>
+  <ul>
+    <li><b>Detecção de idioma:</b> idioma, código ISO 639-1 e confiança.</li>
+    <li><b>Análise de sentimento:</b> positivo, neutro, negativo ou misto, com pontuações; <b>mineração de opinião</b> liga a opinião ao aspecto.</li>
+    <li><b>Extração de frases-chave</b> e <b>reconhecimento de entidades (NER)</b>: pessoas, lugares, organizações, datas.</li>
+    <li><b>Detecção de PII:</b> encontra e redige dados pessoais (nome, telefone, e-mail, documentos).</li>
+    <li><b>Resumo</b>, <b>tradução</b> e <b>perguntas e respostas</b>.</li>
+    <li>Técnicas clássicas: tokenização, remoção de stop words, TF-IDF; hoje, embeddings e modelos de linguagem.</li>
+  </ul>
+
+  <h2 id="d1-7">7. Fala</h2>
+  <ul>
+    <li><b>Speech to text (STT):</b> reconhecimento de fala; em tempo real (microfone) ou <b>transcrição em lote</b> de arquivos guardados.</li>
+    <li><b>Text to speech (TTS):</b> síntese com <b>vozes neurais</b>; <b>SSML</b> ajusta velocidade, tom, pausas e pronúncia.</li>
+    <li><b>Tradução de fala</b> e <b>diarização</b> (quem falou quando).</li>
+    <li>Conversa por voz em tempo real com um modelo ou agente: <b>Voice Live</b>.</li>
+  </ul>
+
+  <h2 id="d1-8">8. Visão e geração de imagem e vídeo</h2>
+  <ul>
+    <li>Tarefas clássicas: <b>classificação de imagem</b> (o que é a imagem), <b>detecção de objetos</b> (o que e onde, com caixas), <b>segmentação</b> (pixel a pixel), <b>OCR</b> (ler texto).</li>
+    <li>Modelos <b>multimodais</b> recebem imagem e texto no mesmo prompt e respondem perguntas sobre a imagem.</li>
+    <li><b>Geração de imagem:</b> família <b>GPT-Image-1</b> (e opções de parceiros como FLUX). <b>Geração de vídeo:</b> <b>Sora 2</b>, como job assíncrono.</li>
+    <li>Base técnica: redes convolucionais (CNN), vision transformers e modelos de difusão para gerar imagens.</li>
+  </ul>
+
+  <h2 id="d1-9">9. Extração de informação</h2>
+  <ul>
+    <li><b>OCR</b> lê o texto; <b>análise de layout</b> acrescenta tabelas, parágrafos e estrutura; <b>extração de campos</b> devolve valores nomeados (total, data, fornecedor) com confiança.</li>
+    <li>O <b>Azure Content Understanding</b> combina OCR, transcrição e modelos generativos para extrair dados de documentos, imagens, áudio e vídeo, com saída em Markdown e JSON estruturado.</li>
+    <li>A saída estruturada alimenta automação (lançar fatura no ERP) e RAG (indexar conteúdo multimodal).</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Avisar que o usuário fala com uma IA</td><td><b>Transparência</b></td></tr>
+    <tr><td>Quem responde pelo sistema</td><td><b>Responsabilidade (accountability)</b></td></tr>
+    <tr><td>Fundamentar respostas em dados próprios sem retreinar</td><td><b>RAG</b></td></tr>
+    <tr><td>Busca por significado, não por palavra</td><td><b>Embeddings</b></td></tr>
+    <tr><td>Respostas mais estáveis</td><td><b>Temperature</b> baixa</td></tr>
+    <tr><td>Primeira opção de implantação</td><td><b>Global Standard</b></td></tr>
+    <tr><td>Milhões de prompts sem pressa, mais barato</td><td><b>Global Batch</b></td></tr>
+    <tr><td>O que e onde está na imagem</td><td><b>Detecção de objetos</b></td></tr>
+    <tr><td>Ajustar pronúncia e pausas da voz</td><td><b>SSML</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 55–60%</div>
+  <h1>Soluções de IA com o Microsoft Foundry</h1>
+  <p class="lead">A parte prática: criar recurso e projeto, implantar e testar modelos, escrever prompts, chamar modelos e agentes com Python e usar Azure Language, Azure Speech, modelos de visão e o Content Understanding.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Recurso, projeto, implantação e playground</h2>
+  <ul>
+    <li>O <b>recurso do Foundry</b> é o recurso do Azure que dá acesso a modelos e serviços (Language, Speech, Content Understanding). O <b>projeto</b> é o espaço de trabalho dentro dele, com endpoint próprio (<code>https://&lt;recurso&gt;.services.ai.azure.com/api/projects/&lt;projeto&gt;</code>).</li>
+    <li>Implantar = escolher um modelo do catálogo e dar a ele um <b>nome de implantação</b>, um tipo de implantação e uma cota (TPM). O código chama o <b>nome da implantação</b>.</li>
+    <li>O <b>playground</b> testa instruções, parâmetros e ferramentas sem código e mostra o código de exemplo.</li>
+  </ul>
+
+  <h2 id="d2-2">2. Prompts eficazes</h2>
+  <ul>
+    <li><b>Mensagem de sistema:</b> papel, tom, formato, limites e o que fazer quando não souber.</li>
+    <li>Seja específico: tarefa, público, formato de saída (lista, JSON, tabela) e tamanho.</li>
+    <li><b>Few-shot:</b> mostre exemplos de entrada e saída. <b>Contexto:</b> inclua os dados que o modelo deve usar (base do RAG).</li>
+    <li>Divida tarefas complexas em passos e peça raciocínio passo a passo quando fizer sentido.</li>
+  </ul>
+
+  <h2 id="d2-3">3. Chat client com o SDK</h2>
+  <ul>
+    <li>Pacote <code>openai</code>: <code>OpenAI(base_url="https://&lt;recurso&gt;.openai.azure.com/openai/v1/", api_key=...)</code>.</li>
+    <li><b>Responses API:</b> <code>client.responses.create(model=&lt;implantação&gt;, input=[...], max_output_tokens=..., temperature=...)</code>; o texto sai em <code>response.output_text</code>.</li>
+    <li>Para manter a conversa, envie o histórico de mensagens (system, user, assistant) a cada chamada.</li>
+    <li>Prefira <b>Microsoft Entra ID</b> (<code>DefaultAzureCredential</code>) a chaves no código; chaves ficam em variáveis de ambiente ou Key Vault.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Agentes</h2>
+  <ul>
+    <li>Agente = <b>modelo + instruções + ferramentas</b>. Ferramentas comuns: <b>Code Interpreter</b>, busca em arquivos e conhecimento (Foundry IQ), busca na web, funções e servidores <b>MCP</b>.</li>
+    <li>Crie e teste no portal (playground do agente) e depois chame pelo código com o pacote <code>azure-ai-projects</code>: <code>AIProjectClient(endpoint=&lt;endpoint do projeto&gt;, credential=DefaultAzureCredential())</code>, <code>get_openai_client(agent_name=...)</code>, <code>conversations.create()</code> e <code>responses.create(conversation=...)</code>.</li>
+    <li>A <b>conversa</b> guarda o histórico no serviço; cada nova mensagem na mesma conversa mantém o contexto.</li>
+  </ul>
+
+  <h2 id="d2-5">5. Texto: modelo generativo, Azure Language e MCP</h2>
+  <ul>
+    <li>Um modelo generativo pode extrair frases-chave, entidades e sentimento por prompt, com flexibilidade mas formato variável.</li>
+    <li>O <b>Azure Language</b> devolve resultados estruturados e consistentes. SDK <code>azure-ai-textanalytics</code>: <code>TextAnalyticsClient(endpoint, AzureKeyCredential(key))</code>, <code>detect_language</code> (→ <code>primary_language.iso6391_name</code>), <code>analyze_sentiment</code>, <code>recognize_entities</code>, <code>recognize_pii_entities</code> (→ <code>redacted_text</code>), <code>extract_key_phrases</code>.</li>
+    <li>Um agente pode usar o Azure Language como ferramenta pelo servidor <b>MCP</b> (Azure Language in Foundry Tools), configurado com o nome do recurso.</li>
+  </ul>
+
+  <h2 id="d2-6">6. Fala: áudio no modelo, Speech SDK e Voice Live</h2>
+  <ul>
+    <li>Modelos multimodais com áudio podem receber fala e responder em texto ou áudio.</li>
+    <li>SDK <code>azure-cognitiveservices-speech</code>: <code>SpeechConfig(subscription=..., endpoint=...)</code>; <code>SpeechRecognizer</code> com <code>AudioConfig(use_default_microphone=True)</code> para STT (<code>recognize_once</code> ou <code>start_continuous_recognition</code> com os eventos <i>recognizing</i> e <i>recognized</i>); <code>SpeechSynthesizer.speak_text_async(texto).get()</code> para TTS, com <code>speech_synthesis_voice_name</code>.</li>
+    <li><b>Transcrição em lote:</b> arquivos no Blob Storage acessados por URL com SAS, processados de forma assíncrona.</li>
+    <li><b>Voice Live</b> (<code>azure-ai-voicelive</code>): conversa por voz em tempo real com baixa latência, com modelo ou agente; agentes também têm modo de voz no portal.</li>
+  </ul>
+
+  <h2 id="d2-7">7. Visão: analisar e gerar</h2>
+  <ul>
+    <li>Imagem no prompt: partes de conteúdo <code>input_text</code> e <code>input_image</code> com <code>image_url</code> (URL pública ou base64 em data URL).</li>
+    <li>Gerar imagem: ferramenta <code>tools=[{"type": "image_generation"}]</code>; o resultado vem num item <code>image_generation_call</code> em base64. Família recomendada: <b>GPT-Image-1</b> (1.5, 1, 1-Mini).</li>
+    <li>Gerar vídeo com <b>Sora 2</b>: <code>POST /openai/v1/videos</code> cria um job; consulte o status com GET e baixe em <code>/content?variant=video</code>.</li>
+    <li>Modelos de imagem e vídeo podem ter disponibilidade limitada por região e cota.</li>
+  </ul>
+
+  <h2 id="d2-8">8. Content Understanding: documentos e formulários</h2>
+  <ul>
+    <li>Um <b>analisador</b> define o que extrair. Pré-criados: <code>prebuilt-read</code>, <code>prebuilt-layout</code> e <code>prebuilt-digitalParse</code> (sem modelo generativo); base <code>prebuilt-document</code>, <code>-image</code>, <code>-audio</code>, <code>-video</code>; RAG <code>prebuilt-documentSearch</code>, <code>-imageSearch</code>, <code>-audioSearch</code>, <code>-videoSearch</code>; de domínio <code>prebuilt-invoice</code>, <code>prebuilt-receipt</code>, <code>prebuilt-idDocument</code>, <code>prebuilt-callCenter</code> e outros.</li>
+    <li>Analisador personalizado: <code>baseAnalyzerId</code>, um <b>esquema de campos</b> (tipos string, number, boolean, date, object, array) e o método de cada campo: <b>extract</b> (valor literal), <b>generate</b> (gerado pelo modelo) ou <b>classify</b> (uma categoria de uma lista).</li>
+    <li>Para obter confiança e localização (grounding) dos campos, ative <code>estimateFieldSourceAndConfidence</code>.</li>
+    <li>O recurso precisa de <b>implantações padrão</b> de modelos (completion e embedding) para analisadores que usam modelos generativos; em <code>models</code> do analisador vão os <b>nomes dos modelos</b>, não das implantações.</li>
+  </ul>
+
+  <h2 id="d2-9">9. Content Understanding: imagens, áudio e vídeo</h2>
+  <ul>
+    <li><b>Áudio:</b> transcrição, resumo e campos (por exemplo, motivo da ligação em <code>prebuilt-callCenter</code>).</li>
+    <li><b>Vídeo:</b> segmentos com transcrição, descrição e campos por cena; <b>imagem:</b> descrição e campos gerados ou classificados.</li>
+    <li>Os analisadores <code>*Search</code> geram conteúdo pronto para indexar em RAG.</li>
+  </ul>
+
+  <h2 id="d2-10">10. App com o Content Understanding</h2>
+  <ul>
+    <li>SDK <code>azure-ai-contentunderstanding</code>: <code>ContentUnderstandingClient(endpoint="https://&lt;recurso&gt;.services.ai.azure.com/", credential)</code>.</li>
+    <li><code>begin_analyze(analyzer_id=..., inputs=[{"url": ...}])</code> inicia uma operação <b>assíncrona</b> (long-running); <code>poller.result()</code> espera o resultado.</li>
+    <li>O resultado traz <code>contents</code>, cada um com <code>markdown</code> e <code>fields</code> (valor e confiança).</li>
+  </ul>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>O que vai em <code>model=</code></td><td>O <b>nome da implantação</b></td></tr>
+    <tr><td>Onde está o texto da resposta</td><td><code>response.output_text</code></td></tr>
+    <tr><td>Autenticar sem chave no código</td><td><b>DefaultAzureCredential</b> (Entra ID)</td></tr>
+    <tr><td>Chamar um agente pelo código</td><td><code>AIProjectClient</code> + <code>get_openai_client(agent_name=...)</code></td></tr>
+    <tr><td>Texto com dados pessoais mascarados</td><td><code>recognize_pii_entities</code> → <code>redacted_text</code></td></tr>
+    <tr><td>Transcrever milhares de arquivos</td><td><b>Transcrição em lote</b></td></tr>
+    <tr><td>Conversa por voz em tempo real</td><td><b>Voice Live</b></td></tr>
+    <tr><td>Imagem no prompt</td><td><code>input_image</code> com URL ou base64</td></tr>
+    <tr><td>Campos de uma fatura</td><td><code>prebuilt-invoice</code></td></tr>
+    <tr><td>Só texto e estrutura, sem LLM</td><td><code>prebuilt-read</code> / <code>prebuilt-layout</code></td></tr>
+    <tr><td>Campo que escolhe uma categoria</td><td>Método <b>classify</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Conceitos e capacidades de IA</option><option value="2" selected>2 · Soluções com o Foundry</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Metade da prova é implementação no Foundry: rodar os trechos de código uma vez fixa os nomes de SDKs, métodos e parâmetros. Os labs seguem os módulos oficiais do Microsoft Learn indicados para o AI-901 e usam modelos com pagamento por uso.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-ai901</code>; apague ao terminar</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo, nunca a da empresa, e nenhum dado real. Modelos de imagem e vídeo podem não estar disponíveis em todas as regiões. Ao terminar, rode <code>az group delete -n rg-ai901 --yes --no-wait</code>.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Conceitos</button>
+    <button class="chipbtn" data-lf="d2">2 · Foundry</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">Os módulos são das duas trilhas oficiais listadas na página do exame: <b>AI concepts for developers and technology professionals</b> (Domínio 1) e <b>Get started with AI applications and agents on Azure</b> (Domínio 2), mais páginas da documentação do Foundry. Marque quando concluir cada um.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O AI-901 (Microsoft Azure AI Fundamentals) leva à certificação <b>Microsoft Certified: Azure AI Fundamentals</b>. Cobra conceitos de IA e a implementação de soluções simples de IA no Microsoft Foundry, com exemplos em Python.</p>
+  <h2>O que as páginas oficiais dizem</h2>
+  <ul>
+    <li><b>Domínios:</b> Identify AI concepts and capabilities (40–45%) e Implement AI solutions by using Microsoft Foundry (55–60%).</li>
+    <li><b>Nota:</b> 700 ou mais.</li>
+    <li><b>Idiomas:</b> inglês, árabe, chinês simplificado, chinês tradicional, francês, alemão, indonésio, italiano, japonês, coreano, <b>português (Brasil)</b>, russo e espanhol. Se a prova não estiver no seu idioma, dá para pedir 30 minutos extras. Versões traduzidas são atualizadas cerca de oito semanas depois da versão em inglês.</li>
+    <li><b>Preço:</b> varia conforme o país ou região onde a prova é aplicada.</li>
+    <li><b>Practice assessment:</b> no AI Skills Navigator (<code>aka.ms/AI901-PA</code>). Sandbox do exame: <code>aka.ms/examdemo</code>.</li>
+    <li><b>Treinamento:</b> curso com instrutor <b>AI-901T00: Introduction to AI in Azure</b> (1 dia) e duas trilhas no Microsoft Learn (ver Marcadores).</li>
+    <li><b>Duração e validade:</b> não estavam informadas nas páginas do AI-901 conferidas em dez/2026; confira na página do exame ao agendar.</li>
+  </ul>
+  <div class="note"><b>Atenção:</b> o guia vale a partir de 15 de abril de 2026. Estude pela lista atual de habilidades e confira o guia antes de agendar: nomes de produtos de IA mudam com frequência, e material de terceiros pode citar nomes antigos.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano; o Domínio 2 é o mais pesado.</li>
+    <li>Rode os labs: ver o código funcionando ajuda a reconhecer SDKs e parâmetros nas questões.</li>
+    <li>Faça o practice assessment oficial no dia 7 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e costumam trazer respostas desatualizadas. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901" target="_blank" rel="noopener">Guia oficial de estudo do AI-901 (Microsoft Learn, skills measured de 15/abr/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/" target="_blank" rel="noopener">Página da certificação Microsoft Certified: Azure AI Fundamentals</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-901/" target="_blank" rel="noopener">Página do exame AI-901</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/paths/ai-concepts/" target="_blank" rel="noopener">AI concepts for developers and technology professionals (trilha)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/" target="_blank" rel="noopener">Get started with AI applications and agents on Azure (trilha)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/courses/ai-901t00" target="_blank" rel="noopener">Curso AI-901T00: Introduction to AI in Azure</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é uma confusão comum entre conceitos, serviços ou trechos de código parecidos.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Viés contra um grupo</td><td><b>Justiça (fairness)</b></td></tr>
+    <tr><td>Funcionar bem em situações inesperadas</td><td><b>Confiabilidade e segurança</b></td></tr>
+    <tr><td>Bloquear conteúdo nocivo</td><td>Filtros do <b>Azure AI Content Safety</b></td></tr>
+    <tr><td>Dados próprios sem retreinar</td><td><b>RAG</b></td></tr>
+    <tr><td>Modelo x implantação</td><td>O código chama o <b>nome da implantação</b></td></tr>
+    <tr><td>Erro 429</td><td>Cota de <b>TPM</b> estourada (throttling)</td></tr>
+    <tr><td>Vazão garantida e latência previsível</td><td><b>Provisioned</b></td></tr>
+    <tr><td>Dados processados só na UE ou nos EUA</td><td><b>Data Zone</b></td></tr>
+    <tr><td>Saída estruturada e consistente de texto</td><td><b>Azure Language</b>; flexibilidade por prompt, modelo generativo</td></tr>
+    <tr><td>Agente usando o Azure Language</td><td>Ferramenta via servidor <b>MCP</b></td></tr>
+    <tr><td>Agente que faz contas ou gráficos</td><td><b>Code Interpreter</b></td></tr>
+    <tr><td>Transcrever ao vivo x arquivos guardados</td><td>Tempo real x <b>transcrição em lote</b></td></tr>
+    <tr><td>Conversa falada com baixa latência</td><td><b>Voice Live</b></td></tr>
+    <tr><td>Gerar imagem x gerar vídeo</td><td><b>GPT-Image-1</b> x <b>Sora 2</b> (job assíncrono)</td></tr>
+    <tr><td>Extrair campos de fatura ou recibo</td><td><code>prebuilt-invoice</code> / <code>prebuilt-receipt</code></td></tr>
+    <tr><td>Campo literal x gerado x categoria</td><td><b>extract</b> x <b>generate</b> x <b>classify</b></td></tr>
+    <tr><td>Por que <code>poller.result()</code></td><td>A análise é uma operação <b>assíncrona</b></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>IA responsável</td><td>responsible AI</td></tr>
+    <tr><td>justiça, confiabilidade e segurança</td><td>fairness, reliability and safety</td></tr>
+    <tr><td>privacidade e segurança, inclusão</td><td>privacy and security, inclusiveness</td></tr>
+    <tr><td>transparência, responsabilidade</td><td>transparency, accountability</td></tr>
+    <tr><td>geração aumentada por recuperação</td><td>retrieval-augmented generation (RAG)</td></tr>
+    <tr><td>incorporações</td><td>embeddings</td></tr>
+    <tr><td>implantação, tipo de implantação</td><td>deployment, deployment type</td></tr>
+    <tr><td>catálogo de modelos</td><td>model catalog</td></tr>
+    <tr><td>mensagem do sistema, instruções</td><td>system message, instructions</td></tr>
+    <tr><td>reconhecimento de entidade nomeada</td><td>named entity recognition (NER)</td></tr>
+    <tr><td>informações de identificação pessoal</td><td>personally identifiable information (PII)</td></tr>
+    <tr><td>conversão de fala em texto, de texto em fala</td><td>speech to text, text to speech</td></tr>
+    <tr><td>detecção de objetos, reconhecimento óptico de caracteres</td><td>object detection, OCR</td></tr>
+    <tr><td>analisador, esquema de campos</td><td>analyzer, field schema</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>40–45% / 55–60%</b></td><td>Peso dos domínios 1 e 2</td></tr>
+    <tr><td class="num"><b>6</b></td><td>Princípios de IA responsável da Microsoft</td></tr>
+    <tr><td class="num"><b>50% / 24 h</b></td><td>Desconto e prazo de retorno do Global Batch</td></tr>
+    <tr><td class="num"><b>30 min</b></td><td>Tempo extra se a prova não estiver no seu idioma</td></tr>
+    <tr><td class="num"><b>~8 semanas</b></td><td>Atraso das versões traduzidas em relação ao inglês</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: não trave em nenhuma questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>viés</i> → justiça; <i>dados próprios</i> → RAG; <i>tempo real por voz</i> → Voice Live; <i>arquivos guardados</i> → lote; <i>fatura</i> → prebuilt-invoice; <i>sem chave no código</i> → DefaultAzureCredential.</li>
+    <li>Em questões de código, leia o nome do pacote e do método: eles quase sempre entregam o serviço.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>

@@ -21,7 +21,7 @@ Cada exame é um pacote de três arquivos em `<slug>/src/` (slug = código em mi
   "description": "Uma ou duas frases em pt-BR sobre o que o exame cobre (aparece no cartão do hub).",
   "guideUpdated": "2026-10-24" }
 ```
-`title` exatamente como no catálogo (`scripts/catalog-source.mjs`). `guideUpdated` = a data de "Skills measured as of ..." do guia (formato AAAA-MM-DD).
+Não inclua `published`: quem revisa o pacote marca `"published": true` e só então o exame entra no catálogo. `title` exatamente como no catálogo (`scripts/catalog-source.mjs`). `guideUpdated` = a data de "Skills measured as of ..." do guia (formato AAAA-MM-DD).
 
 Confira cada URL de `LINK`, `MSMOD` e `GO` com `curl -sIL -o /dev/null -w "%{http_code}"` (precisa dar 200). Exemplo pronto de pacote Fundamentals: `az-900/src/`.
 
