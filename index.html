@@ -3,125 +3,332 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Portal de Simulados · Certificações Microsoft</title>
-<meta name="description" content="Simulados, planos de estudo e laboratórios em português para certificações Microsoft. Material independente.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<style>
-/* Layout: faixa escura de abertura (mesma tinta da sidebar dos simulados) sobre uma folha clara com a grade de exames. */
-:root{
-  --bg:#F4F5FA; --surface:#FFFFFF; --surface2:#ECEEF7; --ink:#171A2B; --muted:#5A5F78; --line:#D9DCEA;
-  --accent:#3B3DCF; --accent-soft:#E5E6FB; --accent-ink:#3133B4; --good:#1C774A; --good-soft:#DCF0E4;
-  --band:#14173A; --band-ink:#E8E9F8; --band-muted:#A4A8CC; --band-line:#2B2F5C; --band-accent:#A3A5FF;
-  --f-display:"Sora","Segoe UI",system-ui,sans-serif;
-  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --r:6px; color-scheme:light;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
-  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF; --good:#58C991; --good-soft:#113121;
-  --band:#090A17; --band-line:#1F2240; color-scheme:dark;}}
-:root[data-theme="dark"]{
-  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
-  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF; --good:#58C991; --good-soft:#113121;
-  --band:#090A17; --band-line:#1F2240; color-scheme:dark;}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.6 var(--f-body)}
-.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-a{color:var(--accent-ink)}
-a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-
-header{background:var(--band);color:var(--band-ink);padding-top:env(safe-area-inset-top,0px)}
-header .wrap{padding-block:56px 48px;display:flex;flex-direction:column;gap:14px}
-.tag{font:500 12px var(--f-mono);color:var(--band-accent);letter-spacing:.1em;text-transform:uppercase}
-h1{font:700 clamp(32px,5vw,52px)/1.08 var(--f-display);letter-spacing:-.03em;margin:0;text-wrap:balance}
-h1 span{color:var(--band-accent)}
-.lead{font-size:18px;color:var(--band-muted);max-width:62ch;margin:0}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px;font:500 13px var(--f-mono);color:var(--band-muted)}
-.facts b{color:var(--band-ink);font-weight:600}
-
-main .wrap{padding-block:40px 56px;display:flex;flex-direction:column;gap:20px}
-h2{font:700 22px/1.25 var(--f-display);margin:12px 0 0;text-wrap:balance}
-.sub{color:var(--muted);margin:0;max-width:68ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.exam{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.exam .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.code{font:600 30px/1 var(--f-mono);letter-spacing:-.04em}
-.status{font:600 11px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:99px;background:var(--good-soft);color:var(--good)}
-.exam h3{font:600 17px/1.35 var(--f-display);margin:0}
-.exam .cert{font-size:14px;color:var(--muted);margin:0}
-.domains{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
-.domains li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
-.domains .pct{font:500 12px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
-.domains .bar{grid-column:1/-1;height:4px;background:var(--surface2);border-radius:99px;position:relative}
-.domains .bar i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:99px}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:12px}
-.nums div{display:flex;flex-direction:column}
-.nums b{font:700 20px/1.1 var(--f-display);color:var(--accent-ink);font-variant-numeric:tabular-nums}
-.nums span{font-size:12px;color:var(--muted)}
-.btn{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:var(--accent);color:var(--surface);text-decoration:none;font:600 15px var(--f-body);padding:10px 18px;border-radius:var(--r);margin-top:auto}
-.btn:hover{filter:brightness(1.08)}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
-.how li{border-top:2px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px}
-.how b{font:600 16px var(--f-display)}
-.how span{color:var(--muted);font-size:15px}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer .wrap{padding-block:24px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px}
-@media (max-width:720px){.how{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
+<title>Microsoft Certification Learning Hub · Simulados e trilhas em português</title>
+<meta name="description" content="Plataforma gratuita e independente para estudar para certificações Microsoft em português: simulados com modo treino e modo prova, laboratórios práticos, planos de estudo e catálogo completo das certificações.">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070B14" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://cleybersilva.github.io/simulados-microsoft/">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Microsoft Certification Learning Hub">
+<meta property="og:title" content="Microsoft Certification Learning Hub">
+<meta property="og:description" content="Aprenda. Pratique. Evolua. Conquiste sua certificação. Simulados, labs e trilhas gratuitos em português.">
+<meta property="og:url" content="https://cleybersilva.github.io/simulados-microsoft/">
+<meta property="og:image" content="https://cleybersilva.github.io/simulados-microsoft/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Microsoft Certification Learning Hub: simulados e trilhas para certificações Microsoft">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Microsoft Certification Learning Hub">
+<meta name="twitter:description" content="Simulados, laboratórios e trilhas gratuitos para certificações Microsoft, em português.">
+<meta name="twitter:image" content="https://cleybersilva.github.io/simulados-microsoft/icons/og.png">
+<script src="assets/prefs.js"></script>
+<link rel="stylesheet" href="assets/hub.css">
+<link rel="preload" href="data/catalog.json" as="fetch" type="application/json" crossorigin>
+<script type="module" src="assets/hub.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Microsoft Certification Learning Hub","url":"https://cleybersilva.github.io/simulados-microsoft/","inLanguage":"pt-BR","description":"Plataforma educacional gratuita e independente para preparação para certificações Microsoft."}
+</script>
 </head>
 <body>
-<header>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></symbol>
+  <symbol id="i-a11y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M4 8.5c2.6.9 5.3 1.3 8 1.3s5.4-.4 8-1.3M12 9.8V15m0 0-3.5 6.5M12 15l3.5 6.5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.7-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-8 6 6 0 0 0-11.6-1.4A4.7 4.7 0 0 0 7 18.5Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7Z"/><path d="M19 15.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5Z"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 12.5h18"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M4.5 19.5h15"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M4.5 19.5h15"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4ZM16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+</svg>
+
+<header class="nav">
   <div class="wrap">
-    <span class="tag">Portal de Simulados</span>
-    <h1>Certificações <span>Microsoft</span>, estudadas em português</h1>
-    <p class="lead">Cada simulado reúne plano de estudo, teoria por domínio do guia oficial, questões em modo treino e modo prova, laboratórios práticos e a cola de véspera. Gratuito e sem cadastro.</p>
-    <div class="facts"><span><b>1</b> exame disponível</span><span><b>128</b> questões</span><span><b>14</b> laboratórios</span><span>progresso salvo no seu navegador</span></div>
+    <a class="logo" href="./">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0078D4"/><stop offset=".55" stop-color="#38BDF8"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="11" fill="url(#lg)"/><path d="M11 25.5 17 13l4.6 9.3 2.4-4.3 5 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="25.5" r="2.2" fill="#fff"/></svg>
+      <span><span><span class="logo-full">Certification </span>Learning Hub</span><small>independente · pt-BR</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="nav-links">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#certificacoes">Certificações</a></li>
+        <li><a href="#trilhas">Trilhas</a></li>
+        <li><a href="#simulados">Simulados</a></li>
+        <li><a href="#laboratorios">Laboratórios</a></li>
+        <li><a href="#progresso">Meu progresso</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" type="button" id="themeBtn" aria-label="Tema: sistema. Alternar tema"><svg aria-hidden="true"><use href="#i-monitor"/></svg></button>
+      <button class="icon-btn" type="button" id="a11yBtn" aria-haspopup="dialog" aria-controls="a11yPanel" aria-label="Central de acessibilidade"><svg aria-hidden="true"><use href="#i-a11y"/></svg></button>
+      <a class="icon-btn" href="https://github.com/cleybersilva/simulados-microsoft" target="_blank" rel="noopener noreferrer" aria-label="Código no GitHub (abre em nova aba)"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
   </div>
 </header>
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Menu móvel">
+    <ul>
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#certificacoes">Certificações</a></li>
+      <li><a href="#trilhas">Trilhas de aprendizagem</a></li>
+      <li><a href="#simulados">Simulados</a></li>
+      <li><a href="#laboratorios">Laboratórios</a></li>
+      <li><a href="#progresso">Meu progresso</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#acessibilidade" data-open-a11y>Central de acessibilidade</a></li>
+    </ul>
+  </nav>
+</div>
 
-<main>
-  <div class="wrap">
-    <h2>Simulados disponíveis</h2>
-    <p class="sub">Novos exames entram aqui conforme forem publicados.</p>
-    <div class="grid">
-      <article class="exam">
-        <div class="top"><span class="code">AI-200</span><span class="status">Disponível</span></div>
-        <h3>Developing AI Cloud Solutions on Azure</h3>
-        <p class="cert">Azure AI Cloud Developer Associate · substitui o AZ-204</p>
-        <ul class="domains" aria-label="Domínios e peso na prova">
-          <li><span>Containers no Azure</span><span class="pct">20–25%</span><span class="bar"><i style="left:66.7%;width:16.7%"></i></span></li>
-          <li><span>Dados para soluções de IA</span><span class="pct">25–30%</span><span class="bar"><i style="left:83.3%;width:16.7%"></i></span></li>
-          <li><span>Mensageria, eventos e Functions</span><span class="pct">20–25%</span><span class="bar"><i style="left:66.7%;width:16.7%"></i></span></li>
-          <li><span>Segurança e monitoramento</span><span class="pct">20–25%</span><span class="bar"><i style="left:66.7%;width:16.7%"></i></span></li>
-        </ul>
-        <div class="nums">
-          <div><b>10</b><span>dias de plano</span></div>
-          <div><b>128</b><span>questões</span></div>
-          <div><b>3</b><span>simulados</span></div>
-          <div><b>14</b><span>labs</span></div>
+<main id="main">
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="hero-bg decor" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><b>Novo</b><span>AI-200 disponível · catálogo com <span data-count-text="certs">53</span> certificações</span></span>
+        <h1 id="hero-title">Sua próxima certificação <span class="grad-text">começa aqui.</span></h1>
+        <p class="lead">Prepare-se para as certificações Microsoft com simulados inteligentes, laboratórios práticos, trilhas personalizadas e acompanhamento de desempenho.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#certificacoes">Explorar certificações <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn" href="ai-200/" id="continueBtn">Continuar estudando</a>
+          <a class="btn btn-ghost" href="#sobre">Conhecer a plataforma</a>
         </div>
-        <a class="btn" href="ai-200/">Abrir simulado AI-200 →</a>
-      </article>
-    </div>
+        <p class="slogan">Aprenda. Pratique. Evolua. Conquiste sua certificação.</p>
+      </div>
 
-    <h2>Como funciona</h2>
-    <ul class="how">
-      <li><b>Treino</b><span>Você responde, verifica na hora e vê a correta, o porquê e o link para a documentação oficial.</span></li>
-      <li><b>Prova</b><span>Cronômetro e correção só no fim, com nota por domínio e a linha de 70% como referência.</span></li>
-      <li><b>Revisão</b><span>As questões erradas ficam numa lista até você acertá-las. O progresso fica neste navegador.</span></li>
+      <div class="hero-visual decor" aria-hidden="true">
+        <svg class="net" viewBox="0 0 520 450" role="presentation">
+          <defs>
+            <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0078D4"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+            <radialGradient id="coreGrad"><stop offset="0" stop-color="#38BDF8"/><stop offset=".6" stop-color="#0078D4"/><stop offset="1" stop-color="#5B3CC4"/></radialGradient>
+          </defs>
+          <g class="links">
+            <path class="link" d="M260 225 C200 180 150 120 108 92"/><path class="flow" d="M260 225 C200 180 150 120 108 92"/>
+            <path class="link" d="M260 225 C320 170 370 120 420 96"/><path class="flow" d="M260 225 C320 170 370 120 420 96" style="animation-delay:-.7s"/>
+            <path class="link" d="M260 225 C190 250 140 300 98 344"/><path class="flow" d="M260 225 C190 250 140 300 98 344" style="animation-delay:-1.4s"/>
+            <path class="link" d="M260 225 C330 270 380 320 430 352"/><path class="flow" d="M260 225 C330 270 380 320 430 352" style="animation-delay:-2.1s"/>
+            <path class="link" d="M260 225 V400"/><path class="flow" d="M260 225 V400" style="animation-delay:-.35s"/>
+            <path class="link" d="M108 92 C200 40 330 40 420 96"/>
+            <path class="link" d="M98 344 C200 420 330 420 430 352"/>
+          </g>
+          <g class="hub-node"><circle class="pulse" cx="260" cy="225" r="46"/><circle class="core" cx="260" cy="225" r="40"/>
+            <path d="M246 218c0-7 6-12 14-12s14 5 14 12c4 0 7 3 7 7s-3 7-7 7h-28c-4 0-7-3-7-7s3-7 7-7Z" fill="#fff" opacity=".95"/></g>
+          <g class="node"><rect x="44" y="64" width="128" height="56" rx="12"/><text x="60" y="88">Containers</text><text class="sub" x="60" y="105">ACA · AKS · ACR</text></g>
+          <g class="node"><rect x="356" y="68" width="132" height="56" rx="12"/><text x="372" y="92">Dados para IA</text><text class="sub" x="372" y="109">Cosmos · pgvector</text></g>
+          <g class="node"><rect x="28" y="316" width="140" height="56" rx="12"/><text x="44" y="340">Mensageria</text><text class="sub" x="44" y="357">Service Bus · Grid</text></g>
+          <g class="node"><rect x="362" y="324" width="136" height="56" rx="12"/><text x="378" y="348">Segurança</text><text class="sub" x="378" y="365">Key Vault · OTel</text></g>
+          <g class="node"><rect x="200" y="386" width="120" height="50" rx="12"/><text x="216" y="408">Functions</text><text class="sub" x="216" y="424">Flex Consumption</text></g>
+          <circle class="particle" cx="190" cy="150" r="2.2"/><circle class="particle" cx="330" cy="160" r="1.8" style="animation-delay:-1s"/>
+          <circle class="particle" cx="170" cy="300" r="2" style="animation-delay:-2s"/><circle class="particle" cx="360" cy="290" r="2.4" style="animation-delay:-3s"/>
+          <circle class="particle" cx="250" cy="70" r="1.6" style="animation-delay:-1.5s"/><circle class="particle" cx="470" cy="230" r="1.8" style="animation-delay:-2.5s"/>
+        </svg>
+        <div class="float-card fc-1"><span class="dot" style="background:linear-gradient(135deg,#0078D4,#38BDF8)"><svg><use href="#i-target"/></svg></span><span><b data-count="questions">128</b>questões comentadas</span></div>
+        <div class="float-card fc-2"><span class="dot" style="background:linear-gradient(135deg,#8B5CF6,#06B6D4)"><svg><use href="#i-flask"/></svg></span><span><b data-count="labs">14</b>labs hands-on</span></div>
+        <div class="float-card fc-3"><span class="dot" style="background:linear-gradient(135deg,#10B981,#06B6D4)"><svg><use href="#i-check"/></svg></span><span><b data-progress-hero>0%</b>do seu plano</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <ul class="stats" aria-label="Indicadores da plataforma" id="stats">
+      <li class="stat reveal"><b data-count="available">1</b><span>certificação com simulado</span></li>
+      <li class="stat reveal" style="--i:1"><b data-count="questions">128</b><span>questões cadastradas</span></li>
+      <li class="stat reveal" style="--i:2"><b data-count="labs">14</b><span>laboratórios práticos</span></li>
+      <li class="stat reveal" style="--i:3"><b data-count="simulados">3</b><span>simulados completos</span></li>
+      <li class="stat reveal" style="--i:4"><b data-count="labHours">9</b><span>horas estimadas de labs</span></li>
     </ul>
   </div>
+
+  <section class="section" id="certificacoes" aria-labelledby="cat-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Catálogo</span>
+        <h2 id="cat-title">Certificações Microsoft e GitHub</h2>
+        <p>Catálogo completo segundo o <a href="https://aka.ms/CertificationsPoster" target="_blank" rel="noopener noreferrer">pôster oficial de certificações</a> (atualizado em nov/2026). Exames com simulado aparecem como <b>Disponível</b>; os demais ficam como <b>Em breve</b>, sem conteúdo fictício.</p>
+      </div>
+
+      <form class="toolbar" role="search" aria-label="Filtrar certificações" id="filters">
+        <label class="search"><span class="sr-only">Pesquisar por código ou nome</span>
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input class="input" type="search" name="q" placeholder="Pesquisar por código ou nome (ex.: AZ-104, Fabric, segurança)" autocomplete="off" enterkeyhint="search">
+        </label>
+        <div class="filters">
+          <label class="field"><span>Tecnologia</span><select class="select" name="tech"><option value="">Todas</option></select></label>
+          <label class="field"><span>Área</span><select class="select" name="area"><option value="">Todas</option></select></label>
+          <label class="field"><span>Nível</span><select class="select" name="level"><option value="">Todos</option><option>Fundamentals</option><option>Associate</option><option>Expert</option><option>Specialty</option><option>Business</option></select></label>
+          <label class="field"><span>Disponibilidade</span><select class="select" name="status"><option value="">Todas</option><option value="available">Disponível</option><option value="soon">Em breve</option></select></label>
+          <label class="field"><span>Ordenar por</span><select class="select" name="sort"><option value="relevance">Disponíveis primeiro</option><option value="code">Código</option><option value="level">Nível (do básico ao avançado)</option><option value="title">Nome</option></select></label>
+        </div>
+      </form>
+
+      <div class="result-bar">
+        <p id="resultCount" aria-live="polite">Carregando catálogo…</p>
+        <div class="right">
+          <button class="btn btn-sm btn-ghost" type="button" id="clearFilters" hidden>Limpar filtros</button>
+          <div class="seg" role="group" aria-label="Visualização">
+            <button type="button" data-view="grid" aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg><span class="sr-only">Grade</span></button>
+            <button type="button" data-view="list" aria-pressed="false"><svg aria-hidden="true"><use href="#i-list"/></svg><span class="sr-only">Lista</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards" id="cards" aria-label="Resultados">
+        <noscript><p class="empty">O catálogo interativo precisa de JavaScript. O simulado disponível é o <a href="ai-200/">AI-200: Azure AI Cloud Developer Associate</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="trilhas" aria-labelledby="tr-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Trilhas de aprendizagem</span>
+        <h2 id="tr-title">Do fundamento ao nível Expert</h2>
+        <p>Cada trilha ordena as certificações de uma tecnologia do nível inicial ao avançado. Os pontos verdes têm simulado pronto.</p>
+      </div>
+      <div class="tracks" id="tracks"></div>
+    </div>
+  </section>
+
+  <section class="section" id="simulados" aria-labelledby="sim-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Simulados</span>
+        <h2 id="sim-title">Pratique do jeito que a prova cobra</h2>
+        <p>O motor de simulados roda no seu navegador e guarda o progresso só neste dispositivo.</p>
+      </div>
+      <div class="features">
+        <article class="card feature reveal"><span class="ico"><svg aria-hidden="true"><use href="#i-target"/></svg></span><h3>Modo treino</h3><p>Responda, confira na hora e veja a alternativa correta, o porquê e o link para a documentação oficial.</p><a class="more" href="ai-200/#simulados">Treinar no AI-200 →</a></article>
+        <article class="card feature reveal" style="--i:1"><span class="ico"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><h3>Modo prova</h3><p>Cronômetro e correção só no fim, com nota por domínio e a linha de 70% como referência. Na Central de acessibilidade dá para pedir tempo extra ou tirar o cronômetro.</p><a class="more" href="ai-200/#simulados">Fazer um simulado →</a></article>
+        <article class="card feature reveal" style="--i:2"><span class="ico"><svg aria-hidden="true"><use href="#i-book"/></svg></span><h3>Revisão de erros</h3><p>Toda questão errada entra numa lista própria e sai dela quando você acerta. Também dá para treinar por domínio ou em ordem aleatória.</p><a class="more" href="ai-200/#simulados">Revisar meus erros →</a></article>
+        <article class="card feature reveal" style="--i:3"><span class="ico"><svg aria-hidden="true"><use href="#i-spark"/></svg></span><h3>Plano de estudos</h3><p>Plano diário com tarefas marcáveis, teoria por domínio, pegadinhas e marcadores da documentação oficial.</p><a class="more" href="ai-200/#plano">Ver o plano do AI-200 →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="laboratorios" aria-labelledby="lab-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Laboratórios práticos</span>
+        <h2 id="lab-title">Mão na massa no Azure</h2>
+        <p>Roteiros com Azure CLI e código, estimativa de custo e limpeza dos recursos no final. Os comandos rodam na sua assinatura Azure: nada é executado nesta página.</p>
+      </div>
+      <div class="cards" id="labs" aria-label="Laboratórios do AI-200"></div>
+    </div>
+  </section>
+
+  <section class="section" id="progresso" aria-labelledby="pg-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Meu progresso</span>
+        <h2 id="pg-title">Seu avanço, guardado só no seu navegador</h2>
+        <p>Sem cadastro e sem servidor: o progresso fica neste dispositivo. Faça um backup para levar para outro navegador.</p>
+      </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0078D4"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
+      <div class="progress-grid" id="progressGrid"></div>
+      <div class="data-tools">
+        <button class="btn btn-sm" type="button" id="exportBtn"><svg aria-hidden="true"><use href="#i-download"/></svg>Exportar backup (JSON)</button>
+        <label class="btn btn-sm" for="importFile"><svg aria-hidden="true"><use href="#i-upload"/></svg>Importar backup</label>
+        <input class="sr-only" type="file" id="importFile" accept="application/json,.json">
+        <button class="btn btn-sm btn-ghost" type="button" id="resetBtn">Apagar meu progresso…</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sobre" aria-labelledby="ab-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Sobre</span>
+        <h2 id="ab-title">Gratuito, independente e feito para todo mundo</h2>
+      </div>
+      <div class="about">
+        <div class="card"><h3>Independente</h3><p class="muted">Este projeto não tem vínculo com a Microsoft. As questões são escritas a partir dos guias oficiais de estudo e não são questões reais dos exames. A nota dos simulados é uma estimativa educacional, não a pontuação oficial.</p></div>
+        <div class="card"><h3>Privado</h3><ul><li>Sem cadastro, sem login, sem rastreadores.</li><li>Progresso e preferências ficam no seu navegador.</li><li>Backup em JSON quando você quiser.</li></ul></div>
+        <div class="card"><h3>Inclusivo</h3><ul><li>Navegação completa por teclado.</li><li>Ajuste de fonte, espaçamento, contraste e movimento.</li><li>Tempo extra ou simulado sem cronômetro.</li></ul><p><a href="#acessibilidade" data-open-a11y>Abrir a Central de acessibilidade</a></p></div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
-    <span>Material independente de estudo, sem vínculo com a Microsoft. As questões são escritas a partir dos guias oficiais e não são questões reais dos exames.</span>
-    <span>Confira sempre o guia oficial de cada exame no <a href="https://learn.microsoft.com/credentials/" target="_blank" rel="noopener">Microsoft Learn</a>.</span>
+    <div class="foot-links">
+      <a href="#certificacoes">Certificações</a><a href="#trilhas">Trilhas</a><a href="ai-200/">Simulado AI-200</a>
+      <a href="https://learn.microsoft.com/credentials/" target="_blank" rel="noopener noreferrer">Microsoft Learn</a>
+      <a href="https://github.com/cleybersilva/simulados-microsoft" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+    <p>Microsoft Certification Learning Hub é um material de estudo independente, sem vínculo, patrocínio ou aprovação da Microsoft. Microsoft, Azure, GitHub e demais marcas pertencem aos seus donos. Confira sempre o guia oficial de cada exame.</p>
   </div>
 </footer>
+
+<dialog class="panel" id="a11yPanel" aria-labelledby="a11yTitle">
+  <div class="panel-head">
+    <h2 id="a11yTitle">Central de acessibilidade</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="panel-body">
+    <fieldset>
+      <legend>Tema</legend>
+      <div class="seg" role="group" aria-label="Tema" id="themeSeg">
+        <button type="button" data-theme-set="light" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sun"/></svg>Claro</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false"><svg aria-hidden="true"><use href="#i-moon"/></svg>Escuro</button>
+        <button type="button" data-theme-set="system" aria-pressed="false"><svg aria-hidden="true"><use href="#i-monitor"/></svg>Sistema</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Leitura</legend>
+      <div class="row"><span id="fontLbl">Tamanho do texto</span>
+        <div class="seg" role="group" aria-labelledby="fontLbl"><button type="button" data-font="-10" aria-label="Diminuir texto">A−</button><output id="fontOut" aria-live="polite">100%</output><button type="button" data-font="10" aria-label="Aumentar texto">A+</button></div></div>
+      <label class="switch"><span><b>Espaçamento ampliado</b><small>Mais espaço entre linhas, letras e palavras.</small></span><input type="checkbox" data-pref="spacing" data-on="wide" data-off="normal"></label>
+      <label class="switch"><span><b>Fonte para leitura</b><small>Fonte de letras bem distintas, útil para dislexia.</small></span><input type="checkbox" data-pref="readingFont"></label>
+      <label class="switch"><span><b>Alto contraste</b><small>Texto e bordas com contraste máximo.</small></span><input type="checkbox" data-pref="contrast"></label>
+      <div class="row"><span>Ler a página em voz alta</span><button class="btn btn-sm" type="button" id="speakBtn"><svg aria-hidden="true"><use href="#i-speak"/></svg><span>Ouvir</span></button></div>
+    </fieldset>
+    <fieldset>
+      <legend>Estímulos visuais</legend>
+      <label class="switch"><span><b>Reduzir animações</b><small>Desliga movimentos não essenciais. Já vem ligado se o seu sistema pede menos movimento.</small></span><input type="checkbox" data-pref="motion" data-on="reduce" data-off="system"></label>
+      <label class="switch"><span><b>Ocultar elementos decorativos</b><small>Remove ilustrações e efeitos, para menos estímulo visual.</small></span><input type="checkbox" data-pref="hideDecor"></label>
+      <label class="switch"><span><b>Modo foco</b><small>Mostra só o conteúdo de estudo.</small></span><input type="checkbox" data-pref="focus"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Simulados</legend>
+      <label class="field"><span>Tempo no modo prova</span>
+        <select class="select" id="examTime"><option value="1">Tempo padrão</option><option value="1.25">+25% de tempo</option><option value="1.5">+50% de tempo</option><option value="2">Tempo em dobro</option></select></label>
+      <label class="switch"><span><b>Simulado sem cronômetro</b><small>O modo prova continua corrigindo só no fim, mas sem contagem de tempo.</small></span><input type="checkbox" data-pref="noTimer"></label>
+    </fieldset>
+    <p class="note">As escolhas valem para o hub e para os simulados e ficam salvas neste navegador.</p>
+  </div>
+  <div class="panel-foot">
+    <button class="btn btn-sm btn-ghost" type="button" id="a11yReset">Restaurar padrão</button>
+    <button class="btn btn-sm btn-primary" type="button" data-close>Concluir</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

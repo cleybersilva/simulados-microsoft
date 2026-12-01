@@ -1,0 +1,15 @@
+/* Central de acessibilidade do hub aplicada ao simulado (classes definidas por ../assets/prefs.js) */
+html.a11y-font body{zoom:var(--a11y-scale,1)}
+html.a11y-spacing body{line-height:1.9;letter-spacing:.03em;word-spacing:.12em}
+html.a11y-spacing p,html.a11y-spacing li{margin-bottom:.8em}
+html.a11y-reading-font{--f-body:"Atkinson Hyperlegible","Lexend",Verdana,Tahoma,sans-serif;--f-display:"Atkinson Hyperlegible","Lexend",Verdana,Tahoma,sans-serif}
+html.a11y-reading-font body,html.a11y-reading-font .qtext{font-family:var(--f-body)}
+html.a11y-contrast{--ink:#000;--muted:#1a1a1a;--line:#000;--bg:#fff;--surface:#fff;--surface2:#fff;--accent:#002f87;--accent-ink:#002f87;--side-bg:#000;--side-ink:#fff;--side-muted:#f0f0f0;--side-accent:#9fd8ff;--side-line:#fff}
+html.a11y-contrast[data-theme="dark"]{--ink:#fff;--muted:#f0f0f0;--line:#fff;--bg:#000;--surface:#000;--surface2:#000;--accent:#9fd8ff;--accent-ink:#9fd8ff}
+@media (prefers-color-scheme:dark){html.a11y-contrast:not([data-theme="light"]){--ink:#fff;--muted:#f0f0f0;--line:#fff;--bg:#000;--surface:#000;--surface2:#000;--accent:#9fd8ff;--accent-ink:#9fd8ff}}
+html.a11y-contrast .opt,html.a11y-contrast .panel,html.a11y-contrast .mode,html.a11y-contrast .day{border-width:2px}
+html.a11y-reduce-motion *,html.a11y-reduce-motion *::before,html.a11y-reduce-motion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html.a11y-focus aside .side-foot,html.a11y-focus aside .count{display:none}
+/* WCAG 2.2: contraste do status de sincronização e alvo mínimo de 24px nos links soltos */
+aside #syncst{color:var(--side-muted)}
+aside .side-foot a,.bmrow a,.lablink{display:inline-block;min-height:24px;line-height:24px;padding-block:2px}
