@@ -1,0 +1,1637 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AI-200 em 10 dias</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: study console — fixed blueprint sidebar (domains with weight bars) beside a single reading column; on phones the sidebar folds into a scrolling tab strip. */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#14202E; --muted:#576577; --line:#D7DEE7;
+  --accent:#0E6A87; --accent-soft:#DFEFF5; --warn:#A85107; --warn-soft:#FBEBD6;
+  --good:#1D7748; --good-soft:#DFF2E7; --bad:#B0233B; --bad-soft:#F8E1E6;
+  --code-bg:#E9EEF4;
+  --purple:#6B3FBF; --purple-soft:#EEE7FA; --accent-ink:#0E6A87; --surface2:#F7F9FB;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D131A; --surface:#141D27; --ink:#E4EAF1; --muted:#95A3B4; --line:#253140;
+  --accent:#55B6D4; --accent-soft:#11303B; --warn:#EFA650; --warn-soft:#382813;
+  --good:#52C38D; --good-soft:#11311F; --bad:#F27689; --bad-soft:#3A1720; --code-bg:#1C2733; --purple:#B794F6; --purple-soft:#2A2140; --accent-ink:#7FD0E8; --surface2:#18222E; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0D131A; --surface:#141D27; --ink:#E4EAF1; --muted:#95A3B4; --line:#253140;
+  --accent:#55B6D4; --accent-soft:#11303B; --warn:#EFA650; --warn-soft:#382813;
+  --good:#52C38D; --good-soft:#11311F; --bad:#F27689; --bad-soft:#3A1720; --code-bg:#1C2733; --purple:#B794F6; --purple-soft:#2A2140; --accent-ink:#7FD0E8; --surface2:#18222E; color-scheme:dark;}
+
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:15px/1.6 var(--f-body);margin:0}
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+aside{border-right:1px solid var(--line);padding-block:28px;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:20px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
+main{padding-block:32px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));min-width:0}
+.col{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+
+.brand{display:flex;flex-direction:column;gap:4px}
+.brand .code{font:700 34px/1 var(--f-display);letter-spacing:-.02em}
+.brand .sub{color:var(--muted);font-size:13px}
+.count{background:var(--accent-soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.count b{font:700 26px/1 var(--f-display);color:var(--accent)}
+.count span{font-size:12.5px;color:var(--muted)}
+.meter{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+
+nav{display:flex;flex-direction:column;gap:2px}
+.navlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px;font-weight:600}
+nav a{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:14px}
+nav a:hover{background:var(--code-bg)}
+nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav a .pct{font:500 11.5px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+nav a .wbar{grid-column:1/-1;height:4px;background:var(--line);border-radius:99px;position:relative}
+nav a .wbar i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:99px;opacity:.75}
+nav a .done{color:var(--good);font-size:12px;margin-left:4px}
+.side-foot{margin-top:auto;font-size:12px;color:var(--muted)}
+.side-foot a{color:var(--accent)}
+
+h1{font:700 clamp(28px,4vw,38px)/1.1 var(--f-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font:700 21px/1.25 var(--f-display);margin:8px 0 0;text-wrap:balance}
+h3{font:600 15px/1.3 var(--f-body);margin:4px 0 0}
+p{margin:0;max-width:68ch}
+.lead{font-size:16.5px;color:var(--ink)}
+.eyebrow{font:500 12px var(--f-mono);color:var(--accent);letter-spacing:.04em}
+.muted{color:var(--muted)}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:68ch}
+code{font:500 .88em var(--f-mono);background:var(--code-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font:13px/1.55 var(--f-mono);background:var(--code-bg);padding:14px 16px;border-radius:8px;margin:0;overflow-x:auto}
+pre code{background:none;padding:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px}
+.note b{color:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+
+button{font:600 14px var(--f-body);cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button.primary:hover{filter:brightness(1.08)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spacer{flex:1}
+
+/* day plan */
+.days{display:flex;flex-direction:column;gap:10px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 14px}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.day.past{opacity:.82}
+.day .dl{font:700 15px/1.2 var(--f-display);grid-row:span 3}
+.day .dl small{display:block;font:500 11px var(--f-mono);color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.day.today .dl small{color:var(--accent)}
+.day.exam{border-style:dashed}
+.day .dt{font-weight:600}
+.tasks{list-style:none;padding:0;gap:4px;margin-top:4px}
+.tasks label{display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:14px}
+.tasks input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.tasks input:checked+span{color:var(--muted);text-decoration:line-through}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font:700 24px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* steps (suggestion lifecycle) */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:s;max-width:none}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.steps li::before{content:counter(s);font:700 13px var(--f-mono);color:var(--muted);display:block}
+.steps li b{display:block}
+.steps li.filter{border-color:var(--accent);background:var(--accent-soft)}
+.steps li.filter::before{color:var(--accent)}
+
+/* quiz */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.mode h3{font:700 17px var(--f-display);margin:0}
+.mode p{font-size:13.5px;color:var(--muted)}
+.mode .row{margin-top:auto}
+select{font:14px var(--f-body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.qhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted)}
+.chip{font:500 11.5px var(--f-mono);padding:3px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.timer{font:600 15px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.low{color:var(--bad)}
+.qtext{font:600 17px/1.45 var(--f-body)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;font-weight:400;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:11px 14px;line-height:1.45}
+.opt .k{font:600 13px var(--f-mono);color:var(--muted);padding-top:1px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{opacity:1;cursor:default}
+.fb{border-radius:10px;padding:12px 14px;font-size:14.5px}
+.fb.ok{background:var(--good-soft)} .fb.ok b{color:var(--good)}
+.fb.no{background:var(--bad-soft)} .fb.no b{color:var(--bad)}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.score .big{font:700 52px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.pass{font:600 13px var(--f-mono);padding:4px 10px;border-radius:99px}
+.pass.y{background:var(--good-soft);color:var(--good)} .pass.n{background:var(--bad-soft);color:var(--bad)}
+.dbar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13.5px}
+.dbar .tr{height:8px;background:var(--line);border-radius:99px;position:relative;overflow:hidden}
+.dbar .tr i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:99px}
+.dbar .tr .line70{position:absolute;top:-2px;bottom:-2px;left:70%;width:2px;background:var(--ink);opacity:.5}
+.dbar span:last-child{font:500 12.5px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.review{display:flex;flex-direction:column;gap:10px}
+.rv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface);font-size:14px;display:flex;flex-direction:column;gap:6px}
+.rv.bad{border-left:3px solid var(--bad)} .rv.good{border-left:3px solid var(--good)}
+.history{font-size:13.5px}
+.empty{color:var(--muted);font-size:14px}
+
+.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mode .best{font:500 12.5px var(--f-mono);color:var(--muted)}
+.mode .best b{color:var(--ink)}
+.fb{display:flex;flex-direction:column;gap:8px;line-height:1.5}
+.fb .ans{font-size:15px}
+.fb a,.rv a{color:var(--accent);font-weight:600;text-decoration:none;font-size:14px}
+.fb a:hover,.rv a:hover{text-decoration:underline}
+/* recursos trazidos do GH-900 */
+.col>*{min-width:0}
+main .col>section.col,#chooser,#quiz{width:100%}
+.bm,.bmrow>div{min-width:0;overflow-wrap:anywhere}
+.count .sync{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+.count .sync.ok{color:var(--good)}
+.day.past .dl small{color:var(--good)}
+.day .dd{font-size:13px;color:var(--muted)}
+.tasks li{display:flex;align-items:flex-start;gap:4px;flex-wrap:wrap}
+.tasks li label{flex:1;min-width:0}
+.tasks .go{font-size:12.5px;color:var(--accent-ink);text-decoration:none;margin-left:6px;white-space:nowrap;padding-top:1px}
+.tasks button.go{border:0;background:none;padding:1px 0 0 6px;font:500 12.5px var(--f-body);cursor:pointer}
+.tasks .go:hover{text-decoration:underline}
+.exam-tip{border-left:3px solid var(--purple);background:var(--purple-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px;display:flex;flex-direction:column;gap:6px}
+.exam-tip b.t{color:var(--purple);font:600 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fact b{display:block;font:700 19px/1.15 var(--f-display);font-variant-numeric:tabular-nums}
+.fact span{font-size:12.5px;color:var(--muted)}
+.peg td:first-child{width:38%;font-weight:600}
+.bm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.bm .bmh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:600;font-size:14px}
+.bm .bmh span.muted{font-weight:400;font-size:12.5px}
+.bmrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;font-size:13.5px;padding:6px 0;border-top:1px solid var(--line)}
+.bmrow:first-of-type{border-top:0}
+.bmrow a{color:var(--ink);text-decoration:none}
+.bmrow a:hover{color:var(--accent-ink);text-decoration:underline}
+.bmrow label{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:12.5px;color:var(--muted);cursor:pointer}
+.bmrow label input,.ck{accent-color:var(--accent);width:15px;height:15px}
+.bmrow .ms{display:block;font-size:12px;color:var(--muted)}
+.bmrow .ms a{color:var(--accent-ink)}
+.bmrow .lablink{font-size:12px;color:var(--purple);font-weight:600;margin-left:6px}
+.chipbtn{font:500 13px var(--f-body);padding:6px 12px;border-radius:99px}
+.chipbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+details.lab{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0}
+details.lab[open]{border-color:var(--accent)}
+details.lab.done{opacity:.78}
+details.lab summary{cursor:pointer;list-style:none;padding:14px 16px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+details.lab summary::-webkit-details-marker{display:none}
+details.lab summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+details.lab summary .ln{font:700 13px var(--f-mono);color:var(--purple)}
+details.lab summary .lt{font:600 15.5px/1.3 var(--f-body)}
+details.lab summary .lm{font-size:12.5px;color:var(--muted);grid-column:2}
+details.lab summary .ok{font:600 12px var(--f-mono);color:var(--good)}
+details.lab .lb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)}
+details.lab ol{font-size:14.5px}
+details.lab .req{font:500 11.5px var(--f-mono);padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);margin-left:6px;display:inline-block;max-width:100%}
+details.lab .req.ent{background:var(--warn-soft);color:var(--warn)}
+details.lab .chk{background:var(--good-soft);border-radius:8px;padding:10px 12px;font-size:14px}
+details.lab .chk b{color:var(--good)}
+details.lab .pg{background:var(--purple-soft);border-radius:8px;padding:10px 12px;font-size:14px}
+details.lab .pg b{color:var(--purple)}
+details.lab .links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px}
+details.lab .links a{color:var(--accent-ink);text-decoration:none;font-weight:600}
+details.lab .links a:hover{text-decoration:underline}
+details.lab label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;font-weight:600}
+details.lab label input{accent-color:var(--good);width:17px;height:17px}
+.copyrow{display:flex;justify-content:flex-end}
+.copyrow button{font-size:12.5px;padding:5px 10px}
+@media (max-width:600px){.bmrow{grid-template-columns:minmax(0,1fr)}.bmrow label{white-space:normal}details.lab summary{grid-template-columns:44px minmax(0,1fr)}details.lab summary .ok{grid-column:2}}
+@media (max-width:700px){.vers{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding-block:18px 10px;padding-right:max(16px, env(safe-area-inset-right, 0px));padding-left:max(16px, env(safe-area-inset-left, 0px));gap:14px}
+  .brandrow{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+  nav{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:6px}
+  nav .navlabel{display:none}
+  nav a{white-space:nowrap;grid-template-columns:auto auto}
+  nav a .wbar{display:none}
+  .side-foot{display:none}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .modes,.stats{grid-template-columns:minmax(0,1fr)}
+  .dbar{grid-template-columns:110px minmax(0,1fr) 48px}
+  .day{grid-template-columns:minmax(0,1fr)}
+  .day .dl{grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Tema AI-200 · "cobalto": painel de controle escuro (sidebar fixa em tinta) ao lado de uma folha clara com
+   cantos retos, títulos marcados por régua lateral e blocos de código sempre escuros, como num terminal. */
+:root{
+  --bg:#F4F5FA; --surface:#FFFFFF; --surface2:#ECEEF7; --ink:#171A2B; --muted:#5A5F78; --line:#D9DCEA;
+  --accent:#3B3DCF; --accent-soft:#E5E6FB; --accent-ink:#3133B4;
+  --warn:#965800; --warn-soft:#FAEDD4; --good:#1C774A; --good-soft:#DCF0E4; --bad:#B0283A; --bad-soft:#F8DFE3;
+  --code-bg:#EAECF6; --purple:#0B7584; --purple-soft:#DAEFF1;
+  --side-bg:#14173A; --side-ink:#E8E9F8; --side-muted:#A4A8CC; --side-line:#2B2F5C; --side-hover:#1E2250; --side-accent:#A3A5FF; --side-good:#7EDDAA;
+  --pre-bg:#151832; --pre-ink:#E2E4FF; --pre-line:#2A2E55;
+  --f-display:"Sora", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
+  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF;
+  --warn:#EFAE55; --warn-soft:#38290F; --good:#58C991; --good-soft:#113121; --bad:#F27B8B; --bad-soft:#3A1620;
+  --code-bg:#1D2140; --purple:#5BC6D2; --purple-soft:#113139;
+  --side-bg:#090A17; --side-line:#1F2240; --side-hover:#161935;
+  --pre-bg:#0A0C1A; --pre-line:#22264A; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
+  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF;
+  --warn:#EFAE55; --warn-soft:#38290F; --good:#58C991; --good-soft:#113121; --bad:#F27B8B; --bad-soft:#3A1620;
+  --code-bg:#1D2140; --purple:#5BC6D2; --purple-soft:#113139;
+  --side-bg:#090A17; --side-line:#1F2240; --side-hover:#161935;
+  --pre-bg:#0A0C1A; --pre-line:#22264A; color-scheme:dark;}
+
+body{font:16px/1.6 var(--f-body)}
+h1{font-weight:700;letter-spacing:-.025em}
+h2{font:700 20px/1.3 var(--f-display);border-left:4px solid var(--accent);padding-left:12px;margin-top:14px}
+h3{font-family:var(--f-display);font-weight:600}
+.eyebrow{align-self:flex-start;background:var(--accent-soft);color:var(--accent-ink);padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.08em;font:600 11px var(--f-mono)}
+code{color:var(--accent-ink);background:var(--code-bg)}
+pre{background:var(--pre-bg);color:var(--pre-ink);border:1px solid var(--pre-line);border-radius:var(--r)}
+pre code{color:inherit}
+code,pre,.chip,.eyebrow{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0} /* <=> e <-> precisam aparecer literais */
+.tbl,.panel,.mode,.day,.stat,.fact,details.lab,.rv,.opt,.fb,.note,.exam-tip,button,select,.bm,.count{border-radius:var(--r)}
+th{background:var(--surface2);font-family:var(--f-mono);font-size:11px}
+.note,.exam-tip{border-left-width:4px}
+
+/* sidebar escura nos dois temas */
+aside{background:var(--side-bg);color:var(--side-ink);border-right:0}
+aside .brand .code{color:var(--side-ink);font-family:var(--f-mono);font-weight:500;letter-spacing:-.04em}
+aside .brand .code::before{content:"exam ";font:500 12px var(--f-mono);color:var(--side-accent);letter-spacing:.08em;vertical-align:super}
+aside .brand .sub,aside .navlabel,aside .side-foot{color:var(--side-muted)}
+aside .side-foot a{color:var(--side-accent)}
+aside .count{background:var(--side-hover);border:1px solid var(--side-line)}
+aside .count b{color:var(--side-accent)}
+aside .count span,aside .sync{color:var(--side-muted)}
+aside .sync{border-top-color:var(--side-line)}
+aside .sync.ok{color:var(--side-good)}
+aside .meter{background:var(--side-line)}
+aside .meter i{background:var(--side-accent)}
+nav a{color:var(--side-ink);border-radius:var(--r)}
+nav a:hover{background:var(--side-hover)}
+nav a[aria-current="page"]{background:var(--side-accent);color:var(--side-bg)}
+nav a .pct{color:var(--side-muted)}
+nav a[aria-current="page"] .pct{color:var(--side-bg)}
+nav a .wbar{background:var(--side-line)}
+nav a .wbar i{background:var(--side-accent);opacity:1}
+nav a .done{color:var(--side-good)}
+nav a[aria-current="page"] .done{color:var(--side-bg)}
+nav a:focus-visible{outline-color:var(--side-accent)}
+
+/* plano e cartões */
+.day{border-left:4px solid var(--line)}
+.day.today{border-color:var(--accent);border-left-color:var(--accent);box-shadow:none}
+.day.past{border-left-color:var(--good)}
+.day .dl{font-family:var(--f-mono);font-weight:500}
+.fact b,.stat b{color:var(--accent-ink);font-family:var(--f-display)}
+.mode h3{color:var(--accent-ink)}
+.chip{font-family:var(--f-mono);border-radius:4px}
+.qtext{font:600 18px/1.45 var(--f-body)}
+.opt .k{background:var(--surface2);border-radius:4px;text-align:center;padding:1px 0}
+.score .big{color:var(--accent-ink)}
+details.lab summary .ln{color:var(--accent-ink)}
+
+</style>
+
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">AI-200</span><span class="sub">Azure AI Cloud Developer · 4 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d2" data-nav="d2"><span>2 · Dados para IA<span class="done" data-done="d2"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:83.3%;width:16.7%"></i></span></a>
+    <a href="#d1" data-nav="d1"><span>1 · Containers<span class="done" data-done="d1"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Mensageria e Functions<span class="done" data-done="d3"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Segurança e monitoramento<span class="done" data-done="d4"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do AI-200 (página atualizada em 30/nov/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Portal de simulados Microsoft</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Azure AI Cloud Developer Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O AI-200 substitui o AZ-204 com foco em back-end para soluções de IA: containers, bancos com vetores, mensageria, Functions, segredos e observabilidade, tudo com Python. Comece pelo Domínio 2, o mais pesado, logo depois dos containers. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>4</b><span>domínios; dados para IA pesa mais</span></div>
+    <div class="fact"><b>Python</b><span>linguagem esperada nos trechos de código</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>A prova é nova e o material de terceiros ainda está se ajustando. Confie no <b>guia oficial</b> e na documentação. Quem vem do AZ-204 precisa estudar do zero <b>Container Apps com KEDA, AKS, pgvector, vetores no Cosmos DB e no Redis, OpenTelemetry e KQL</b>. Veja <a href="#relatos" style="color:var(--accent)">o que muda em relação ao AZ-204</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 20–25%</div>
+  <h1>Containers no Azure</h1>
+  <p class="lead">Do registro ao orquestrador: guardar e construir imagens no ACR, hospedar no App Service, rodar em Container Apps com escala por eventos e em AKS com manifestos, e diagnosticar quando algo não sobe.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Azure Container Registry e ACR Tasks</h2>
+  <ul>
+    <li><b>SKUs:</b> Basic, Standard e <b>Premium</b>. Só o Premium tem <b>geo-replicação</b>, private endpoint e o maior throughput.</li>
+    <li><b>Autenticação:</b> o admin user vem desligado e não é recomendado. Use <b>Microsoft Entra</b> com identidade gerenciada e a role <code>AcrPull</code> (ler) ou <code>AcrPush</code> (publicar).</li>
+    <li><b>Versionamento:</b> <code>latest</code> é mutável. Em produção, use tag única por build (ex.: ID do pipeline) ou referencie o <b>digest</b> (<code>@sha256:…</code>), que é imutável.</li>
+    <li><b>Quick task:</b> <code>az acr build</code> envia o contexto e constrói na nuvem, sem Docker local. <code>az acr run</code> executa um comando ou um arquivo de tarefa uma vez.</li>
+    <li><b>Tarefas automáticas</b> (<code>az acr task create</code>) com gatilhos: <b>commit</b> no Git, <b>atualização da imagem base</b> (patch de SO e runtime) e <b>timer</b> (cron).</li>
+    <li><b>Multi-step task:</b> arquivo YAML (<code>acr-task.yaml</code>) com passos <code>build</code>, <code>cmd</code> e <code>push</code> em sequência, por exemplo construir, testar e só então publicar.</li>
+    <li><b>Limpeza:</b> o comando <code>acr purge</code>, agendado numa task com timer, apaga tags e manifestos antigos.</li>
+    <li><code>az acr import</code> copia imagens de outro registro (Docker Hub, outro ACR) sem baixar localmente.</li>
+  </ul>
+  <pre><code>az acr build -r meuacr -t api:{{.Run.ID}} .
+az acr task create -r meuacr -n api-base \
+  -c https://github.com/org/repo.git -f Dockerfile \
+  -t api:{{.Run.ID}} --git-access-token $PAT   # dispara em commit e em update da imagem base
+az acr task create -r meuacr -n purge --schedule "0 1 * * Sun" \
+  --cmd "acr purge --filter 'api:.*' --ago 30d --untagged" -c /dev/null</code></pre>
+
+  <h2 id="d1-2">2. Containers no Azure App Service</h2>
+  <ul>
+    <li><b>App settings viram variáveis de ambiente</b> dentro do container. Connection strings também, com prefixo (ex.: <code>CUSTOMCONNSTR_</code>).</li>
+    <li>Se o container escuta em porta diferente de 80, defina <code>WEBSITES_PORT</code> (ex.: 8080).</li>
+    <li><b>Pull do ACR sem senha:</b> ative a identidade gerenciada do app, dê <code>AcrPull</code> no registro e ligue <code>acrUseManagedIdentityCreds</code>.</li>
+    <li><b>Segredos:</b> app setting com <b>referência ao Key Vault</b>: <code>@Microsoft.KeyVault(SecretUri=https://kv.vault.azure.net/secrets/db-pass/)</code>. Exige identidade gerenciada com permissão de leitura de segredos. Sem versão na URI, o App Service pega a nova versão em até <b>24 h</b>.</li>
+    <li><b>Deployment slots</b> (Standard ou superior) permitem subir a nova imagem em staging e fazer <b>swap</b> sem downtime. Marque settings como <i>slot setting</i> quando não devem trocar no swap.</li>
+    <li>Logs do container: ative <i>App Service logs</i> e use <code>az webapp log tail</code> ou o Log stream.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Azure Container Apps: ambiente e revisões</h2>
+  <ul>
+    <li><b>Ambiente (environment):</b> fronteira segura que agrupa apps, compartilha a mesma rede virtual e o mesmo workspace do Log Analytics.</li>
+    <li><b>Revisão:</b> snapshot imutável da versão do app. Mudanças de <b>escopo de revisão</b> (imagem, variáveis de ambiente, recursos, regras de escala, todo o bloco <code>template</code>) criam nova revisão. Mudanças de <b>escopo de aplicação</b> (segredos, ingress, credenciais de registro, Dapr) não criam.</li>
+    <li><b>Modo de revisão:</b> <i>single</i> (padrão; a nova substitui a antiga) ou <b>multiple</b> (várias ativas ao mesmo tempo, com <b>divisão de tráfego por peso</b> e <b>labels</b> com URL própria). Base para blue/green e canário.</li>
+    <li><b>Ingress:</b> <i>external</i> (internet) ou <b>internal</b> (só dentro do ambiente). Apps do mesmo ambiente se chamam pelo nome.</li>
+    <li><b>Segredos</b> ficam no nível do app e entram no container por <code>secretRef</code>; podem referenciar o Key Vault com identidade gerenciada.</li>
+    <li><b>Jobs:</b> para tarefas finitas, com gatilho <b>manual</b>, <b>agendado</b> (cron) ou <b>por evento</b> (KEDA).</li>
+  </ul>
+  <pre><code>az containerapp revision set-mode -n api -g rg --mode multiple
+az containerapp update -n api -g rg --image meuacr.azurecr.io/api:42   # nova revisão
+az containerapp ingress traffic set -n api -g rg \
+  --revision-weight api--v41=80 api--v42=20</code></pre>
+
+  <h2 id="d1-4">4. Escala por eventos com KEDA em Container Apps</h2>
+  <ul>
+    <li>Container Apps usa <b>KEDA</b> por baixo. Regras: <b>HTTP</b> (requisições concorrentes), <b>TCP</b> e <b>custom</b> (qualquer scaler do KEDA: Service Bus, Event Hubs, Storage Queue, Kafka…).</li>
+    <li><b>Padrão sem regra:</b> escala por HTTP com <b>10 requisições concorrentes</b> por réplica, de <b>0 a 10 réplicas</b>.</li>
+    <li><code>minReplicas: 0</code> permite <b>escalar a zero</b> (sem custo de execução quando não há trabalho).</li>
+    <li>No scaler <code>azure-servicebus</code>, <code>messageCount</code> é o número alvo de mensagens por réplica.</li>
+    <li>Credencial do scaler: segredo do app referenciado na regra (<code>auth</code> com <code>secretRef</code>) ou identidade gerenciada. Nunca a connection string em texto puro no YAML.</li>
+  </ul>
+  <pre><code>az containerapp create -n worker -g rg --environment env \
+  --image meuacr.azurecr.io/worker:1 --min-replicas 0 --max-replicas 20 \
+  --secrets sb-conn="$SB_CONN" \
+  --scale-rule-name fila --scale-rule-type azure-servicebus \
+  --scale-rule-metadata queueName=pedidos namespace=meusb messageCount=5 \
+  --scale-rule-auth connection=sb-conn</code></pre>
+
+  <h2 id="d1-5">5. AKS com manifestos</h2>
+  <ul>
+    <li><code>az aks get-credentials</code> grava o kubeconfig; <code>kubectl apply -f</code> aplica o estado desejado de forma <b>declarativa</b> (cria ou atualiza).</li>
+    <li><b>Deployment</b> mantém N réplicas de pods e faz rolling update; <b>Service</b> dá IP estável: <code>ClusterIP</code> (interno), <code>LoadBalancer</code> (IP público), <code>NodePort</code>.</li>
+    <li>O Service encontra os pods pelo <b>selector de labels</b>: label errado = Service sem endpoints.</li>
+    <li><b>Pull do ACR:</b> <code>az aks update --attach-acr</code> dá <code>AcrPull</code> à identidade do kubelet.</li>
+    <li><b>Configuração:</b> ConfigMap para valores comuns; segredos do Key Vault via <b>Secrets Store CSI Driver</b> com <b>workload identity</b>.</li>
+    <li><b>Probes:</b> <code>readinessProbe</code> tira o pod do balanceamento sem reiniciar; <code>livenessProbe</code> reinicia o container travado.</li>
+    <li>Defina <code>resources.requests</code> e <code>limits</code>: o scheduler usa os requests para escolher o nó.</li>
+  </ul>
+  <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: api } }
+  template:
+    metadata: { labels: { app: api } }
+    spec:
+      containers:
+      - name: api
+        image: meuacr.azurecr.io/api:42
+        ports: [{ containerPort: 8080 }]
+        resources: { requests: { cpu: 250m, memory: 256Mi } }
+        readinessProbe: { httpGet: { path: /health, port: 8080 } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: api }
+spec:
+  type: LoadBalancer
+  selector: { app: api }
+  ports: [{ port: 80, targetPort: 8080 }]</code></pre>
+
+  <h2 id="d1-6">6. Monitorar e diagnosticar AKS e Container Apps</h2>
+  <div class="tbl"><table>
+    <tr><th>Sintoma</th><th>Causa provável</th><th>Como ver</th></tr>
+    <tr><td><code>ImagePullBackOff</code> / <code>ErrImagePull</code></td><td>Tag errada ou cluster sem permissão no ACR</td><td><code>kubectl describe pod</code> (Events)</td></tr>
+    <tr><td><code>CrashLoopBackOff</code></td><td>App quebra ao iniciar (config, segredo, porta)</td><td><code>kubectl logs POD --previous</code></td></tr>
+    <tr><td><code>Pending</code></td><td>Nenhum nó comporta os requests</td><td><code>describe</code> mostra <code>FailedScheduling</code></td></tr>
+    <tr><td>Service não responde</td><td>Selector sem pods ou readiness falhando</td><td><code>kubectl get endpoints</code></td></tr>
+    <tr><td>Revisão do Container App não provisiona</td><td>Imagem, porta do ingress ou probe</td><td>Tabela <code>ContainerAppSystemLogs_CL</code></td></tr>
+    <tr><td>Erro da aplicação em Container Apps</td><td>stdout/stderr do container</td><td><code>az containerapp logs show --follow</code> ou <code>ContainerAppConsoleLogs_CL</code></td></tr>
+  </table></div>
+  <ul>
+    <li>Conectividade ponta a ponta: entre no container (<code>kubectl exec</code>, <code>az containerapp exec</code>) e teste DNS e porta com <code>curl</code> ou <code>nslookup</code>.</li>
+    <li><code>kubectl get events --sort-by=.lastTimestamp</code> mostra a linha do tempo do namespace.</li>
+    <li><b>Container Insights</b> (Azure Monitor) coleta métricas e logs do AKS para o Log Analytics.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Geo-replicação do ACR</td><td>Só no <b>Premium</b></td></tr>
+    <tr><td>App Service puxa do ACR sem senha</td><td>Identidade gerenciada + <b>AcrPull</b></td></tr>
+    <tr><td>Container escuta na 8080 no App Service</td><td><code>WEBSITES_PORT=8080</code></td></tr>
+    <tr><td>Trocar um segredo cria revisão no Container Apps?</td><td><b>Não</b>; segredo é escopo de aplicação. Trocar imagem ou env var cria</td></tr>
+    <tr><td>Dividir tráfego 80/20 entre versões</td><td>Modo de revisão <b>multiple</b> + pesos</td></tr>
+    <tr><td>Escalar pela fila e zerar quando vazia</td><td>Regra KEDA <code>azure-servicebus</code> + <code>minReplicas 0</code></td></tr>
+    <tr><td>Ver o log da execução que quebrou</td><td><code>kubectl logs --previous</code></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 25–30% · o mais pesado</div>
+  <h1>Dados para soluções de IA</h1>
+  <p class="lead">Três bancos, a mesma pergunta de fundo: como guardar dados e embeddings, consultar rápido e barato, e montar busca semântica e RAG. Cosmos DB for NoSQL, PostgreSQL com pgvector e Azure Managed Redis.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Cosmos DB for NoSQL: SDK e consultas</h2>
+  <ul>
+    <li>Hierarquia: <b>conta → database → container → item</b>. Todo container tem <b>partition key</b>.</li>
+    <li><b>Point read</b> (<code>read_item</code> com <code>id</code> + partition key) é a operação mais barata: cerca de <b>1 RU para 1 KB</b>. Prefira a uma query <code>SELECT … WHERE c.id = …</code>.</li>
+    <li>Query que não filtra pela partition key é <b>cross-partition</b>: custa mais. No SDK Python, exige <code>enable_cross_partition_query=True</code>.</li>
+    <li>Use <b>parâmetros</b> (<code>@nome</code>) nas queries, nunca concatenação.</li>
+    <li><b>Partition key boa:</b> alta cardinalidade, distribui leituras e escritas e aparece nos filtros mais comuns (ex.: <code>/tenantId</code>, <code>/userId</code>).</li>
+    <li>Use um único <code>CosmosClient</code> por aplicação (singleton); autentique com Entra (<code>DefaultAzureCredential</code>) e role de dados do Cosmos.</li>
+  </ul>
+  <pre><code>from azure.cosmos import CosmosClient
+from azure.identity import DefaultAzureCredential
+client = CosmosClient(URL, credential=DefaultAzureCredential())
+c = client.get_database_client("ai").get_container_client("docs")
+doc = c.read_item(item="42", partition_key="tenant-a")          # point read
+itens = c.query_items(
+    query="SELECT c.id, c.titulo FROM c WHERE c.categoria = @cat",
+    parameters=[{"name": "@cat", "value": "faq"}],
+    enable_cross_partition_query=True)</code></pre>
+
+  <h2 id="d2-2">2. RUs, indexação e consistência</h2>
+  <ul>
+    <li><b>Request Unit (RU)</b> é a moeda de custo. Excedeu o provisionado: <b>HTTP 429</b>; o SDK faz retry. Opções: autoscale, serverless, otimizar a query.</li>
+    <li><b>Política de indexação:</b> por padrão indexa tudo. Em cargas de escrita pesada, inclua só os caminhos consultados (<code>includedPaths</code>) e exclua o resto (<code>"/*"</code> em <code>excludedPaths</code>): escrita fica mais barata.</li>
+    <li><code>ORDER BY</code> em <b>duas ou mais propriedades</b> exige <b>índice composto</b>.</li>
+    <li><code>indexingMode: none</code> só serve para uso chave-valor (point reads).</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Consistência</th><th>Garantia</th></tr>
+    <tr><td><b>Strong</b></td><td>Linearizável: sempre lê a última escrita confirmada. Não disponível com várias regiões de escrita.</td></tr>
+    <tr><td><b>Bounded staleness</b></td><td>Atraso máximo de K versões ou T segundos.</td></tr>
+    <tr><td><b>Session</b> (padrão)</td><td>Lê as próprias escritas dentro da sessão (token de sessão).</td></tr>
+    <tr><td><b>Consistent prefix</b></td><td>Nunca vê escritas fora de ordem.</td></tr>
+    <tr><td><b>Eventual</b></td><td>Sem garantia de ordem; menor latência e custo.</td></tr>
+  </table></div>
+  <p>Leituras em <b>Strong</b> e <b>Bounded staleness</b> custam cerca de <b>2 vezes mais RU</b> que nos níveis mais fracos. O cliente pode <b>relaxar</b> a consistência por requisição, nunca fortalecer acima da conta.</p>
+
+  <h2 id="d2-3">3. Vetores e busca por similaridade no Cosmos DB</h2>
+  <ul>
+    <li>Habilite o recurso de vector search na conta e defina no container uma <b>vector embedding policy</b>: <code>path</code>, <code>dataType</code> (ex.: float32), <code>dimensions</code> e <code>distanceFunction</code> (cosine, dotproduct, euclidean).</li>
+    <li>Na política de indexação, adicione <code>vectorIndexes</code>: <b>flat</b> (exato, até <b>505</b> dimensões), <b>quantizedFlat</b> e <b>diskANN</b> (aproximado, grande escala, até <b>4.096</b> dimensões).</li>
+    <li>Coloque o caminho do vetor em <code>excludedPaths</code> do índice comum: indexar o array como valores normais desperdiça RU na escrita.</li>
+    <li>Consulta com <code>VectorDistance()</code> + <code>ORDER BY</code> + <code>TOP k</code>; combine com <code>WHERE</code> para filtrar metadados.</li>
+  </ul>
+  <pre><code>vector_policy = {"vectorEmbeddings": [{"path": "/embedding", "dataType": "float32",
+                  "distanceFunction": "cosine", "dimensions": 1536}]}
+indexing = {"includedPaths": [{"path": "/*"}],
+            "excludedPaths": [{"path": "/embedding/*"}],
+            "vectorIndexes": [{"path": "/embedding", "type": "diskANN"}]}
+db.create_container("docs", partition_key=PartitionKey("/tenantId"),
+                    indexing_policy=indexing, vector_embedding_policy=vector_policy)
+
+q = """SELECT TOP 5 c.id, c.texto, VectorDistance(c.embedding, @v) AS score
+       FROM c WHERE c.tenantId = @t ORDER BY VectorDistance(c.embedding, @v)"""</code></pre>
+
+  <h2 id="d2-4">4. Change feed e change feed processor</h2>
+  <ul>
+    <li>O <b>change feed</b> é o log ordenado (por partição) de inserts e updates de um container. Caso clássico de IA: <b>gerar embeddings</b> ou atualizar um índice quando um documento muda.</li>
+    <li><b>Change feed processor</b> tem quatro peças: <b>container monitorado</b>, <b>container de leases</b> (guarda checkpoints e distribui partições), <b>instância de computação</b> e <b>delegate</b> (seu código).</li>
+    <li>Escala horizontal: várias instâncias com o <b>mesmo nome de processador</b> e o mesmo container de leases; as leases se redistribuem sozinhas.</li>
+    <li>No modo padrão (<i>latest version</i>) <b>deletes não aparecem</b>. Use <b>soft delete</b> (flag <code>deleted: true</code>) e TTL para remover depois.</li>
+    <li>Em Python, o caminho comum é o <b>gatilho Cosmos DB do Azure Functions</b>, que usa o change feed processor por baixo e também precisa de container de leases.</li>
+  </ul>
+
+  <h2 id="d2-5">5. Azure Database for PostgreSQL: conexão, schema e índices</h2>
+  <ul>
+    <li>Flexible server. Driver Python: <b>psycopg</b>. Use consultas parametrizadas (<code>%s</code>), nunca f-strings.</li>
+    <li><b>Sem senha:</b> autenticação Microsoft Entra; o token de acesso (escopo <code>https://ossrdbms-aad.database.windows.net/.default</code>) é usado como senha.</li>
+    <li><b>Tipos:</b> chaves com <code>bigint</code> ou <code>uuid</code>; texto com <code>text</code>; metadados flexíveis em <code>jsonb</code> com índice <b>GIN</b>; embeddings em <code>vector(n)</code>.</li>
+    <li>Colunas usadas em filtro (ex.: <code>tenant_id</code>) recebem índice <b>B-tree</b> comum.</li>
+    <li><b>Conexões:</b> abrir conexão é caro e o servidor tem limite (<code>max_connections</code>). Use <b>pool</b> na aplicação e o <b>PgBouncer embutido</b> do flexible server (porta <b>6432</b>), essencial com Functions e muitas instâncias.</li>
+    <li><b>Camadas de computação:</b> Burstable (dev/teste), General Purpose e <b>Memory Optimized</b> (mais RAM por vCore, ideal para manter índices vetoriais em memória).</li>
+  </ul>
+
+  <h2 id="d2-6">6. pgvector, desempenho e RAG com filtro</h2>
+  <ul>
+    <li>Habilitar: incluir <code>VECTOR</code> no parâmetro de servidor <code>azure.extensions</code> e depois <code>CREATE EXTENSION vector;</code>.</li>
+    <li>Operadores: <code>&lt;-&gt;</code> distância L2, <code>&lt;=&gt;</code> <b>distância de cosseno</b>, <code>&lt;#&gt;</code> produto interno negativo.</li>
+    <li><b>HNSW:</b> melhor relação velocidade/recall, pode ser criado com a tabela vazia, build mais lento e mais memória. Ajuste em consulta: <code>hnsw.ef_search</code>.</li>
+    <li><b>IVFFlat:</b> build rápido e menos memória, mas deve ser criado <b>depois</b> de carregar os dados (as listas vêm deles). Ajuste: <code>lists</code> no build e <code>ivfflat.probes</code> na consulta.</li>
+    <li>A <b>classe de operador</b> do índice precisa casar com o operador da consulta: índice <code>vector_cosine_ops</code> só atende <code>&lt;=&gt;</code>. Se não casar, o plano vira seq scan.</li>
+    <li>Build mais rápido: aumente <code>maintenance_work_mem</code> e <code>max_parallel_maintenance_workers</code> na sessão.</li>
+    <li>Sem índice vetorial a busca é <b>exata</b> (varre tudo); com HNSW/IVFFlat é <b>aproximada</b>.</li>
+    <li>A extensão <b>azure_ai</b> gera embeddings chamando o Azure OpenAI de dentro do SQL.</li>
+  </ul>
+  <pre><code>CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE chunks (
+  id bigserial PRIMARY KEY, tenant_id int NOT NULL,
+  meta jsonb, texto text, embedding vector(1536));
+CREATE INDEX ON chunks (tenant_id);
+CREATE INDEX ON chunks USING hnsw (embedding vector_cosine_ops) WITH (m = 16, ef_construction = 64);
+
+-- RAG: filtra por metadado e ordena por similaridade
+SET hnsw.ef_search = 100;
+SELECT id, texto FROM chunks
+WHERE tenant_id = %s AND meta->>'tipo' = 'manual'
+ORDER BY embedding &lt;=&gt; %s::vector LIMIT 5;</code></pre>
+
+  <h2 id="d2-7">7. Azure Managed Redis: cache e vetores</h2>
+  <ul>
+    <li><b>Cache-aside:</b> lê do cache; se faltar (miss), busca no banco e grava no cache com TTL.</li>
+    <li><b>Expiração:</b> <code>SET chave valor EX 300</code> grava e define TTL de forma atômica; <code>EXPIRE</code> e <code>TTL</code> ajustam e consultam.</li>
+    <li><b>Invalidação:</b> ao atualizar o dado na fonte, apague a chave (<code>DEL</code>) para a próxima leitura recarregar.</li>
+    <li><b>Eviction:</b> <code>volatile-lru</code> remove só chaves com TTL; <code>allkeys-lru</code> remove qualquer chave; <code>noeviction</code> retorna erro quando a memória enche.</li>
+    <li><b>Vetores:</b> módulo <b>RediSearch</b>, escolhido na <b>criação</b> do cache. <code>FT.CREATE</code> com campo <code>VECTOR</code> (algoritmo <code>HNSW</code> ou <code>FLAT</code>, <code>DIM</code>, <code>DISTANCE_METRIC COSINE</code>) e consulta KNN com <code>FT.SEARCH</code>.</li>
+    <li><b>Cache semântico de LLM:</b> guarda o embedding do prompt e a resposta; se um prompt novo for parecido acima de um limiar, devolve a resposta em cache e economiza tokens.</li>
+    <li>Conexão TLS na porta <b>10000</b>; prefira autenticação Entra às chaves de acesso.</li>
+  </ul>
+  <pre><code>FT.CREATE idx:docs ON HASH PREFIX 1 doc: SCHEMA
+  texto TEXT  tenant TAG
+  vec VECTOR HNSW 6 TYPE FLOAT32 DIM 1536 DISTANCE_METRIC COSINE
+FT.SEARCH idx:docs "(@tenant:{a})=>[KNN 5 @vec $v AS score]"
+  PARAMS 2 v &lt;bytes&gt; SORTBY score DIALECT 2</code></pre>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Ler um item com id e partition key</td><td><b>Point read</b>, não query</td></tr>
+    <tr><td>Consistência padrão do Cosmos DB</td><td><b>Session</b></td></tr>
+    <tr><td>ORDER BY em duas propriedades falha</td><td>Falta <b>índice composto</b></td></tr>
+    <tr><td>Change feed mostra deletes?</td><td><b>Não</b> no modo padrão; use soft delete + TTL</td></tr>
+    <tr><td>Onde o change feed processor guarda checkpoint</td><td><b>Container de leases</b></td></tr>
+    <tr><td>IVFFlat numa tabela vazia</td><td>Ruim: as listas vêm dos dados. Use <b>HNSW</b> ou crie depois da carga</td></tr>
+    <tr><td>Índice HNSW não é usado</td><td>Classe de operador não casa com o operador (<code>vector_cosine_ops</code> ↔ <code>&lt;=&gt;</code>)</td></tr>
+    <tr><td>Esgotou conexões do PostgreSQL com Functions</td><td><b>PgBouncer</b> (6432) + pool</td></tr>
+    <tr><td>Vetores no Redis</td><td>Módulo <b>RediSearch</b>, escolhido na criação</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 20–25%</div>
+  <h1>Mensageria, eventos e Azure Functions</h1>
+  <p class="lead">Desacoplar o back-end: filas e tópicos para trabalho que não pode se perder, eventos para reagir ao que acontece, e Functions para expor APIs e processar tudo isso sem gerenciar servidor.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Azure Service Bus</h2>
+  <ul>
+    <li><b>Fila:</b> um consumidor por mensagem (ponto a ponto). <b>Tópico + assinaturas:</b> publish/subscribe, cada assinatura recebe sua cópia.</li>
+    <li><b>Filtros de assinatura:</b> <b>SQL filter</b> (expressões sobre propriedades), <b>correlation filter</b> (igualdade, mais eficiente) e boolean (true/false). Podem ter <i>action</i> que altera propriedades.</li>
+    <li><b>Modos de recebimento:</b> <b>PeekLock</b> (padrão: bloqueia, você chama <code>complete</code>, <code>abandon</code>, <code>dead_letter</code> ou <code>defer</code>; garante pelo menos uma entrega) e <b>ReceiveAndDelete</b> (remove ao ler; pode perder a mensagem se o consumidor cair).</li>
+    <li><b>Dead-letter queue (DLQ):</b> subfila automática <code>&lt;fila&gt;/$deadletterqueue</code>. Mensagem vai para lá ao passar de <b>MaxDeliveryCount</b> (padrão <b>10</b>), por <code>dead_letter</code> explícito ou, se habilitado, ao <b>expirar o TTL</b> (desligado por padrão). A DLQ não é limpa sozinha: alguém precisa ler e tratar.</li>
+    <li><b>Sessões</b> (<code>session_id</code>): ordem FIFO garantida por grupo relacionado (ex.: por pedido ou cliente).</li>
+    <li><b>Detecção de duplicatas</b> pelo <code>message_id</code> dentro de uma janela; <b>mensagens agendadas</b> (<code>schedule_messages</code>); <b>transações</b>.</li>
+    <li><b>Camadas:</b> Basic (só filas, sem tópicos), Standard (tópicos, mensagens até <b>256 KB</b>) e Premium (isolamento, mensagens até <b>100 MB</b>). Para payload grande e barato: <b>claim check</b> (dado no Blob, referência na mensagem).</li>
+  </ul>
+  <pre><code>from azure.servicebus import ServiceBusClient, ServiceBusMessage, ServiceBusSubQueue
+with ServiceBusClient(FQDN, credential=DefaultAzureCredential()) as sb:
+    sb.get_queue_sender("pedidos").send_messages(
+        ServiceBusMessage('{"id": 1}', session_id="cliente-7", message_id="ped-1"))
+    with sb.get_queue_receiver("pedidos", sub_queue=ServiceBusSubQueue.DEAD_LETTER) as dlq:
+        for m in dlq.receive_messages(max_message_count=10, max_wait_time=5):
+            print(m.dead_letter_reason); dlq.complete_message(m)</code></pre>
+
+  <h2 id="d3-2">2. Azure Event Grid</h2>
+  <ul>
+    <li>Roteamento de <b>eventos discretos</b> (algo aconteceu) com entrega push. Fontes: <b>system topics</b> (eventos de recursos Azure, ex.: Blob criado) e <b>custom topics</b> (sua aplicação publica).</li>
+    <li><b>Esquemas:</b> Event Grid schema e <b>CloudEvents 1.0</b> (padrão aberto, recomendado para interoperabilidade).</li>
+    <li><b>Filtros da assinatura:</b> tipos de evento, <code>subjectBeginsWith</code>/<code>subjectEndsWith</code> e <b>advanced filters</b> sobre campos do <code>data</code> (ex.: <code>NumberGreaterThan</code>, <code>StringIn</code>); até 25 por assinatura.</li>
+    <li><b>Retry:</b> backoff exponencial, padrão até <b>30 tentativas</b> ou <b>24 h</b> (1440 min). Sem <b>dead-letter</b> configurado (container de Blob), o evento não entregue é descartado.</li>
+    <li><b>Webhook:</b> precisa provar que é dono do endpoint respondendo ao <code>SubscriptionValidationEvent</code> com o <code>validationCode</code> (ou abrindo a <code>validationUrl</code>). Handlers Azure (Functions, Service Bus, Storage Queue, Event Hubs) dispensam isso.</li>
+    <li>Entrega <b>pelo menos uma vez</b>: o handler precisa ser <b>idempotente</b>.</li>
+    <li>Publicar: <code>EventGridPublisherClient(endpoint, credential).send(CloudEvent(...))</code>.</li>
+  </ul>
+  <pre><code>az eventgrid event-subscription create -n so-jpg \
+  --source-resource-id $STORAGE_ID \
+  --endpoint-type storagequeue --endpoint $QUEUE_ID \
+  --included-event-types Microsoft.Storage.BlobCreated \
+  --subject-ends-with .jpg \
+  --max-delivery-attempts 10 --event-ttl 120 \
+  --deadletter-endpoint $STORAGE_ID/blobServices/default/containers/deadletter</code></pre>
+
+  <h2 id="d3-3">3. Qual serviço usar</h2>
+  <div class="tbl"><table>
+    <tr><th>Cenário</th><th>Serviço</th></tr>
+    <tr><td>Comando de alto valor que não pode se perder, com ordem, transação, DLQ</td><td><b>Service Bus</b></td></tr>
+    <tr><td>Reagir a algo que aconteceu (arquivo criado, recurso alterado), fan-out push</td><td><b>Event Grid</b></td></tr>
+    <tr><td>Telemetria e streaming de milhões de eventos por segundo, replay por offset</td><td><b>Event Hubs</b></td></tr>
+    <tr><td>Fila simples e barata, muito volume, sem recursos avançados</td><td><b>Storage Queue</b></td></tr>
+  </table></div>
+
+  <h2 id="d3-4">4. Azure Functions: triggers, bindings e APIs serverless</h2>
+  <ul>
+    <li>Cada função tem <b>exatamente um trigger</b> e zero ou mais <b>bindings</b> de entrada e saída.</li>
+    <li><b>Modelo Python v2:</b> tudo por decorators em <code>function_app.py</code>, sem <code>function.json</code>.</li>
+    <li><b>HTTP trigger:</b> <code>@app.route(route=..., methods=[...], auth_level=...)</code>. Níveis: <code>ANONYMOUS</code>, <code>FUNCTION</code> (exige chave em <code>x-functions-key</code> ou <code>?code=</code>) e <code>ADMIN</code> (chave mestra).</li>
+    <li><b>Output binding</b> grava em Service Bus, Cosmos DB, Blob, Queue sem escrever código de SDK.</li>
+    <li><b>Timer trigger</b> usa NCRONTAB com <b>6 campos</b> (segundo primeiro): <code>0 */5 * * * *</code> = a cada 5 minutos.</li>
+    <li>O gatilho <b>Cosmos DB</b> usa o change feed e exige container de leases.</li>
+  </ul>
+  <pre><code>import azure.functions as func, json
+app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
+
+@app.route(route="pedidos", methods=["POST"])
+@app.service_bus_queue_output(arg_name="msg", queue_name="pedidos",
+                              connection="ServiceBusConnection")
+def criar(req: func.HttpRequest, msg: func.Out[str]) -> func.HttpResponse:
+    msg.set(json.dumps(req.get_json()))
+    return func.HttpResponse(status_code=202)
+
+@app.service_bus_queue_trigger(arg_name="m", queue_name="pedidos",
+                               connection="ServiceBusConnection")
+def processar(m: func.ServiceBusMessage):
+    ...</code></pre>
+
+  <h2 id="d3-5">5. Configurar e implantar function apps</h2>
+  <div class="tbl"><table>
+    <tr><th>Plano</th><th>Quando</th></tr>
+    <tr><td><b>Flex Consumption</b></td><td>Recomendado para serverless novo: escala a zero, escala rápida, <b>VNet</b>, instâncias always-ready opcionais, paga por uso</td></tr>
+    <tr><td>Consumption (legado)</td><td>Escala a zero; timeout padrão 5 min, máximo 10 min; sem VNet</td></tr>
+    <tr><td><b>Premium</b></td><td>Instâncias pré-aquecidas (sem cold start), VNet, execução longa; custo mínimo fixo</td></tr>
+    <tr><td><b>Dedicated</b> (App Service plan)</td><td>Já existe plano ocioso ou custo previsível</td></tr>
+    <tr><td>Container Apps</td><td>Functions em container junto de outros microsserviços</td></tr>
+  </table></div>
+  <ul>
+    <li><code>local.settings.json</code> é <b>só local</b> e não é publicado. No Azure, os valores vão em <b>app settings</b>.</li>
+    <li><b>Conexão por identidade:</b> em vez da connection string, defina <code>ServiceBusConnection__fullyQualifiedNamespace</code> e dê a role (ex.: Azure Service Bus Data Receiver) à identidade do app.</li>
+    <li><code>host.json</code> configura o runtime e as extensões (ex.: concorrência do Service Bus, retry).</li>
+    <li>Implantação: <code>func azure functionapp publish &lt;app&gt;</code>, zip deploy, GitHub Actions ou <code>azd</code>. Toda function app precisa de uma <b>storage account</b>.</li>
+  </ul>
+  <pre><code>func init api --python && cd api && func new --name criar --template "HTTP trigger"
+func start                                  # roda local com local.settings.json
+az functionapp create -g rg -n fn-ai200 --storage-account stai200 \
+  --flexconsumption-location eastus2 --runtime python --runtime-version 3.11
+func azure functionapp publish fn-ai200</code></pre>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Ordem FIFO por cliente no Service Bus</td><td><b>Sessões</b></td></tr>
+    <tr><td>MaxDeliveryCount padrão</td><td><b>10</b>, depois vai para a DLQ</td></tr>
+    <tr><td>Mensagem expirada vai para a DLQ?</td><td>Só se habilitar dead-lettering na expiração</td></tr>
+    <tr><td>Tópicos no Basic</td><td><b>Não existem</b>; Standard ou Premium</td></tr>
+    <tr><td>Event Grid sem dead-letter</td><td>Depois das tentativas, o evento é <b>descartado</b></td></tr>
+    <tr><td>Webhook do Event Grid não recebe nada</td><td>Faltou responder à <b>validação</b> da assinatura</td></tr>
+    <tr><td>local.settings.json no Azure</td><td><b>Não é publicado</b>; use app settings</td></tr>
+    <tr><td>Timer a cada 5 min</td><td><code>0 */5 * * * *</code> (6 campos)</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 20–25%</div>
+  <h1>Segurança, monitoramento e troubleshooting</h1>
+  <p class="lead">Nenhum segredo no código, configuração centralizada e visibilidade ponta a ponta. A resposta certa quase sempre combina identidade gerenciada, Key Vault, App Configuration, OpenTelemetry e uma consulta KQL.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Identidade gerenciada e DefaultAzureCredential</h2>
+  <ul>
+    <li><b>System-assigned:</b> nasce e morre com o recurso, uma por recurso. <b>User-assigned:</b> recurso próprio, reutilizável em vários recursos, sobrevive à exclusão deles.</li>
+    <li><code>DefaultAzureCredential</code> tenta em cadeia: variáveis de ambiente, workload identity, <b>identidade gerenciada</b>, ferramentas de desenvolvedor (Azure CLI, azd, VS Code…). O <b>mesmo código</b> roda local com <code>az login</code> e no Azure com a identidade.</li>
+    <li>Com user-assigned, informe o client ID (<code>AZURE_CLIENT_ID</code> ou <code>managed_identity_client_id</code>).</li>
+    <li>Permissão no <b>plano de dados</b> vem de roles específicas (Key Vault Secrets User, App Configuration Data Reader, Azure Service Bus Data Sender…). Ser Owner/Contributor não dá leitura de dados.</li>
+  </ul>
+
+  <h2 id="d4-2">2. Azure Key Vault</h2>
+  <ul>
+    <li>Guarda <b>segredos</b> (strings), <b>chaves</b> (criptografia; a chave privada não sai do cofre) e <b>certificados</b>.</li>
+    <li><b>Acesso:</b> prefira <b>Azure RBAC</b>. Ler segredo: <b>Key Vault Secrets User</b>. Gerenciar segredos: Key Vault Secrets Officer.</li>
+    <li>Cada atualização cria uma <b>nova versão</b>. Pedir o segredo sem versão retorna a <b>atual</b>.</li>
+    <li><b>Soft delete</b> sempre ligado (retenção de <b>7 a 90 dias</b>, padrão 90): um segredo excluído pode ser recuperado e o nome fica reservado até ser purgado. <b>Purge protection</b> impede purgar antes do fim da retenção.</li>
+    <li><b>Rotação:</b> chaves têm <b>política de rotação automática</b> nativa. Para segredos (ex.: senha de banco), o padrão é o evento <code>SecretNearExpiry</code> no <b>Event Grid</b> disparando uma Function que gera a nova credencial e grava nova versão. Apps que leem sempre a versão atual pegam a troca sozinhos.</li>
+  </ul>
+  <pre><code>from azure.keyvault.secrets import SecretClient
+from azure.identity import DefaultAzureCredential
+kv = SecretClient(vault_url="https://kv-ai200.vault.azure.net", credential=DefaultAzureCredential())
+senha = kv.get_secret("db-pass").value          # versão atual
+kv.set_secret("db-pass", nova_senha)            # cria nova versão</code></pre>
+
+  <h2 id="d4-3">3. Azure App Configuration</h2>
+  <ul>
+    <li>Configuração central em <b>key-values</b>. <b>Labels</b> separam ambientes ou versões (<code>Dev</code>, <code>Prod</code>) para a mesma chave.</li>
+    <li><b>Feature flags</b> (chaves com prefixo <code>.appconfig.featureflag/</code>) ligam e desligam recursos sem novo deploy.</li>
+    <li><b>Referência ao Key Vault:</b> o App Configuration guarda só a URI do segredo; o cliente resolve no Key Vault com a própria credencial. O segredo nunca fica no App Configuration.</li>
+    <li><b>Refresh dinâmico:</b> registre uma <b>chave sentinela</b>; quando ela muda, o provider recarrega toda a configuração. Evita consultar cada chave.</li>
+    <li><b>Snapshots:</b> conjunto imutável de configuração para um release.</li>
+    <li>Leitura via Entra: role <b>App Configuration Data Reader</b>.</li>
+  </ul>
+  <pre><code>from azure.appconfiguration.provider import load, SettingSelector, WatchKey
+config = load(endpoint=APPCONFIG_URL, credential=cred,
+              selects=[SettingSelector(key_filter="chat:*", label_filter="Prod")],
+              keyvault_credential=cred,
+              refresh_on=[WatchKey("chat:sentinel")], refresh_interval=60)
+modelo = config["chat:modelo"]; config.refresh()</code></pre>
+
+  <h2 id="d4-4">4. Rastreamento distribuído com OpenTelemetry</h2>
+  <ul>
+    <li><b>Trace</b> = o caminho inteiro de uma requisição; <b>span</b> = uma operação dentro dele (chamada HTTP, query, mensagem). Spans têm atributos e eventos.</li>
+    <li><b>Azure Monitor OpenTelemetry Distro:</b> <code>pip install azure-monitor-opentelemetry</code> e <code>configure_azure_monitor()</code>, que lê <code>APPLICATIONINSIGHTS_CONNECTION_STRING</code> e instrumenta bibliotecas comuns.</li>
+    <li><b>Propagação:</b> o cabeçalho <b>W3C Trace Context</b> (<code>traceparent</code>) leva o trace ID entre serviços; no Application Insights todos compartilham o mesmo <code>operation_Id</code>.</li>
+    <li><b>Nome do serviço no Application Map</b> (cloud role name): <code>OTEL_SERVICE_NAME</code> ou o atributo de recurso <code>service.name</code>.</li>
+    <li><b>Spans próprios:</b> <code>tracer.start_as_current_span("nome")</code>. Custo e volume: <b>amostragem</b> (sampling).</li>
+  </ul>
+  <pre><code>from azure.monitor.opentelemetry import configure_azure_monitor
+from opentelemetry import trace
+configure_azure_monitor()                       # usa APPLICATIONINSIGHTS_CONNECTION_STRING
+tracer = trace.get_tracer(__name__)
+with tracer.start_as_current_span("gerar-embedding") as span:
+    span.set_attribute("doc.id", doc_id)</code></pre>
+
+  <h2 id="d4-5">5. KQL para logs e métricas</h2>
+  <ul>
+    <li>Pipeline com <code>|</code>: <code>where</code> filtra, <code>project</code> escolhe colunas, <code>extend</code> cria coluna calculada, <code>summarize … by</code> agrega, <code>order by</code>/<code>top</code> ordenam, <code>join</code> une tabelas, <code>render timechart</code> desenha.</li>
+    <li>Tempo: <code>ago(1h)</code>, <code>bin(timestamp, 5m)</code>. Agregações: <code>count()</code>, <code>avg()</code>, <code>percentile(duration, 95)</code>, <code>dcount()</code>.</li>
+    <li><code>has</code> procura <b>termo inteiro</b> e usa o índice (rápido); <code>contains</code> procura substring (mais lento). <code>==</code> diferencia maiúsculas; <code>=~</code> não.</li>
+    <li><b>Nomes de tabela:</b> no Application Insights (clássico) <code>requests</code>, <code>dependencies</code>, <code>exceptions</code>, <code>traces</code> com coluna <code>timestamp</code>; no workspace do Log Analytics <code>AppRequests</code>, <code>AppDependencies</code>, <code>AppExceptions</code>, <code>AppTraces</code> com <code>TimeGenerated</code>.</li>
+  </ul>
+  <pre><code>requests
+| where timestamp > ago(1h)
+| summarize falhas = countif(success == false), p95 = percentile(duration, 95)
+    by bin(timestamp, 5m), cloud_RoleName
+| render timechart
+
+exceptions
+| where timestamp > ago(24h) and outerMessage has "timeout"
+| join kind=inner (requests | project operation_Id, name, url) on operation_Id
+| summarize count() by name
+| top 5 by count_</code></pre>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Mesmo código local e no Azure, sem segredo</td><td><b>DefaultAzureCredential</b> + identidade gerenciada</td></tr>
+    <tr><td>Identidade compartilhada entre vários apps</td><td><b>User-assigned</b></td></tr>
+    <tr><td>Menor privilégio para ler segredo</td><td><b>Key Vault Secrets User</b></td></tr>
+    <tr><td>Recriar segredo com o mesmo nome falha</td><td>Está em <b>soft delete</b>: recupere ou purgue</td></tr>
+    <tr><td>Segredo dentro do App Configuration</td><td>Não: guarde uma <b>referência ao Key Vault</b></td></tr>
+    <tr><td>Recarregar config sem reiniciar</td><td><b>Chave sentinela</b> + refresh</td></tr>
+    <tr><td>Correlacionar logs de vários serviços</td><td><code>traceparent</code> / <code>operation_Id</code></td></tr>
+    <tr><td>Busca rápida por palavra no KQL</td><td><code>has</code>, não <code>contains</code></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Containers</option><option value="2" selected>2 · Dados para IA</option><option value="3">3 · Mensageria e Functions</option><option value="4">4 · Segurança e monitoramento</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema da prova, com Azure CLI e Python. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-ai200</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo (conta gratuita ou créditos), nunca a da empresa, e nenhum dado real. AKS, PostgreSQL e Redis cobram por hora enquanto existirem: crie, faça o lab e rode <code>az group delete -n rg-ai200 --yes --no-wait</code>.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Containers</button>
+    <button class="chipbtn" data-lf="d2">2 · Dados</button>
+    <button class="chipbtn" data-lf="d3">3 · Mensageria</button>
+    <button class="chipbtn" data-lf="d4">4 · Segurança</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">O guia do AI-200 ainda aponta o treinamento para a página do AZ-204, que foi aposentado. Por isso a leitura de referência aqui é a documentação de cada serviço citado nas skills. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e o que muda em relação ao AZ-204</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O AI-200 (Developing AI Cloud Solutions on Azure) leva à certificação <b>Microsoft Certified: Azure AI Cloud Developer Associate</b> e ocupa o lugar do AZ-204, aposentado em 31/jul/2026. O foco é o back-end que sustenta aplicações de IA, não o modelo em si.</p>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Público:</b> participa de todas as fases de soluções de IA no Azure com ênfase em <b>serviços de back-end</b>, do levantamento de requisitos ao monitoramento.</li>
+    <li><b>Proficiência esperada:</b> SDKs do Azure e de terceiros, serviços de dados, monitoramento e troubleshooting, mensageria e eventos, <b>bancos vetoriais</b>, <b>Python</b> e aplicações em containers.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idioma:</b> se a prova não estiver no seu idioma, dá para pedir <b>30 minutos extras</b>. Versões traduzidas chegam cerca de oito semanas depois de cada atualização em inglês.</li>
+    <li><b>Practice assessment</b> oficial no AI Skills Navigator (<code>aka.ms/AI200-PA</code>) e vídeo de preparação (<code>aka.ms/AI200-ExamPrep</code>).</li>
+    <li><b>Renovação:</b> associate expira em 1 ano; renova com avaliação online gratuita no Microsoft Learn.</li>
+  </ul>
+  <h2>O que muda para quem estudou AZ-204</h2>
+  <div class="tbl"><table>
+    <tr><th>Sai ou perde peso</th><th>Entra ou ganha peso</th></tr>
+    <tr><td>Blob Storage em detalhe, API Management, MSAL e Microsoft Graph, Event Hubs e Queue Storage como skill própria</td><td><b>Container Apps</b> (revisões, KEDA), <b>AKS</b> com manifestos, troubleshooting de containers</td></tr>
+    <tr><td>Web apps do App Service como tema central</td><td><b>Vetores</b>: Cosmos DB vector search, <b>pgvector</b>, Redis com RediSearch, RAG com filtro</td></tr>
+    <tr><td>C# como linguagem dominante dos exemplos</td><td><b>Python</b>, <b>OpenTelemetry</b> e <b>KQL</b></td></tr>
+  </table></div>
+  <div class="note"><b>Atenção a duas divergências:</b> (1) a lista de documentação no fim do guia ainda herda links do AZ-204 (API Management, Event Hubs, Blob); o que vale é a lista de skills medidas. (2) Alguns guias de terceiros citam 30–35% para o domínio de dados; a página oficial atual diz <b>25–30%</b>. Confira o guia antes de agendar.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra comandos, parâmetros e trechos de código Python.</li>
+    <li>Faça o practice assessment oficial no dia 9 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e, numa prova nova, costumam reciclar questões do AZ-204. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200" target="_blank" rel="noopener">Guia oficial de estudo do AI-200 (Microsoft Learn, atualizado em 30/nov/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://dev.to/epifive/az-204-retired-ai-200-study-guide-for-azure-ai-cloud-developers-1aa0" target="_blank" rel="noopener">AZ-204 Retired: AI-200 Study Guide (DEV Community)</a></li>
+    <li><a style="color:var(--accent)" href="https://www.mightybs.com/certifications/ai-200/domains/" target="_blank" rel="noopener">AI-200 Exam Domains (Brian Swiger)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem estudou por material do AZ-204 ou genérico.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Geo-replicação, private endpoint no ACR</td><td><b>Premium</b></td></tr>
+    <tr><td>Construir imagem sem Docker local</td><td><code>az acr build</code></td></tr>
+    <tr><td>Reconstruir quando a imagem base recebe patch</td><td>ACR Task com gatilho de <b>imagem base</b></td></tr>
+    <tr><td>Segredo no App Service sem código</td><td>Referência <code>@Microsoft.KeyVault(...)</code> + identidade gerenciada</td></tr>
+    <tr><td>O que cria revisão no Container Apps</td><td>Mudança no <b>template</b> (imagem, env, escala); segredo e ingress não</td></tr>
+    <tr><td>Padrão de escala do Container Apps</td><td>HTTP, <b>10</b> requisições concorrentes, <b>0 a 10</b> réplicas</td></tr>
+    <tr><td>AKS puxa do ACR</td><td><code>az aks update --attach-acr</code></td></tr>
+    <tr><td>Operação mais barata no Cosmos DB</td><td><b>Point read</b> (~1 RU por 1 KB)</td></tr>
+    <tr><td>Strong e Bounded staleness</td><td>Leitura custa ~<b>2x RU</b></td></tr>
+    <tr><td>Índice vetorial para milhões de vetores de 1536 dimensões</td><td><b>diskANN</b> (flat vai até 505)</td></tr>
+    <tr><td>Função de busca vetorial no Cosmos DB</td><td><code>VectorDistance()</code> + <code>ORDER BY</code> + <code>TOP</code></td></tr>
+    <tr><td>Distância de cosseno no pgvector</td><td><code>&lt;=&gt;</code> com índice <code>vector_cosine_ops</code></td></tr>
+    <tr><td>Habilitar pgvector</td><td><code>azure.extensions</code> + <code>CREATE EXTENSION vector</code></td></tr>
+    <tr><td>Service Bus: não perder mensagem se o consumidor cair</td><td><b>PeekLock</b></td></tr>
+    <tr><td>Igualdade em propriedade no filtro de assinatura</td><td><b>Correlation filter</b> (mais eficiente que SQL)</td></tr>
+    <tr><td>Event Grid: padrão interoperável</td><td><b>CloudEvents 1.0</b></td></tr>
+    <tr><td>Functions: serverless novo com VNet e escala a zero</td><td><b>Flex Consumption</b></td></tr>
+    <tr><td>Functions: conexão sem connection string</td><td><code>&lt;CONN&gt;__fullyQualifiedNamespace</code> + role</td></tr>
+    <tr><td>Rotação automática nativa no Key Vault</td><td><b>Chaves</b> (rotation policy); segredos via Event Grid + Function</td></tr>
+    <tr><td>Nome do serviço no Application Map</td><td><code>OTEL_SERVICE_NAME</code> / <code>service.name</code></td></tr>
+    <tr><td>Tabela de requisições no workspace</td><td><code>AppRequests</code> (<code>TimeGenerated</code>)</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>registro de contêiner, tarefas do ACR</td><td>container registry, ACR Tasks</td></tr>
+    <tr><td>revisão, divisão de tráfego</td><td>revision, traffic splitting</td></tr>
+    <tr><td>dimensionamento controlado por eventos</td><td>event-driven scaling</td></tr>
+    <tr><td>arquivo de manifesto</td><td>manifest file</td></tr>
+    <tr><td>unidades de solicitação</td><td>Request Units (RUs)</td></tr>
+    <tr><td>política de indexação, nível de consistência</td><td>indexing policy, consistency level</td></tr>
+    <tr><td>feed de alterações, contêiner de concessões</td><td>change feed, lease container</td></tr>
+    <tr><td>pesquisa de similaridade de vetor, inserções</td><td>vector similarity search, embeddings</td></tr>
+    <tr><td>geração aumentada por recuperação</td><td>retrieval-augmented generation (RAG)</td></tr>
+    <tr><td>fila de mensagens mortas</td><td>dead-letter queue</td></tr>
+    <tr><td>tópicos e assinaturas</td><td>topics and subscriptions</td></tr>
+    <tr><td>gatilhos e associações</td><td>triggers and bindings</td></tr>
+    <tr><td>identidade gerenciada</td><td>managed identity</td></tr>
+    <tr><td>rotação de segredos</td><td>secret rotation</td></tr>
+    <tr><td>rastreamento distribuído</td><td>distributed tracing</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>1 RU</b></td><td>Point read de item de 1 KB no Cosmos DB</td></tr>
+    <tr><td class="num"><b>505 / 4.096</b></td><td>Dimensões máximas: índice flat / quantizedFlat e diskANN</td></tr>
+    <tr><td class="num"><b>10 · 0–10</b></td><td>Requisições concorrentes por réplica e faixa de réplicas padrão no Container Apps</td></tr>
+    <tr><td class="num"><b>6432</b></td><td>Porta do PgBouncer embutido no PostgreSQL flexible server</td></tr>
+    <tr><td class="num"><b>10000</b></td><td>Porta TLS do Azure Managed Redis</td></tr>
+    <tr><td class="num"><b>10</b></td><td>MaxDeliveryCount padrão no Service Bus</td></tr>
+    <tr><td class="num"><b>256 KB / 100 MB</b></td><td>Mensagem máxima no Service Bus Standard / Premium</td></tr>
+    <tr><td class="num"><b>30 · 24 h</b></td><td>Tentativas e TTL padrão de entrega do Event Grid</td></tr>
+    <tr><td class="num"><b>25</b></td><td>Advanced filters por assinatura do Event Grid</td></tr>
+    <tr><td class="num"><b>5 / 10 min</b></td><td>Timeout padrão / máximo no Functions Consumption</td></tr>
+    <tr><td class="num"><b>6 campos</b></td><td>NCRONTAB do timer trigger (segundo primeiro)</td></tr>
+    <tr><td class="num"><b>7–90 dias</b></td><td>Retenção do soft delete no Key Vault (padrão 90)</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Atualização de referência ao Key Vault sem versão no App Service</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: no máximo 90 segundos por questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>sem senha</i> → identidade gerenciada; <i>não pode perder</i> → Service Bus PeekLock; <i>algo aconteceu</i> → Event Grid; <i>mais barato</i> → point read, correlation filter, claim check; <i>escalar a zero pela fila</i> → KEDA.</li>
+    <li>Em código Python, confira nome de parâmetro e método: <code>enable_cross_partition_query</code>, <code>sub_queue</code>, <code>get_secret(...).value</code>.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY="ai200-estudo-v1";
+var S={tasks:{},studied:{},wrong:[],history:[],best:{},bm:{},mod:{},labs:{},updatedAt:0};
+function applyState(p){S.tasks=p.tasks||{};S.studied=p.studied||{};S.wrong=Array.isArray(p.wrong)?p.wrong:[];S.history=Array.isArray(p.history)?p.history:[];S.best=p.best||{};S.bm=p.bm||{};S.mod=p.mod||{};S.labs=p.labs||{};S.updatedAt=p.updatedAt||0;}
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")applyState(p);}}catch(e){}
+function save(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}scheduleRemote();}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function fmt(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var DN={d1:"Containers",d2:"Dados para IA",d3:"Mensageria e Functions",d4:"Segurança e monitoramento"};
+
+/* ---------- Plano (sem datas) ---------- */
+var PLAN=[
+ {label:"Dia 1",title:"Diagnóstico e preparação",desc:"Simulado 1 + Lab 0",tasks:[
+   ["n1","Fazer o Simulado 1 no modo treino como diagnóstico","simulados"],
+   ["n2","Anotar os domínios com mais erros",""],
+   ["n3","Ler Sobre a prova (o que muda do AZ-204)","relatos"],
+   ["k0","Lab 0: assinatura, CLI, Python, resource group e alerta de orçamento","laboratorios"]]},
+ {label:"Dia 2",title:"ACR e App Service",desc:"Domínio 1, partes 1 e 2",tasks:[
+   ["n4","Estudar Container Registry e ACR Tasks","d1-1"],
+   ["n5","Estudar containers no App Service","d1-2"],
+   ["m1","Documentação: ACR Tasks e custom container no App Service","marcadores"],
+   ["k1","Labs 1 e 2 (ACR Tasks, App Service com Key Vault)","laboratorios"]]},
+ {label:"Dia 3",title:"Container Apps, KEDA e AKS",desc:"Domínio 1, partes 3 a 6",tasks:[
+   ["n6","Estudar Container Apps, revisões e KEDA","d1-3"],
+   ["n7","Estudar AKS com manifestos e troubleshooting","d1-5"],
+   ["n8","Simulado do Domínio 1","d1q"],
+   ["k2","Labs 3, 4 e 5 (revisões, KEDA, AKS)","laboratorios"]]},
+ {label:"Dia 4",title:"Cosmos DB for NoSQL",desc:"Domínio 2, partes 1 a 4",tasks:[
+   ["n9","Estudar SDK, RUs, indexação e consistência","d2-1"],
+   ["n10","Estudar vetores e change feed","d2-3"],
+   ["m2","Documentação: index policy, consistency, vector search e change feed processor","marcadores"],
+   ["k3","Labs 6 e 7 (vector search, change feed com Functions)","laboratorios"]]},
+ {label:"Dia 5",title:"PostgreSQL e Redis",desc:"Domínio 2, partes 5 a 7",tasks:[
+   ["n11","Estudar PostgreSQL, pgvector e RAG com filtro","d2-5"],
+   ["n12","Estudar Azure Managed Redis","d2-7"],
+   ["n13","Simulado do Domínio 2","d2q"],
+   ["k4","Labs 8 e 9 (pgvector, Redis)","laboratorios"]]},
+ {label:"Dia 6",title:"Service Bus e Event Grid",desc:"Domínio 3, partes 1 a 3",tasks:[
+   ["n14","Estudar Service Bus (DLQ, sessões, filtros)","d3-1"],
+   ["n15","Estudar Event Grid e a tabela de qual serviço usar","d3-2"],
+   ["k5","Lab 10 (DLQ e assinatura filtrada)","laboratorios"]]},
+ {label:"Dia 7",title:"Azure Functions",desc:"Domínio 3, partes 4 e 5",tasks:[
+   ["n16","Estudar triggers, bindings e o modelo Python v2","d3-4"],
+   ["n17","Estudar planos de hospedagem e deploy","d3-5"],
+   ["n18","Simulado do Domínio 3","d3q"],
+   ["k6","Lab 11 (Functions com Service Bus no Flex Consumption)","laboratorios"]]},
+ {label:"Dia 8",title:"Segurança e observabilidade",desc:"Domínio 4",tasks:[
+   ["n19","Estudar identidade gerenciada, Key Vault e App Configuration","d4-1"],
+   ["n20","Estudar OpenTelemetry e KQL","d4-4"],
+   ["n21","Simulado do Domínio 4","d4q"],
+   ["k7","Labs 12 e 13 (Key Vault, App Configuration, OpenTelemetry, KQL)","laboratorios"]]},
+ {label:"Dia 9",title:"Simulado completo e practice oficial",desc:"Simulado 2 + practice",tasks:[
+   ["n22","Simulado 2 no modo prova","simulados"],
+   ["n23","Fazer o practice assessment oficial (AI Skills Navigator)","ms"],
+   ["n24","Assistir ao vídeo oficial de preparação","video"],
+   ["n25","Revisar erros até zerar a lista","simulados"]]},
+ {label:"Dia 10",title:"Segundo simulado completo e pegadinhas",desc:"Fechamento",tasks:[
+   ["n26","Simulado 3 no modo prova (meta: 85%)","simulados"],
+   ["n27","Revisar erros e reler os domínios onde ficou abaixo de 70%","simulados"],
+   ["n28","Ler Pegadinhas e cola duas vezes, incluindo números e glossário","pegadinhas"],
+   ["n29","Testar a interface no sandbox do exame","sandbox"]]},
+ {label:"Prova",title:"Dia da prova",exam:true,desc:"",tasks:[
+   ["n30","Ler só a tabela Pegadinhas e cola","pegadinhas"],
+   ["n31","Fazer a prova: marcar e voltar nas difíceis",""]]}
+];
+var GO={simulados:["#simulados","Simulados"],pegadinhas:["#pegadinhas","Abrir"],marcadores:["#marcadores","Marcadores"],laboratorios:["#laboratorios","Labs"],relatos:["#relatos","Abrir"],
+ ms:["https://aka.ms/AI200-PA","Abrir ↗"],video:["https://aka.ms/AI200-ExamPrep","Abrir ↗"],sandbox:["https://aka.ms/examdemo","Abrir ↗"]};
+
+/* ---------- Banco de questões ---------- */
+var Q=[
+ // D1 · Containers
+ {id:"c1",d:"d1",r:"acr",p:"Uma empresa precisa replicar o Azure Container Registry para três regiões, servindo imagens perto de cada cluster. Qual SKU do ACR é necessária?",o:["Basic","Standard","Premium","Qualquer SKU, com az acr import"],c:2,e:"Geo-replicação, private endpoint e maior throughput são exclusivos do Premium. `az acr import` copia imagens, mas não mantém um registro replicado."},
+ {id:"c2",d:"d1",r:"acrtasks",p:"O pipeline roda num agente sem Docker instalado. Como construir a imagem a partir do Dockerfile e publicá-la no ACR?",o:["`docker build` seguido de `docker push`","`az acr build -r meuacr -t api:1 .`","`az acr import --source ./Dockerfile`","`az containerapp up --source .` apontando para o ACR"],c:1,e:"`az acr build` é uma quick task: envia o contexto e o ACR constrói e publica na nuvem. `az acr import` copia imagens existentes de outro registro."},
+ {id:"c3",d:"d1",r:"acrtasks",p:"A equipe quer que a imagem da API seja reconstruída automaticamente sempre que a imagem base Python receber patch de segurança. O que usar?",o:["Webhook do ACR chamando o pipeline","ACR Task com gatilho de atualização da imagem base","Política do Azure Policy na assinatura","Tag latest na imagem base do Dockerfile"],c:1,e:"ACR Tasks rastreiam a imagem base e disparam o build quando ela é atualizada. Os gatilhos são commit, imagem base e timer."},
+ {id:"c4",d:"d1",r:"acrtasks",p:"Você quer, numa única definição, construir a imagem, rodar os testes num container e só publicar se passarem. O que usar no ACR?",o:["Quick task com `az acr build`","Multi-step task definida em YAML (acr-task.yaml)","Geo-replicação com webhook","Content trust no registro"],c:1,e:"Multi-step tasks em YAML encadeiam passos build, cmd e push. Uma quick task só constrói e publica."},
+ {id:"c5",d:"d1",r:"acr",p:"Em produção, o time precisa garantir que o deploy use exatamente a imagem testada, mesmo que alguém publique de novo a mesma tag. Como referenciar a imagem?",o:["Pela tag `latest`","Pela tag do ambiente, como `prod`","Pelo digest (`api@sha256:...`)","Pelo nome do repositório sem tag"],c:2,e:"Tags são mutáveis; o digest identifica o conteúdo e é imutável. Tags únicas por build também ajudam, mas só o digest garante."},
+ {id:"c6",d:"d1",r:"appsvc",p:"Um web app do App Service precisa puxar imagens de um ACR privado sem guardar usuário e senha. Qual configuração?",o:["Habilitar o admin user do ACR e colocar a senha em app setting","Identidade gerenciada no web app, role AcrPull no ACR e uso de credenciais da identidade no pull","Tornar o repositório público","Gerar um SAS token para o ACR"],c:1,e:"Com identidade gerenciada e AcrPull (acrUseManagedIdentityCreds), o App Service autentica no ACR via Entra. O admin user é desaconselhado."},
+ {id:"c7",d:"d1",r:"appsvc",p:"O container de uma API Python escuta na porta 8080 e o App Service retorna erro porque não consegue acessá-lo. O que configurar?",o:["App setting `WEBSITES_PORT=8080`","EXPOSE 80 no Dockerfile","Deployment slot de staging","App setting `PORT_MAPPING=80:8080`"],c:0,e:"O App Service espera a porta 80 por padrão; `WEBSITES_PORT` indica a porta em que o container escuta."},
+ {id:"c8",d:"d1",r:"appsvc",p:"Como o código dentro do container lê um app setting configurado no App Service?",o:["Lendo um arquivo `appsettings.json` montado em /home","Como variável de ambiente","Chamando a API do Azure Resource Manager","Pelo SDK do App Configuration"],c:1,e:"App settings são injetados como variáveis de ambiente no container."},
+ {id:"c9",d:"d1",r:"appsvc",p:"A senha do banco está no Key Vault. A API no App Service deve recebê-la como variável de ambiente, sem mudar código. O que fazer?",o:["Copiar o valor para um app setting comum","App setting com `@Microsoft.KeyVault(SecretUri=...)` e identidade gerenciada com leitura de segredos","Montar o Key Vault como volume no container","Usar um connection string do tipo Custom com a URI do Key Vault"],c:1,e:"Referências ao Key Vault resolvem o segredo para o app setting usando a identidade gerenciada do app, que precisa de permissão de leitura (ex.: Key Vault Secrets User)."},
+ {id:"c10",d:"d1",r:"acarev",p:"Você quer manter a versão atual de um Container App com 80% do tráfego e mandar 20% para a nova imagem. O que é necessário?",o:["Modo de revisão single e duas réplicas","Modo de revisão multiple e pesos de tráfego por revisão","Dois ambientes do Container Apps","Um deployment slot de staging"],c:1,e:"Só o modo multiple mantém várias revisões ativas e permite dividir tráfego por peso. Slots são do App Service."},
+ {id:"c11",d:"d1",r:"acarev",p:"Qual destas mudanças cria uma nova revisão em um Azure Container App?",o:["Alterar o valor de um segredo","Mudar o ingress de externo para interno","Trocar a imagem do container","Adicionar credenciais de outro registro"],c:2,e:"Mudanças no template (imagem, variáveis, recursos, escala) são de escopo de revisão. Segredos, ingress e registros são de escopo de aplicação e não criam revisão."},
+ {id:"c12",d:"d1",r:"aca",p:"Três microsserviços em Container Apps precisam se comunicar pela mesma rede virtual e enviar logs ao mesmo workspace. Como organizá-los?",o:["Cada um em seu próprio ambiente","Os três no mesmo ambiente do Container Apps","Um único container app com três containers","Um AKS para os três"],c:1,e:"O ambiente é a fronteira que compartilha rede e Log Analytics; apps do mesmo ambiente se chamam pelo nome."},
+ {id:"c13",d:"d1",r:"acascale",p:"Um worker em Container Apps processa mensagens de uma fila do Service Bus. Ele deve ter custo zero de execução com a fila vazia e escalar conforme o tamanho da fila. Qual configuração?",o:["Regra HTTP com minReplicas 1","Regra custom `azure-servicebus` (KEDA) com minReplicas 0","Regra de CPU a 70% com minReplicas 0","Job agendado a cada minuto"],c:1,e:"O scaler KEDA do Service Bus mede a fila e, com minReplicas 0, o app escala a zero. Escala por CPU não chega a zero."},
+ {id:"c14",d:"d1",r:"acascale",p:"No scaler `azure-servicebus` de uma regra de escala do Container Apps, qual metadado define quantas mensagens cada réplica deve tratar?",o:["`concurrentRequests`","`messageCount`","`maxReplicas`","`pollingInterval`"],c:1,e:"`messageCount` é o alvo de mensagens por réplica. `concurrentRequests` é da regra HTTP."},
+ {id:"c15",d:"d1",r:"acascale",p:"A regra de escala de um Container App precisa da connection string do Service Bus. Como fornecê-la sem deixá-la em texto puro na regra?",o:["Variável de ambiente no Dockerfile","Guardar como segredo do container app e referenciar na autenticação da regra (secretRef)","Colocar na URL do metadata da regra","Gravar num ConfigMap"],c:1,e:"A regra referencia um segredo do app (`--scale-rule-auth connection=nome-do-segredo`). Identidade gerenciada também é opção; texto puro não."},
+ {id:"c16",d:"d1",r:"acascale",p:"Um Container App com ingress HTTP foi criado sem nenhuma regra de escala. Como ele escala?",o:["Não escala: fica com 1 réplica fixa","Por CPU, de 1 a 30 réplicas","Por requisições HTTP concorrentes (10 por réplica), de 0 a 10 réplicas","Por memória, de 0 a 300 réplicas"],c:2,e:"O padrão é regra HTTP com 10 requisições concorrentes por réplica, mínimo 0 e máximo 10."},
+ {id:"c17",d:"d1",r:"aca",p:"Um processo de reindexação de embeddings roda toda madrugada, termina e não deve ficar ocioso. No Container Apps, qual recurso usar?",o:["Container app com minReplicas 1","Container Apps job com gatilho agendado (cron)","Revisão em modo multiple","Ingress interno"],c:1,e:"Jobs executam tarefas finitas com gatilho manual, agendado ou por evento; apps são serviços contínuos."},
+ {id:"c18",d:"d1",r:"aks",p:"Os pods de um AKS falham ao puxar imagens de um ACR da mesma assinatura. Qual comando resolve com menor esforço?",o:["`kubectl create secret docker-registry` com a senha do admin","`az aks update -n aks -g rg --attach-acr meuacr`","`az acr update --public-network-enabled true`","`az aks get-credentials --admin`"],c:1,e:"`--attach-acr` concede AcrPull à identidade do kubelet. O secret com admin user funciona, mas é desaconselhado e dá mais trabalho."},
+ {id:"c19",d:"d1",r:"aks",p:"Você editou `deployment.yaml` para trocar a imagem de um Deployment que já existe no AKS. Qual comando aplica a mudança de forma declarativa?",o:["`kubectl create -f deployment.yaml`","`kubectl apply -f deployment.yaml`","`kubectl run api --image ...`","`az aks command invoke`"],c:1,e:"`kubectl apply` cria ou atualiza conforme o manifesto. `create` falha se o recurso já existe."},
+ {id:"c20",d:"d1",r:"aks",p:"Uma API em AKS precisa de um IP público para receber tráfego da internet. Qual tipo de Service declarar?",o:["ClusterIP","LoadBalancer","Headless (clusterIP: None)","ExternalName"],c:1,e:"LoadBalancer provisiona um balanceador do Azure com IP público. ClusterIP é só interno."},
+ {id:"c21",d:"d1",r:"akstrouble",p:"Um pod está em `ImagePullBackOff`. Qual comando mostra o motivo exato?",o:["`kubectl logs POD`","`kubectl describe pod POD` e ler a seção Events","`kubectl top pod POD`","`az aks show`"],c:1,e:"O container nem iniciou, então não há log. Os eventos do pod mostram o erro de pull (tag inexistente, sem permissão)."},
+ {id:"c22",d:"d1",r:"akstrouble",p:"Um pod está em `CrashLoopBackOff` e o container atual acabou de reiniciar. Como ver o log da execução que quebrou?",o:["`kubectl logs POD --previous`","`kubectl get events`","`kubectl describe node`","`kubectl logs POD -f`"],c:0,e:"`--previous` traz o log do container anterior, que terminou com erro."},
+ {id:"c23",d:"d1",r:"akstrouble",p:"Um pod fica em `Pending` e o describe mostra `FailedScheduling: Insufficient cpu`. Qual a causa?",o:["Imagem inexistente","Nenhum nó tem CPU livre para os requests do pod","Liveness probe falhando","Service sem selector"],c:1,e:"O scheduler usa os requests; se nenhum nó comporta, o pod fica pendente. Reduza requests ou aumente o node pool (ou habilite cluster autoscaler)."},
+ {id:"c24",d:"d1",r:"akstrouble",p:"Um Service do AKS não responde e `kubectl get endpoints api` está vazio, embora os pods estejam Running. Causa mais provável?",o:["Porta errada no Dockerfile","Selector do Service não casa com os labels dos pods","Falta de LoadBalancer","Cluster sem DNS"],c:1,e:"Endpoints vazios significam que nenhum pod pronto casa com o selector. Também acontece se a readiness probe falha."},
+ {id:"c25",d:"d1",r:"acamon",p:"Em Container Apps, onde ver em tempo real o que a aplicação escreve em stdout?",o:["`az containerapp logs show --follow` ou a tabela ContainerAppConsoleLogs_CL","Tabela AzureActivity","`az containerapp revision list`","Métricas de CPU no portal"],c:0,e:"Console logs (stdout/stderr) ficam em ContainerAppConsoleLogs_CL e podem ser acompanhados com `logs show --follow`. Eventos da plataforma ficam em ContainerAppSystemLogs_CL."},
+ {id:"c26",d:"d1",r:"acamon",p:"Uma nova revisão de Container App não fica pronta e o app não escreveu nada no console. Onde investigar eventos da plataforma, como falha de pull ou de probe?",o:["ContainerAppConsoleLogs_CL","ContainerAppSystemLogs_CL","AppRequests","Heartbeat"],c:1,e:"System logs trazem eventos do Container Apps (provisionamento, pull, probes, escala)."},
+ {id:"c27",d:"d1",r:"aks",p:"Durante o aquecimento de cache, um pod não deve receber tráfego, mas também não deve ser reiniciado. Qual probe usar?",o:["livenessProbe","readinessProbe","startupProbe com failureThreshold 1","Nenhuma: use preStop hook"],c:1,e:"A readiness tira o pod do balanceamento enquanto falha, sem reiniciar. A liveness reinicia o container."},
+ {id:"c28",d:"d1",r:"aks",p:"Pods do AKS precisam montar segredos do Key Vault sem credenciais no cluster. Qual combinação?",o:["Secret do Kubernetes com o valor copiado","Secrets Store CSI Driver com provider do Azure Key Vault e workload identity","ConfigMap com a URI do Key Vault","Admin user do ACR"],c:1,e:"O CSI driver monta segredos do Key Vault como volume, autenticando via workload identity (Entra)."},
+ {id:"c29",d:"d1",r:"aca",p:"Uma API de embeddings só deve ser chamada por outros apps do mesmo ambiente do Container Apps. Como configurar o ingress?",o:["Externo com restrição de IP","Interno","Desabilitado","Externo com TCP"],c:1,e:"Ingress interno expõe o app só dentro do ambiente; sem ingress, nem os vizinhos conseguem chamar por HTTP."},
+ {id:"c30",d:"d1",r:"acrtasks",p:"O ACR acumula milhares de imagens de build. Como apagar automaticamente tags com mais de 30 dias?",o:["Azure Policy de retenção na assinatura","ACR Task com timer executando `acr purge --ago 30d`","Lifecycle management da storage account","`az acr repository delete` no pipeline de cada build"],c:1,e:"O comando `acr purge` rodando numa task agendada é a forma documentada de limpar tags e manifestos antigos."},
+
+ // D2 · Dados para IA
+ {id:"b1",d:"d2",r:"cosmos",p:"A aplicação sabe o `id` e a partition key do documento. Qual a forma mais barata de lê-lo no Cosmos DB for NoSQL?",o:["`SELECT * FROM c WHERE c.id = @id`","Point read com `read_item(item=id, partition_key=pk)`","Ler o change feed","Query com `enable_cross_partition_query=True`"],c:1,e:"Point read evita o motor de consulta e custa cerca de 1 RU para um item de 1 KB."},
+ {id:"b2",d:"d2",r:"cosmos",p:"No SDK Python, uma query filtra por `categoria`, que não é a partition key. O que é necessário para ela retornar dados de todas as partições?",o:["`populate_query_metrics=True`","`enable_cross_partition_query=True`","`partition_key=None` no `get_container_client`","Criar índice composto em categoria"],c:1,e:"Consultas sem filtro de partition key são cross-partition e precisam ser habilitadas; também custam mais RU."},
+ {id:"b3",d:"d2",r:"cosmoscons",p:"Qual é o nível de consistência padrão de uma conta do Azure Cosmos DB?",o:["Strong","Bounded staleness","Session","Eventual"],c:2,e:"Session é o padrão: o cliente lê as próprias escritas dentro da sessão."},
+ {id:"b4",d:"d2",r:"cosmoscons",p:"Um serviço de saldo precisa que toda leitura retorne a última escrita confirmada, em qualquer réplica. Qual nível de consistência?",o:["Strong","Session","Consistent prefix","Eventual"],c:0,e:"Strong é linearizável. Não está disponível com múltiplas regiões de escrita e custa mais RU por leitura."},
+ {id:"b5",d:"d2",r:"cosmoscons",p:"Uma conta configurada como Strong gasta muitas RUs em leituras de um catálogo que tolera pequenos atrasos. Como reduzir o custo sem mudar a conta?",o:["Pedir consistência Session ou Eventual nas leituras desse cliente","Aumentar a RU provisionada","Desligar a indexação","Usar consistência Strong apenas na escrita"],c:0,e:"Leituras Strong e Bounded staleness custam cerca de 2x RU. O cliente pode relaxar a consistência por requisição, nunca fortalecer."},
+ {id:"b6",d:"d2",r:"cosmoscons",p:"Como é definido o atraso máximo no nível Bounded staleness?",o:["Número de partições","K versões ou T intervalo de tempo","Tamanho do documento","Quantidade de regiões de escrita"],c:1,e:"Bounded staleness garante que as leituras não fiquem mais de K versões ou T tempo atrás das escritas."},
+ {id:"b7",d:"d2",r:"cosmosidx",p:"Um container recebe milhões de escritas por hora, mas as consultas só filtram por `tenantId` e `status`. Como reduzir o custo de escrita?",o:["Indexing mode none","Incluir só `/tenantId/?` e `/status/?` e excluir `/*`","Trocar a consistência para Eventual","Criar índice composto em todas as propriedades"],c:1,e:"Cada propriedade indexada custa RU na escrita. Incluir só o que é consultado barateia as gravações e mantém as queries."},
+ {id:"b8",d:"d2",r:"cosmosidx",p:"A query `SELECT * FROM c ORDER BY c.data DESC, c.prioridade ASC` falha. O que falta?",o:["Índice espacial","Índice composto com `/data DESC` e `/prioridade ASC`","Habilitar cross-partition","Point read"],c:1,e:"ORDER BY em várias propriedades exige índice composto na mesma ordem e direção (ou inversa completa)."},
+ {id:"b9",d:"d2",r:"cosmos",p:"Qual partition key é mais adequada para um container de conversas de um chatbot multi-tenant, consultado quase sempre por usuário?",o:["`/pais`","`/userId`","`/dataCriacao` (dia)","`/tipo` com dois valores"],c:1,e:"Boa partition key tem alta cardinalidade, distribui carga e aparece nos filtros. Data por dia concentra escritas numa partição quente."},
+ {id:"b10",d:"d2",r:"cosmos",p:"A aplicação começou a receber HTTP 429 do Cosmos DB em horário de pico. O que significa?",o:["Documento maior que 2 MB","As requisições excederam as RU/s disponíveis (rate limiting)","Token de sessão inválido","Partition key ausente"],c:1,e:"429 é limitação por RU. O SDK faz retry; soluções: autoscale, mais RU/s ou otimizar consultas e partition key."},
+ {id:"b11",d:"d2",r:"cosmosvec",p:"Para fazer busca por similaridade de embeddings num container do Cosmos DB for NoSQL, o que precisa ser definido no container?",o:["Somente um índice composto no campo do vetor","Uma vector embedding policy (caminho, tipo, dimensões, função de distância) e um índice vetorial na indexing policy","Um TTL para o campo do vetor","Uma stored procedure de similaridade"],c:1,e:"A vector embedding policy descreve o vetor e a indexing policy recebe `vectorIndexes` (flat, quantizedFlat ou diskANN)."},
+ {id:"b12",d:"d2",r:"cosmosvec",p:"Você vai armazenar 20 milhões de embeddings de 1536 dimensões e quer baixa latência com bom recall. Qual tipo de índice vetorial no Cosmos DB?",o:["flat","diskANN","range","spatial"],c:1,e:"diskANN é aproximado e feito para grande escala, até 4.096 dimensões. Flat é exato e limitado a 505 dimensões."},
+ {id:"b13",d:"d2",r:"cosmosvec",p:"Qual consulta retorna os 5 documentos mais parecidos com o vetor `@v` no Cosmos DB?",o:["`SELECT TOP 5 c.id FROM c ORDER BY VectorDistance(c.embedding, @v)`","`SELECT TOP 5 c.id FROM c WHERE c.embedding = @v`","`SELECT TOP 5 c.id FROM c ORDER BY c.embedding DESC`","`SELECT c.id FROM c WHERE ARRAY_CONTAINS(c.embedding, @v)`"],c:0,e:"`VectorDistance()` calcula a similaridade e ORDER BY ordena do mais parecido para o menos; TOP limita o k."},
+ {id:"b14",d:"d2",r:"cosmosvec",p:"Depois de habilitar vetores, a escrita de documentos ficou cara. O índice comum ainda indexa cada posição do array de embedding. O que fazer?",o:["Adicionar o caminho do vetor em excludedPaths da indexing policy","Trocar para consistência Eventual","Reduzir o TTL","Usar índice composto no vetor"],c:0,e:"O vetor deve ser atendido só pelo índice vetorial; excluí-lo do índice comum reduz o custo de escrita."},
+ {id:"b15",d:"d2",r:"cosmosvec",p:"No RAG de um app multi-tenant, a busca vetorial no Cosmos DB deve considerar só documentos do tenant atual. Como montar a consulta?",o:["Buscar os 100 mais parecidos e filtrar no código","`WHERE c.tenantId = @t` junto do `ORDER BY VectorDistance(...)`","Um container por consulta","Usar consistência Strong"],c:1,e:"Filtros WHERE e busca vetorial podem ser combinados na mesma query; filtrar pela partition key ainda reduz RU."},
+ {id:"b16",d:"d2",r:"cosmoscf",p:"No change feed processor do Cosmos DB, qual componente guarda os checkpoints e distribui as partições entre as instâncias?",o:["O container monitorado","O container de leases","O delegate","O token de sessão"],c:1,e:"O lease container armazena o estado do processamento e coordena quais instâncias leem quais partições."},
+ {id:"b17",d:"d2",r:"cosmoscf",p:"Um processo usa o change feed (modo latest version) para manter um índice de busca. Documentos apagados continuam no índice. Qual abordagem recomendada?",o:["Ativar o modo de consistência Strong","Usar soft delete (flag deleted) e TTL para remover depois","Ler o change feed com start time no passado","Criar um segundo lease container"],c:1,e:"No modo padrão, deletes não aparecem no change feed. O padrão é marcar como deletado (update visível no feed) e expirar com TTL."},
+ {id:"b18",d:"d2",r:"cosmoscf",p:"Um change feed processor não acompanha o volume. Como escalar horizontalmente?",o:["Rodar mais instâncias com o mesmo nome de processador e o mesmo lease container","Criar um lease container por instância","Aumentar o TTL","Trocar para ReceiveAndDelete"],c:0,e:"Instâncias com o mesmo processador e leases dividem as partições automaticamente."},
+ {id:"b19",d:"d2",r:"cosmoscf",p:"Sempre que um documento for criado ou alterado no Cosmos DB, é preciso gerar o embedding dele. Qual abordagem serverless em Python?",o:["Timer trigger que lê o container inteiro a cada minuto","Azure Functions com gatilho Cosmos DB (change feed) e lease container","Event Grid system topic do Cosmos DB","Stored procedure post-trigger"],c:1,e:"O gatilho Cosmos DB do Functions usa o change feed processor e entrega os documentos alterados ao seu código."},
+ {id:"b20",d:"d2",r:"pgvec",p:"Num Azure Database for PostgreSQL flexible server, `CREATE EXTENSION vector;` falha dizendo que a extensão não é permitida. O que fazer?",o:["Instalar o pgvector via apt no servidor","Adicionar VECTOR ao parâmetro de servidor `azure.extensions` e repetir o comando","Migrar para Cosmos DB","Reiniciar o servidor em modo single"],c:1,e:"No flexible server, extensões precisam estar na allowlist `azure.extensions` antes do CREATE EXTENSION."},
+ {id:"b21",d:"d2",r:"pgvec",p:"Qual tipo de coluna guarda um embedding de 1536 dimensões com pgvector?",o:["`float8[]`","`vector(1536)`","`jsonb`","`bytea`"],c:1,e:"O tipo `vector(n)` do pgvector fixa as dimensões e permite operadores e índices vetoriais."},
+ {id:"b22",d:"d2",r:"pgvec",p:"Qual operador do pgvector calcula a distância de cosseno?",o:["`<->`","`<=>`","`<#>`","`@@`"],c:1,e:"`<=>` é cosseno, `<->` é L2 (euclidiana) e `<#>` é produto interno negativo."},
+ {id:"b23",d:"d2",r:"pgvec",p:"A tabela de chunks está vazia hoje e será carregada aos poucos. Você quer criar o índice vetorial já. Qual tipo de índice pgvector é mais adequado?",o:["IVFFlat, porque o build é rápido","HNSW, que não depende dos dados existentes para montar a estrutura","B-tree na coluna vector","GIN na coluna vector"],c:1,e:"IVFFlat calcula as listas a partir dos dados; criado numa tabela vazia, fica ruim. HNSW pode ser criado antes da carga."},
+ {id:"b24",d:"d2",r:"pgvec",p:"Há um índice `USING hnsw (embedding vector_l2_ops)`, mas a consulta usa `ORDER BY embedding <=> $1` e o plano mostra seq scan. Por quê?",o:["HNSW não suporta ORDER BY","A classe de operador do índice (L2) não casa com o operador da consulta (cosseno)","Falta ANALYZE","ef_search está baixo"],c:1,e:"O índice só atende o operador da sua classe. Para `<=>` crie com `vector_cosine_ops` (ou mude a consulta)."},
+ {id:"b25",d:"d2",r:"pgvec",p:"Com índice HNSW, a busca está rápida mas o recall está baixo. Qual ajuste em tempo de consulta melhora o recall?",o:["Aumentar `hnsw.ef_search`","Reduzir `maintenance_work_mem`","Aumentar `ivfflat.lists`","Trocar o operador para `<#>`"],c:0,e:"`hnsw.ef_search` aumenta a lista de candidatos na busca: mais recall, mais latência. No IVFFlat o equivalente é `ivfflat.probes`."},
+ {id:"b26",d:"d2",r:"pgvec",p:"A criação de um índice HNSW sobre milhões de linhas está muito lenta. Qual ajuste de sessão ajuda?",o:["Aumentar `maintenance_work_mem` e `max_parallel_maintenance_workers`","Aumentar `work_mem` só para SELECT","Desligar o autovacuum","Reduzir `max_connections`"],c:0,e:"O build do índice usa maintenance_work_mem; se o grafo couber em memória e houver workers paralelos, o build acelera muito."},
+ {id:"b27",d:"d2",r:"pgvec",p:"No RAG, a busca deve trazer os 5 chunks mais parecidos apenas do tenant 7. Qual consulta é adequada?",o:["`SELECT * FROM chunks ORDER BY embedding <=> %s LIMIT 5` e filtrar o tenant no Python","`SELECT id, texto FROM chunks WHERE tenant_id = %s ORDER BY embedding <=> %s LIMIT 5`","`SELECT id FROM chunks WHERE embedding = %s AND tenant_id = 7`","`SELECT id FROM chunks GROUP BY tenant_id ORDER BY embedding`"],c:1,e:"Filtro de metadados no WHERE com ORDER BY por distância e LIMIT k. Filtrar depois no código pode devolver menos de 5 resultados do tenant."},
+ {id:"b28",d:"d2",r:"pgb",p:"Uma function app em Python abre uma conexão nova ao PostgreSQL por execução e, em picos, o servidor recusa conexões. Qual a melhor correção?",o:["Aumentar a camada para Memory Optimized","Usar o PgBouncer embutido do flexible server (porta 6432) e pool de conexões","Desabilitar SSL","Criar réplicas de leitura"],c:1,e:"Abrir conexão é caro e o número é limitado. Pool na aplicação e PgBouncer reutilizam conexões e aumentam o throughput."},
+ {id:"b29",d:"d2",r:"pg",p:"A aplicação deve se conectar ao Azure Database for PostgreSQL sem senha no código. Como?",o:["Autenticação Microsoft Entra: obter um token de acesso com a identidade e usá-lo como senha","Guardar a senha no Dockerfile","Usar o usuário admin com senha vazia","Liberar o firewall para 0.0.0.0/0"],c:0,e:"Com Entra, o token (escopo ossrdbms-aad) obtido por DefaultAzureCredential substitui a senha na conexão."},
+ {id:"b30",d:"d2",r:"pg",p:"Um servidor PostgreSQL vai manter índices HNSW grandes que precisam ficar em memória para baixa latência. Qual camada de computação?",o:["Burstable","General Purpose","Memory Optimized","Qualquer uma: o índice fica em disco"],c:2,e:"Memory Optimized oferece mais memória por vCore, o que mantém o grafo HNSW em cache."},
+ {id:"b31",d:"d2",r:"pg",p:"Cada chunk tem metadados variáveis (fonte, autor, tags) e você precisa filtrar por eles com eficiência. Qual modelagem no PostgreSQL?",o:["Coluna `text` com JSON serializado","Coluna `jsonb` com índice GIN","Uma tabela por tipo de metadado sem índice","Coluna `vector` com os metadados"],c:1,e:"jsonb guarda estrutura flexível e o índice GIN acelera filtros de contenção e existência de chaves."},
+ {id:"b32",d:"d2",r:"pgvec",p:"Sem nenhum índice vetorial, como é a busca `ORDER BY embedding <=> $1 LIMIT 5` no pgvector?",o:["Aproximada, mas rápida","Exata, varrendo todas as linhas","Retorna erro","Usa o índice da chave primária"],c:1,e:"Sem índice, o pgvector faz busca exata (recall perfeito) com scan completo. HNSW e IVFFlat trocam um pouco de recall por velocidade."},
+ {id:"b33",d:"d2",r:"redis",p:"Uma API consulta o banco a cada requisição de um catálogo que muda pouco. Qual padrão com Azure Managed Redis?",o:["Write-behind","Cache-aside: lê do cache, em falha busca no banco e grava no cache com TTL","Gravar tudo só no Redis","Read-through com consistência Strong"],c:1,e:"No cache-aside a aplicação controla o cache: tenta ler, em miss carrega da fonte e popula com expiração."},
+ {id:"b34",d:"d2",r:"redis",p:"Qual comando grava um valor no Redis e define expiração de 5 minutos numa única operação atômica?",o:["`SET chave valor` e depois `EXPIRE chave 300`","`SET chave valor EX 300`","`HSET chave valor 300`","`PERSIST chave 300`"],c:1,e:"`SET ... EX` grava e define TTL atomicamente. Dois comandos separados podem deixar a chave sem TTL se o segundo falhar."},
+ {id:"b35",d:"d2",r:"redis",p:"Após atualizar o preço de um produto no banco, clientes ainda veem o valor antigo vindo do cache. Qual é a correção típica?",o:["Reduzir a memória do cache","Invalidar a chave (DEL) ao atualizar a fonte","Trocar a política de eviction para noeviction","Aumentar o TTL"],c:1,e:"Invalidar na escrita força a próxima leitura a recarregar da fonte. TTL curto apenas limita o tempo de dado velho."},
+ {id:"b36",d:"d2",r:"redis",p:"Você quer usar o Azure Managed Redis para busca vetorial por similaridade. O que é necessário?",o:["Módulo RediSearch, habilitado na criação do cache, e um índice com campo VECTOR (FT.CREATE)","Somente chaves do tipo string com o embedding em JSON","Ativar persistência AOF","Cluster OSS sem módulos"],c:0,e:"Vetores no Redis vêm do RediSearch: FT.CREATE com campo VECTOR (HNSW ou FLAT) e consulta KNN com FT.SEARCH. Módulos são escolhidos na criação."},
+ {id:"b37",d:"d2",r:"redis",p:"Para economizar chamadas ao modelo, perguntas parecidas devem reutilizar respostas já geradas. Qual padrão com Redis?",o:["Cache por chave exata do texto do prompt","Cache semântico: guardar embedding do prompt e resposta, e reutilizar quando a similaridade passar de um limiar","Pub/Sub entre instâncias","Eviction allkeys-random"],c:1,e:"Cache semântico compara embeddings, então perguntas com outras palavras mas mesmo sentido acertam o cache."},
+ {id:"b38",d:"d2",r:"redis",p:"O cache mistura chaves com TTL (sessões) e sem TTL (configuração que nunca deve sair). Quando a memória encher, só as chaves com TTL devem ser removidas, as menos usadas primeiro. Qual política?",o:["allkeys-lru","volatile-lru","noeviction","allkeys-random"],c:1,e:"volatile-* só considera chaves com expiração; allkeys-* considera todas."},
+
+ // D3 · Mensageria e Functions
+ {id:"m1",d:"d3",r:"sb",p:"Os eventos de cada pedido devem ser processados em ordem, mas pedidos diferentes podem ser processados em paralelo. Qual recurso do Service Bus?",o:["Partições","Sessões com o ID do pedido como session_id","Detecção de duplicatas","Mensagens agendadas"],c:1,e:"Sessões garantem FIFO e processamento exclusivo por grupo relacionado, permitindo paralelismo entre grupos."},
+ {id:"m2",d:"d3",r:"sbdlq",p:"Uma mensagem falha no processamento repetidamente. Sem configuração extra, o que acontece no Service Bus?",o:["É apagada após 3 tentativas","Vai para a dead-letter queue ao passar de MaxDeliveryCount (padrão 10)","Fica na fila para sempre","Volta para o remetente"],c:1,e:"Cada abandon ou lock expirado conta uma entrega; ao exceder MaxDeliveryCount (padrão 10) a mensagem vai para a DLQ."},
+ {id:"m3",d:"d3",r:"sbdlq",p:"Em Python, como ler as mensagens da dead-letter queue da fila `pedidos`?",o:["`get_queue_receiver(\"pedidos/dlq\")`","`get_queue_receiver(\"pedidos\", sub_queue=ServiceBusSubQueue.DEAD_LETTER)`","`get_subscription_receiver(\"pedidos\", \"deadletter\")`","`peek_messages(\"pedidos\", dead_letter=True)`"],c:1,e:"A DLQ é uma subfila; no SDK Python ela é acessada com `sub_queue=ServiceBusSubQueue.DEAD_LETTER`."},
+ {id:"m4",d:"d3",r:"sb",p:"O consumidor pode cair no meio do processamento e nenhuma mensagem pode ser perdida. Qual modo de recebimento usar?",o:["ReceiveAndDelete","PeekLock, completando a mensagem só após processar","Peek sem lock","Qualquer um, a fila tem retry"],c:1,e:"PeekLock bloqueia sem remover; se o consumidor cair, o lock expira e a mensagem volta. ReceiveAndDelete remove ao ler."},
+ {id:"m5",d:"d3",r:"sb",p:"Uma assinatura de tópico deve receber apenas mensagens com a propriedade `regiao` igual a `BR`. Qual filtro é mais eficiente?",o:["SQL filter `regiao LIKE '%BR%'`","Correlation filter com a propriedade regiao = BR","Boolean filter true","Filtrar no consumidor e descartar"],c:1,e:"Correlation filters comparam igualdade e são mais eficientes que SQL filters, que avaliam expressões."},
+ {id:"m6",d:"d3",r:"sb",p:"Um namespace do Service Bus na camada Basic não permite criar tópicos. O que fazer?",o:["Criar uma fila com várias assinaturas","Mudar para Standard ou Premium","Habilitar sessões","Usar partições"],c:1,e:"Basic só oferece filas. Tópicos e assinaturas exigem Standard ou Premium."},
+ {id:"m7",d:"d3",r:"sb",p:"Uma fila do Service Bus Standard precisa transportar documentos de 40 MB para processamento, com o menor custo. O que fazer?",o:["Dividir em mensagens de 256 KB sem ordem","Claim check: gravar o documento no Blob Storage e enviar só a referência na mensagem","Mudar para Basic","Compactar e enviar no corpo"],c:1,e:"Standard aceita até 256 KB. Premium vai a 100 MB, mas o claim check resolve com custo menor."},
+ {id:"m8",d:"d3",r:"sb",p:"Um produtor pode reenviar a mesma mensagem após timeout de rede. Como evitar processamento duplicado no Service Bus?",o:["Habilitar detecção de duplicatas e definir um message_id determinístico","Usar ReceiveAndDelete","Reduzir o TTL","Desabilitar retries do SDK"],c:0,e:"A detecção de duplicatas descarta mensagens com o mesmo message_id dentro da janela configurada."},
+ {id:"m9",d:"d3",r:"sb",p:"Um lembrete deve ser processado só daqui a 24 horas. Como fazer com Service Bus?",o:["Mensagem agendada (scheduled enqueue time / schedule_messages)","defer na hora do envio","TTL de 24 horas","Sessão com timeout"],c:0,e:"Mensagens agendadas ficam invisíveis até o horário definido."},
+ {id:"m10",d:"d3",r:"sbdlq",p:"Mensagens que expiram pelo TTL estão sumindo sem rastro. O time quer analisá-las. O que habilitar?",o:["Dead-lettering na expiração da mensagem","Detecção de duplicatas","Auto-forwarding para outra fila","Sessões"],c:0,e:"Por padrão, mensagens expiradas são descartadas; com dead-lettering na expiração elas vão para a DLQ."},
+ {id:"m11",d:"d3",r:"sb",p:"Um pedido criado deve ser entregue a três sistemas independentes (faturamento, estoque e notificação), cada um no seu ritmo. Qual estrutura do Service Bus?",o:["Uma fila com três consumidores","Um tópico com três assinaturas","Três filas com sessões","Uma fila particionada"],c:1,e:"Em fila, cada mensagem vai para um só consumidor. Tópico com assinaturas entrega uma cópia para cada."},
+ {id:"m12",d:"d3",r:"eg",p:"Ao criar uma assinatura do Event Grid para um webhook próprio, ela falha na validação. O que o endpoint precisa fazer?",o:["Responder ao SubscriptionValidationEvent devolvendo o validationCode (ou abrir a validationUrl)","Retornar HTTP 202 para qualquer requisição","Ter certificado de cliente","Estar dentro de uma VNet"],c:0,e:"Webhooks precisam provar que são donos do endpoint. Handlers Azure como Functions e Service Bus não precisam."},
+ {id:"m13",d:"d3",r:"egretry",p:"Qual é a política de retry padrão do Event Grid para um endpoint que falha?",o:["3 tentativas em 1 minuto","Backoff exponencial, até 30 tentativas ou 24 horas","Tentativas a cada 5 minutos para sempre","Nenhum retry"],c:1,e:"Padrão: até 30 tentativas e TTL de 1440 minutos, com backoff exponencial. Ambos são configuráveis."},
+ {id:"m14",d:"d3",r:"egretry",p:"Depois de esgotar as tentativas, o que acontece com um evento do Event Grid se nada foi configurado?",o:["Vai para uma DLQ automática","É descartado","Fica em fila até o endpoint voltar","É devolvido ao publicador"],c:1,e:"Sem dead-letter (container de Blob) configurado, o evento não entregue é descartado."},
+ {id:"m15",d:"d3",r:"egfilter",p:"Uma Function deve ser acionada apenas quando um arquivo `.jpg` for criado num container de Blob. Como filtrar a assinatura do Event Grid?",o:["Tipo Microsoft.Storage.BlobCreated e subject terminando com .jpg","Advanced filter em data.contentLength","Tipo BlobDeleted e subject começando com .jpg","Filtrar dentro da Function"],c:0,e:"Filtros por tipo de evento e por sufixo do subject evitam entregar eventos desnecessários."},
+ {id:"m16",d:"d3",r:"egfilter",p:"Um handler só deve receber eventos de pedidos com `data.valor` acima de 1000. Qual recurso do Event Grid?",o:["Subject filter","Advanced filter NumberGreaterThan em data.valor","Correlation filter","Sessão"],c:1,e:"Advanced filters avaliam campos do evento, inclusive dentro de data; há limite de 25 por assinatura."},
+ {id:"m17",d:"d3",r:"eg",p:"Sua aplicação quer publicar eventos próprios (ex.: DocumentoIndexado) para vários assinantes. O que criar no Event Grid?",o:["System topic","Custom topic e publicar com EventGridPublisherClient","Event Hub","Fila do Service Bus"],c:1,e:"Custom topics recebem eventos da sua aplicação; system topics são para eventos de recursos do Azure."},
+ {id:"m18",d:"d3",r:"eg",p:"Qual esquema de evento escolher para máxima interoperabilidade com outras nuvens e ferramentas?",o:["Event Grid schema","CloudEvents 1.0","Schema customizado","Avro"],c:1,e:"CloudEvents é uma especificação aberta da CNCF, suportada nativamente pelo Event Grid."},
+ {id:"m19",d:"d3",r:"sb",p:"Um comando de pagamento não pode se perder, precisa de ordem, transação e tratamento de falhas. Qual serviço?",o:["Event Grid","Service Bus","Event Hubs","Storage Queue"],c:1,e:"Mensagens de alto valor (comandos) com ordem, transações, DLQ e duplicatas são o caso do Service Bus."},
+ {id:"m20",d:"d3",r:"eg",p:"Milhões de eventos de telemetria por segundo precisam ser ingeridos e reprocessados por offset. Qual serviço?",o:["Event Grid","Service Bus Premium","Event Hubs","Storage Queue"],c:2,e:"Event Hubs é streaming de alto volume com partições e retenção para replay. Event Grid é roteamento de eventos discretos."},
+ {id:"m21",d:"d3",r:"fntb",p:"No modelo de programação Python v2 do Azure Functions, como uma função HTTP é declarada?",o:["Em function.json com bindings","Com o decorator `@app.route(...)` em function_app.py","Com Flask dentro do host.json","Com `func new` apenas, sem código"],c:1,e:"O modelo v2 usa decorators em function_app.py; function.json é do modelo v1."},
+ {id:"m22",d:"d3",r:"fntb",p:"Sobre triggers e bindings no Azure Functions, qual afirmação é correta?",o:["Uma função pode ter vários triggers","Cada função tem exatamente um trigger e zero ou mais bindings","Bindings de saída exigem SDK do serviço","Triggers só existem para HTTP"],c:1,e:"Um trigger por função; bindings de entrada e saída são opcionais e múltiplos."},
+ {id:"m23",d:"d3",r:"fntb",p:"Uma função HTTP deve gravar o corpo da requisição numa fila do Service Bus sem usar o SDK do Service Bus. O que usar?",o:["Output binding do Service Bus (`@app.service_bus_queue_output`)","Trigger do Service Bus","Input binding do Service Bus","Event Grid output"],c:0,e:"O output binding cuida da conexão e do envio; o código só atribui o valor com `msg.set(...)`."},
+ {id:"m24",d:"d3",r:"fn",p:"A function app funciona localmente, mas no Azure falha por falta da connection string definida em local.settings.json. Por quê?",o:["local.settings.json não é publicado; o valor deve ir para os app settings da function app","O arquivo precisa estar em host.json","Faltou `func start` no Azure","Precisa de Key Vault obrigatoriamente"],c:0,e:"local.settings.json é só para desenvolvimento local. No Azure, a configuração vem dos app settings."},
+ {id:"m25",d:"d3",r:"fn",p:"Um trigger do Service Bus deve se conectar sem connection string, usando a identidade gerenciada. Qual app setting definir?",o:["`ServiceBusConnection=Endpoint=...;SharedAccessKey=...`","`ServiceBusConnection__fullyQualifiedNamespace=meusb.servicebus.windows.net`","`AzureWebJobsServiceBus=managed`","`ServiceBusConnection__clientSecret`"],c:1,e:"Conexões por identidade usam o prefixo da conexão com `__fullyQualifiedNamespace`; a identidade precisa de role como Azure Service Bus Data Receiver."},
+ {id:"m26",d:"d3",r:"fnhost",p:"Uma nova API serverless precisa acessar recursos numa VNet, escalar a zero e cobrar por uso. Qual plano de hospedagem?",o:["Consumption","Flex Consumption","Dedicated (App Service plan)","Premium com mínimo de 3 instâncias"],c:1,e:"Flex Consumption combina escala a zero, escala rápida e integração com VNet. O Consumption legado não tem VNet."},
+ {id:"m27",d:"d3",r:"fnhost",p:"Uma função crítica não pode sofrer cold start e precisa de instâncias sempre aquecidas, com custo base aceito. Qual plano é o caso clássico?",o:["Consumption","Premium","Dedicated com Always On desligado","Container Apps com minReplicas 0"],c:1,e:"O Premium mantém instâncias pré-aquecidas. Flex Consumption também oferece always-ready, mas Premium é a resposta clássica para eliminar cold start."},
+ {id:"m28",d:"d3",r:"fn",p:"Qual comando publica o projeto local de Functions na function app `fn-ai200` já criada?",o:["`func azure functionapp publish fn-ai200`","`az functionapp create --publish`","`func start --azure`","`az webapp up -n fn-ai200`"],c:0,e:"O Core Tools empacota e publica com `func azure functionapp publish`."},
+ {id:"m29",d:"d3",r:"fntb",p:"Qual expressão faz um timer trigger rodar a cada 5 minutos?",o:["`*/5 * * * *`","`0 */5 * * * *`","`5 * * * * *`","`0 0 */5 * * *`"],c:1,e:"NCRONTAB do Functions tem 6 campos, começando pelos segundos. `0 0 */5 * * *` seria a cada 5 horas."},
+ {id:"m30",d:"d3",r:"fntb",p:"Uma função HTTP tem auth level FUNCTION. Como o cliente deve chamá-la?",o:["Com um token Entra obrigatório","Enviando a chave da função no cabeçalho `x-functions-key` ou no parâmetro `code`","Sem credencial","Com a chave da storage account"],c:1,e:"Nível FUNCTION exige uma chave de função; ANONYMOUS não exige; ADMIN exige a chave mestra."},
+ {id:"m31",d:"d3",r:"fntb",p:"O gatilho Cosmos DB do Azure Functions precisa de qual recurso adicional?",o:["Um Event Grid system topic","Um container de leases","Uma fila do Service Bus","Um índice composto"],c:1,e:"Ele usa o change feed processor, que guarda estado no lease container (pode ser criado automaticamente)."},
+
+ // D4 · Segurança e monitoramento
+ {id:"s1",d:"d4",r:"identity",p:"O mesmo código Python deve acessar o Key Vault localmente (dev logado com az login) e no Azure (com identidade gerenciada), sem mudanças. Qual credencial usar?",o:["ClientSecretCredential","DefaultAzureCredential","UsernamePasswordCredential","AzureCliCredential"],c:1,e:"DefaultAzureCredential tenta uma cadeia de fontes, incluindo identidade gerenciada e Azure CLI."},
+ {id:"s2",d:"d4",r:"identity",p:"Cinco container apps precisam da mesma identidade com as mesmas permissões, e a identidade deve sobreviver se um app for apagado. Qual tipo?",o:["System-assigned em cada app","User-assigned compartilhada","Service principal com segredo","Conta de armazenamento"],c:1,e:"User-assigned é um recurso independente, reutilizável e com ciclo de vida próprio."},
+ {id:"s3",d:"d4",r:"kv",p:"Um Key Vault usa Azure RBAC. Qual role dá a um app, com menor privilégio, apenas leitura do valor dos segredos?",o:["Key Vault Contributor","Key Vault Secrets User","Key Vault Secrets Officer","Owner"],c:1,e:"Secrets User lê segredos. Officer gerencia segredos. Contributor gerencia o recurso, não o dado."},
+ {id:"s4",d:"d4",r:"kv",p:"Qual trecho Python retorna o valor atual do segredo `db-pass`?",o:["`SecretClient(url, cred).get_secret(\"db-pass\").value`","`SecretClient(url, cred).list_secrets(\"db-pass\")`","`KeyClient(url, cred).get_key(\"db-pass\").value`","`SecretClient(url).get_secret(\"db-pass\", version=\"latest\")`"],c:0,e:"get_secret sem versão retorna a atual; o valor fica em `.value`. Keys são outro tipo de objeto."},
+ {id:"s5",d:"d4",r:"kv",p:"Você apagou o segredo `api-key` e, ao recriá-lo com o mesmo nome, recebe conflito. Por quê?",o:["Nomes de segredo são únicos globalmente","O segredo está em soft delete; é preciso recuperá-lo ou purgá-lo","O Key Vault ficou somente leitura","Falta a role Secrets User"],c:1,e:"Com soft delete (7 a 90 dias), o nome fica reservado. Purge protection pode impedir a purga até o fim da retenção."},
+ {id:"s6",d:"d4",r:"kvrot",p:"A senha de um banco guardada no Key Vault deve ser rotacionada automaticamente antes de expirar. Qual padrão documentado?",o:["Política de rotação automática nativa de segredos","Evento SecretNearExpiry do Event Grid disparando uma Function que gera a nova credencial e grava nova versão","Alterar o segredo manualmente todo mês","Purge protection"],c:1,e:"Chaves têm rotation policy nativa; para segredos de terceiros, o padrão é Event Grid + Function."},
+ {id:"s7",d:"d4",r:"kv",p:"Uma referência ao Key Vault no App Service não informa versão do segredo. O segredo foi rotacionado. Quando o app recebe o novo valor?",o:["Nunca, precisa de redeploy","Automaticamente, em até 24 horas (ou ao reiniciar/forçar refresh)","Em até 30 dias","Só se purge protection estiver ligada"],c:1,e:"Referências sem versão são reavaliadas periodicamente (até 24 h); com versão fixa, nunca mudam."},
+ {id:"s8",d:"d4",r:"kv",p:"Uma chave RSA usada para criptografar dados deve ser trocada a cada 90 dias sem código. O que usar?",o:["Política de rotação de chaves do Key Vault","Event Grid + Function","Certificado autoassinado","App Configuration snapshot"],c:0,e:"Chaves do Key Vault têm rotation policy nativa com período configurável."},
+ {id:"s9",d:"d4",r:"appcfg",p:"A mesma chave `chat:modelo` precisa de valores diferentes em Dev e Prod no App Configuration. Como organizar?",o:["Dois stores obrigatoriamente","Labels (Dev, Prod) na mesma chave","Feature flags","Tags do Azure Resource Manager"],c:1,e:"Labels diferenciam valores da mesma chave por ambiente ou versão; o app filtra pelo label."},
+ {id:"s10",d:"d4",r:"appcfg",p:"O app deve recarregar todas as configurações sem reiniciar, mas consultar o App Configuration o mínimo possível. Qual técnica?",o:["Observar cada chave individualmente","Chave sentinela observada no refresh; quando muda, recarrega tudo","Reiniciar o app por cron","Snapshot diário"],c:1,e:"Atualiza-se a sentinela por último; o provider observa só ela e recarrega o conjunto quando muda."},
+ {id:"s11",d:"d4",r:"appcfg",p:"Uma nova funcionalidade de IA deve ser ligada só para um grupo de usuários, sem novo deploy. O que usar?",o:["Feature flags do App Configuration","Variável de ambiente do container","Label Prod","Key Vault"],c:0,e:"Feature flags com filtros (ex.: targeting) ligam recursos dinamicamente."},
+ {id:"s12",d:"d4",r:"appcfg",p:"A connection string do banco deve aparecer na configuração centralizada do App Configuration. Qual a forma segura?",o:["Guardar o valor como key-value comum","Criar uma referência ao Key Vault no App Configuration; o app resolve no Key Vault","Guardar como feature flag","Criptografar com base64"],c:1,e:"O App Configuration guarda só a URI do segredo; o cliente precisa de acesso ao Key Vault para ler o valor."},
+ {id:"s13",d:"d4",r:"appcfg",p:"Um app usa identidade gerenciada para ler o App Configuration. Qual role atribuir no store?",o:["App Configuration Data Reader","Reader","Contributor","App Configuration Data Owner"],c:0,e:"Data Reader lê key-values no plano de dados. Reader do ARM não dá acesso aos dados."},
+ {id:"s14",d:"d4",r:"appcfg",p:"No release, a configuração usada deve ficar congelada e auditável, mesmo que as chaves mudem depois. Qual recurso do App Configuration?",o:["Labels","Snapshots","Feature flags","Geo-replicação"],c:1,e:"Snapshots são conjuntos imutáveis de key-values capturados num momento."},
+ {id:"s15",d:"d4",r:"otel",p:"Qual é a forma recomendada de enviar traces, métricas e logs de um app Python ao Application Insights?",o:["SDK clássico applicationinsights","Azure Monitor OpenTelemetry Distro: `configure_azure_monitor()` com a connection string","Gravar logs em arquivo e coletar com o agente","Enviar via Event Hubs"],c:1,e:"A distro azure-monitor-opentelemetry configura exportadores e instrumentações e lê APPLICATIONINSIGHTS_CONNECTION_STRING."},
+ {id:"s16",d:"d4",r:"otel",p:"Uma requisição passa pela API, por uma Function e por um worker. Como as três telemetrias ficam no mesmo trace?",o:["Cada serviço usa o mesmo nome de log","Propagação do contexto W3C (cabeçalho traceparent), resultando no mesmo operation_Id","Mesmo resource group","Mesmo plano do App Service"],c:1,e:"O trace ID viaja no traceparent; no Application Insights ele aparece como operation_Id comum."},
+ {id:"s17",d:"d4",r:"otel",p:"Você quer medir quanto tempo leva a etapa de gerar embeddings dentro de uma requisição. Como instrumentar?",o:["Criar um span próprio com `tracer.start_as_current_span(\"gerar-embedding\")`","Escrever print com o tempo","Criar uma métrica de CPU","Ativar sampling 100%"],c:0,e:"Spans customizados medem operações internas e ficam ligados ao trace da requisição."},
+ {id:"s18",d:"d4",r:"otel",p:"No Application Map, todos os serviços aparecem com o mesmo nome. Como diferenciá-los?",o:["Definir OTEL_SERVICE_NAME (atributo service.name) em cada serviço","Usar connection strings diferentes","Usar workspaces diferentes","Mudar o operation_Id"],c:0,e:"service.name vira o cloud role name usado no Application Map."},
+ {id:"s19",d:"d4",r:"otel",p:"O volume de telemetria está caro. Como reduzir sem perder a correlação dos traces amostrados?",o:["Desligar a instrumentação","Configurar amostragem (sampling)","Apagar a tabela AppTraces","Usar consistência Eventual"],c:1,e:"Sampling mantém uma fração representativa dos traces completos, reduzindo custo."},
+ {id:"s20",d:"d4",r:"otel",p:"Qual a relação entre trace e span no OpenTelemetry?",o:["São sinônimos","Um trace é a árvore de spans de uma operação ponta a ponta; cada span é uma unidade de trabalho","Um span contém vários traces","Trace é métrica e span é log"],c:1,e:"Spans têm pai e filho e compartilham o trace ID; juntos formam o trace."},
+ {id:"s21",d:"d4",r:"kql",p:"Qual consulta KQL conta requisições com falha em janelas de 5 minutos na última hora?",o:["`requests | where timestamp > ago(1h) and success == false | summarize count() by bin(timestamp, 5m)`","`requests | count by 5m where failed`","`requests | project count() | where success == false`","`requests | summarize by success | top 5m`"],c:0,e:"Filtra com where, agrega com summarize e agrupa no tempo com bin()."},
+ {id:"s22",d:"d4",r:"kql",p:"Como obter a latência p95 por nome de operação?",o:["`requests | summarize percentile(duration, 95) by name`","`requests | top 95 by duration`","`requests | extend p95 = max(duration)`","`requests | where duration > 95`"],c:0,e:"percentile() é função de agregação usada dentro de summarize."},
+ {id:"s23",d:"d4",r:"kql",p:"Você procura logs que contenham a palavra inteira `timeout` numa tabela grande. Qual operador é mais eficiente?",o:["`contains`","`has`","`matches regex`","`startswith`"],c:1,e:"`has` busca termos usando o índice; `contains` procura substring e é mais lento."},
+ {id:"s24",d:"d4",r:"kql",p:"Como listar exceções junto do nome da requisição que as causou?",o:["`exceptions | join kind=inner (requests) on operation_Id`","`exceptions | union requests`","`exceptions | extend requests`","`exceptions | lookup name`"],c:0,e:"Exceções e requisições do mesmo trace compartilham operation_Id, usado como chave do join."},
+ {id:"s25",d:"d4",r:"kql",p:"Qual a diferença entre `project` e `extend` em KQL?",o:["project seleciona e renomeia colunas; extend adiciona colunas calculadas mantendo as demais","São iguais","extend filtra linhas","project agrega"],c:0,e:"project define o conjunto final de colunas; extend acrescenta colunas sem remover as existentes."},
+ {id:"s26",d:"d4",r:"kql",p:"Você consulta dados do Application Insights diretamente no workspace do Log Analytics. Qual tabela e coluna de tempo usar para requisições?",o:["`requests` e `timestamp`","`AppRequests` e `TimeGenerated`","`Requests_CL` e `time`","`AzureDiagnostics` e `TimeGenerated`"],c:1,e:"No workspace as tabelas são AppRequests, AppDependencies, AppExceptions e AppTraces, com TimeGenerated."},
+ {id:"s27",d:"d4",r:"kql",p:"Qual operador transforma o resultado de uma consulta de série temporal num gráfico de linha?",o:["`render timechart`","`make chart`","`plot line`","`visualize`"],c:0,e:"`render timechart` desenha o resultado agrupado por tempo."},
+ {id:"s28",d:"d4",r:"identity",p:"Um usuário com role Owner na assinatura não consegue ler segredos de um Key Vault com Azure RBAC. Por quê?",o:["Owner nunca tem acesso a Key Vault","Owner é role de plano de controle; leitura de segredos exige role de plano de dados, como Key Vault Secrets User","O Key Vault está em soft delete","Falta purge protection"],c:1,e:"Gerenciar o recurso e acessar seus dados são permissões separadas. Owner pode se atribuir a role de dados, mas não a tem por padrão."},
+ {id:"s29",d:"d4",r:"identity",p:"Um container app usa identidade user-assigned e DefaultAzureCredential falha ao escolher a identidade. Como indicar qual usar?",o:["Definir AZURE_CLIENT_ID com o client ID da identidade","Trocar para ClientSecretCredential","Remover a identidade","Usar o object ID como senha"],c:0,e:"Com user-assigned, informe o client ID (variável AZURE_CLIENT_ID ou managed_identity_client_id)."}
+];
+
+/* ---------- Links de "Saiba mais" ---------- */
+var LA="https://learn.microsoft.com/azure/";
+var LINK={
+ acr:["Azure Container Registry",LA+"container-registry/container-registry-intro"],
+ acrtasks:["ACR Tasks",LA+"container-registry/container-registry-tasks-overview"],
+ appsvc:["Custom container no App Service",LA+"app-service/configure-custom-container"],
+ aca:["Azure Container Apps",LA+"container-apps/overview"],
+ acarev:["Revisões no Container Apps",LA+"container-apps/revisions"],
+ acascale:["Escala no Container Apps",LA+"container-apps/scale-app"],
+ acamon:["Logs no Container Apps",LA+"container-apps/logging"],
+ aks:["Azure Kubernetes Service",LA+"aks/what-is-aks"],
+ akstrouble:["Monitorar o AKS",LA+"aks/monitor-aks"],
+ cosmos:["Cosmos DB for NoSQL",LA+"cosmos-db/nosql/"],
+ cosmosidx:["Indexing policy do Cosmos DB",LA+"cosmos-db/index-policy"],
+ cosmoscons:["Níveis de consistência",LA+"cosmos-db/consistency-levels"],
+ cosmosvec:["Vector search no Cosmos DB",LA+"cosmos-db/nosql/vector-search"],
+ cosmoscf:["Change feed processor",LA+"cosmos-db/nosql/change-feed-processor"],
+ pg:["Azure Database for PostgreSQL",LA+"postgresql/flexible-server/overview"],
+ pgvec:["pgvector no PostgreSQL",LA+"postgresql/flexible-server/how-to-use-pgvector"],
+ pgb:["PgBouncer no flexible server",LA+"postgresql/flexible-server/concepts-pgbouncer"],
+ redis:["Azure Managed Redis",LA+"redis/overview"],
+ sb:["Azure Service Bus",LA+"service-bus-messaging/service-bus-messaging-overview"],
+ sbdlq:["Dead-letter queues",LA+"service-bus-messaging/service-bus-dead-letter-queues"],
+ eg:["Azure Event Grid",LA+"event-grid/overview"],
+ egretry:["Entrega e retry no Event Grid",LA+"event-grid/delivery-and-retry"],
+ egfilter:["Filtros de eventos",LA+"event-grid/event-filtering"],
+ fn:["Azure Functions",LA+"azure-functions/functions-overview"],
+ fntb:["Triggers e bindings",LA+"azure-functions/functions-triggers-bindings"],
+ fnhost:["Planos de hospedagem do Functions",LA+"azure-functions/functions-scale"],
+ identity:["Identidades gerenciadas","https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview"],
+ kv:["Azure Key Vault",LA+"key-vault/general/overview"],
+ kvrot:["Rotação de segredos",LA+"key-vault/secrets/tutorial-rotation"],
+ appcfg:["Azure App Configuration",LA+"azure-app-configuration/overview"],
+ otel:["OpenTelemetry com Azure Monitor",LA+"azure-monitor/app/opentelemetry-enable"],
+ kql:["Linguagem KQL","https://learn.microsoft.com/kusto/query/"]
+};
+var DLINK={d1:"aca",d2:"cosmos",d3:"sb",d4:"kv"};
+var RMAP={};
+var WEIGHT={d1:5,d2:6,d3:5,d4:4};
+
+/* ---------- Documentação oficial (marcadores) ---------- */
+var ML="https://learn.microsoft.com/";
+var MSMOD={
+ acr:["Azure Container Registry e ACR Tasks","azure/container-registry/container-registry-tasks-overview",1],
+ appsvc:["Custom container no App Service","azure/app-service/configure-custom-container",1],
+ aca:["Container Apps: revisões","azure/container-apps/revisions",1],
+ acascale:["Container Apps: escala com KEDA","azure/container-apps/scale-app",1],
+ aks:["AKS: conceitos e implantação","azure/aks/what-is-aks",1],
+ akstrouble:["AKS: monitoramento","azure/aks/monitor-aks",1],
+ cosmos:["Cosmos DB: index policy","azure/cosmos-db/index-policy",2],
+ cosmoscons:["Cosmos DB: consistência","azure/cosmos-db/consistency-levels",2],
+ cosmosvec:["Cosmos DB: vector search","azure/cosmos-db/nosql/vector-search",2],
+ cosmoscf:["Cosmos DB: change feed processor","azure/cosmos-db/nosql/change-feed-processor",2],
+ pgvec:["PostgreSQL: pgvector","azure/postgresql/flexible-server/how-to-use-pgvector",2],
+ pgb:["PostgreSQL: PgBouncer","azure/postgresql/flexible-server/concepts-pgbouncer",2],
+ redis:["Azure Managed Redis","azure/redis/overview",2],
+ sb:["Service Bus: filas, tópicos e DLQ","azure/service-bus-messaging/service-bus-dead-letter-queues",3],
+ eg:["Event Grid: entrega e retry","azure/event-grid/delivery-and-retry",3],
+ fntb:["Functions: triggers e bindings","azure/azure-functions/functions-triggers-bindings",3],
+ fnhost:["Functions: planos de hospedagem","azure/azure-functions/functions-scale",3],
+ identity:["Identidades gerenciadas","entra/identity/managed-identities-azure-resources/overview",4],
+ kvrot:["Key Vault: rotação de segredos","azure/key-vault/secrets/tutorial-rotation",4],
+ appcfg:["App Configuration","azure/azure-app-configuration/overview",4],
+ otel:["OpenTelemetry com Azure Monitor","azure/azure-monitor/app/opentelemetry-enable",4],
+ kql:["KQL: visão geral","kusto/query/",4]};
+var MODDOM={acr:"1",appsvc:"1",aca:"1",acascale:"1",aks:"1",akstrouble:"1",cosmos:"2",cosmoscons:"2",cosmosvec:"2",cosmoscf:"2",pgvec:"2",pgb:"2",redis:"2",sb:"3",eg:"3",fntb:"3",fnhost:"3",identity:"4",kvrot:"4",appcfg:"4",otel:"4",kql:"4"};
+var MAPMS={
+ d1:[["acr"],["appsvc"],["aca"],["acascale"],["aks"],["akstrouble","aca"]],
+ d2:[["cosmos"],["cosmos","cosmoscons"],["cosmosvec"],["cosmoscf"],["pgb"],["pgvec"],["redis"]],
+ d3:[["sb"],["eg"],["sb","eg"],["fntb"],["fnhost"]],
+ d4:[["identity"],["kvrot"],["appcfg"],["otel"],["kql"]]};
+
+/* ---------- Laboratórios ---------- */
+var LABS=[
+ {id:"l0",d:"d0",tp:[],t:"Preparação do laboratório",min:30,req:"Grátis",goal:"Deixar a máquina e a assinatura prontas para todos os labs, com controle de custo.",
+  steps:["Instale o <b>Azure CLI</b>, o <b>Python 3.11+</b>, o <b>Azure Functions Core Tools</b> v4, o <code>kubectl</code> (<code>az aks install-cli</code>) e, se quiser, o Docker.","Use uma assinatura pessoal ou de estudo. Faça <code>az login</code> e confira a assinatura ativa.","Crie o resource group <code>rg-ai200</code> e um <b>alerta de orçamento</b> baixo em Cost Management.","Registre os providers usados nos labs (comandos abaixo).","Crie um venv com os pacotes Python dos labs."],
+  code:"az login\naz account show -o table\naz group create -n rg-ai200 -l eastus2\nfor p in Microsoft.App Microsoft.ContainerRegistry Microsoft.ContainerService \\\n  Microsoft.DocumentDB Microsoft.DBforPostgreSQL Microsoft.Cache \\\n  Microsoft.ServiceBus Microsoft.EventGrid Microsoft.Web Microsoft.KeyVault \\\n  Microsoft.AppConfiguration Microsoft.OperationalInsights; do az provider register -n $p; done\n\npython -m venv .venv && source .venv/bin/activate   # Windows: .venv\\Scripts\\activate\npip install azure-identity azure-cosmos azure-servicebus azure-keyvault-secrets \\\n  azure-appconfiguration-provider azure-monitor-opentelemetry \"psycopg[binary]\" pgvector redis\n\n# ao fim de cada dia\naz group delete -n rg-ai200 --yes --no-wait",
+  check:["<code>az group show -n rg-ai200</code> responde.","O alerta de orçamento está criado."],peg:"",ms:[]},
+ {id:"l1",d:"d1",tp:["d1-1"],t:"ACR: build na nuvem, tags e purge agendado",min:30,req:"Custo baixo (ACR Basic)",goal:"Construir sem Docker local, ver digest e tags e agendar limpeza.",
+  steps:["Crie um ACR Basic e uma pasta com o Dockerfile e o <code>app.py</code> abaixo.","Rode <code>az acr build</code> duas vezes com <code>{{.Run.ID}}</code> na tag.","Liste tags e veja o <b>digest</b> de cada imagem.","Crie a task agendada de purge e dispare manualmente com <code>az acr task run</code>.","Leia sobre o gatilho de imagem base: ele exige task ligada a um repositório Git."],
+  code:"ACR=acrai200$RANDOM\naz acr create -g rg-ai200 -n $ACR --sku Basic\n\n# Dockerfile\nFROM python:3.11-slim\nWORKDIR /app\nCOPY app.py .\nRUN pip install flask\nEXPOSE 8080\nCMD [\"python\", \"app.py\"]\n\n# app.py\nfrom flask import Flask\nimport os\napp = Flask(__name__)\n@app.get(\"/\")\ndef home(): return {\"msg\": os.getenv(\"MENSAGEM\", \"ola\")}\napp.run(host=\"0.0.0.0\", port=8080)\n\naz acr build -r $ACR -t api:{{.Run.ID}} -t api:v1 .\naz acr repository show-tags -n $ACR --repository api -o table\naz acr manifest list-metadata -r $ACR -n api -o table\naz acr task create -r $ACR -n purge --schedule \"0 1 * * Sun\" -c /dev/null \\\n  --cmd \"acr purge --filter 'api:.*' --ago 7d --untagged\"\naz acr task run -r $ACR -n purge",
+  check:["Você construiu sem Docker local.","Viu o digest <code>sha256:</code> e entendeu por que ele é imutável."],peg:"Geo-replicação é Premium; <code>az acr build</code> é quick task; gatilhos de task: commit, imagem base e timer.",ms:["acr"]},
+ {id:"l2",d:"d1",tp:["d1-2"],t:"App Service com container, identidade e Key Vault reference",min:40,req:"Custo baixo (plano B1)",goal:"Puxar do ACR sem senha e injetar segredo do Key Vault como variável de ambiente.",
+  steps:["Crie um plano Linux B1 e um web app com a imagem do Lab 1.","Ative a identidade system-assigned, dê <b>AcrPull</b> no ACR e ligue <code>acrUseManagedIdentityCreds</code>.","Defina <code>WEBSITES_PORT=8080</code>.","Crie um Key Vault com RBAC e o segredo <code>mensagem</code>; dê <b>Key Vault Secrets User</b> à identidade do app.","Crie o app setting <code>MENSAGEM</code> como referência ao Key Vault e abra a URL."],
+  code:"az appservice plan create -g rg-ai200 -n plan-ai200 --is-linux --sku B1\naz webapp create -g rg-ai200 -p plan-ai200 -n web-ai200-$RANDOM \\\n  --container-image-name $ACR.azurecr.io/api:v1\nWEB=<nome-do-web-app>\nPID=$(az webapp identity assign -g rg-ai200 -n $WEB --query principalId -o tsv)\naz role assignment create --assignee $PID --role AcrPull --scope $(az acr show -n $ACR --query id -o tsv)\naz webapp config set -g rg-ai200 -n $WEB --generic-configurations '{\"acrUseManagedIdentityCreds\": true}'\n\nKV=kv-ai200-$RANDOM\naz keyvault create -g rg-ai200 -n $KV --enable-rbac-authorization true\naz role assignment create --assignee $(az ad signed-in-user show --query id -o tsv) \\\n  --role \"Key Vault Secrets Officer\" --scope $(az keyvault show -n $KV --query id -o tsv)\naz keyvault secret set --vault-name $KV -n mensagem --value \"vinda do Key Vault\"\naz role assignment create --assignee $PID --role \"Key Vault Secrets User\" \\\n  --scope $(az keyvault show -n $KV --query id -o tsv)\naz webapp config appsettings set -g rg-ai200 -n $WEB --settings WEBSITES_PORT=8080 \\\n  \"MENSAGEM=@Microsoft.KeyVault(SecretUri=https://$KV.vault.azure.net/secrets/mensagem/)\"",
+  check:["A página mostra “vinda do Key Vault”.","No portal, o app setting aparece com ícone verde de referência resolvida."],peg:"App setting vira variável de ambiente; porta diferente de 80 pede <code>WEBSITES_PORT</code>.",ms:["appsvc"]},
+ {id:"l3",d:"d1",tp:["d1-3"],t:"Container Apps: revisões e divisão de tráfego",min:35,req:"Custo baixo (consumo)",goal:"Ver o que cria revisão e fazer um canário 80/20.",
+  steps:["Crie um ambiente e o container app com a imagem do Lab 1 (ingress externo na 8080).","Mude para modo de revisão <b>multiple</b>.","Atualize uma variável de ambiente: uma nova revisão aparece.","Adicione um segredo: nenhuma revisão nova.","Divida o tráfego 80/20 e chame a URL várias vezes."],
+  code:"az containerapp env create -g rg-ai200 -n env-ai200 -l eastus2\naz containerapp create -g rg-ai200 -n api --environment env-ai200 \\\n  --image $ACR.azurecr.io/api:v1 --registry-server $ACR.azurecr.io --registry-identity system \\\n  --target-port 8080 --ingress external\naz containerapp revision set-mode -g rg-ai200 -n api --mode multiple\naz containerapp update -g rg-ai200 -n api --set-env-vars MENSAGEM=v2\naz containerapp secret set -g rg-ai200 -n api --secrets teste=123\naz containerapp revision list -g rg-ai200 -n api -o table\naz containerapp ingress traffic set -g rg-ai200 -n api \\\n  --revision-weight <revisao-v1>=80 <revisao-v2>=20",
+  check:["A mudança de env var criou revisão; o segredo não.","Cerca de 1 em 5 chamadas responde v2."],peg:"Template (imagem, env, escala) cria revisão; segredo, ingress e registro não.",ms:["aca"]},
+ {id:"l4",d:"d1",tp:["d1-4"],t:"Escala a zero com KEDA e Service Bus",min:40,req:"Custo baixo (Service Bus Standard)",goal:"Ver o worker sair de zero réplicas pela fila e voltar a zero.",
+  steps:["Crie um namespace Standard e a fila <code>pedidos</code>.","Crie o container app <code>worker</code> com regra <code>azure-servicebus</code>, <code>messageCount=5</code>, mínimo 0 e máximo 10 (pode usar a imagem do Lab 1: o que importa é a escala).","Envie 200 mensagens com o script abaixo.","Acompanhe as réplicas subindo; depois esvazie a fila (Service Bus Explorer, receive and delete) e veja voltar a zero em alguns minutos."],
+  code:"SB=sb-ai200-$RANDOM\naz servicebus namespace create -g rg-ai200 -n $SB --sku Standard\naz servicebus queue create -g rg-ai200 --namespace-name $SB -n pedidos\nCONN=$(az servicebus namespace authorization-rule keys list -g rg-ai200 --namespace-name $SB \\\n  -n RootManageSharedAccessKey --query primaryConnectionString -o tsv)\naz containerapp create -g rg-ai200 -n worker --environment env-ai200 \\\n  --image $ACR.azurecr.io/api:v1 --registry-server $ACR.azurecr.io --registry-identity system \\\n  --min-replicas 0 --max-replicas 10 --secrets sb-conn=\"$CONN\" \\\n  --scale-rule-name fila --scale-rule-type azure-servicebus \\\n  --scale-rule-metadata queueName=pedidos namespace=$SB messageCount=5 \\\n  --scale-rule-auth connection=sb-conn\n\n# enviar.py  (python enviar.py \"$CONN\")\nimport sys\nfrom azure.servicebus import ServiceBusClient, ServiceBusMessage\nwith ServiceBusClient.from_connection_string(sys.argv[1]) as c:\n    c.get_queue_sender(\"pedidos\").send_messages([ServiceBusMessage(str(i)) for i in range(200)])\n\naz containerapp replica list -g rg-ai200 -n worker -o table",
+  check:["As réplicas subiram com a fila cheia.","Com a fila vazia, voltou a zero."],peg:"<code>messageCount</code> é mensagens por réplica; credencial vai por <code>secretRef</code>, nunca em texto puro.",ms:["acascale"]},
+ {id:"l5",d:"d1",tp:["d1-5","d1-6"],t:"AKS: manifesto, Service e diagnóstico",min:50,req:"Custo por hora (AKS)",goal:"Implantar com manifesto e treinar os três erros clássicos.",
+  steps:["Crie um AKS de 1 nó já ligado ao ACR e pegue as credenciais.","Salve o manifesto da seção 5 do Domínio 1 (troque a imagem para <code>$ACR.azurecr.io/api:v1</code>) e aplique.","Quebre a tag da imagem e aplique de novo: veja <code>ImagePullBackOff</code> e o motivo no describe.","Mude o selector do Service para <code>app: errado</code>: veja os endpoints vazios.","Peça <code>cpu: 64</code> no request: veja <code>Pending</code> e <code>FailedScheduling</code>.","Apague o cluster no fim."],
+  code:"az aks create -g rg-ai200 -n aks-ai200 --node-count 1 --node-vm-size Standard_B2s \\\n  --attach-acr $ACR --generate-ssh-keys\naz aks get-credentials -g rg-ai200 -n aks-ai200\nkubectl apply -f api.yaml\nkubectl get pods,svc\nkubectl describe pod -l app=api | tail -20\nkubectl get endpoints api\nkubectl logs -l app=api --previous\nkubectl get events --sort-by=.lastTimestamp\naz aks delete -g rg-ai200 -n aks-ai200 --yes --no-wait",
+  check:["O IP externo do Service respondeu.","Você reproduziu e corrigiu ImagePullBackOff, endpoints vazios e Pending."],peg:"Sem log no ImagePullBackOff: use describe. CrashLoopBackOff: <code>logs --previous</code>.",ms:["aks","akstrouble"]},
+ {id:"l6",d:"d2",tp:["d2-1","d2-2","d2-3"],t:"Cosmos DB: point read, RU e busca vetorial",min:45,req:"Custo baixo (serverless)",goal:"Comparar o custo de point read e query e fazer busca por similaridade.",
+  steps:["Crie uma conta serverless com vector search habilitado e dê a si mesmo a role de dados.","Rode o script: ele cria o container com vector policy e índice, grava itens com embeddings de 3 dimensões (de mentira) e consulta.","Compare o <code>x-ms-request-charge</code> do point read e da query.","Troque o tipo do índice para <code>flat</code> e teste com <code>dimensions: 600</code>: veja o erro de limite."],
+  code:"COS=cos-ai200-$RANDOM\naz cosmosdb create -g rg-ai200 -n $COS --capabilities EnableServerless EnableNoSQLVectorSearch\naz cosmosdb sql role assignment create -g rg-ai200 -a $COS --scope / \\\n  --principal-id $(az ad signed-in-user show --query id -o tsv) \\\n  --role-definition-id 00000000-0000-0000-0000-000000000002\naz cosmosdb sql database create -g rg-ai200 -a $COS -n ai\n\n# vetor.py\nfrom azure.cosmos import CosmosClient, PartitionKey\nfrom azure.identity import DefaultAzureCredential\nc = CosmosClient(\"https://<conta>.documents.azure.com\", DefaultAzureCredential())\ndb = c.get_database_client(\"ai\")\nct = db.create_container_if_not_exists(\"docs\", PartitionKey(\"/tenantId\"),\n  vector_embedding_policy={\"vectorEmbeddings\": [{\"path\": \"/emb\", \"dataType\": \"float32\",\n    \"distanceFunction\": \"cosine\", \"dimensions\": 3}]},\n  indexing_policy={\"includedPaths\": [{\"path\": \"/*\"}], \"excludedPaths\": [{\"path\": \"/emb/*\"}],\n    \"vectorIndexes\": [{\"path\": \"/emb\", \"type\": \"quantizedFlat\"}]})\nfor i, (t, e) in enumerate([(\"gato\", [1, 0, 0]), (\"felino\", [.9, .1, 0]), (\"carro\", [0, 0, 1])]):\n    ct.upsert_item({\"id\": str(i), \"tenantId\": \"a\", \"texto\": t, \"emb\": e})\nct.read_item(\"0\", partition_key=\"a\")\nprint(\"point read RU:\", ct.client_connection.last_response_headers[\"x-ms-request-charge\"])\nq = \"SELECT TOP 2 c.texto, VectorDistance(c.emb, @v) AS s FROM c WHERE c.tenantId = 'a' ORDER BY VectorDistance(c.emb, @v)\"\nprint(list(ct.query_items(q, parameters=[{\"name\": \"@v\", \"value\": [1, 0, 0]}], partition_key=\"a\")))\nprint(\"query RU:\", ct.client_connection.last_response_headers[\"x-ms-request-charge\"])",
+  check:["“gato” e “felino” vieram primeiro.","O point read custou menos RU que a query."],peg:"Flat vai até 505 dimensões; vetor fora do índice comum (<code>excludedPaths</code>).",ms:["cosmosvec","cosmos"]},
+ {id:"l7",d:"d2",tp:["d2-4"],t:"Change feed com o gatilho Cosmos DB do Functions",min:35,req:"Custo baixo",goal:"Processar inserts e updates e ver que deletes não chegam.",
+  steps:["Num projeto Functions local (<code>func init --python</code>), crie o <code>function_app.py</code> abaixo.","Em <code>local.settings.json</code>, defina <code>CosmosConn__accountEndpoint</code> com o endpoint da conta do Lab 6 (conexão por identidade, usando seu az login).","Rode <code>func start</code>, crie e altere itens no Data Explorer e veja o log.","Apague um item: nada chega. Implemente soft delete marcando <code>deleted: true</code>.","Abra o container <code>leases</code> e veja os documentos de checkpoint."],
+  code:"import azure.functions as func, logging\napp = func.FunctionApp()\n\n@app.cosmos_db_trigger(arg_name=\"docs\", database_name=\"ai\", container_name=\"docs\",\n                       connection=\"CosmosConn\", lease_container_name=\"leases\",\n                       create_lease_container_if_not_exists=True)\ndef gerar_embeddings(docs: func.DocumentList):\n    for d in docs:\n        if d.get(\"deleted\"):\n            logging.info(\"remover do índice: %s\", d[\"id\"])\n        else:\n            logging.info(\"gerar embedding para: %s\", d[\"id\"])",
+  check:["Inserts e updates chegaram; o delete não.","O container leases foi criado com checkpoints."],peg:"Change feed padrão não traz deletes; o estado fica no lease container.",ms:["cosmoscf"]},
+ {id:"l8",d:"d2",tp:["d2-5","d2-6"],t:"PostgreSQL com pgvector, HNSW e RAG com filtro",min:50,req:"Custo por hora (B1ms)",goal:"Habilitar pgvector, criar índice certo e provar com EXPLAIN.",
+  steps:["Crie o flexible server Burstable, libere seu IP e permita a extensão <code>VECTOR</code>.","Conecte com <code>psql</code> e rode o SQL abaixo.","Rode o EXPLAIN: com <code>vector_cosine_ops</code> e <code>&lt;=&gt;</code> o plano usa o índice.","Recrie o índice com <code>vector_l2_ops</code> e repita: seq scan.","Rode de novo pela porta <b>6432</b> depois de habilitar o PgBouncer."],
+  code:"PG=pg-ai200-$RANDOM\naz postgres flexible-server create -g rg-ai200 -n $PG --tier Burstable --sku-name Standard_B1ms \\\n  --admin-user aiadmin --admin-password '<senha-forte>' --public-access $(curl -s ifconfig.me) --version 16\naz postgres flexible-server parameter set -g rg-ai200 -s $PG --name azure.extensions --value VECTOR\naz postgres flexible-server parameter set -g rg-ai200 -s $PG --name pgbouncer.enabled --value true\n\nCREATE EXTENSION IF NOT EXISTS vector;\nCREATE TABLE chunks (id bigserial PRIMARY KEY, tenant_id int, texto text, emb vector(3));\nINSERT INTO chunks (tenant_id, texto, emb)\nSELECT (random()*10)::int, 'doc ' || g, ARRAY[random(), random(), random()]::vector\nFROM generate_series(1, 50000) g;\nCREATE INDEX ON chunks (tenant_id);\nCREATE INDEX ON chunks USING hnsw (emb vector_cosine_ops);\nANALYZE chunks;\nEXPLAIN SELECT id FROM chunks ORDER BY emb <=> '[1,0,0]' LIMIT 5;\nSET hnsw.ef_search = 100;\nSELECT id, texto FROM chunks WHERE tenant_id = 7 ORDER BY emb <=> '[1,0,0]' LIMIT 5;",
+  check:["O EXPLAIN mostrou Index Scan no índice hnsw.","Com a classe L2, o plano trocou para seq scan."],peg:"Classe de operador precisa casar com o operador; extensão só depois de <code>azure.extensions</code>.",ms:["pgvec","pgb"]},
+ {id:"l9",d:"d2",tp:["d2-7"],t:"Azure Managed Redis: cache-aside e busca vetorial",min:40,req:"Custo por hora",goal:"Implementar cache com TTL e invalidação e criar um índice vetorial.",
+  steps:["No portal, crie um <b>Azure Managed Redis</b> (Balanced, menor tamanho) com o módulo <b>RediSearch</b> e acesso por chave habilitado para o lab. Note que o módulo só pode ser escolhido na criação.","Rode o script de cache-aside: a primeira leitura é miss, a segunda é hit.","Atualize o “banco” e veja a invalidação com <code>DEL</code>.","No console do Redis, crie o índice vetorial e faça uma consulta KNN."],
+  code:"# cache.py\nimport redis, json, time\nr = redis.Redis(host=\"<nome>.<regiao>.redis.azure.net\", port=10000, ssl=True, password=\"<chave>\")\nbanco = {\"p1\": {\"preco\": 10}}\ndef ler(pid):\n    v = r.get(f\"prod:{pid}\")\n    if v: return \"hit\", json.loads(v)\n    dado = banco[pid]; time.sleep(1)            # simula o banco lento\n    r.set(f\"prod:{pid}\", json.dumps(dado), ex=300)\n    return \"miss\", dado\ndef atualizar(pid, preco):\n    banco[pid][\"preco\"] = preco\n    r.delete(f\"prod:{pid}\")                       # invalidação\nprint(ler(\"p1\"), ler(\"p1\")); atualizar(\"p1\", 12); print(ler(\"p1\"), r.ttl(\"prod:p1\"))\n\n# console do Redis\nFT.CREATE idx ON HASH PREFIX 1 doc: SCHEMA t TEXT v VECTOR HNSW 6 TYPE FLOAT32 DIM 3 DISTANCE_METRIC COSINE\nFT.INFO idx",
+  check:["miss, hit, e depois miss com o preço novo.","<code>FT.INFO</code> mostra o campo VECTOR."],peg:"<code>SET ... EX</code> é atômico; vetores exigem RediSearch escolhido na criação; porta 10000.",ms:["redis"]},
+ {id:"l10",d:"d3",tp:["d3-1","d3-2"],t:"Service Bus DLQ e Event Grid filtrado",min:45,req:"Custo baixo",goal:"Mandar mensagem para a DLQ de propósito e filtrar eventos de Blob.",
+  steps:["Crie a fila <code>tarefas</code> com <code>max-delivery-count 3</code> no namespace do Lab 4.","Rode o script: ele abandona a mesma mensagem até ela cair na DLQ e depois lê a DLQ com o motivo.","Crie uma storage account com o container <code>imagens</code> e a fila <code>eventos</code>.","Crie a assinatura do Event Grid só para <code>BlobCreated</code> terminando em <code>.jpg</code>.","Envie um .jpg e um .png: só o .jpg gera mensagem na fila <code>eventos</code>."],
+  code:"az servicebus queue create -g rg-ai200 --namespace-name $SB -n tarefas --max-delivery-count 3\n\n# dlq.py  (python dlq.py \"$CONN\")\nimport sys\nfrom azure.servicebus import ServiceBusClient, ServiceBusMessage, ServiceBusSubQueue\nwith ServiceBusClient.from_connection_string(sys.argv[1]) as c:\n    c.get_queue_sender(\"tarefas\").send_messages(ServiceBusMessage(\"quebrada\"))\n    with c.get_queue_receiver(\"tarefas\") as r:\n        for _ in range(3):\n            for m in r.receive_messages(max_wait_time=5): r.abandon_message(m)\n    with c.get_queue_receiver(\"tarefas\", sub_queue=ServiceBusSubQueue.DEAD_LETTER) as d:\n        for m in d.receive_messages(max_wait_time=5):\n            print(m.dead_letter_reason, str(m)); d.complete_message(m)\n\nST=stai200$RANDOM\naz storage account create -g rg-ai200 -n $ST --sku Standard_LRS\nSTID=$(az storage account show -n $ST --query id -o tsv)\naz storage container create --account-name $ST -n imagens --auth-mode login\naz storage queue create --account-name $ST -n eventos --auth-mode login\naz eventgrid event-subscription create -n so-jpg --source-resource-id $STID \\\n  --endpoint-type storagequeue --endpoint $STID/queueServices/default/queues/eventos \\\n  --included-event-types Microsoft.Storage.BlobCreated --subject-ends-with .jpg",
+  check:["O motivo da DLQ foi MaxDeliveryCountExceeded.","Só o .jpg gerou evento."],peg:"DLQ após MaxDeliveryCount; Event Grid filtra por tipo e subject; sem dead-letter, evento é descartado.",ms:["sb","eg"]},
+ {id:"l11",d:"d3",tp:["d3-4","d3-5"],t:"Functions: API HTTP, output binding e deploy no Flex Consumption",min:45,req:"Custo baixo",goal:"Criar API serverless que enfileira e uma função que consome, com conexão por identidade.",
+  steps:["<code>func init fnlab --python</code> e substitua o <code>function_app.py</code> pelo exemplo da seção 4 do Domínio 3.","Em <code>local.settings.json</code>, defina <code>ServiceBusConnection__fullyQualifiedNamespace</code> e rode <code>func start</code> (usa seu az login).","Chame <code>POST /api/pedidos</code> e veja a outra função processar.","Crie a function app Flex Consumption, ative a identidade, dê as roles Data Sender e Data Receiver e configure o mesmo app setting.","Publique e chame a URL com a chave da função."],
+  code:"az storage account create -g rg-ai200 -n stfn$RANDOM --sku Standard_LRS\naz functionapp create -g rg-ai200 -n fn-ai200-$RANDOM --storage-account <stfn...> \\\n  --flexconsumption-location eastus2 --runtime python --runtime-version 3.11\nFN=<nome-da-function-app>\nPID=$(az functionapp identity assign -g rg-ai200 -n $FN --query principalId -o tsv)\nSBID=$(az servicebus namespace show -g rg-ai200 -n $SB --query id -o tsv)\nfor role in \"Azure Service Bus Data Sender\" \"Azure Service Bus Data Receiver\"; do\n  az role assignment create --assignee $PID --role \"$role\" --scope $SBID; done\naz functionapp config appsettings set -g rg-ai200 -n $FN \\\n  --settings ServiceBusConnection__fullyQualifiedNamespace=$SB.servicebus.windows.net\nfunc azure functionapp publish $FN\naz functionapp function keys list -g rg-ai200 -n $FN --function-name criar",
+  check:["Local e no Azure, o POST gerou processamento.","Nenhuma connection string do Service Bus foi usada."],peg:"local.settings.json não sobe; conexão por identidade usa <code>__fullyQualifiedNamespace</code>.",ms:["fntb","fnhost"]},
+ {id:"l12",d:"d4",tp:["d4-1","d4-2","d4-3"],t:"Key Vault e App Configuration sem segredo no código",min:40,req:"Custo baixo",goal:"Ler segredo, versões, soft delete e configuração com label e sentinela.",
+  steps:["No Key Vault do Lab 2, grave duas versões de <code>db-pass</code> e leia a atual com o script.","Apague o segredo e tente recriar: veja o conflito; recupere com <code>az keyvault secret recover</code>.","Crie um App Configuration, dê a si mesmo <b>App Configuration Data Reader</b>, grave <code>chat:modelo</code> com labels Dev e Prod, uma referência ao Key Vault e a chave sentinela.","Rode o provider filtrando o label Prod; mude o valor, atualize a sentinela e veja o refresh."],
+  code:"az keyvault secret set --vault-name $KV -n db-pass --value v1\naz keyvault secret set --vault-name $KV -n db-pass --value v2\naz keyvault secret delete --vault-name $KV -n db-pass\naz keyvault secret set --vault-name $KV -n db-pass --value v3      # conflito\naz keyvault secret recover --vault-name $KV -n db-pass\n\nAC=ac-ai200-$RANDOM\naz appconfig create -g rg-ai200 -n $AC --sku Standard\naz role assignment create --assignee $(az ad signed-in-user show --query id -o tsv) \\\n  --role \"App Configuration Data Reader\" --scope $(az appconfig show -n $AC --query id -o tsv)\naz appconfig kv set -n $AC --key chat:modelo --value gpt-mini --label Dev -y\naz appconfig kv set -n $AC --key chat:modelo --value gpt-grande --label Prod -y\naz appconfig kv set -n $AC --key chat:sentinel --value 1 --label Prod -y\naz appconfig kv set-keyvault -n $AC --key chat:dbpass --label Prod -y \\\n  --secret-identifier https://$KV.vault.azure.net/secrets/db-pass\n\n# config.py\nimport time\nfrom azure.identity import DefaultAzureCredential\nfrom azure.appconfiguration.provider import load, SettingSelector, WatchKey\ncred = DefaultAzureCredential()\ncfg = load(endpoint=\"https://<ac>.azconfig.io\", credential=cred, keyvault_credential=cred,\n           selects=[SettingSelector(key_filter=\"chat:*\", label_filter=\"Prod\")],\n           refresh_on=[WatchKey(\"chat:sentinel\", label=\"Prod\")], refresh_interval=10)\nwhile True:\n    cfg.refresh(); print(cfg[\"chat:modelo\"], cfg[\"chat:dbpass\"]); time.sleep(10)",
+  check:["O provider leu o valor de Prod e o segredo resolvido do Key Vault.","Depois de mudar a sentinela, o novo valor apareceu sem reiniciar."],peg:"Segredo excluído fica em soft delete; App Configuration guarda só a referência ao Key Vault.",ms:["kvrot","appcfg","identity"]},
+ {id:"l13",d:"d4",tp:["d4-4","d4-5"],t:"OpenTelemetry no Application Insights e KQL",min:40,req:"Custo baixo",goal:"Instrumentar um app Python, criar span próprio e consultar com KQL.",
+  steps:["Crie um workspace do Log Analytics e um Application Insights ligado a ele.","Rode o app abaixo com <code>APPLICATIONINSIGHTS_CONNECTION_STRING</code> e <code>OTEL_SERVICE_NAME=api-rag</code>.","Chame <code>/perguntar</code> umas 30 vezes, algumas com <code>?erro=1</code>.","Depois de alguns minutos, rode as consultas KQL abaixo em Logs.","Abra o Application Map e a transação de ponta a ponta de uma requisição com erro."],
+  code:"az monitor log-analytics workspace create -g rg-ai200 -n law-ai200\naz monitor app-insights component create -g rg-ai200 -a ai-ai200 -l eastus2 \\\n  --workspace law-ai200 --query connectionString -o tsv\n\n# app.py  (pip install flask)\nfrom azure.monitor.opentelemetry import configure_azure_monitor\nconfigure_azure_monitor()\nfrom flask import Flask, request\nfrom opentelemetry import trace\nimport time, random\napp = Flask(__name__); tracer = trace.get_tracer(__name__)\n@app.get(\"/perguntar\")\ndef perguntar():\n    with tracer.start_as_current_span(\"gerar-embedding\") as s:\n        s.set_attribute(\"chunks\", 5); time.sleep(random.random() / 2)\n    if request.args.get(\"erro\"): raise RuntimeError(\"timeout no modelo\")\n    return {\"ok\": True}\napp.run(port=5000)\n\n// KQL (Logs do Application Insights)\nrequests | where timestamp > ago(1h)\n| summarize total = count(), falhas = countif(success == false), p95 = percentile(duration, 95) by bin(timestamp, 5m)\n| render timechart\ndependencies | where name == \"gerar-embedding\" | summarize avg(duration)\nexceptions | where outerMessage has \"timeout\"\n| join kind=inner (requests | project operation_Id, url) on operation_Id",
+  check:["O Application Map mostra <code>api-rag</code>.","O span <code>gerar-embedding</code> aparece dentro da transação."],peg:"<code>service.name</code> vira o nome no mapa; no workspace a tabela é <code>AppRequests</code>.",ms:["otel","kql"]}
+];
+var VIEWS=["plano","d1","d2","d3","d4","simulados","pegadinhas","marcadores","relatos","laboratorios"];
+
+function dayDone(day){return day.tasks.every(function(t){return S.tasks[t[0]];});}
+function renderPlan(){
+  var cur=-1;PLAN.forEach(function(d,i){if(cur<0&&!dayDone(d))cur=i;});
+  var html="";
+  PLAN.forEach(function(day,i){
+    var done=dayDone(day),isCur=i===cur;
+    var cls="day"+(isCur?" today":"")+(done?" past":"")+(day.exam?" exam":"");
+    var tag=done?"concluído":(isCur?"agora":"");
+    html+='<div class="'+cls+'"><div class="dl">'+day.label+(tag?"<small>"+tag+"</small>":"")+'</div><div class="dt">'+esc(day.title)+'</div>'+(day.desc?'<div class="dd">'+esc(day.desc)+'</div>':'')+'<ul class="tasks">';
+    day.tasks.forEach(function(tk){
+      var go="",g=tk[2];
+      if(g){
+        if(/^d\d+q$/.test(g)){go='<button class="go" data-goquiz="'+g.slice(1,-1)+'">Fazer</button>';}
+        else if(GO[g]){var ext=GO[g][0].indexOf("http")===0;go='<a class="go" href="'+GO[g][0]+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+GO[g][1]+'</a>';}
+        else if(/^d\d(-\d+)?$/.test(g)){go='<a class="go" href="#'+g+'">Ler</a>';}
+      }
+      html+='<li><label><input type="checkbox" id="task-'+tk[0]+'" data-task="'+tk[0]+'"'+(S.tasks[tk[0]]?" checked":"")+'><span>'+esc(tk[1])+'</span></label>'+go+'</li>';
+    });
+    html+="</ul></div>";
+  });
+  document.getElementById("days").innerHTML=html;
+  var c=document.getElementById("cd"),cs=document.getElementById("cdsub");
+  if(cur<0){c.textContent="Pronto";cs.textContent="plano concluído · boa prova";}
+  else if(PLAN[cur].exam){c.textContent="Prova";cs.textContent="todos os 10 dias concluídos";}
+  else{c.textContent=PLAN[cur].label;cs.textContent="de 10 · "+PLAN[cur].title;}
+}
+function renderMeters(){
+  var all=0,done=0;PLAN.forEach(function(d){d.tasks.forEach(function(t){all++;if(S.tasks[t[0]])done++;});});
+  document.getElementById("planbar").style.width=(all?done/all*100:0)+"%";
+  document.getElementById("plantxt").textContent=done+" de "+all+" tarefas do plano";
+  var best=S.history.reduce(function(m,h){return Math.max(m,h.pct);},-1);
+  document.getElementById("stBest").textContent=best<0?"—":best+"%";
+  document.getElementById("stRuns").textContent=S.history.length;
+  var w=S.wrong.filter(function(id){return QI[id];}).length;
+  document.getElementById("stWrong").textContent=w;
+  document.getElementById("navwrong").textContent=w?w+" a revisar":"";
+  document.getElementById("errinfo").textContent=w?w+" questões que você errou e ainda não acertou.":"Nenhum erro pendente. Faça um simulado primeiro.";
+  document.getElementById("errbtn").disabled=!w;
+  Object.keys(DN).forEach(function(d){
+    var el=document.querySelector('[data-done="'+d+'"]');if(el)el.textContent=S.studied[d]?" ✓":"";
+    var b=document.querySelector('button.study[data-d="'+d+'"]');if(b)b.textContent=S.studied[d]?"Estudado ✓ (desmarcar)":"Marcar como estudado";
+  });
+  renderHistory();
+}
+document.addEventListener("change",function(e){
+  var t=e.target;if(t.dataset&&t.dataset.task){S.tasks[t.dataset.task]=t.checked;save();renderPlan();renderMeters();}
+});
+var QI={};Q.forEach(function(q){QI[q.id]=q;});
+document.getElementById("bankinfo").textContent="Banco com "+Q.length+" questões · 3 simulados";
+Q.forEach(function(q){if(!q.r)q.r=RMAP[q.id]||DLINK[q.d];});
+/* três simulados fixos: cada domínio dividido em três partes iguais, sem repetição */
+var VERS=[[],[],[]];(function(){var cnt={};Q.forEach(function(q){var k=cnt[q.d]||0;q.v=k%3;cnt[q.d]=k+1;VERS[q.v].push(q);});})();
+var Z=null,tick=null;
+function pick(mode,dom,ver){
+  if(mode==="v"||mode==="vp")return shuffle(VERS[ver].slice());
+  if(mode==="aleatorio"){var out=[];Object.keys(WEIGHT).forEach(function(d){out=out.concat(shuffle(Q.filter(function(q){return q.d===d;})).slice(0,WEIGHT[d]));});return shuffle(out);}
+  if(mode==="dominio"){var ds=String(dom).split("");return shuffle(Q.filter(function(q){return ds.indexOf(q.d.slice(1))>=0;}));}
+  if(mode==="erros")return shuffle(Q.filter(function(q){return S.wrong.indexOf(q.id)>=0;}));
+  return shuffle(Q.slice());
+}
+function start(mode,dom,ver){
+  var list=pick(mode,dom,ver);if(!list.length)return;
+  Z={mode:mode,dom:dom,ver:ver,items:list.map(function(q){return {q:q,order:shuffle(q.o.map(function(_,i){return i;})),a:null,checked:false};}),i:0,exam:mode==="vp",endAt:null};
+  if(Z.exam){Z.endAt=Date.now()+Math.round(list.length*100/60)*60000;}
+  document.getElementById("chooser").hidden=true;document.getElementById("quiz").hidden=false;
+  if(location.hash!=="#simulados")location.hash="#simulados";
+  clearInterval(tick);if(Z.endAt){tick=setInterval(updTimer,1000);}
+  renderQ();window.scrollTo(0,0);
+}
+function modeName(){
+  if(Z.mode==="v")return "Simulado "+(Z.ver+1)+" · treino";
+  if(Z.mode==="vp")return "Simulado "+(Z.ver+1)+" · prova";
+  if(Z.mode==="aleatorio")return "Aleatório";
+  if(Z.mode==="erros")return "Revisar erros";
+  var ds=String(Z.dom).split("");return ds.length>1?"Domínios "+ds.join(", ").replace(/, (\d)$/," e $1"):"Domínio "+ds[0]+" · "+DN["d"+ds[0]];
+}
+function updTimer(){
+  if(!Z||!Z.endAt)return;var ms=Z.endAt-Date.now(),el=document.getElementById("tmr");
+  if(ms<=0){finish();return;}
+  var m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);
+  if(el){el.textContent=m+":"+String(s).padStart(2,"0");el.classList.toggle("low",ms<5*60000);}
+}
+function learnMore(q){var l=LINK[q.r];return l?'<a href="'+l[1]+'" target="_blank" rel="noopener">Saiba mais: '+esc(l[0])+' ↗</a>':'';}
+function explain(it){
+  var q=it.q,ok=it.a===q.c,letter="ABCD".charAt(it.order.indexOf(q.c));
+  return '<div class="fb '+(ok?"ok":"no")+'" role="status"><b>'+(it.a===null?"Sem resposta.":(ok?"Correto.":"Incorreto."))+'</b>'+
+    '<div class="ans">Resposta correta: <b>'+letter+'</b> · '+fmt(q.o[q.c])+'</div>'+
+    '<div><b>Por quê:</b> '+fmt(q.e)+'</div>'+learnMore(q)+'</div>';
+}
+function renderQ(){
+  var it=Z.items[Z.i],q=it.q,n=Z.items.length,last=Z.i===n-1;
+  var h='<div class="qhead"><span class="chip">'+esc(modeName())+'</span><span>Questão '+(Z.i+1)+' de '+n+'</span><span>Domínio '+q.d.slice(1)+' · '+DN[q.d]+'</span><span class="spacer"></span>'+(Z.endAt?'<span class="timer" id="tmr" aria-live="off"></span>':'')+'</div>';
+  h+='<div class="meter"><i style="width:'+((Z.i)/n*100)+'%"></i></div>';
+  h+='<div class="qtext">'+fmt(q.p)+'</div><div class="opts">';
+  it.order.forEach(function(oi,pos){
+    var cls="opt";
+    if(it.checked){if(oi===q.c)cls+=" right";else if(it.a===oi)cls+=" wrong";}
+    else if(it.a===oi)cls+=" sel";
+    h+='<button class="'+cls+'" data-opt="'+oi+'"'+(it.checked?" disabled":"")+' aria-pressed="'+(it.a===oi)+'"><span class="k">'+"ABCD".charAt(pos)+'</span><span>'+fmt(q.o[oi])+'</span></button>';
+  });
+  h+='</div>';
+  if(it.checked)h+=explain(it);
+  h+='<div class="row"><button data-act="sair">Sair</button><span class="spacer"></span>';
+  h+='<button data-act="prev"'+(Z.i===0?" disabled":"")+'>Anterior</button>';
+  if(Z.exam){
+    h+=last?'<button class="primary" data-act="fim">Entregar</button>':'<button class="primary" data-act="next">Próxima</button>';
+    h+='</div><p class="muted" style="font-size:13px">'+Z.items.filter(function(x){return x.a!==null;}).length+' de '+n+' respondidas. Modo prova: as respostas aparecem só no fim, como no exame.</p>';
+  }else{
+    if(!it.checked)h+='<button class="primary" data-act="check"'+(it.a===null?" disabled":"")+'>Verificar resposta</button>';
+    h+=last?'<button class="'+(it.checked?"primary":"")+'" data-act="fim">Ver resultado</button>':'<button class="'+(it.checked?"primary":"")+'" data-act="next">'+(it.checked||it.a!==null?"Próxima":"Pular")+'</button>';
+    h+='</div>';
+  }
+  document.getElementById("quiz").innerHTML=h;updTimer();
+}
+function finish(){
+  clearInterval(tick);tick=null;
+  var by={},right=0,n=Z.items.length;
+  Z.items.forEach(function(it){
+    var d=it.q.d;by[d]=by[d]||{r:0,t:0};by[d].t++;
+    var ok=it.a===it.q.c;if(ok){right++;by[d].r++;}
+    var k=S.wrong.indexOf(it.q.id);
+    if(ok&&k>=0)S.wrong.splice(k,1);
+    if(!ok&&k<0)S.wrong.push(it.q.id);
+  });
+  var pct=Math.round(right/n*100);
+  if(Z.mode==="v"||Z.mode==="vp"){S.best=S.best||{};var key="s"+Z.ver;S.best[key]=Math.max(S.best[key]||0,pct);}
+  S.history.unshift({when:new Date().toISOString(),mode:modeName(),r:right,t:n,pct:pct});S.history=S.history.slice(0,30);save();
+  var h='<div class="eyebrow">'+esc(modeName())+'</div><h1>Resultado</h1>';
+  h+='<div class="score"><span class="big">'+pct+'%</span><div><div>'+right+' de '+n+' corretas</div><span class="pass '+(pct>=70?"y":"n")+'">'+(pct>=70?"acima da linha de 70%":"abaixo da linha de 70%")+'</span></div></div>';
+  h+='<div class="panel"><h3>Por domínio</h3>';
+  Object.keys(DN).forEach(function(k){if(!by[k])return;var p=Math.round(by[k].r/by[k].t*100);
+    h+='<div class="dbar"><span>'+k.slice(1)+' · '+DN[k]+'</span><span class="tr"><i style="width:'+p+'%;background:'+(p>=70?"var(--good)":"var(--bad)")+'"></i><span class="line70"></span></span><span>'+by[k].r+'/'+by[k].t+'</span></div>';});
+  h+='<p class="muted" style="font-size:12.5px">A marca vertical indica 70%, aproximação da nota de corte.</p></div>';
+  var rv=Z.items.filter(function(it){return Z.exam||it.a!==it.q.c;});
+  h+='<h2>'+(Z.exam?"Correção completa":"Questões para revisar")+'</h2><div class="review">';
+  if(!rv.length)h+='<p class="empty">Nenhum erro neste simulado.</p>';
+  rv.forEach(function(it){var ok=it.a===it.q.c;
+    h+='<div class="rv '+(ok?"good":"bad")+'"><div><b>'+fmt(it.q.p)+'</b></div>';
+    if(!ok)h+='<div>Sua resposta: '+(it.a===null?"<i>em branco</i>":fmt(it.q.o[it.a]))+'</div>';
+    h+='<div>Correta: <b>'+fmt(it.q.o[it.q.c])+'</b></div><div class="muted"><b>Por quê:</b> '+fmt(it.q.e)+'</div>'+learnMore(it.q)+'</div>';});
+  h+='</div><div class="row"><button class="primary" data-act="sair">Voltar aos simulados</button>'+(S.wrong.length?'<button data-start="erros">Revisar erros ('+S.wrong.length+')</button>':'')+'</div>';
+  document.getElementById("quiz").innerHTML=h;window.scrollTo(0,0);
+  Z=null;renderMeters();
+}
+function exitQuiz(){clearInterval(tick);tick=null;Z=null;document.getElementById("quiz").hidden=true;document.getElementById("chooser").hidden=false;renderMeters();}
+function renderHistory(){
+  var b=S.best||{};
+  [0,1,2].forEach(function(v){var el=document.getElementById("best"+v);if(el)el.innerHTML=b["s"+v]!==undefined?'Melhor nota: <b>'+b["s"+v]+'%</b>':'Ainda não feito';});
+  var el=document.getElementById("history");
+  if(!S.history.length){el.innerHTML='<p class="empty">Nenhum simulado feito ainda. Comece pelo Simulado 1 no modo treino.</p>';return;}
+  var h='<div class="tbl"><table><tr><th>Quando</th><th>Modo</th><th>Acertos</th><th>Nota</th></tr>';
+  S.history.slice(0,12).forEach(function(x){var d=new Date(x.when);
+    h+='<tr><td class="num">'+String(d.getDate()).padStart(2,"0")+'/'+String(d.getMonth()+1).padStart(2,"0")+' '+String(d.getHours()).padStart(2,"0")+':'+String(d.getMinutes()).padStart(2,"0")+'</td><td>'+esc(x.mode)+'</td><td class="num">'+x.r+'/'+x.t+'</td><td class="num"><b style="color:'+(x.pct>=70?"var(--good)":"var(--bad)")+'">'+x.pct+'%</b></td></tr>';});
+  el.innerHTML=h+'</table></div>';
+}
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.start){var m=b.dataset.start;start(m,m==="dominio"?document.getElementById("domsel").value:null,b.dataset.ver!==undefined?Number(b.dataset.ver):null);return;}
+  if(b.dataset.quiz){start("dominio",b.dataset.quiz.slice(1),null);return;}
+  if(b.dataset.goquiz){start("dominio",b.dataset.goquiz,null);return;}
+  if(b.classList.contains("study")){var d=b.dataset.d;S.studied[d]=!S.studied[d];save();renderMeters();return;}
+  if(b.dataset.opt!==undefined&&Z){var it=Z.items[Z.i];if(it.checked)return;it.a=Number(b.dataset.opt);renderQ();return;}
+  var a=b.dataset.act;if(!a)return;
+  if(a==="sair"){exitQuiz();return;}
+  if(!Z)return;
+  if(a==="check"){var c=Z.items[Z.i];if(c.a===null)return;c.checked=true;renderQ();var f=document.querySelector("#quiz .fb");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"});}
+  else if(a==="next"){Z.i++;renderQ();window.scrollTo(0,0);}
+  else if(a==="prev"){Z.i--;renderQ();window.scrollTo(0,0);}
+  else if(a==="fim"){finish();}
+});
+
+var NMOD=Object.keys(MSMOD).length;
+function modLink(k){var m=MSMOD[k];return '<a href="'+ML+m[1]+'" target="_blank" rel="noopener">'+esc(m[0])+' ↗</a>';}
+function topics(d){var out=[];document.querySelectorAll('section[data-view="'+d+'"] h2[id]').forEach(function(h){if(/-peg$/.test(h.id))return;var i=Number(h.id.split("-")[1])-1;out.push({id:h.id,label:h.textContent.replace(/^\d+\.\s*/,"").trim(),ms:(MAPMS[d]&&MAPMS[d][i])||[]});});return out;}
+function bmRows(d){return topics(d).map(function(t){var b=S.bm[t.id]||{};
+  var lk=labsFor(t.id).map(function(x){return '<a class="lablink" href="#lab-'+x.id+'">'+(S.labs[x.id]?"✓ ":"")+'Lab '+x.id.slice(1)+'</a>';}).join("");
+  return '<div class="bmrow"><div><a href="#'+t.id+'">'+esc(t.label)+'</a>'+lk+'<span class="ms">Microsoft Learn: '+t.ms.map(modLink).join(" · ")+'</span></div>'+
+  '<label><input type="checkbox" data-bm="'+t.id+'" data-k="h"'+(b.h?" checked":"")+'>Estudei aqui</label>'+
+  '<label><input type="checkbox" data-bm="'+t.id+'" data-k="m"'+(b.m?" checked":"")+'>Li no MS Learn</label></div>';}).join("");}
+function bmCount(d){var t=topics(d),h=0,m=0;t.forEach(function(x){var b=S.bm[x.id]||{};if(b.h)h++;if(b.m)m++;});return {n:t.length,h:h,m:m};}
+function renderBM(){
+  var TH=0,TM=0,TN=0,all="";
+  Object.keys(DN).forEach(function(d){var c=bmCount(d);TH+=c.h;TM+=c.m;TN+=c.n;
+    var head='<div class="bmh">Marcadores · Domínio '+d.slice(1)+' · '+DN[d]+'<span class="muted">'+c.h+'/'+c.n+' aqui · '+c.m+'/'+c.n+' no MS Learn</span></div>';
+    var box=document.querySelector('.bm[data-d="'+d+'"]');if(box)box.innerHTML=head+bmRows(d);
+    all+='<div class="bm">'+head+bmRows(d)+'</div>';});
+  document.getElementById("bmall").innerHTML=all;
+  var md=Object.keys(MSMOD).filter(function(k){return S.mod[k];}).length;
+  document.getElementById("bmHere").textContent=TH+"/"+TN;document.getElementById("bmMs").textContent=TM+"/"+TN;document.getElementById("bmMod").textContent=md+"/"+NMOD;
+  document.getElementById("navbm").textContent=TN?Math.round((TH+TM)/(2*TN)*100)+"%":"";
+  var h='<table><tr><th>Dom.</th><th>Página oficial</th><th>Domínios</th><th>Concluído</th></tr>';
+  Object.keys(MSMOD).sort(function(a,b){return MSMOD[a][2]-MSMOD[b][2];}).forEach(function(k){
+    h+='<tr><td class="num">'+MSMOD[k][2]+'</td><td>'+modLink(k)+'</td><td class="num">'+MODDOM[k]+'</td><td><input type="checkbox" data-mod="'+k+'"'+(S.mod[k]?" checked":"")+' aria-label="Concluído" class="ck"></td></tr>';});
+  document.getElementById("modlist").innerHTML=h+'</table>';
+}
+document.addEventListener("change",function(e){var t=e.target;
+  if(t.dataset&&t.dataset.bm){var b=S.bm[t.dataset.bm]||{};b[t.dataset.k]=t.checked;S.bm[t.dataset.bm]=b;save();renderBM();}
+  else if(t.dataset&&t.dataset.mod){S.mod[t.dataset.mod]=t.checked;save();renderBM();}
+});
+var LF="all";
+function labsFor(topic){return LABS.filter(function(x){return x.tp.indexOf(topic)>=0;});}
+function labHTML(x){
+  var n=x.id.slice(1),done=!!S.labs[x.id],dn=x.d==="d0"?"Preparação":"Domínio "+x.d.slice(1)+" · "+DN[x.d];
+  var ent=/hora/.test(x.req);
+  var h='<details class="lab'+(done?" done":"")+'" id="lab-'+x.id+'"><summary><span class="ln">LAB '+n+'</span><span class="lt">'+x.t+'</span>'+(done?'<span class="ok">✓ feito</span>':'<span></span>')+
+   '<span class="lm">'+dn+' · ~'+x.min+' min<span class="req'+(ent?" ent":"")+'">'+x.req+'</span></span></summary><div class="lb">';
+  h+='<p><b>Objetivo:</b> '+x.goal+'</p><ol>'+x.steps.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ol>';
+  if(x.code)h+='<pre><code>'+esc(x.code)+'</code></pre><div class="copyrow"><button data-copy="'+x.id+'">Copiar código</button></div>';
+  h+='<div class="chk"><b>Confira:</b><ul>'+x.check.map(function(c){return "<li>"+c+"</li>";}).join("")+'</ul></div>';
+  if(x.peg)h+='<div class="pg"><b>Pegadinha que este lab fixa:</b> '+x.peg+'</div>';
+  h+='<div class="links">'+x.tp.map(function(t){var el=document.getElementById(t);return '<a href="#'+t+'">Teoria: '+esc(el?el.textContent.replace(/^\d+\.\s*/,"").trim():t)+'</a>';}).join("")+
+    x.ms.map(function(k){return '<a href="'+ML+MSMOD[k][1]+'" target="_blank" rel="noopener">MS Learn: '+esc(MSMOD[k][0])+' ↗</a>';}).join("")+'</div>';
+  h+='<label><input type="checkbox" data-lab="'+x.id+'"'+(done?" checked":"")+'>Fiz este lab e conferi o resultado</label></div></details>';
+  return h;
+}
+function renderLabs(){
+  var list=LABS.filter(function(x){if(LF==="all")return true;if(LF==="pend")return !S.labs[x.id];return x.d===LF||(LF==="d1"&&x.d==="d0");});
+  var open={};document.querySelectorAll("details.lab[open]").forEach(function(d){open[d.id]=1;});
+  document.getElementById("lablist").innerHTML=list.map(labHTML).join("")||'<p class="empty">Nenhum lab pendente aqui.</p>';
+  Object.keys(open).forEach(function(id){var d=document.getElementById(id);if(d)d.open=true;});
+  var done=LABS.filter(function(x){return S.labs[x.id];}),rest=LABS.filter(function(x){return !S.labs[x.id];}).reduce(function(m,x){return m+x.min;},0);
+  document.getElementById("labDone").textContent=done.length+"/"+LABS.length;
+  document.getElementById("labMin").textContent=(Math.round(rest/6)/10).toString().replace(".",",")+" h";
+  document.getElementById("navlab").textContent=done.length+"/"+LABS.length;
+}
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.lab){S.labs[t.dataset.lab]=t.checked;save();renderLabs();renderBM();}});
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-lf]");if(b){LF=b.dataset.lf;document.querySelectorAll("[data-lf]").forEach(function(x){x.classList.toggle("on",x===b);});renderLabs();return;}
+  var c=e.target.closest("[data-copy]");if(c){var x=LABS.filter(function(l){return l.id===c.dataset.copy;})[0];
+    var fail=function(){c.textContent="Selecione e copie manualmente";var pre=c.parentNode.previousElementSibling;if(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}};
+    try{navigator.clipboard.writeText(x.code).then(function(){c.textContent="Copiado ✓";setTimeout(function(){c.textContent="Copiar código";},1500);},fail);}catch(err){fail();}}
+});
+/* ---------- Sincronização com a conta Claude ---------- */
+var SY={ref:null,busy:false,again:false,t:null};
+function syncMsg(t,ok){var el=document.getElementById("syncst");if(el){el.textContent=t;el.className="sync"+(ok?" ok":"");}}
+function scheduleRemote(){if(!SY.ref)return;clearTimeout(SY.t);SY.t=setTimeout(pushRemote,1200);}
+function pushRemote(){if(!SY.ref)return;if(SY.busy){SY.again=true;return;}SY.busy=true;
+  SY.ref.set({state:JSON.stringify(S),updatedAt:S.updatedAt||Date.now()}).then(function(){syncMsg("Progresso salvo na sua conta Claude ✓",true);},function(e){syncMsg(e&&e.code==="quota_exceeded"?"Sem espaço na conta; salvo só neste navegador":"Não consegui salvar na conta agora; salvo neste navegador");}).then(function(){SY.busy=false;if(SY.again){SY.again=false;pushRemote();}});}
+function localHasData(){return Object.keys(S.tasks).length||S.history.length||Object.keys(S.labs).length||Object.keys(S.bm).length||Object.keys(S.mod).length||Object.keys(S.studied).length;}
+function rerenderAll(){renderPlan();renderMeters();renderLabs();renderBM();}
+(async function(){
+  try{
+    if(!window.claude||typeof window.claude.use!=="function"){syncMsg("Salvo só neste navegador");return;}
+    var db=await window.claude.use("db"),user=await window.claude.use("user");
+    if(!db||!user){syncMsg("Salvo só neste navegador (abra logado no claude.ai para sincronizar)");return;}
+    var id=await user.id();if(!id){syncMsg("Salvo só neste navegador");return;}
+    var ref=db.collection("data/users/"+id).doc("ai200");
+    var timer=setTimeout(function(){syncMsg("A conta ainda não respondeu; salvando neste navegador");},10000);
+    var snap;
+    try{snap=await ref.get();}catch(e){clearTimeout(timer);syncMsg("Não consegui ler a conta; salvo neste navegador");return;}
+    clearTimeout(timer);SY.ref=ref;
+    var remote=null;
+    if(snap.exists){try{var d=snap.data();remote=JSON.parse(d.state);remote.updatedAt=d.updatedAt||remote.updatedAt||0;}catch(e){remote=null;}}
+    var localT=S.updatedAt||0;
+    if(remote&&(!localHasData()||remote.updatedAt>=localT)){applyState(remote);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}rerenderAll();syncMsg("Progresso carregado da sua conta Claude ✓",true);}
+    else if(localHasData()){if(!S.updatedAt)S.updatedAt=Date.now();pushRemote();}
+    else syncMsg("Sincronização ativa: o progresso fica salvo na sua conta Claude",true);
+  }catch(e){syncMsg("Salvo só neste navegador");}
+})();
+/* ---------- Rotas ---------- */
+var cur=null;
+function route(){
+  var h=location.hash.slice(1),sub=null,mm=h.match(/^(d\d)-([a-z0-9]+)$/);if(mm){sub=h;h=mm[1];}
+  var lm=h.match(/^lab-(l\d+)$/);if(lm){sub=h;h="laboratorios";if(LF!=="all"){LF="all";document.querySelectorAll("[data-lf]").forEach(function(x){x.classList.toggle("on",x.dataset.lf==="all");});renderLabs();}var dd=document.getElementById(sub);if(dd)dd.open=true;}
+  if(h==="hoje")h="plano";
+  if(VIEWS.indexOf(h)<0)h="plano";
+  document.querySelectorAll("[data-view]").forEach(function(s){s.hidden=s.dataset.view!==h;});
+  document.querySelectorAll("[data-nav]").forEach(function(a){if(a.dataset.nav===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  if(h==="simulados"&&!Z){document.getElementById("quiz").hidden=true;document.getElementById("chooser").hidden=false;}
+  if(sub){var se=document.getElementById(sub);if(se)setTimeout(function(){se.scrollIntoView({block:"start"});},0);}
+  else if(cur!==null&&cur!==h)window.scrollTo(0,0);
+  cur=h;
+}
+window.addEventListener("hashchange",route);
+
+[0,1,2].forEach(function(v){var card=document.querySelectorAll(".vers .mode")[v];if(!card)return;var n=VERS[v].length;
+  card.querySelector(".vn").textContent=n+" questões · peso da prova";card.querySelector(".vt").textContent="Prova · "+Math.round(n*100/60)+" min";});
+renderPlan();renderMeters();renderLabs();renderBM();route();
+})();
+</script>
