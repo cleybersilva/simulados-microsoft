@@ -1,0 +1,520 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">AB-900</span><span class="sub">Copilot e Agent Administration Fundamentals · 3 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 7 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 7 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Objetos e segurança do M365<span class="done" data-done="d1"></span></span><span class="pct">30–35%</span><span class="wbar"><i style="left:75%;width:12.5%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Proteção e governança de dados<span class="done" data-done="d2"></span></span><span class="pct">35–40%</span><span class="wbar"><i style="left:87.5%;width:12.5%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Copilot e agentes<span class="done" data-done="d3"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:62.5%;width:12.5%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–40% do exame. Conteúdo baseado no guia oficial do AB-900 (skills measured de 14/out/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft 365 Certified: Copilot and Agent Administration Fundamentals</div>
+  <h1>Plano de 7 dias</h1>
+  <p class="lead">Cerca de 1 a 2 horas por dia. O AB-900 é a porta de entrada para administrar um ambiente Microsoft 365 com IA: os objetos principais do tenant (licenças, Exchange, SharePoint, Teams, Entra ID), a proteção e a governança de dados com Microsoft Purview e SharePoint Advanced Management, e a administração básica do Microsoft 365 Copilot e de agentes. A prova é conceitual: pede para escolher o objeto, o portal ou o recurso certo para cada cenário. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>45 min</b><span>para responder, segundo a página da certificação</span></div>
+    <div class="fact"><b>3</b><span>domínios; proteção e governança de dados pesa mais</span></div>
+    <div class="fact"><b>Beginner</b><span>nível da certificação, perfil de administrador</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>A prova tem versão em português do Brasil, mas os nomes de portais, recursos e funções aparecem em inglês. Aprenda a diferença entre itens parecidos: <b>grupo de distribuição x grupo do Microsoft 365 x grupo de segurança</b>, <b>app registration x enterprise application</b>, <b>política de retenção x rótulo de retenção</b>, <b>restricted access control x restricted content discovery</b>, <b>licença mensal x pay-as-you-go</b>. Veja <a href="#relatos" style="color:var(--accent)">o formato e as fontes oficiais</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 30–35%</div>
+  <h1>Objetos e segurança do Microsoft 365</h1>
+  <p class="lead">Os objetos do tenant e quem os gerencia: licenças, domínios, caixas de correio e grupos do Exchange, sites e permissões do SharePoint, equipes e políticas do Teams. Depois, os princípios de segurança (Zero Trust, autenticação, autorização, Defender XDR) e os recursos do Microsoft Entra ID.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Licenças, domínios e o centro de administração do Microsoft 365</h2>
+  <ul>
+    <li><b>Licença</b> é um pacote de <b>planos de serviço</b> (por exemplo, Exchange Online, SharePoint, Teams). O acesso a cada recurso depende de o usuário ter o plano correspondente <b>ativo</b>. Desmarcar um plano na licença remove só aquele serviço.</li>
+    <li>Licenças são atribuídas a <b>usuários</b>, diretamente (centro de administração do Microsoft 365, página do usuário ou Billing &gt; Licenses) ou por <b>grupo</b> (licenciamento baseado em grupo do Microsoft Entra ID: quem entra no grupo recebe a licença, quem sai a perde).</li>
+    <li>Um usuário sem licença do serviço não acessa o recurso (por exemplo, sem plano do Exchange Online não há caixa de correio). Funções como <b>License Administrator</b> permitem gerenciar licenças com <b>menor privilégio</b>, sem usar o administrador global.</li>
+    <li>O Copilot é um <b>complemento</b> por usuário: exige uma licença de base qualificada do Microsoft 365 (o Domínio 3 aprofunda).</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Tarefa de organização</th><th>Onde fazer</th></tr>
+    <tr><td>Adicionar e verificar domínio (<code>contoso.com.br</code>)</td><td>Centro de administração do Microsoft 365 &gt; Settings &gt; <b>Domains</b> (registro TXT ou MX no DNS)</td></tr>
+    <tr><td>Configurações da organização (nome, temas, políticas do tenant)</td><td>Settings &gt; <b>Org settings</b></td></tr>
+    <tr><td>Criar usuários, atribuir licenças e funções</td><td>Users &gt; <b>Active users</b></td></tr>
+    <tr><td>Ver assinaturas e licenças disponíveis</td><td>Billing &gt; <b>Licenses</b></td></tr>
+  </table></div>
+
+  <h2 id="d1-2">2. Exchange: caixas de correio e grupos</h2>
+  <p>O <b>centro de administração do Exchange</b> (EAC) gerencia os <b>destinatários</b> do Exchange Online.</p>
+  <div class="tbl"><table>
+    <tr><th>Objeto</th><th>Para que serve</th></tr>
+    <tr><td><b>Caixa de correio de usuário</b></td><td>E-mail e calendário de uma pessoa licenciada</td></tr>
+    <tr><td><b>Caixa compartilhada</b> (shared mailbox)</td><td>Vários usuários leem e enviam por um mesmo endereço (suporte@, financeiro@), sem login próprio. Em geral não exige licença (dentro do limite de tamanho)</td></tr>
+    <tr><td><b>Caixa de recurso</b> (sala ou equipamento)</td><td>Salas e equipamentos reserváveis pelo calendário</td></tr>
+    <tr><td><b>Contato de e-mail</b> (mail contact)</td><td>Endereço externo que aparece na lista de endereços; não tem caixa nem login no tenant</td></tr>
+    <tr><td><b>Grupo de distribuição</b></td><td>Enviar uma mensagem a muitas pessoas; <b>não</b> concede permissões</td></tr>
+    <tr><td><b>Grupo de segurança habilitado para e-mail</b></td><td>E-mail <b>e</b> concessão de permissões em recursos</td></tr>
+    <tr><td><b>Grupo do Microsoft 365</b></td><td>Colaboração: caixa e calendário do grupo, site do SharePoint, plano e, opcionalmente, uma equipe do Teams</td></tr>
+  </table></div>
+  <ul>
+    <li>Regra prática: precisa só <b>distribuir e-mail</b> → grupo de distribuição. Precisa <b>conceder acesso</b> → grupo de segurança. Precisa de <b>espaço de trabalho</b> → grupo do Microsoft 365.</li>
+  </ul>
+
+  <h2 id="d1-3">3. SharePoint: sites, bibliotecas, pastas e permissões</h2>
+  <ul>
+    <li><b>Hierarquia:</b> site → biblioteca de documentos (ou lista) → pastas e arquivos. O <b>centro de administração do SharePoint</b> gerencia sites, compartilhamento e configurações do tenant.</li>
+    <li><b>Site de equipe:</b> colaboração entre membros, normalmente conectado a um grupo do Microsoft 365. <b>Site de comunicação:</b> divulgar informação a uma audiência ampla, com poucos autores.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Grupo padrão do site</th><th>Nível</th><th>Quem entra</th></tr>
+    <tr><td><b>Owners</b> (proprietários)</td><td>Controle total: gerencia permissões e estrutura</td><td>Donos do site ou do grupo</td></tr>
+    <tr><td><b>Members</b> (membros)</td><td>Edição: cria, altera e exclui conteúdo</td><td>Colaboradores</td></tr>
+    <tr><td><b>Visitors</b> (visitantes)</td><td>Leitura</td><td>Quem só consulta</td></tr>
+  </table></div>
+  <ul>
+    <li>Em site <b>conectado a grupo</b>, os proprietários do grupo viram Owners e os membros do grupo viram Members: gerencie o acesso <b>pelo grupo</b>.</li>
+    <li><b>Herança de permissões:</b> bibliotecas, pastas e arquivos herdam do site. Ao <b>quebrar a herança</b>, o item passa a ter permissões próprias. Muitas exceções complicam a governança e alimentam o <b>oversharing</b> (Domínio 2).</li>
+    <li>Funções: <b>SharePoint Administrator</b> gerencia o SharePoint no centro de administração; o <b>proprietário do site</b> gerencia o site dele.</li>
+    <li><b>Links de compartilhamento</b> têm escopos (qualquer pessoa, pessoas da organização, pessoas específicas): quanto mais amplo, maior o risco.</li>
+  </ul>
+
+  <h2 id="d1-4">4. Teams: equipes, canais e políticas</h2>
+  <ul>
+    <li>Cada <b>equipe</b> tem por trás um <b>grupo do Microsoft 365</b>, com caixa e calendário do grupo e um <b>site do SharePoint</b>, onde os arquivos dos canais ficam.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Canal</th><th>Quem vê</th></tr>
+    <tr><td><b>Padrão</b></td><td>Todos os membros da equipe</td></tr>
+    <tr><td><b>Privado</b></td><td>Só um subconjunto de membros da equipe</td></tr>
+    <tr><td><b>Compartilhado</b></td><td>Pessoas da equipe e de fora dela ou da organização, sem adicioná-las à equipe</td></tr>
+  </table></div>
+  <ul>
+    <li>O <b>centro de administração do Teams</b> gerencia equipes, usuários, reuniões e <b>políticas</b> (reunião, mensagens, aplicativos). A política é <b>atribuída</b> a usuários ou grupos: por exemplo, uma política de reunião sem gravação atribuída ao jurídico.</li>
+  </ul>
+
+  <h2 id="d1-5">5. Princípios de segurança: Zero Trust, autorização, autenticação e Defender XDR</h2>
+  <div class="tbl"><table>
+    <tr><th>Princípio Zero Trust</th><th>Na prática</th></tr>
+    <tr><td><b>Verificar explicitamente</b></td><td>Autenticar e autorizar com todos os sinais: identidade, local, dispositivo, serviço, risco</td></tr>
+    <tr><td><b>Usar acesso com privilégio mínimo</b></td><td>Só o necessário e pelo tempo necessário (just-in-time, just-enough)</td></tr>
+    <tr><td><b>Assumir violação</b></td><td>Segmentar, criptografar e monitorar como se o invasor já estivesse dentro</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Autenticação</b> comprova quem você é. <b>Autorização</b> define o que você pode acessar. Nessa ordem.</li>
+    <li><b>MFA:</b> dois ou mais fatores de categorias diferentes (algo que você sabe, tem ou é). Métodos <b>resistentes a phishing</b>: chave FIDO2, Windows Hello for Business e autenticação por certificado. SMS e senha são os mais fracos. O <b>Microsoft Authenticator</b> permite <b>login sem senha</b>.</li>
+    <li><b>Proteção contra ameaças:</b> o <b>Defender for Office 365</b> protege e-mail e colaboração (Safe Links, Safe Attachments, anti-phishing). O <b>Microsoft Defender XDR</b> unifica detecção e resposta entre e-mail, identidades, endpoints e apps em <b>incidentes</b> no portal do Defender; o <b>Threat analytics</b> traz inteligência sobre ameaças emergentes e a exposição do tenant.</li>
+  </ul>
+
+  <h2 id="d1-6">6. Microsoft Entra ID: Conditional Access, SSO, usuários e grupos</h2>
+  <ul>
+    <li><b>Microsoft Entra ID</b> é o serviço de identidade e acesso na nuvem que autentica usuários e aplicativos do Microsoft 365.</li>
+    <li><b>Conditional Access:</b> políticas do tipo <b>se-então</b>. Sinais (usuário, grupo, aplicativo, local, dispositivo, risco) levam a controles (<b>exigir MFA</b>, exigir dispositivo em conformidade, bloquear). O modo <b>somente relatório</b> (report-only) mede o impacto sem impor.</li>
+    <li><b>SSO:</b> uma identidade para vários aplicativos: menos senhas, menos chamados de redefinição, controle central. Não substitui MFA.</li>
+    <li><b>Objeto de segurança certo:</b> conceda acesso a <b>grupos</b>, não a pessoas, quando várias precisam do mesmo acesso. Grupos podem ter participação atribuída ou dinâmica.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Quero…</th><th>Uso</th></tr>
+    <tr><td>Exigir MFA fora da rede corporativa</td><td>Política de <b>Conditional Access</b></td></tr>
+    <tr><td>Testar a política sem bloquear ninguém</td><td>Modo <b>report-only</b> e ferramenta <b>What If</b></td></tr>
+    <tr><td>Entrar uma vez e abrir vários apps</td><td><b>SSO</b></td></tr>
+    <tr><td>Dar o mesmo acesso a 50 pessoas</td><td>Um <b>grupo de segurança</b></td></tr>
+  </table></div>
+
+  <h2 id="d1-7">7. Diagnóstico de login, Secure Score, auditoria, PIM e aplicativos</h2>
+  <div class="tbl"><table>
+    <tr><th>Ferramenta</th><th>Para quê</th></tr>
+    <tr><td><b>Sign-in logs</b> (logs de login)</td><td>Cada tentativa de login, com resultado de MFA e <b>quais políticas de Conditional Access</b> foram aplicadas. Primeiro lugar para investigar bloqueio</td></tr>
+    <tr><td><b>Conditional Access What If</b></td><td>Simula quais políticas se aplicariam a um usuário e cenário</td></tr>
+    <tr><td><b>ID Protection</b></td><td>Detecta <b>usuários de risco</b> e <b>logins de risco</b> (credencial vazada, local incomum)</td></tr>
+    <tr><td><b>Identity Secure Score</b></td><td>Pontuação da postura de segurança de identidade com recomendações</td></tr>
+    <tr><td><b>Audit logs</b> do Entra</td><td>Alterações no diretório: usuários, grupos, funções, aplicativos (quem mudou o quê)</td></tr>
+    <tr><td><b>Auditoria do Purview</b></td><td>Atividade de usuários e administradores nos serviços do Microsoft 365 (arquivos, e-mail, Copilot)</td></tr>
+    <tr><td><b>PIM</b> (Privileged Identity Management)</td><td>Funções privilegiadas <b>just-in-time</b>: elegíveis, ativação com limite de tempo, justificativa, aprovação e histórico</td></tr>
+  </table></div>
+  <ul>
+    <li><b>App registrations</b> (registros de aplicativo): a <b>definição</b> do aplicativo no tenant onde foi criado (identificador, segredos, permissões, URIs de redirecionamento). <b>Enterprise applications</b>: a <b>instância</b> do aplicativo no tenant (service principal), onde se configuram SSO, atribuição de usuários e consentimento.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Grupo de distribuição concede acesso a um site?</td><td><b>Não</b>; use grupo de segurança ou do Microsoft 365</td></tr>
+    <tr><td>Contato de e-mail tem caixa e login?</td><td><b>Não</b>; só aparece na lista de endereços</td></tr>
+    <tr><td>Visitors, Members ou Owners edita?</td><td><b>Members</b> editam; Visitors leem; Owners gerenciam</td></tr>
+    <tr><td>Equipe do Teams guarda arquivos onde?</td><td>No <b>site do SharePoint</b> do grupo por trás da equipe</td></tr>
+    <tr><td>Autentica x autoriza</td><td>Autenticação = quem é; autorização = o que pode</td></tr>
+    <tr><td>Método mais resistente a phishing</td><td><b>FIDO2</b> (não SMS)</td></tr>
+    <tr><td>Quem bloqueou o login?</td><td><b>Sign-in logs</b>, aba Conditional Access</td></tr>
+    <tr><td>Quem mudou uma função?</td><td><b>Audit logs</b> do Entra</td></tr>
+    <tr><td>App registration x enterprise application</td><td>Definição do app x instância no tenant</td></tr>
+    <tr><td>Função privilegiada só quando necessária</td><td><b>PIM</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 35–40%</div>
+  <h1>Proteção e governança de dados</h1>
+  <p class="lead">O domínio mais pesado da prova. Como o Microsoft Purview protege e governa dados, como o Copilot acessa e respeita esses dados, como identificar riscos e investigar, e como achar e corrigir o compartilhamento excessivo (oversharing) no SharePoint.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. As soluções do Microsoft Purview</h2>
+  <div class="tbl"><table>
+    <tr><th>Solução</th><th>O que faz</th><th>Exemplo de uso</th></tr>
+    <tr><td><b>Information Protection</b></td><td>Classifica e protege com <b>rótulos de confidencialidade</b> (criptografia, marcas, restrições de uso)</td><td>Marcar contratos como Confidencial e criptografar</td></tr>
+    <tr><td><b>Data Loss Prevention (DLP)</b></td><td>Detecta informações confidenciais e <b>bloqueia, avisa ou alerta</b> sobre o compartilhamento em e-mail, SharePoint, OneDrive, Teams, endpoints e também no Copilot</td><td>Impedir cartão de crédito saindo por e-mail</td></tr>
+    <tr><td><b>Insider Risk Management</b></td><td>Detecta <b>risco interno</b> a partir de indicadores de atividade (downloads em massa, cópia para USB, saídas)</td><td>Funcionário em saída copiando arquivos</td></tr>
+    <tr><td><b>Communication Compliance</b></td><td>Detecta conduta inadequada ou violação de políticas em <b>mensagens</b>, com revisores</td><td>Linguagem ofensiva no Teams</td></tr>
+    <tr><td><b>DSPM for AI</b></td><td>Visibilidade das <b>interações com IA</b> (Copilot e outras), riscos de dados, avaliações de risco e políticas recomendadas</td><td>Ver como a empresa usa IA e proteger</td></tr>
+    <tr><td><b>Data Lifecycle Management</b></td><td><b>Retenção</b>: manter, excluir, ou manter e depois excluir</td><td>Guardar contratos por 7 anos</td></tr>
+  </table></div>
+  <ul>
+    <li>Alertas e casos geram <b>trabalho de analista</b>: IRM e Communication Compliance não tomam ação disciplinar; apontam para investigação.</li>
+    <li>O IRM oferece <b>pseudonimização</b> dos usuários na triagem, para proteger a privacidade.</li>
+  </ul>
+
+  <h2 id="d2-2">2. Rótulos de confidencialidade, classificação e retenção</h2>
+  <ul>
+    <li><b>Rótulos de confidencialidade</b> classificam e protegem <b>arquivos, e-mails, reuniões</b> e também <b>contêineres</b> (sites do SharePoint, equipes do Teams, grupos do Microsoft 365). Podem criptografar, aplicar marca d'água e restringir uso, e acompanham o conteúdo onde ele estiver.</li>
+    <li><b>Classificação de dados:</b> <b>tipos de informação confidencial</b> (SITs, padrões como CPF e cartão), <b>classificadores treináveis</b> (aprendem categorias de documentos a partir de exemplos) e <b>correspondência exata de dados</b> (EDM, compara com valores reais da empresa).</li>
+    <li>Os rótulos podem ser aplicados <b>manual ou automaticamente</b> (rotulagem automática por SIT ou classificador).</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Retenção</th><th>Escopo</th><th>Observação</th></tr>
+    <tr><td><b>Política de retenção</b></td><td>Locais inteiros (caixas, sites, equipes, chats)</td><td>Aplicação em lote, sem decisão do usuário</td></tr>
+    <tr><td><b>Rótulo de retenção</b></td><td>Itens individuais</td><td>Manual ou automático; regras mais granulares</td></tr>
+  </table></div>
+  <ul>
+    <li>Configurações: <b>reter</b>, <b>excluir</b> ou <b>reter e depois excluir</b>.</li>
+    <li>Em conflito, a <b>retenção prevalece sobre a exclusão</b>: o usuário apaga, mas o conteúdo é preservado até o fim do período.</li>
+  </ul>
+
+  <h2 id="d2-3">3. O Copilot e a segurança dos dados</h2>
+  <ul>
+    <li><b>Como acessa dados:</b> o Microsoft 365 Copilot usa o <b>Microsoft Graph</b> para obter, <b>com as permissões do usuário</b>, o contexto de trabalho (e-mails, arquivos, reuniões, chats, calendário). Esse contexto é acrescentado ao prompt (<b>grounding</b>) antes do modelo responder.</li>
+    <li><b>Permissões:</b> o Copilot <b>nunca amplia</b> o acesso. Se o usuário não pode abrir um arquivo, o Copilot não o usa. Por isso o risco real não é o Copilot em si, mas permissões amplas demais (oversharing).</li>
+    <li><b>Privacidade:</b> segundo a documentação, prompts, respostas e dados acessados pelo Graph <b>não são usados para treinar</b> os modelos de base, e o serviço opera dentro do limite de serviço do Microsoft 365.</li>
+    <li><b>Controles que se aplicam:</b>
+      <ul>
+        <li><b>Purview:</b> rótulos (o Copilot respeita direitos de uso da criptografia; o conteúdo gerado herda o rótulo de <b>maior prioridade</b> das fontes), DLP (inclusive o local do Copilot), auditoria das interações, retenção, eDiscovery e Communication Compliance.</li>
+        <li><b>Defender:</b> proteção contra ameaças e resposta a incidentes no ambiente.</li>
+      </ul></li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Princípio de IA responsável</th><th>Ideia</th></tr>
+    <tr><td><b>Equidade</b> (fairness)</td><td>Tratar as pessoas de forma justa, sem viés</td></tr>
+    <tr><td><b>Confiabilidade e segurança</b></td><td>Funcionar de modo previsível e seguro</td></tr>
+    <tr><td><b>Privacidade e segurança</b></td><td>Proteger dados e respeitar a privacidade</td></tr>
+    <tr><td><b>Inclusão</b></td><td>Beneficiar e empoderar a todos</td></tr>
+    <tr><td><b>Transparência</b></td><td>Entender como e por que o sistema responde</td></tr>
+    <tr><td><b>Responsabilidade</b> (accountability)</td><td>Pessoas respondem pelos sistemas e por seus efeitos</td></tr>
+  </table></div>
+  <ul>
+    <li>Boa prática: <b>revisar o conteúdo gerado</b> antes de usá-lo; a IA generativa pode errar.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Identificar riscos de proteção e governança</h2>
+  <div class="tbl"><table>
+    <tr><th>Ferramenta</th><th>Quando usar</th></tr>
+    <tr><td><b>Compliance Manager</b></td><td>Medir a conformidade com regulamentos e padrões: <b>avaliações</b>, <b>pontuação</b> e <b>ações de melhoria</b></td></tr>
+    <tr><td><b>Data Explorer</b> (Content explorer na documentação de classificação)</td><td>Ver <b>quais itens</b> contêm informações confidenciais e que rótulos têm</td></tr>
+    <tr><td><b>Activity explorer</b></td><td>Linha do tempo de <b>atividades</b> com rótulos, DLP e retenção</td></tr>
+    <tr><td><b>Insider Risk Management</b></td><td>Revisar <b>alertas</b> de risco interno, investigar e abrir casos</td></tr>
+    <tr><td><b>Alertas de DLP</b></td><td>Investigar e resolver os alertas de violação de política de DLP (Purview e Defender)</td></tr>
+    <tr><td><b>Communication Compliance</b></td><td>Revisar mensagens sinalizadas: dentro ou fora da política, ou escalar</td></tr>
+    <tr><td><b>DSPM for AI</b></td><td>Descobrir e gerenciar a <b>atividade de IA</b>; <b>avaliações de risco de dados</b> apontam dados sensíveis e compartilhamento excessivo</td></tr>
+    <tr><td><b>Content search</b> (eDiscovery)</td><td>Localizar <b>arquivos e e-mails</b> em Exchange, SharePoint, OneDrive e Teams; o eDiscovery acrescenta casos, preservação (hold) e exportação</td></tr>
+    <tr><td><b>Auditoria</b></td><td>Registrar e pesquisar atividade de usuários e admins, incluindo interações com o Copilot</td></tr>
+  </table></div>
+
+  <h2 id="d2-5">5. Oversharing no SharePoint e SharePoint Advanced Management</h2>
+  <ul>
+    <li><b>Oversharing</b> é o compartilhamento com mais gente do que o necessário (links amplos, conteúdo para &quot;todos&quot;, herança quebrada, sites sem dono). O Copilot passa a <b>expor com facilidade</b> o que antes ninguém achava.</li>
+    <li>Sequência sensata: <b>descobrir</b> (relatórios), <b>corrigir</b> (permissões, links, restrições), <b>proteger</b> (rótulos, DLP) e <b>acompanhar</b>.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Recurso (SharePoint Advanced Management)</th><th>O que faz</th></tr>
+    <tr><td><b>Relatórios de governança de acesso a dados</b> (centro de administração do SharePoint, Reports)</td><td>Identificam <b>sites com compartilhamento excessivo</b>: conteúdo para todos (exceto externos), links de compartilhamento, itens com rótulos</td></tr>
+    <tr><td><b>Restricted access control</b></td><td>Limita o acesso ao site <b>aos membros de um grupo</b>, mesmo que alguém compartilhe com outros</td></tr>
+    <tr><td><b>Restricted content discovery</b></td><td>Tira o conteúdo do site da <b>pesquisa e do Copilot</b>, <b>sem mudar permissões</b></td></tr>
+    <tr><td><b>Revisão de acesso e ciclo de vida de sites</b></td><td>Donos revisam quem acessa; sites inativos são tratados</td></tr>
+  </table></div>
+  <ul>
+    <li>Ferramentas de investigação: relatórios de governança, <b>DSPM for AI</b> (avaliações de risco), rótulos de confidencialidade e as configurações de compartilhamento do tenant.</li>
+    <li>O SharePoint Advanced Management está disponível com a licença do Microsoft 365 Copilot (ou pode ser licenciado à parte), conforme a documentação.</li>
+  </ul>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>O Copilot vê dados que o usuário não pode abrir?</td><td><b>Não</b>; herda as permissões do usuário</td></tr>
+    <tr><td>Dados do tenant treinam o modelo de base?</td><td><b>Não</b>, segundo a documentação de privacidade</td></tr>
+    <tr><td>Rótulo do conteúdo gerado pelo Copilot</td><td>O de <b>maior prioridade</b> entre as fontes</td></tr>
+    <tr><td>Política x rótulo de retenção</td><td>Política = locais; rótulo = itens</td></tr>
+    <tr><td>Retenção x exclusão</td><td>A <b>retenção prevalece</b></td></tr>
+    <tr><td>DLP em simulação</td><td>Só <b>registra</b>, não bloqueia</td></tr>
+    <tr><td>Content search x Activity explorer</td><td>Encontrar <b>conteúdo</b> x ver <b>atividade</b></td></tr>
+    <tr><td>Audit do Entra x auditoria do Purview</td><td>Mudanças no diretório x atividade nos serviços</td></tr>
+    <tr><td>Restricted access control x restricted content discovery</td><td>Limita <b>acesso</b> x tira de <b>pesquisa e Copilot</b></td></tr>
+    <tr><td>Causa do Copilot mostrar o que não devia</td><td><b>Oversharing</b>, não falha do Copilot</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 25–30%</div>
+  <h1>Administração de Copilot e agentes</h1>
+  <p class="lead">O que o Copilot e os agentes oferecem, como o Copilot é licenciado e cobrado (licença mensal ou pay-as-you-go), como acompanhar uso e adoção, como gerenciar prompts e como controlar o acesso, a criação, a aprovação e o monitoramento de agentes.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Recursos do Copilot e de agentes</h2>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>O que é</th></tr>
+    <tr><td><b>Copilot Chat</b></td><td>Chat com IA protegido pela conta corporativa, fundamentado principalmente na web</td></tr>
+    <tr><td><b>Microsoft 365 Copilot</b></td><td>Assistente <b>licenciado</b>, integrado aos aplicativos, que também usa os <b>dados de trabalho</b> do usuário (Graph)</td></tr>
+    <tr><td><b>Agentes</b></td><td>Assistentes <b>especializados</b> em um tema ou processo, com instruções, conhecimento e ações próprios</td></tr>
+    <tr><td><b>Researcher</b></td><td>Agente de raciocínio para <b>pesquisa aprofundada</b> em várias etapas, combinando dados de trabalho e web</td></tr>
+    <tr><td><b>Analyst</b></td><td>Agente de raciocínio para <b>análise de dados</b>: planilhas, tendências, gráficos</td></tr>
+    <tr><td><b>Agentes personalizados</b></td><td>Criados para um caso próprio (RH, atendimento) com o <b>Agent Builder</b>, agentes do SharePoint ou o <b>Copilot Studio</b>, para cenários mais completos</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Modelo de cobrança</th><th>Quando faz sentido</th></tr>
+    <tr><td><b>Licença mensal</b> por usuário</td><td>Uso frequente e previsível; exige licença de base qualificada do Microsoft 365</td></tr>
+    <tr><td><b>Pay-as-you-go</b> (consumo)</td><td>Uso eventual ou sazonal, inclusive de agentes (como os do SharePoint) por usuários sem licença; cobrado numa <b>assinatura do Azure</b> por meio de uma <b>política de cobrança</b></td></tr>
+  </table></div>
+  <ul>
+    <li>Recursos do Copilot podem ser <b>habilitados ou desabilitados</b> pelo administrador: desmarcando o plano do Copilot na licença do usuário, ou por políticas de recursos específicos (por exemplo, o uso da web nas respostas).</li>
+  </ul>
+
+  <h2 id="d3-2">2. Administração básica do Copilot</h2>
+  <ul>
+    <li><b>Atribuir licenças:</b> no centro de administração do Microsoft 365 (Users &gt; Active users ou Billing &gt; Licenses), diretamente ou por <b>grupo</b> (licenciamento baseado em grupo). Confirme a licença de base.</li>
+    <li><b>Cobrança pay-as-you-go:</b> criar e monitorar <b>políticas de cobrança</b> ligadas a uma assinatura do Azure, definindo o escopo coberto; acompanhar custo e definir orçamento no Cost Management do Azure.</li>
+    <li><b>Uso e adoção:</b> relatório de uso do Copilot no centro de administração (Reports &gt; Usage); <b>Copilot Dashboard</b> do Viva Insights e <b>Copilot Analytics</b> para adoção e impacto no negócio.</li>
+    <li><b>Prompts:</b> o usuário pode <b>salvar</b> prompts úteis, <b>compartilhar</b> com outras pessoas, <b>agendar</b> a execução recorrente e <b>excluir</b> o que não precisa mais.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Administração básica de agentes</h2>
+  <ul>
+    <li><b>Acesso dos usuários:</b> no centro de administração do Microsoft 365, o administrador define se um agente fica disponível para todos, para <b>usuários ou grupos específicos</b> ou para ninguém.</li>
+    <li><b>Criar um agente:</b> Agent Builder do Copilot (linguagem natural), agente do SharePoint (a partir de um site) ou Copilot Studio (conectores, ações e fluxos).</li>
+    <li><b>Aprovação:</b> agentes e aplicativos integrados enviados à organização passam por <b>revisão do administrador</b>, que pode <b>aprovar, bloquear ou remover</b>.</li>
+    <li><b>Monitoramento:</b> inventário e métricas de uso e <b>ciclo de vida</b> (criação, publicação, atualização, desativação) no <b>centro de administração do Microsoft 365</b>; ambientes, políticas e propriedade dos agentes do Copilot Studio no <b>centro de administração do Power Platform</b>.</li>
+    <li>O agente trabalha com as <b>permissões do usuário</b> e de suas conexões: revise escopo de dados e ações, e mantenha auditoria e proteção ativas.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Copilot Chat x Microsoft 365 Copilot</td><td>Chat na web com conta corporativa x licenciado com <b>dados de trabalho</b></td></tr>
+    <tr><td>Pesquisa em várias etapas x análise de planilhas</td><td><b>Researcher</b> x <b>Analyst</b></td></tr>
+    <tr><td>Copilot sem licença de base</td><td>Exige licença <b>qualificada</b> do Microsoft 365</td></tr>
+    <tr><td>Uso eventual, sem licença por usuário</td><td><b>Pay-as-you-go</b> com política de cobrança e assinatura do Azure</td></tr>
+    <tr><td>Desligar o Copilot de um usuário só</td><td>Desmarcar o <b>plano</b> na licença dele</td></tr>
+    <tr><td>Relatório de uso x Copilot Dashboard</td><td>Administração x adoção e impacto para líderes</td></tr>
+    <tr><td>Agente simples sem código x mais completo</td><td>Agent Builder ou SharePoint x <b>Copilot Studio</b></td></tr>
+    <tr><td>Onde governar agentes do Copilot Studio</td><td>Centro de administração do <b>Power Platform</b> (e o do Microsoft 365)</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Objetos e segurança do Microsoft 365</option><option value="2" selected>2 · Proteção e governança de dados</option><option value="3">3 · Copilot e agentes</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer num tenant de teste do Microsoft 365</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">A prova é conceitual, mas ver os portais e os recursos funcionando fixa a diferença entre objetos parecidos. Os labs usam um tenant de estudo (trial do Microsoft 365 E5) e usuários de teste. Cada lab informa a licença necessária: os de Copilot exigem licença ou trial do Microsoft 365 Copilot, e o pay-as-you-go cobra por consumo numa assinatura do Azure.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 tenant de teste</b><span>3 usuários de teste; nunca o tenant da empresa</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e use só um tenant de estudo, com dados fictícios. No fim de cada lab, siga a limpeza (grupos, políticas, sites e licenças de teste). Políticas do Purview e relatórios podem levar de minutos a horas para refletir.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Objetos e segurança</button>
+    <button class="chipbtn" data-lf="d2">2 · Dados</button>
+    <button class="chipbtn" data-lf="d3">3 · Copilot e agentes</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">Os módulos vêm dos caminhos oficiais do Microsoft Learn sobre administração do Microsoft 365, proteção de dados com o Purview e <b>Explore Microsoft 365 Copilot and agent administration</b>. Marque quando concluir cada um.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O AB-900 (Microsoft 365 Copilot and Agent Administration Fundamentals) leva à certificação <b>Microsoft 365 Certified: Copilot and Agent Administration Fundamentals</b>. Ela demonstra como apoiar, proteger e governar um ambiente Microsoft 365 com IA, no nível iniciante e para o perfil de administrador.</p>
+  <h2>O que as páginas oficiais dizem</h2>
+  <ul>
+    <li><b>Público:</b> quem conhece o Microsoft 365 (serviços principais, segurança, identidade e acesso, proteção de dados e governança) e o Microsoft 365 Copilot e agentes, e os centros de administração do Exchange Online, SharePoint, Teams, Microsoft Entra e Microsoft Purview, com experiência em ferramentas de produtividade com IA e em gestão moderna de TI.</li>
+    <li><b>Duração:</b> a página da certificação informa <b>45 minutos</b> para responder. A prova é supervisionada (proctored) e pode ter componentes interativos.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idiomas:</b> inglês, árabe (Arábia Saudita), japonês, chinês simplificado, chinês tradicional, coreano, alemão, francês, indonésio, italiano, <b>português (Brasil)</b>, russo e espanhol. Se a prova não estiver no seu idioma, dá para pedir 30 minutos extras. Versões traduzidas são atualizadas cerca de oito semanas depois da versão em inglês.</li>
+    <li><b>Domínios e pesos:</b> objetos e segurança do Microsoft 365 (30 a 35%), proteção e governança de dados do Microsoft 365 e do Copilot (35 a 40%), administração básica de Copilot e agentes (25 a 30%).</li>
+    <li><b>Renovação:</b> o guia informa que certificações associate, expert e specialty expiram anualmente e podem ser renovadas por avaliação gratuita. Fundamentals não está nessa lista; confirme na página de renovação.</li>
+    <li><b>Reprovação:</b> a primeira nova tentativa pode ser feita 24 horas depois; as seguintes seguem a política de retake.</li>
+    <li><b>Practice assessment:</b> nova experiência no AI Skills Navigator (<code>aka.ms/AB900-PA</code>), que se aproxima mais da experiência da prova. Sandbox do exame: <code>aka.ms/examdemo</code>.</li>
+    <li><b>Agendamento:</b> pela Pearson VUE; estudantes e educadores podem agendar pela Certiport. Use uma conta Microsoft pessoal, não a da empresa.</li>
+  </ul>
+  <h2>Versão do guia</h2>
+  <div class="note"><b>Atenção:</b> o guia vigente traz as habilidades medidas em <b>14 de outubro de 2026</b>. Estude pela lista atual de habilidades, que é a que vale, e confira o guia antes de agendar. Os nomes de recursos do Copilot, de agentes e de portais mudam com frequência: prefira sempre a documentação oficial atual. Material de terceiros anterior a essa data pode estar desatualizado.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano; o Domínio 2 (proteção e governança de dados) é o mais pesado.</li>
+    <li>Faça o practice assessment oficial no dia 7 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e costumam trazer respostas desatualizadas. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900" target="_blank" rel="noopener">Guia oficial de estudo do AB-900 (Microsoft Learn, skills measured de 14/out/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-900/" target="_blank" rel="noopener">Página do exame AB-900 e da certificação Copilot and Agent Administration Fundamentals</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification" target="_blank" rel="noopener">Renovação de certificações Microsoft</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-copilot-agent-administration/" target="_blank" rel="noopener">Explore Microsoft 365 Copilot and agent administration (caminho do Microsoft Learn)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é uma confusão comum entre objetos, recursos ou portais parecidos.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Distribuir e-mail x conceder acesso x colaborar</td><td>Grupo de <b>distribuição</b> x grupo de <b>segurança</b> x grupo do <b>Microsoft 365</b></td></tr>
+    <tr><td>Vários usuários, um endereço, sem login próprio</td><td><b>Caixa compartilhada</b></td></tr>
+    <tr><td>Endereço externo na lista de endereços</td><td><b>Contato de e-mail</b></td></tr>
+    <tr><td>Grupos padrão do site do SharePoint</td><td>Owners = controle total; Members = edição; Visitors = leitura</td></tr>
+    <tr><td>Canal visível a um subconjunto da equipe</td><td>Canal <b>privado</b>; com gente de fora da equipe, <b>compartilhado</b></td></tr>
+    <tr><td>Princípios do Zero Trust</td><td>Verificar explicitamente, privilégio mínimo, assumir violação</td></tr>
+    <tr><td>Autentica x autoriza</td><td><b>Entra ID</b> autentica; permissões e funções autorizam</td></tr>
+    <tr><td>Testar Conditional Access sem bloquear</td><td>Modo <b>report-only</b> e <b>What If</b></td></tr>
+    <tr><td>Por que o login foi bloqueado?</td><td><b>Sign-in logs</b>, aba Conditional Access</td></tr>
+    <tr><td>Função privilegiada só quando preciso</td><td><b>PIM</b></td></tr>
+    <tr><td>Definição do app x instância no tenant</td><td><b>App registration</b> x <b>enterprise application</b></td></tr>
+    <tr><td>Classificar e criptografar arquivos</td><td><b>Rótulos de confidencialidade</b> (Information Protection)</td></tr>
+    <tr><td>Impedir dados sensíveis saindo</td><td><b>DLP</b></td></tr>
+    <tr><td>Comportamento de risco do próprio funcionário</td><td><b>Insider Risk Management</b>; mensagens inadequadas = <b>Communication Compliance</b></td></tr>
+    <tr><td>Retenção: locais x itens</td><td>Política de retenção x rótulo de retenção; a retenção prevalece sobre a exclusão</td></tr>
+    <tr><td>Medir conformidade com regulamentos</td><td><b>Compliance Manager</b></td></tr>
+    <tr><td>Achar conteúdo x ver atividade</td><td><b>Content search</b> (eDiscovery) x <b>Activity explorer</b> e auditoria</td></tr>
+    <tr><td>O Copilot acessa o quê?</td><td>Só o que o <b>usuário</b> já pode acessar, via Microsoft Graph</td></tr>
+    <tr><td>Resposta do Copilot expõe arquivo antigo</td><td><b>Oversharing</b>: corrija permissões e links</td></tr>
+    <tr><td>Limitar acesso x tirar da pesquisa e do Copilot</td><td>Restricted access control x restricted content discovery</td></tr>
+    <tr><td>Pesquisa profunda x análise de dados</td><td><b>Researcher</b> x <b>Analyst</b></td></tr>
+    <tr><td>Licença mensal x consumo</td><td>Licença por usuário x <b>pay-as-you-go</b> com política de cobrança e assinatura do Azure</td></tr>
+    <tr><td>Admin do Copilot x liderança de negócio</td><td>Relatório de uso x <b>Copilot Dashboard</b> e Copilot Analytics</td></tr>
+    <tr><td>Governar agentes</td><td>Centro de administração do <b>Microsoft 365</b> e do <b>Power Platform</b></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>caixa de correio compartilhada</td><td>shared mailbox</td></tr>
+    <tr><td>grupo de distribuição, grupo de segurança</td><td>distribution group, security group</td></tr>
+    <tr><td>biblioteca de documentos</td><td>document library</td></tr>
+    <tr><td>canal privado, canal compartilhado</td><td>private channel, shared channel</td></tr>
+    <tr><td>confiança zero</td><td>Zero Trust</td></tr>
+    <tr><td>acesso condicional</td><td>Conditional Access</td></tr>
+    <tr><td>logon único</td><td>single sign-on (SSO)</td></tr>
+    <tr><td>registros de aplicativo, aplicativos empresariais</td><td>app registrations, enterprise applications</td></tr>
+    <tr><td>rótulo de confidencialidade</td><td>sensitivity label</td></tr>
+    <tr><td>prevenção contra perda de dados</td><td>data loss prevention (DLP)</td></tr>
+    <tr><td>gerenciamento de risco interno</td><td>Insider Risk Management</td></tr>
+    <tr><td>conformidade de comunicação</td><td>Communication Compliance</td></tr>
+    <tr><td>política de retenção, rótulo de retenção</td><td>retention policy, retention label</td></tr>
+    <tr><td>compartilhamento excessivo</td><td>oversharing</td></tr>
+    <tr><td>controle de acesso restrito</td><td>restricted access control</td></tr>
+    <tr><td>pagamento conforme o uso</td><td>pay-as-you-go</td></tr>
+    <tr><td>agente personalizado</td><td>custom agent</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>45 min</b></td><td>Tempo de prova informado na página da certificação</td></tr>
+    <tr><td class="num"><b>30–35%</b></td><td>Domínio 1: objetos e segurança do Microsoft 365</td></tr>
+    <tr><td class="num"><b>35–40%</b></td><td>Domínio 2: proteção e governança de dados</td></tr>
+    <tr><td class="num"><b>25–30%</b></td><td>Domínio 3: administração de Copilot e agentes</td></tr>
+    <tr><td class="num"><b>3 princípios</b></td><td>Zero Trust: verificar, privilégio mínimo, assumir violação</td></tr>
+    <tr><td class="num"><b>6 princípios</b></td><td>IA responsável: equidade, confiabilidade e segurança, privacidade e segurança, inclusão, transparência, responsabilidade</td></tr>
+    <tr><td class="num"><b>3 grupos padrão</b></td><td>Site do SharePoint: Owners, Members e Visitors</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Espera mínima para refazer a prova após a primeira reprovação</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: não trave em nenhuma questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>só distribuir e-mail</i> → grupo de distribuição; <i>conceder acesso</i> → grupo de segurança; <i>quem bloqueou o login</i> → sign-in logs; <i>mudança de configuração</i> → audit logs; <i>itens individuais</i> → rótulo; <i>locais inteiros</i> → política; <i>tirar da pesquisa e do Copilot sem mudar permissões</i> → restricted content discovery; <i>uso eventual</i> → pay-as-you-go.</li>
+    <li>Lembre: o Copilot herda as permissões do usuário; o problema costuma ser o <b>oversharing</b>.</li>
+    <li>Desconfie de alternativas absolutas como “sempre” e “nunca”, a não ser em regras que você decorou.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>

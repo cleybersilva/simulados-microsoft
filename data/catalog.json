@@ -373,7 +373,102 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-900",
-   "status": "soon"
+   "status": "available",
+   "path": "ab-900/",
+   "storageKey": "ab900-estudo-v1",
+   "exam": "Microsoft 365 Copilot and Agent Administration Fundamentals",
+   "description": "Objetos e segurança do Microsoft 365 (licenças, Exchange, SharePoint, Teams, Entra ID), proteção e governança de dados com Microsoft Purview e SharePoint Advanced Management, e administração básica do Microsoft 365 Copilot e de agentes.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 9,
+    "simulados": 3,
+    "planDays": 7,
+    "planTasks": 34,
+    "labHours": 5,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Objetos e segurança do Microsoft 365",
+      "questions": 43
+     },
+     {
+      "id": "d2",
+      "name": "Proteção e governança de dados",
+      "questions": 49
+     },
+     {
+      "id": "d3",
+      "name": "Administração de Copilot e agentes",
+      "questions": 36
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 25,
+      "domain": "d0",
+      "cost": "Trial de 30 dias do Microsoft 365 E5; para o Lab 8, trial ou licença do Microsoft 365 Copilot (se não houver, faça só a parte sem Copilot)"
+     },
+     {
+      "id": "l1",
+      "title": "Licenças por grupo e planos de serviço",
+      "minutes": 25,
+      "domain": "d1",
+      "cost": "Trial de 30 dias do Microsoft 365 E5"
+     },
+     {
+      "id": "l2",
+      "title": "Exchange e Teams: caixas, grupos, equipes e políticas",
+      "minutes": 35,
+      "domain": "d1",
+      "cost": "Trial de 30 dias do Microsoft 365 E5"
+     },
+     {
+      "id": "l3",
+      "title": "SharePoint: sites, bibliotecas e permissões",
+      "minutes": 30,
+      "domain": "d1",
+      "cost": "Trial de 30 dias do Microsoft 365 E5"
+     },
+     {
+      "id": "l4",
+      "title": "Entra ID: Conditional Access, logs, Secure Score e PIM",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Trial de 30 dias do Microsoft 365 E5 (Entra ID P1 e P2 incluídos)"
+     },
+     {
+      "id": "l5",
+      "title": "Purview: rótulo, DLP em simulação e retenção",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Trial de 30 dias do Microsoft 365 E5"
+     },
+     {
+      "id": "l6",
+      "title": "Auditoria, Content search e Compliance Manager",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Trial de 30 dias do Microsoft 365 E5"
+     },
+     {
+      "id": "l7",
+      "title": "Oversharing: governança de acesso a dados no SharePoint",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Licença do Microsoft 365 Copilot ou do SharePoint Advanced Management (a licença do Copilot inclui o SAM). Sem ela, faça só os passos 1, 2 e 6"
+     },
+     {
+      "id": "l8",
+      "title": "Administração do Copilot e de agentes",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Licença ou trial do Microsoft 365 Copilot (se houver); o pay-as-you-go exige uma assinatura do Azure e cobra pelo consumo, então use um orçamento baixo e remova a política ao fim"
+     }
+    ]
+   }
   },
   {
    "code": "PL-900",
