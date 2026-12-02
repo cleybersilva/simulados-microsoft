@@ -1,0 +1,759 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">AZ-305</span><span class="sub">Azure Solutions Architect Expert · 4 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 14 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 14 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Identidade, governança e monitoramento<span class="done" data-done="d1"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:62.5%;width:12.5%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Armazenamento de dados<span class="done" data-done="d2"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:50%;width:12.5%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Continuidade de negócios<span class="done" data-done="d3"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:37.5%;width:12.5%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Infraestrutura<span class="done" data-done="d4"></span></span><span class="pct">30–35%</span><span class="wbar"><i style="left:75%;width:12.5%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–40% do exame. Conteúdo baseado no guia oficial do AZ-305 (skills measured de 17/abr/2026, página atualizada em 30/out/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Azure Solutions Architect Expert</div>
+  <h1>Plano de 14 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O AZ-305 não pergunta como configurar: pergunta <b>o que escolher</b> diante de requisitos e restrições (custo, SLA, RTO e RPO, conformidade, latência). Por isso cada domínio aqui traz tabelas de decisão, e os simulados são cenários de design. Os dois domínios maiores, Infraestrutura (30–35%) e Identidade, governança e monitoramento (25–30%), ocupam mais da metade do plano. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>4</b><span>domínios; infraestrutura pesa mais</span></div>
+    <div class="fact"><b>AZ-104</b><span>certificação exigida para receber o Expert</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>O AZ-305 é um exame de <b>design</b>. Memorizar comandos não basta: para cada serviço, saiba <b>quando escolher e quando não escolher</b>, e qual requisito decide (SLA, RPO, custo, latência, conformidade). Para receber a certificação Expert, é preciso ter também a <b>Azure Administrator Associate (AZ-104)</b>. Veja <a href="#relatos" style="color:var(--accent)">Sobre a prova</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 25–30%</div>
+  <h1>Identidade, governança e monitoramento</h1>
+  <p class="lead">Quem é o usuário, o que ele pode fazer, onde estão os segredos, como a organização se estrutura e como saber o que está acontecendo. Na prova, cada tópico vira uma escolha: qual serviço, em qual escopo, com qual requisito decisivo.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Logs: workspaces do Log Analytics e retenção</h2>
+  <ul>
+    <li>O <b>Azure Monitor</b> reúne métricas (séries numéricas leves) e logs (eventos e registros, consultados com <b>KQL</b>). Os logs ficam em <b>workspaces do Log Analytics</b>, que existem em uma região.</li>
+    <li><b>Quantos workspaces?</b> Comece com <b>um</b> e crie mais só por um motivo claro: <b>residência de dados</b> (o workspace fica numa região), <b>separação de acesso</b> sem RBAC por recurso, retenção e custo diferentes por equipe, ou limites de ingestão.</li>
+    <li><b>Modo de acesso:</b> <i>workspace-context</i> (a pessoa vê todas as tabelas do workspace) ou <i>resource-context</i> (vê só os logs dos recursos sobre os quais tem permissão). O segundo permite um workspace central sem expor tudo a todos. Há também RBAC no nível de tabela.</li>
+    <li><b>Retenção:</b> a retenção interativa (analytics) tem um teto de dois anos; a <b>retenção total</b> pode ser estendida por vários anos (até 12), mantendo o dado barato e consultável por <i>search job</i> ou restauração. Para sete anos de auditoria, deixe a interativa curta e estenda a total.</li>
+    <li><b>Planos de tabela:</b> <i>Analytics</i> (consulta completa), <i>Basic</i> e <i>Auxiliary</i> (custo menor, consulta limitada). Servem para logs volumosos e raramente consultados.</li>
+    <li>Outros custos: níveis de compromisso (commitment tiers) para ingestão alta e previsível, e clusters dedicados em volumes muito grandes.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Requisito</th><th>Decisão</th></tr>
+    <tr><td>Dados da UE não podem sair da UE</td><td>Workspace na UE para esses recursos (mais um central para o resto)</td></tr>
+    <tr><td>Cada equipe só vê os próprios logs</td><td>Workspace central com acesso <b>resource-context</b></td></tr>
+    <tr><td>Auditoria por 7 anos, consulta rara</td><td>Retenção interativa curta + retenção total longa</td></tr>
+    <tr><td>Logs de debug volumosos e baratos</td><td>Tabela com plano Basic ou Auxiliary</td></tr>
+  </table></div>
+
+  <h2 id="d1-2">2. Roteamento de logs e monitoramento</h2>
+  <ul>
+    <li><b>Diagnostic settings</b> enviam logs de recurso e do <b>Activity log</b> (operações de gerenciamento) para até quatro tipos de destino: <b>Log Analytics</b> (consultar), <b>storage account</b> (arquivar barato), <b>Event Hubs</b> (streaming para SIEM e ferramentas externas) e soluções de parceiros.</li>
+    <li><b>Agente e coleta:</b> o <b>Azure Monitor Agent</b> com <b>regras de coleta de dados (DCR)</b> coleta dados do convidado em VMs e servidores Arc. O <b>VM insights</b> acrescenta métricas de desempenho e o mapa de dependências.</li>
+    <li><b>Application Insights</b> é o APM: rastreamento distribuído, Application Map, falhas e dependências; o modelo atual é baseado em workspace.</li>
+    <li><b>Alertas:</b> de métrica, de log (consulta KQL), de Activity log e de Service Health. As ações ficam em <b>action groups</b> (e-mail, SMS, voz, webhook, runbook, ITSM), reutilizáveis.</li>
+    <li><b>Microsoft Sentinel</b> é o SIEM e SOAR: conectores, regras analíticas, incidentes e playbooks (Logic Apps), sobre um workspace.</li>
+    <li><b>Defender for Cloud</b> cuida da postura e da proteção de cargas; <b>Service Health</b> e <b>Resource Health</b> mostram problemas da plataforma e do recurso, e não da sua aplicação.</li>
+  </ul>
+  <pre><code>// KQL: operações de leitura e escrita por tipo
+StorageBlobLogs
+| where TimeGenerated &gt; ago(1h)
+| summarize total = count() by OperationName
+| order by total desc</code></pre>
+
+  <h2 id="d1-3">3. Autenticação</h2>
+  <div class="tbl"><table>
+    <tr><th>Cenário</th><th>Solução</th></tr>
+    <tr><td>Funcionários em AD on-premises, SSO simples e resiliente</td><td><b>Sincronização de hash de senha</b> (a validação ocorre na nuvem e funciona mesmo com o on-premises fora do ar)</td></tr>
+    <tr><td>A senha deve ser validada no AD, sem hash na nuvem</td><td><b>Pass-through authentication</b> (agentes leves)</td></tr>
+    <tr><td>Requisitos de federação existentes (por exemplo, smart card ou MFA de terceiros)</td><td><b>Federação</b> (AD FS), a mais pesada de operar</td></tr>
+    <tr><td>Várias florestas, inclusive desconectadas, agentes leves</td><td><b>Entra Cloud Sync</b></td></tr>
+    <tr><td>Parceiros usando as próprias contas corporativas</td><td><b>Entra B2B</b> (convidados)</td></tr>
+    <tr><td>Milhões de consumidores, login social, marca própria</td><td><b>Entra External ID</b> para clientes (tenant externo)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Conditional Access</b> aplica políticas por sinais (usuário, grupo, aplicativo, local, dispositivo, risco) e exige controles (MFA, dispositivo compatível, termos de uso) ou bloqueia. Requer Entra ID P1 ou superior.</li>
+    <li><b>MFA</b>, <b>métodos sem senha</b> (Windows Hello, passkeys, Authenticator) e <b>Identity Protection</b> (risco de usuário e de entrada, requer P2) reforçam o login.</li>
+    <li>Contas de acesso de emergência (break-glass) ficam fora de políticas que possam bloqueá-las e são monitoradas.</li>
+  </ul>
+
+  <h2 id="d1-4">4. Gestão de identidade e autorização de recursos do Azure</h2>
+  <ul>
+    <li><b>Azure RBAC</b>: <i>quem</i> (usuário, grupo, service principal, identidade gerenciada) + <i>o quê</i> (role) + <i>onde</i> (escopo: grupo de gerenciamento, assinatura, resource group, recurso). Permissões são <b>herdadas</b> para baixo. Princípio do <b>menor privilégio</b>: role específica, atribuída a <b>grupos</b>, no menor escopo.</li>
+    <li>Roles do Entra ID (diretório) e roles do Azure (recursos) são sistemas diferentes. Roles personalizadas só quando nenhuma interna serve.</li>
+    <li><b>Privileged Identity Management (PIM):</b> atribuições <b>elegíveis</b> e ativação just-in-time, com aprovação, MFA, justificativa, duração limitada e auditoria. Requer Entra ID P2 ou Governance.</li>
+    <li><b>Identidades gerenciadas</b> eliminam credenciais no código:</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Tipo</th><th>Ciclo de vida</th><th>Use quando</th></tr>
+    <tr><td><b>Atribuída ao sistema</b></td><td>Nasce e morre com o recurso</td><td>Um recurso, um acesso</td></tr>
+    <tr><td><b>Atribuída ao usuário</b></td><td>Recurso independente, reutilizável</td><td>Vários recursos com o mesmo acesso, pré-provisionar o acesso</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Workload identity federation</b> permite que pipelines e cargas externas (GitHub Actions, Kubernetes) obtenham tokens do Entra sem segredos.</li>
+    <li><b>Azure Policy não é RBAC</b>: Policy avalia o estado dos recursos; RBAC define quem pode agir.</li>
+  </ul>
+
+  <h2 id="d1-5">5. Acesso a recursos on-premises e híbridos</h2>
+  <ul>
+    <li><b>Entra Application Proxy:</b> publica aplicações web internas sem VPN e sem portas de entrada, por <b>conectores</b> que fazem conexões de saída; pré-autenticação e Conditional Access.</li>
+    <li><b>Entra Domain Services:</b> domínio gerenciado (LDAP, Kerberos, NTLM, ingresso em domínio, Group Policy) para aplicações legadas, sem controladores de domínio para administrar.</li>
+    <li><b>Controladores de domínio em VMs</b> (IaaS) quando é necessário um AD DS completo e controlado por você.</li>
+    <li><b>Azure Arc:</b> servidores e outros recursos fora do Azure aparecem no Azure Resource Manager, recebendo Policy, RBAC, Defender e monitoramento.</li>
+    <li>Conectividade privada com redes locais (VPN e ExpressRoute) é tema do Domínio 4.</li>
+  </ul>
+
+  <h2 id="d1-6">6. Segredos, certificados e chaves</h2>
+  <div class="tbl"><table>
+    <tr><th>Necessidade</th><th>Solução</th></tr>
+    <tr><td>Segredos, chaves e certificados, uso geral</td><td><b>Azure Key Vault</b> (Standard; Premium tem chaves protegidas por HSM)</td></tr>
+    <tr><td>HSM dedicado, locatário único, domínio de segurança sob seu controle</td><td><b>Managed HSM</b></td></tr>
+    <tr><td>Emissão e renovação de certificados TLS</td><td>Certificados do Key Vault com política de renovação e CA integrada (por exemplo, DigiCert e GlobalSign)</td></tr>
+    <tr><td>Aplicação sem credenciais</td><td>Identidade gerenciada + role de dados (por exemplo, <i>Key Vault Secrets User</i>)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Modelo de permissões:</b> prefira <b>Azure RBAC</b> às access policies; um cofre por aplicação e ambiente, com roles no escopo do cofre.</li>
+    <li><b>Proteção contra perda:</b> <b>soft delete</b> e <b>purge protection</b> (esta impede a eliminação definitiva até o fim da retenção).</li>
+    <li><b>Rede:</b> private endpoint e firewall do cofre; desabilite o acesso público quando só a VNet deve acessar.</li>
+    <li>Chaves gerenciadas pelo cliente (CMK) para criptografar discos, Storage e bancos, com rotação de versões.</li>
+  </ul>
+
+  <h2 id="d1-7">7. Governança: estrutura e tags</h2>
+  <ul>
+    <li><b>Hierarquia:</b> grupo de gerenciamento (raiz do tenant e até seis níveis) → assinatura → resource group → recurso. Política e RBAC herdam de cima para baixo.</li>
+    <li><b>Assinatura</b> é limite de faturamento, de cotas e de escala. Separe assinaturas por ambiente, por unidade de negócio ou por carga crítica quando precisar isolar custo e limites.</li>
+    <li><b>Resource group</b> agrupa recursos com o mesmo ciclo de vida; excluir o grupo exclui tudo.</li>
+    <li><b>Landing zones</b> (Cloud Adoption Framework) organizam grupos de gerenciamento por tipo de carga (por exemplo, Platform e Landing zones, com Corp e Online) e aplicam políticas herdadas.</li>
+    <li><b>Tags</b> servem a custo, propriedade e automação. Não são herdadas por padrão: use <b>Azure Policy</b> (efeito <i>modify</i>) para herdar do resource group e <i>deny</i> para exigir. Defina um padrão de nomes e de tags desde o início.</li>
+    <li><b>Locks</b>: <i>CanNotDelete</i> e <i>ReadOnly</i>, aplicados a recursos, grupos e assinaturas.</li>
+  </ul>
+
+  <h2 id="d1-8">8. Conformidade e governança de identidade</h2>
+  <ul>
+    <li><b>Azure Policy:</b> definições, <b>iniciativas</b> (conjuntos), atribuições em qualquer escopo, <b>exceções</b>. Efeitos principais: <code>deny</code>, <code>audit</code>, <code>modify</code>, <code>deployIfNotExists</code>. As <b>remediation tasks</b> corrigem recursos já existentes, usando uma identidade gerenciada da atribuição.</li>
+    <li><b>Defender for Cloud:</b> postura de segurança (CSPM), recomendações priorizadas e <b>painel de conformidade regulatória</b> (ISO 27001, PCI DSS e outros padrões).</li>
+    <li><b>Entra ID Governance:</b></li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Recurso</th><th>Para quê</th></tr>
+    <tr><td><b>Access reviews</b></td><td>Recertificação periódica de acesso (grupos, aplicativos, roles, convidados)</td></tr>
+    <tr><td><b>Entitlement management</b></td><td>Pacotes de acesso (access packages) com aprovação e expiração, inclusive para externos</td></tr>
+    <tr><td><b>Lifecycle workflows</b></td><td>Automatizar entrada, mudança e saída (joiner, mover, leaver)</td></tr>
+    <tr><td><b>PIM</b></td><td>Acesso privilegiado just-in-time</td></tr>
+    <tr><td><b>Termos de uso</b></td><td>Exigir aceite antes do acesso (via Conditional Access)</td></tr>
+  </table></div>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Dados de logs não podem sair de uma região</td><td>Um workspace por região de residência; o workspace tem região</td></tr>
+    <tr><td>Logs para SIEM de terceiros quase em tempo real</td><td>Diagnostic setting para <b>Event Hubs</b></td></tr>
+    <tr><td>Login continua se o on-premises cair</td><td><b>Sincronização de hash de senha</b></td></tr>
+    <tr><td>Clientes finais (milhões) com login social</td><td><b>External ID</b> para clientes; B2B é para parceiros</td></tr>
+    <tr><td>Acesso just-in-time a roles</td><td><b>PIM</b> (P2 ou Governance)</td></tr>
+    <tr><td>Várias VMs compartilham o mesmo acesso</td><td>Identidade gerenciada <b>atribuída ao usuário</b></td></tr>
+    <tr><td>Publicar app interno sem VPN</td><td><b>Application Proxy</b></td></tr>
+    <tr><td>LDAP e Kerberos sem controladores de domínio</td><td><b>Entra Domain Services</b></td></tr>
+    <tr><td>Tags herdadas do resource group</td><td>Não por padrão: Policy com <b>modify</b></td></tr>
+    <tr><td>Impedir exclusão acidental, mesmo por Owner</td><td>Lock <b>CanNotDelete</b></td></tr>
+    <tr><td>Cobrança e cota separadas</td><td><b>Assinaturas</b> separadas, não resource groups</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 20–25%</div>
+  <h1>Soluções de armazenamento de dados</h1>
+  <p class="lead">Qual banco, qual camada, qual redundância e qual serviço de dados para cada requisito. O raciocínio é sempre o mesmo: modelo de dados, escala, consistência, proteção e custo.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Dados relacionais: qual serviço e qual camada</h2>
+  <div class="tbl"><table>
+    <tr><th>Requisito</th><th>Serviço</th></tr>
+    <tr><td>App nova ou moderna, banco único ou por cliente, PaaS</td><td><b>Azure SQL Database</b></td></tr>
+    <tr><td>Migração com mínimo de mudanças: SQL Agent, consultas entre bancos, linked servers</td><td><b>Azure SQL Managed Instance</b></td></tr>
+    <tr><td>Controle do sistema operacional, versão ou recurso não suportado em PaaS</td><td><b>SQL Server em VM</b> (IaaS)</td></tr>
+    <tr><td>Aplicações de código aberto</td><td><b>Azure Database for PostgreSQL</b> ou <b>MySQL</b> (flexible server)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Modelos de compra do SQL Database:</b> <b>vCore</b> (escala independente de computação e armazenamento, Azure Hybrid Benefit, reservas) e <b>DTU</b> (pacote simples e previsível).</li>
+    <li><b>Camadas (vCore):</b> <i>General Purpose</i> (uso geral), <i>Business Critical</i> (baixa latência, réplicas locais, uma legível incluída) e <b>Hyperscale</b> (capacidade muito grande, backups por snapshot, restauração rápida, réplicas nomeadas).</li>
+    <li><b>Computação:</b> <i>provisionada</i> (sempre ligada) ou <b>serverless</b> (escala automática, pausa em ociosidade, cobrança por segundo de uso).</li>
+    <li><b>Elastic pools</b> compartilham recursos entre muitos bancos com picos em horários diferentes (típico de SaaS multi-tenant).</li>
+    <li>O Managed Instance tem versão com redundância de zona e também usa failover groups.</li>
+  </ul>
+
+  <h2 id="d2-2">2. Escalabilidade e proteção de dados relacionais</h2>
+  <ul>
+    <li><b>Escala vertical</b> (mudar camada e vCores) e <b>horizontal para leitura</b>: <i>read scale-out</i> (réplica incluída em Business Critical e Hyperscale), <b>active geo-replication</b> (até quatro secundárias legíveis, em regiões diferentes) e réplicas de leitura do PostgreSQL e MySQL.</li>
+    <li><b>Particionamento (sharding)</b> e bancos por cliente com elastic pools quando um único banco não basta.</li>
+    <li><b>Criptografia em repouso:</b> <b>TDE</b> (ligado por padrão, chave do serviço ou do cliente no Key Vault). Em trânsito: TLS.</li>
+    <li><b>Always Encrypted:</b> colunas criptografadas no driver do cliente; nem o administrador do banco vê o texto claro. <b>Dynamic data masking</b> apenas ofusca na saída da consulta. <b>Row-level security</b> filtra linhas por usuário.</li>
+    <li><b>Autenticação:</b> prefira Microsoft Entra ID e identidades gerenciadas; <b>Defender for SQL</b> detecta ameaças e avalia vulnerabilidades; <b>Auditing</b> registra eventos.</li>
+    <li><b>Rede:</b> private endpoint e regras de firewall; evite acesso público.</li>
+  </ul>
+
+  <h2 id="d2-3">3. Dados semiestruturados</h2>
+  <div class="tbl"><table>
+    <tr><th>Requisito</th><th>Serviço</th></tr>
+    <tr><td>Documentos JSON, distribuição global, latência de milissegundos, escrita em várias regiões</td><td><b>Azure Cosmos DB for NoSQL</b></td></tr>
+    <tr><td>Chave e valor simples, baixo custo, sem distribuição global</td><td><b>Azure Table Storage</b></td></tr>
+    <tr><td>Chave e valor com distribuição global e baixa latência</td><td><b>Cosmos DB for Table</b></td></tr>
+    <tr><td>Grafos, colunas largas, MongoDB ou Cassandra compatíveis</td><td>APIs correspondentes do Cosmos DB</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Níveis de consistência</b> (do mais forte ao mais fraco): <b>Strong</b>, <b>Bounded staleness</b>, <b>Session</b> (padrão e mais usado), <b>Consistent prefix</b> e <b>Eventual</b>. Mais forte significa mais latência e mais RU por leitura. Strong não combina com escrita em várias regiões.</li>
+    <li><b>Capacidade:</b> <i>provisionada</i> (manual ou <b>autoscale</b>, para picos variáveis), <b>serverless</b> (esporádico, uma região) e <i>free tier</i> para estudo.</li>
+    <li><b>Partition key</b> de alta cardinalidade que distribui carga e aparece nos filtros; partição quente derruba a escala.</li>
+    <li><b>Distribuição global:</b> adicionar regiões é uma configuração; failover automático e escrita em várias regiões são opções (ver Domínio 3).</li>
+  </ul>
+
+  <h2 id="d2-4">4. Dados não estruturados: Blob, Files, ADLS e NetApp</h2>
+  <div class="tbl"><table>
+    <tr><th>Requisito</th><th>Serviço</th></tr>
+    <tr><td>Objetos (imagens, vídeos, backups, logs), acesso HTTP, camadas de custo</td><td><b>Blob Storage</b></td></tr>
+    <tr><td>Compartilhamentos SMB ou NFS gerenciados, lift-and-shift de file servers</td><td><b>Azure Files</b> (com <b>Azure File Sync</b> para cache local)</td></tr>
+    <tr><td>Data lake com namespace hierárquico e ACLs POSIX</td><td><b>Data Lake Storage Gen2</b> (conta com HNS)</td></tr>
+    <tr><td>NFS e SMB de alto desempenho e baixa latência (SAP, Oracle, HPC)</td><td><b>Azure NetApp Files</b></td></tr>
+    <tr><td>Disco para VM</td><td><b>Managed Disks</b> (não é armazenamento de objetos)</td></tr>
+  </table></div>
+  <h3>Camadas de acesso do Blob e permanência mínima</h3>
+  <div class="tbl"><table>
+    <tr><th>Camada</th><th>Perfil</th><th>Permanência mínima</th></tr>
+    <tr><td><b>Hot</b></td><td>Acesso frequente</td><td>Nenhuma</td></tr>
+    <tr><td><b>Cool</b></td><td>Pouco acesso, online</td><td>30 dias</td></tr>
+    <tr><td><b>Cold</b></td><td>Raro, ainda online</td><td>90 dias</td></tr>
+    <tr><td><b>Archive</b></td><td>Offline, latência de horas (reidratar)</td><td>180 dias</td></tr>
+  </table></div>
+  <p>Excluir ou mover antes do prazo gera <b>cobrança por exclusão antecipada</b>. O <b>lifecycle management</b> move e exclui por idade ou último acesso. A camada archive não é suportada em contas ZRS, GZRS e RA-GZRS.</p>
+  <h3>Redundância</h3>
+  <div class="tbl"><table>
+    <tr><th>Opção</th><th>Protege contra</th><th>Observação</th></tr>
+    <tr><td><b>LRS</b></td><td>Falha de disco, servidor e rack</td><td>Três cópias em um datacenter; mais barata</td></tr>
+    <tr><td><b>ZRS</b></td><td>Falha de uma zona</td><td>Síncrona entre três zonas da região</td></tr>
+    <tr><td><b>GRS</b></td><td>Perda da região</td><td>LRS no primário, assíncrona para o secundário; leitura do secundário só após failover</td></tr>
+    <tr><td><b>GZRS</b></td><td>Zona e região</td><td>ZRS no primário + secundário</td></tr>
+    <tr><td><b>RA-GRS / RA-GZRS</b></td><td>Idem + leitura no secundário</td><td>Endpoint secundário sempre legível</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Proteção e durabilidade:</b> soft delete (blob e contêiner), <b>versionamento</b>, <b>point-in-time restore</b>, <b>imutabilidade</b> (WORM, por tempo ou legal hold), <b>object replication</b> entre contas e <b>change feed</b>.</li>
+    <li><b>Acesso:</b> Entra ID e RBAC (preferido); <b>SAS de delegação de usuário</b> (assinada com credencial do Entra) em vez de SAS de conta ou chaves; firewall, private endpoint e criptografia com chave do cliente quando exigido.</li>
+  </ul>
+
+  <h2 id="d2-5">5. Integração de dados</h2>
+  <ul>
+    <li><b>Azure Data Factory:</b> orquestração de pipelines ETL e ELT, muitos conectores, atividades de cópia e fluxos de dados. O <b>integration runtime auto-hospedado</b> alcança fontes em redes privadas e on-premises.</li>
+    <li><b>Synapse pipelines</b> e <b>Fabric Data Factory</b> trazem a mesma ideia dentro de plataformas analíticas.</li>
+    <li><b>Event Hubs</b> e <b>IoT Hub</b> ingerem streaming; <b>Event Grid</b> roteia eventos discretos.</li>
+    <li>Escolha pela forma do dado: lote agendado (Data Factory), streaming contínuo (Event Hubs com Stream Analytics) e eventos reativos (Event Grid).</li>
+  </ul>
+
+  <h2 id="d2-6">6. Análise de dados</h2>
+  <div class="tbl"><table>
+    <tr><th>Requisito</th><th>Serviço</th></tr>
+    <tr><td>Data warehouse SQL (MPP) e análise corporativa integrada com Spark</td><td><b>Azure Synapse Analytics</b></td></tr>
+    <tr><td>Plataforma analítica unificada SaaS (lakehouse, BI, engenharia de dados)</td><td><b>Microsoft Fabric</b></td></tr>
+    <tr><td>Spark gerenciado, notebooks colaborativos, engenharia de dados e ML</td><td><b>Azure Databricks</b></td></tr>
+    <tr><td>Streaming em tempo real com consultas semelhantes a SQL</td><td><b>Azure Stream Analytics</b></td></tr>
+    <tr><td>Telemetria e logs com consulta exploratória rápida</td><td><b>Azure Data Explorer</b> (KQL)</td></tr>
+  </table></div>
+  <ul>
+    <li>Relatórios e dashboards: <b>Power BI</b>. Governança de dados: <b>Microsoft Purview</b>.</li>
+  </ul>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>SQL Agent, linked servers e consultas entre bancos</td><td><b>Managed Instance</b></td></tr>
+    <tr><td>Uso intermitente, pagar só pelo que usa</td><td><b>Serverless</b> (pausa automática)</td></tr>
+    <tr><td>Muitos bancos com picos em horas diferentes</td><td><b>Elastic pool</b></td></tr>
+    <tr><td>Ocultar o dado do próprio DBA</td><td><b>Always Encrypted</b> (TDE e masking não)</td></tr>
+    <tr><td>Consistência padrão do Cosmos DB</td><td><b>Session</b></td></tr>
+    <tr><td>Picos variáveis no Cosmos DB em produção</td><td><b>Autoscale</b> (serverless é para tráfego esporádico)</td></tr>
+    <tr><td>Chave e valor barato, sem global</td><td><b>Table Storage</b></td></tr>
+    <tr><td>Zona e região, sem ler do secundário</td><td><b>GZRS</b> (com leitura: RA-GZRS)</td></tr>
+    <tr><td>Retenção legal sem alteração, nem por admin</td><td>Imutabilidade <b>WORM</b>, não soft delete</td></tr>
+    <tr><td>Acesso temporário sem chave da conta</td><td><b>SAS de delegação de usuário</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 15–20%</div>
+  <h1>Continuidade de negócios</h1>
+  <p class="lead">Backup, recuperação de desastres e alta disponibilidade respondem a perguntas diferentes. Alta disponibilidade evita parar; backup devolve dados apagados ou corrompidos; recuperação de desastres reergue o serviço em outro lugar. A prova pede para casar cada um com RTO, RPO e custo.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Objetivos de recuperação e Azure Site Recovery</h2>
+  <ul>
+    <li><b>RPO</b> (Recovery Point Objective): perda máxima de dados aceitável, medida em tempo. Define a frequência de replicação ou backup.</li>
+    <li><b>RTO</b> (Recovery Time Objective): tempo máximo para voltar a operar. Define o tipo de estratégia.</li>
+    <li><b>SLA</b> é compromisso da Microsoft por serviço; o SLA <b>composto</b> da sua arquitetura é o produto dos SLAs dos componentes em série. Componentes redundantes em paralelo aumentam a disponibilidade composta.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Estratégia</th><th>RTO / RPO</th><th>Custo</th></tr>
+    <tr><td><b>Backup e restauração</b></td><td>RTO e RPO mais longos</td><td>Menor</td></tr>
+    <tr><td><b>Pilot light / standby morno</b></td><td>Intermediário</td><td>Médio</td></tr>
+    <tr><td><b>Ativo-passivo com replicação contínua</b></td><td>Curtos</td><td>Alto</td></tr>
+    <tr><td><b>Ativo-ativo multirregião</b></td><td>Mínimos</td><td>Mais alto</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Azure Site Recovery (ASR):</b> replicação e failover de <b>VMs do Azure entre regiões</b>, e de <b>VMware, Hyper-V e servidores físicos</b> para o Azure. <b>Planos de recuperação</b> definem ordem, grupos e scripts; o <b>failover de teste</b> valida o DR em rede isolada sem afetar a produção.</li>
+    <li>ASR é DR (orquestra failover). <b>Azure Backup</b> guarda pontos de restauração e não faz failover. Cargas críticas costumam usar os dois.</li>
+    <li>Defina o papel de cada região (par de regiões), a rede de destino e o plano de teste periódico: DR não testado não conta.</li>
+  </ul>
+
+  <h2 id="d3-2">2. Backup e recuperação de computação</h2>
+  <ul>
+    <li><b>Azure Backup</b> usa o <b>Recovery Services vault</b> (VMs, SQL e SAP HANA em VM, Azure Files, servidores on-premises com MARS e Backup Server) e o <b>Backup vault</b> (blobs, discos, PostgreSQL, entre outros).</li>
+    <li><b>VMs:</b> snapshots consistentes com a aplicação, política com retenção diária, semanal, mensal e anual; restauração de VM inteira, de discos ou de arquivos.</li>
+    <li><b>Redundância do cofre:</b> LRS, ZRS ou GRS. Com GRS, <b>Cross Region Restore</b> permite restaurar na região secundária.</li>
+    <li><b>Proteção dos backups:</b> <b>soft delete</b>, <b>cofre imutável</b> e <b>autorização multiusuário (MUA)</b> com <b>Resource Guard</b>, que exige uma segunda parte para operações destrutivas. Defesa contra ransomware e administrador comprometido.</li>
+    <li><b>Servidores on-premises:</b> agente <b>MARS</b> (arquivos, pastas e estado do sistema) ou <b>Azure Backup Server</b> para cargas maiores.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Backup e recuperação de bancos de dados</h2>
+  <div class="tbl"><table>
+    <tr><th>Banco</th><th>Backup e restauração</th></tr>
+    <tr><td><b>Azure SQL Database e Managed Instance</b></td><td>Backups automáticos e <b>PITR</b> (janela configurável); <b>LTR</b> (retenção de longo prazo) para guardar completos semanais, mensais ou anuais por anos</td></tr>
+    <tr><td><b>SQL Server em VM</b></td><td><b>Azure Backup</b> para SQL em VM (completo, diferencial e log, ponto no tempo) ou backup nativo para um destino de armazenamento</td></tr>
+    <tr><td><b>Cosmos DB</b></td><td>Modo <b>periódico</b> ou <b>contínuo</b> (restauração em ponto no tempo, janelas de 7, 30 ou 35 dias)</td></tr>
+    <tr><td><b>PostgreSQL e MySQL flexible server</b></td><td>Backups automáticos com restauração em ponto no tempo; retenção configurável</td></tr>
+  </table></div>
+  <ul>
+    <li>Restaurar um banco do SQL Database cria um <b>novo banco</b> (com outro nome). Banco excluído pode ser restaurado dentro da retenção.</li>
+    <li>Backups automáticos usam armazenamento com a redundância escolhida (LRS, ZRS ou GRS); para restaurar em outra região (geo-restore), é preciso redundância geográfica.</li>
+  </ul>
+
+  <h2 id="d3-4">4. Backup e recuperação de dados não estruturados</h2>
+  <ul>
+    <li><b>Blob:</b> <b>soft delete</b> (blob e contêiner), <b>versionamento</b>, <b>change feed</b> e <b>point-in-time restore</b> de block blobs (depende de soft delete, versionamento e change feed). <b>Object replication</b> copia entre contas e regiões. Há também o backup operacional e em cofre do Azure Backup para blobs.</li>
+    <li><b>Azure Files:</b> <b>snapshots</b> de share e <b>Azure Backup para Azure Files</b>, com restauração de arquivo individual ou do compartilhamento inteiro; soft delete de share.</li>
+    <li><b>Imutabilidade (WORM)</b> e <b>legal hold</b> para retenção regulatória.</li>
+    <li><b>Redundância não é backup:</b> replicação propaga exclusões e corrupções. Backup, versionamento e imutabilidade protegem contra erro humano e ransomware.</li>
+  </ul>
+
+  <h2 id="d3-5">5. Alta disponibilidade de computação</h2>
+  <div class="tbl"><table>
+    <tr><th>Mecanismo</th><th>Protege contra</th><th>Quando usar</th></tr>
+    <tr><td><b>Zonas de disponibilidade</b></td><td>Falha de datacenter (zona)</td><td>Maior SLA de VM; região com zonas</td></tr>
+    <tr><td><b>Availability set</b></td><td>Falha de hardware e manutenção dentro de um datacenter (domínios de falha e atualização)</td><td>Região sem zonas</td></tr>
+    <tr><td><b>VM Scale Sets</b></td><td>Falha de instância; escala automática</td><td>Cargas sem estado, com zonas e orquestração flexível</td></tr>
+    <tr><td><b>Multirregião</b> (Front Door, Traffic Manager)</td><td>Falha regional</td><td>Requisitos de RTO baixo entre regiões</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Redundância de zona</b> também existe em PaaS: App Service (planos com zone redundancy), AKS (node pools em zonas), Application Gateway v2, Load Balancer Standard e IPs públicos Standard.</li>
+    <li>O Load Balancer Standard distribui o tráfego e usa probes de integridade; o Front Door faz failover global em camada 7.</li>
+    <li><b>Proximity placement groups</b> melhoram latência, não disponibilidade.</li>
+  </ul>
+
+  <h2 id="d3-6">6. Alta disponibilidade de dados</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Local (zona)</th><th>Regional</th></tr>
+    <tr><td><b>SQL Database</b></td><td>Configuração zone-redundant (General Purpose e Business Critical)</td><td><b>Failover groups</b> (endpoints de leitura e escrita estáveis, política automática ou manual) ou active geo-replication</td></tr>
+    <tr><td><b>SQL Managed Instance</b></td><td>Redundância de zona</td><td>Failover groups</td></tr>
+    <tr><td><b>PostgreSQL e MySQL flexible</b></td><td>HA redundante entre zonas</td><td>Réplicas de leitura entre regiões</td></tr>
+    <tr><td><b>Cosmos DB</b></td><td>Zonas de disponibilidade</td><td>Várias regiões, <b>failover automático</b>, escrita em várias regiões</td></tr>
+    <tr><td><b>Storage</b></td><td>ZRS</td><td>GZRS e opções com leitura (RA-GRS, RA-GZRS)</td></tr>
+    <tr><td><b>Azure Files</b></td><td>Shares em contas ZRS</td><td>GZRS, ou replicação e backup para outra região</td></tr>
+  </table></div>
+  <ul>
+    <li>Failover group: a aplicação usa o endpoint do <i>listener</i>; após o failover, o DNS aponta para o novo primário sem alterar a string de conexão.</li>
+    <li>Com a replicação assíncrona entre regiões, um failover forçado pode perder dados recentes (RPO maior que zero).</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Perda máxima de dados</td><td><b>RPO</b>; RTO é o tempo para voltar</td></tr>
+    <tr><td>DR de VM entre regiões com teste sem impacto</td><td><b>Site Recovery</b> + failover de teste</td></tr>
+    <tr><td>Restaurar na região secundária durante interrupção</td><td>Cofre <b>GRS</b> + Cross Region Restore</td></tr>
+    <tr><td>Admin comprometido apagando backups</td><td><b>MUA</b> com Resource Guard, soft delete e cofre imutável</td></tr>
+    <tr><td>Backup de SQL por 10 anos</td><td><b>LTR</b>, não PITR</td></tr>
+    <tr><td>Reverter blobs a ontem</td><td><b>Point-in-time restore</b> (com soft delete, versionamento e change feed)</td></tr>
+    <tr><td>Maior SLA de VM</td><td><b>Zonas</b>; availability set é dentro do datacenter</td></tr>
+    <tr><td>Connection string estável após failover regional do SQL</td><td><b>Failover group</b> (listener)</td></tr>
+    <tr><td>Ler durante indisponibilidade do primário no Storage</td><td><b>RA-GRS ou RA-GZRS</b></td></tr>
+    <tr><td>Redundância protege de exclusão acidental?</td><td>Não: use backup, versionamento e imutabilidade</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 30–35% · o mais pesado</div>
+  <h1>Soluções de infraestrutura</h1>
+  <p class="lead">Computação, arquitetura de aplicações, migração e redes. É o maior domínio e o mais amplo: o raciocínio é escolher o serviço que cumpre o requisito com o menor esforço operacional e custo, sem violar SLA, segurança e latência.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Computação: máquinas virtuais</h2>
+  <ul>
+    <li><b>Quando VM (IaaS):</b> controle do sistema operacional, software legado, licenciamento específico, lift-and-shift. Em troca, você administra patches, backup e escala.</li>
+    <li><b>Famílias:</b> uso geral (equilíbrio), <b>otimizada para computação</b> (mais vCPU por GB), <b>otimizada para memória</b> (bancos em memória, caches), <b>otimizada para armazenamento</b>, <b>GPU</b> (ML e gráficos) e <b>HPC</b>. As séries <b>B</b> (burstable) servem a cargas leves e variáveis.</li>
+    <li><b>Custo:</b> pagamento por uso (flexível); <b>reservas</b> (1 ou 3 anos, série e região específicas); <b>savings plan</b> (compromisso por hora, flexível entre serviços de computação); <b>spot</b> (capacidade excedente, pode ser removida, só para cargas tolerantes); <b>Azure Hybrid Benefit</b> (licenças Windows Server e SQL Server com Software Assurance).</li>
+    <li><b>Isolamento:</b> <b>Azure Dedicated Host</b> (servidor físico dedicado, conformidade e licenças por soquete) e VMs isoladas.</li>
+    <li><b>Disponibilidade:</b> zonas, availability sets e VMSS (Domínio 3).</li>
+  </ul>
+
+  <h2 id="d4-2">2. Computação: contêineres</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Perfil</th><th>Escolha quando</th></tr>
+    <tr><td><b>Azure Container Apps</b></td><td>Serverless, KEDA, escala a zero, Dapr, jobs</td><td>Microsserviços e APIs em contêiner sem administrar o Kubernetes</td></tr>
+    <tr><td><b>AKS</b></td><td>Kubernetes gerenciado, controle total</td><td>CRDs, operadores, service mesh, múltiplos node pools, portabilidade Kubernetes</td></tr>
+    <tr><td><b>Container Instances</b></td><td>Contêiner único, cobrança por segundo</td><td>Tarefas curtas, simples e isoladas, sem orquestração</td></tr>
+    <tr><td><b>App Service (contêiner)</b></td><td>PaaS web com contêiner</td><td>App web em contêiner com slots e autoscale gerenciados</td></tr>
+    <tr><td><b>Azure Container Registry</b></td><td>Registro de imagens</td><td>Guardar, escanear e replicar imagens (geo-replicação é Premium)</td></tr>
+  </table></div>
+
+  <h2 id="d4-3">3. Computação: serverless</h2>
+  <ul>
+    <li><b>Azure Functions:</b> código orientado a eventos (HTTP, timer, filas, Event Grid). Planos: <b>Flex Consumption</b> (escala a zero, cobrança por uso, integração com rede virtual e instâncias <i>always-ready</i> opcionais), <b>Premium</b> (instâncias pré-aquecidas, sem cold start, VNet), <b>Dedicated</b> (App Service plan) e <b>Consumption</b> legado (sem integração de rede virtual).</li>
+    <li><b>Durable Functions:</b> fluxos longos e com estado (encadeamento, fan-out e fan-in, aprovação humana).</li>
+    <li><b>Logic Apps:</b> workflows de baixo código com centenas de conectores (SaaS e on-premises), ideal para integração e automação.</li>
+    <li><b>Container Apps</b> também é serverless (item anterior). <b>App Service</b> é PaaS web com capacidade reservada.</li>
+  </ul>
+
+  <h2 id="d4-4">4. Computação em lote e escolha por requisito</h2>
+  <ul>
+    <li><b>Azure Batch:</b> agenda trabalhos paralelos e de HPC em pools de VMs (inclusive de baixa prioridade e spot), com autoscale. Casos: renderização, simulação, processamento em massa.</li>
+    <li><b>Orquestração de dados em lote:</b> Data Factory chama computação (Batch, Databricks, Synapse) e agenda.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Requisito decisivo</th><th>Escolha</th></tr>
+    <tr><td>Software legado, controle do sistema operacional</td><td><b>VM</b></td></tr>
+    <tr><td>Aplicação web ou API, sem administrar servidor, slots e autoscale</td><td><b>App Service</b></td></tr>
+    <tr><td>Microsserviços em contêiner, escala a zero, simplicidade</td><td><b>Container Apps</b></td></tr>
+    <tr><td>Kubernetes completo e extensível</td><td><b>AKS</b></td></tr>
+    <tr><td>Evento, pagamento por execução, código curto</td><td><b>Functions</b></td></tr>
+    <tr><td>Integração de SaaS com pouco código</td><td><b>Logic Apps</b></td></tr>
+    <tr><td>Milhares de tarefas paralelas</td><td><b>Batch</b></td></tr>
+    <tr><td>Tarefa única de contêiner, curta</td><td><b>Container Instances</b></td></tr>
+  </table></div>
+
+  <h2 id="d4-5">5. Mensageria e arquitetura orientada a eventos</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Modelo</th><th>Quando</th></tr>
+    <tr><td><b>Service Bus</b></td><td>Broker de mensagens: filas, tópicos e assinaturas</td><td>Comandos e pedidos que não podem se perder: FIFO (sessões), DLQ, transações, deduplicação, mensagens agendadas</td></tr>
+    <tr><td><b>Event Grid</b></td><td>Roteamento de <b>eventos discretos</b> (reativo)</td><td>"Algo aconteceu": BlobCreated, eventos de recursos do Azure, eventos próprios; filtros e vários assinantes</td></tr>
+    <tr><td><b>Event Hubs</b></td><td>Ingestão de <b>streaming</b> de alto volume</td><td>Telemetria, logs e clickstream; partições, retenção, reprocessamento por grupos de consumidores</td></tr>
+    <tr><td><b>Queue Storage</b></td><td>Fila simples e barata</td><td>Desacoplar tarefas sem FIFO estrito, tópicos ou transações</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Padrões:</b> <i>competing consumers</i> (vários consumidores de uma fila), <i>publish/subscribe</i> (tópicos), <i>claim check</i> (payload grande no Blob, referência na mensagem), <i>queue-based load leveling</i> (a fila absorve picos) e <i>outbox</i>.</li>
+    <li><b>Event-driven típico:</b> Blob → Event Grid → Function/Logic App/Service Bus; dispositivos → Event Hubs → Stream Analytics ou Functions.</li>
+  </ul>
+
+  <h2 id="d4-6">6. APIs, cache e configuração</h2>
+  <ul>
+    <li><b>API Management:</b> fachada para APIs (chaves de assinatura, OAuth, limitação de taxa, transformação, cache, versionamento, portal do desenvolvedor, <i>gateway</i> auto-hospedado). Para exposição segura, pode ficar em modo de VNet <b>interna</b> atrás de um <b>Application Gateway com WAF</b>.</li>
+    <li><b>Azure Managed Redis:</b> cache em memória e estruturas de dados. <b>Cache-aside</b>: ler do cache, em falha buscar na origem e gravar com expiração. Também serve a sessões e filas leves.</li>
+    <li><b>CDN e Front Door:</b> cache de conteúdo estático na borda.</li>
+    <li><b>App Configuration:</b> configuração centralizada, <b>feature flags</b>, atualização dinâmica e referências a segredos no Key Vault (o segredo permanece no cofre).</li>
+  </ul>
+
+  <h2 id="d4-7">7. Implantação automatizada</h2>
+  <ul>
+    <li><b>Infraestrutura como código:</b> <b>Bicep</b> (compila para ARM; declarativo, idempotente, parâmetros por ambiente), ARM templates e Terraform.</li>
+    <li><b>Pipelines:</b> GitHub Actions ou Azure Pipelines; autentique no Azure com <b>federação de identidade de carga de trabalho (OIDC)</b> em vez de segredos.</li>
+    <li><b>Implantação sem indisponibilidade:</b> <b>deployment slots</b> do App Service (staging e swap, exige Standard ou superior), revisões do Container Apps com divisão de tráfego, rolling update no AKS e blue/green com Front Door.</li>
+    <li><b>Template specs</b> e <b>deployment stacks</b> ajudam a padronizar e gerenciar o ciclo de vida de implantações.</li>
+  </ul>
+
+  <h2 id="d4-8">8. Migração: Cloud Adoption Framework e avaliação</h2>
+  <ul>
+    <li><b>Metodologia do Cloud Adoption Framework:</b> <b>Strategy</b> (por que migrar), <b>Plan</b> (inventário do patrimônio digital e plano de adoção), <b>Ready</b> (landing zone), <b>Adopt</b> (migrar e inovar), <b>Govern</b> e <b>Manage</b>.</li>
+    <li><b>Estratégias de migração (CAF):</b> <b>rehost</b> (lift-and-shift), <b>refactor</b> (ajustes mínimos para PaaS), <b>rearchitect</b>, <b>rebuild</b> e <b>replace</b> (trocar por SaaS). Rehost é o mais rápido; as demais trazem mais benefício de nuvem e mais esforço.</li>
+    <li><b>Azure Migrate:</b> hub de <b>descoberta e avaliação</b> (servidores, bancos SQL, aplicações web, VDI), com dimensionamento, estimativa de custo, <b>análise de dependências</b> e avaliação de prontidão.</li>
+    <li>Avalie primeiro, agrupe por dependência, migre em ondas e valide.</li>
+  </ul>
+
+  <h2 id="d4-9">9. Migração de cargas, bancos e dados</h2>
+  <div class="tbl"><table>
+    <tr><th>O que migrar</th><th>Ferramenta e destino</th></tr>
+    <tr><td>VMs VMware, Hyper-V e físicas (rehost)</td><td><b>Azure Migrate: Server Migration</b> (replicação contínua e corte curto) para VMs do Azure</td></tr>
+    <tr><td>Aplicações web .NET e Java para PaaS</td><td><b>Azure Migrate</b> (avaliação e migração de apps web) para App Service ou contêineres</td></tr>
+    <tr><td>SQL Server</td><td><b>Azure Database Migration Service</b> (modo online ou offline) para SQL Database, Managed Instance ou SQL em VM; avaliação de prontidão no Azure Migrate</td></tr>
+    <tr><td>MySQL, PostgreSQL e outros</td><td>Database Migration Service e ferramentas nativas, para os serviços flexible server</td></tr>
+    <tr><td>Grandes volumes, rede lenta</td><td><b>Azure Data Box</b> (offline)</td></tr>
+    <tr><td>Arquivos NFS e SMB, recorrente e gerenciado</td><td><b>Azure Storage Mover</b>; <b>AzCopy</b> (linha de comando); <b>Azure File Sync</b> (híbrido)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Online</b> mantém origem e destino sincronizados até o corte (indisponibilidade mínima); <b>offline</b> exige janela maior.</li>
+    <li><b>Azure Hybrid Benefit</b> e <b>reservas</b> reduzem o custo da carga recém-migrada.</li>
+  </ul>
+
+  <h2 id="d4-10">10. Redes: conectividade com a internet e com o on-premises</h2>
+  <div class="tbl"><table>
+    <tr><th>Necessidade</th><th>Solução</th></tr>
+    <tr><td>Saída para a internet com IPs públicos previsíveis, sem exaustão de SNAT</td><td><b>NAT Gateway</b> (só saída)</td></tr>
+    <tr><td>Entrada a partir da internet</td><td>IP público Standard em Load Balancer, Application Gateway ou Front Door</td></tr>
+    <tr><td>Acesso privado a PaaS, também a partir do on-premises</td><td><b>Private Endpoint</b> (Private Link) + zona de DNS privado</td></tr>
+    <tr><td>Restringir PaaS a sub-redes, pelo backbone, sem IP privado</td><td><b>Service endpoint</b> (não alcança o on-premises)</td></tr>
+    <tr><td>Filial ao Azure, criptografado pela internet</td><td><b>VPN Gateway</b> site a site (IPsec/IKE)</td></tr>
+    <tr><td>Conexão privada, latência previsível, mais banda</td><td><b>ExpressRoute</b> (VPN como backup)</td></tr>
+    <tr><td>Muitas filiais e regiões, conectividade transitiva gerenciada</td><td><b>Virtual WAN</b></td></tr>
+    <tr><td>Redes do Azure entre si</td><td><b>VNet peering</b> (não transitivo; transitividade por hub, gateway ou Virtual WAN)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Hub-and-spoke:</b> serviços compartilhados (firewall, gateways, DNS) no hub; cargas nos spokes via peering. Para forçar a inspeção, use <b>UDR</b> com próximo salto no Azure Firewall.</li>
+    <li><b>DNS:</b> Azure DNS (público), <b>DNS privado</b> (zonas vinculadas às VNets) e <b>DNS Private Resolver</b> (resolução híbrida com o on-premises).</li>
+  </ul>
+
+  <h2 id="d4-11">11. Redes: segurança e desempenho</h2>
+  <div class="tbl"><table>
+    <tr><th>Controle</th><th>Camada e uso</th></tr>
+    <tr><td><b>NSG</b> e <b>ASG</b></td><td>L3 e L4, por sub-rede e NIC; segmentação básica, sem custo adicional</td></tr>
+    <tr><td><b>Azure Firewall</b> (Standard e Premium)</td><td>Controle central de saída e entrada, regras de FQDN e de rede; <b>Premium</b> acrescenta inspeção TLS, IDPS e categorias web</td></tr>
+    <tr><td><b>WAF</b> (Application Gateway ou Front Door)</td><td>L7: injeção de SQL, XSS e outros ataques web (regras OWASP gerenciadas)</td></tr>
+    <tr><td><b>DDoS Protection</b></td><td>Mitigação de DDoS para IPs públicos, com ajuste adaptativo e telemetria</td></tr>
+    <tr><td><b>Azure Bastion</b></td><td>RDP e SSH a VMs sem IP público e sem portas abertas</td></tr>
+    <tr><td><b>Private Link</b></td><td>Remove a exposição pública de PaaS</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Desempenho:</b> <b>rede acelerada</b> (menor latência e jitter), <b>proximity placement groups</b> (VMs fisicamente próximas), <b>CDN e Front Door</b> (cache e aceleração na borda), regiões próximas dos usuários.</li>
+    <li>Defesa em camadas: Front Door/WAF na borda, Firewall central, NSG nas sub-redes e identidade em tudo.</li>
+  </ul>
+
+  <h2 id="d4-12">12. Balanceamento de carga e roteamento</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Escopo</th><th>Camada</th><th>Escolha quando</th></tr>
+    <tr><td><b>Azure Front Door</b></td><td>Global</td><td>L7 (HTTP/S)</td><td>Multirregião, aceleração, cache, WAF, roteamento por caminho, failover rápido</td></tr>
+    <tr><td><b>Traffic Manager</b></td><td>Global</td><td>DNS</td><td>Roteamento por DNS (prioridade, ponderado, desempenho, geográfico), qualquer protocolo; sem cache e sem proxy</td></tr>
+    <tr><td><b>Application Gateway</b></td><td>Regional</td><td>L7 (HTTP/S)</td><td>Roteamento por URL e host, terminação TLS, afinidade de sessão, WAF</td></tr>
+    <tr><td><b>Load Balancer</b></td><td>Regional (há versão global entre regiões)</td><td>L4 (TCP/UDP)</td><td>Alto desempenho, qualquer protocolo, zonas</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Combinações comuns:</b> Front Door (ou Traffic Manager) na frente de regiões, Application Gateway por região para HTTP e Load Balancer para tráfego interno ou não HTTP.</li>
+    <li>Sondas de integridade (probes) decidem para onde enviar tráfego; sem probe saudável, não há failover.</li>
+  </ul>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Carga estável por anos</td><td><b>Reserva</b> ou savings plan; spot só para carga interruptível</td></tr>
+    <tr><td>Microsserviços sem administrar Kubernetes</td><td><b>Container Apps</b></td></tr>
+    <tr><td>Operadores e CRDs personalizados</td><td><b>AKS</b></td></tr>
+    <tr><td>Functions serverless com VNet e escala a zero</td><td><b>Flex Consumption</b> (Consumption legado não tem VNet)</td></tr>
+    <tr><td>Comando que não pode se perder, FIFO e DLQ</td><td><b>Service Bus</b></td></tr>
+    <tr><td>Evento "algo aconteceu" para vários assinantes</td><td><b>Event Grid</b></td></tr>
+    <tr><td>Milhões de eventos por segundo</td><td><b>Event Hubs</b></td></tr>
+    <tr><td>Fila simples e barata</td><td><b>Queue Storage</b></td></tr>
+    <tr><td>Descobrir dependências antes de migrar</td><td><b>Azure Migrate</b> (análise de dependências)</td></tr>
+    <tr><td>200 TB e banda ruim</td><td><b>Data Box</b></td></tr>
+    <tr><td>PaaS acessível do on-premises por IP privado</td><td><b>Private Endpoint</b> (service endpoint não)</td></tr>
+    <tr><td>Saída com IP estável</td><td><b>NAT Gateway</b></td></tr>
+    <tr><td>Muitas filiais, transitividade</td><td><b>Virtual WAN</b></td></tr>
+    <tr><td>Fluxo web global com WAF e cache</td><td><b>Front Door</b>; Traffic Manager é só DNS</td></tr>
+    <tr><td>Roteamento por URL em uma região</td><td><b>Application Gateway</b></td></tr>
+    <tr><td>TLS inspection e IDPS</td><td>Azure Firewall <b>Premium</b></td></tr>
+    <tr><td>RDP e SSH sem IP público</td><td><b>Bastion</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. As questões são cenários de design, com requisitos e restrições, como no exame: você escolhe a solução. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Identidade, governança e monitoramento</option><option value="2">2 · Armazenamento de dados</option><option value="3">3 · Continuidade de negócios</option><option value="4" selected>4 · Infraestrutura</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema de design, com Azure CLI e o portal. O AZ-305 pergunta o que escolher, mas ter montado a solução uma vez deixa os requisitos e as restrições concretos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-az305</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo, nunca a da empresa, e nenhum dado real. Máquinas virtuais, SQL Database, Site Recovery, Load Balancer e planos do App Service cobram por hora enquanto existirem: crie, faça o lab e rode <code>az group delete -n rg-az305 --yes --no-wait</code>. Os labs de backup e de imutabilidade têm uma etapa extra de limpeza (descrita no código).</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Identidade e governança</button>
+    <button class="chipbtn" data-lf="d2">2 · Dados</button>
+    <button class="chipbtn" data-lf="d3">3 · Continuidade</button>
+    <button class="chipbtn" data-lf="d4">4 · Infraestrutura</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">A página da certificação ainda não lista trilhas de aprendizado para o AZ-305. Por isso a leitura de referência aqui é a documentação de cada serviço citado nas habilidades medidas, além do Azure Architecture Center e do Well-Architected Framework. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e pré-requisito</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O AZ-305 (Designing Microsoft Azure Infrastructure Solutions) é o exame da certificação <b>Microsoft Certified: Azure Solutions Architect Expert</b>. Ele mede a capacidade de projetar soluções de identidade, governança e monitoramento, armazenamento de dados, continuidade de negócios e infraestrutura no Azure.</p>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Público:</b> arquitetos de soluções com experiência em design de soluções de nuvem e híbridas que usam computação, rede, armazenamento, monitoramento e segurança. O papel envolve traduzir requisitos de negócio em designs alinhados ao <b>Well-Architected Framework</b> e ao <b>Cloud Adoption Framework</b>, em parceria com desenvolvedores, administradores, engenheiros de segurança e de dados.</li>
+    <li><b>Experiência esperada:</b> avançada em operações de TI (redes, virtualização, identidade, segurança, continuidade de negócios, recuperação de desastres, plataformas de dados e governança), além de administração do Azure, desenvolvimento e processos de DevOps.</li>
+    <li><b>Domínios e pesos:</b> identidade, governança e monitoramento (25–30%); armazenamento de dados (20–25%); continuidade de negócios (15–20%); infraestrutura (30–35%).</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; recursos em preview aparecem se forem muito usados. Os itens listados em cada habilidade ilustram como ela é avaliada, e temas relacionados podem aparecer.</li>
+    <li><b>Idioma:</b> a prova é atualizada primeiro em inglês; as versões traduzidas chegam cerca de oito semanas depois. A página oficial lista, entre outros, o português do Brasil. Se a prova não estiver no seu idioma, dá para pedir <b>30 minutos extras</b>.</li>
+    <li><b>Duração e formato:</b> consulte a página oficial do exame no dia do agendamento (não repetimos aqui para não ficar desatualizado).</li>
+    <li><b>Practice assessment</b> oficial no AI Skills Navigator (<code>aka.ms/AZ305-PA</code>) e vídeo de preparação (<code>aka.ms/AZ305-ExamPrep</code>).</li>
+    <li><b>Renovação:</b> a certificação expert expira em 1 ano e renova com avaliação online gratuita no Microsoft Learn.</li>
+  </ul>
+  <h2>Pré-requisito: a certificação AZ-104</h2>
+  <p>A página oficial da certificação diz que, para se tornar <b>Azure Solutions Architect Expert</b>, é preciso ter a certificação <b>Microsoft Certified: Azure Administrator Associate</b> (exame AZ-104). O exame exigido da certificação é o AZ-305. Na prática, quem chega ao AZ-305 sem a base do AZ-104 (redes virtuais, RBAC e Policy, armazenamento, VMs, backup) sente falta dela nas questões de design.</p>
+  <div class="note"><b>O que muda em relação ao AZ-104:</b> no AZ-104 a pergunta é "como configurar"; no AZ-305 é "qual solução atende o requisito". As respostas dependem de pistas como <b>RPO e RTO</b>, <b>SLA</b>, <b>menor custo</b>, <b>menor esforço operacional</b>, <b>conformidade</b> e <b>latência</b>. Quando duas opções funcionam, a prova escolhe a que cumpre todas as restrições com o menor custo e esforço.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e monte os labs: ver o recurso funcionando fixa os limites de cada serviço.</li>
+    <li>Para cada questão errada, escreva qual requisito você ignorou (custo, SLA, RPO, escopo).</li>
+    <li>Faça o practice assessment oficial no dia 14 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com "dumps":</b> violam o acordo de confidencialidade do exame e ensinam a decorar respostas, o contrário do que um exame de design cobra. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305" target="_blank" rel="noopener">Guia oficial de estudo do AZ-305 (Microsoft Learn, skills measured de 17/abr/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/" target="_blank" rel="noopener">Certificação Azure Solutions Architect Expert (Microsoft Learn)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/exams/az-305/" target="_blank" rel="noopener">Página do exame AZ-305 (Microsoft Learn)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é uma decisão que a prova costuma disfarçar. Procure sempre o requisito decisivo do enunciado.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Logs com residência de dados e acesso por equipe</td><td>Workspace por região de residência + acesso <b>resource-context</b></td></tr>
+    <tr><td>Logs para SIEM de terceiros</td><td>Diagnostic setting para <b>Event Hubs</b></td></tr>
+    <tr><td>SSO híbrido que sobrevive à queda do on-premises</td><td><b>Hash de senha</b> sincronizado</td></tr>
+    <tr><td>Consumidores finais x parceiros</td><td><b>External ID</b> (clientes) x <b>B2B</b> (parceiros)</td></tr>
+    <tr><td>Acesso privilegiado just-in-time</td><td><b>PIM</b></td></tr>
+    <tr><td>Aplicação sem credenciais</td><td><b>Identidade gerenciada</b> (usuário: vários recursos; sistema: um recurso)</td></tr>
+    <tr><td>HSM dedicado e de locatário único</td><td><b>Managed HSM</b></td></tr>
+    <tr><td>Políticas herdadas por 30 assinaturas</td><td><b>Management groups</b></td></tr>
+    <tr><td>Quem pode x o que é permitido</td><td><b>RBAC</b> x <b>Policy</b></td></tr>
+    <tr><td>Esconder do próprio DBA</td><td><b>Always Encrypted</b></td></tr>
+    <tr><td>Migrar com SQL Agent e linked servers</td><td><b>Managed Instance</b></td></tr>
+    <tr><td>Muitos bancos com picos diferentes</td><td><b>Elastic pool</b></td></tr>
+    <tr><td>Consistência padrão do Cosmos DB</td><td><b>Session</b></td></tr>
+    <tr><td>Zona e região, sem ler do secundário</td><td><b>GZRS</b></td></tr>
+    <tr><td>Conformidade WORM, nem o admin altera</td><td><b>Imutabilidade</b> do Blob</td></tr>
+    <tr><td>Acesso temporário a um blob, sem chave da conta</td><td><b>SAS de delegação de usuário</b></td></tr>
+    <tr><td>RPO x RTO</td><td>RPO = perda de dados aceitável; RTO = tempo para voltar</td></tr>
+    <tr><td>DR de VMs entre regiões com teste isolado</td><td><b>Site Recovery</b></td></tr>
+    <tr><td>Backups de SQL por anos</td><td><b>LTR</b></td></tr>
+    <tr><td>Proteger backups de ransomware</td><td><b>MUA</b> + soft delete + cofre imutável</td></tr>
+    <tr><td>Connection string estável após failover do SQL</td><td><b>Failover group</b> (listener)</td></tr>
+    <tr><td>Maior SLA de VM</td><td><b>Zonas</b> (availability set só dentro do datacenter)</td></tr>
+    <tr><td>Serverless com VNet e escala a zero</td><td>Functions <b>Flex Consumption</b></td></tr>
+    <tr><td>Microsserviços sem Kubernetes x com controle total</td><td><b>Container Apps</b> x <b>AKS</b></td></tr>
+    <tr><td>Mensagem crítica, FIFO e DLQ x evento reativo x streaming</td><td><b>Service Bus</b> x <b>Event Grid</b> x <b>Event Hubs</b></td></tr>
+    <tr><td>PaaS por IP privado, inclusive do on-premises</td><td><b>Private Endpoint</b> + DNS privado</td></tr>
+    <tr><td>Filiais e regiões com conectividade transitiva</td><td><b>Virtual WAN</b></td></tr>
+    <tr><td>Global L7 com WAF e cache x só DNS</td><td><b>Front Door</b> x <b>Traffic Manager</b></td></tr>
+    <tr><td>L7 regional com URL routing x L4</td><td><b>Application Gateway</b> x <b>Load Balancer</b></td></tr>
+    <tr><td>Inspeção TLS e IDPS</td><td>Azure Firewall <b>Premium</b></td></tr>
+    <tr><td>Descobrir dependências antes de migrar</td><td><b>Azure Migrate</b></td></tr>
+    <tr><td>Dezenas de TB com banda ruim</td><td><b>Data Box</b></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>objetivo de ponto de recuperação, objetivo de tempo de recuperação</td><td>RPO, RTO</td></tr>
+    <tr><td>grupo de gerenciamento</td><td>management group</td></tr>
+    <tr><td>espaço de trabalho do Log Analytics</td><td>Log Analytics workspace</td></tr>
+    <tr><td>configurações de diagnóstico</td><td>diagnostic settings</td></tr>
+    <tr><td>identidade gerenciada atribuída pelo sistema ou pelo usuário</td><td>system-assigned, user-assigned managed identity</td></tr>
+    <tr><td>acesso condicional</td><td>Conditional Access</td></tr>
+    <tr><td>zonas de disponibilidade, conjunto de disponibilidade</td><td>availability zones, availability set</td></tr>
+    <tr><td>grupo de failover</td><td>failover group</td></tr>
+    <tr><td>restauração para um ponto no tempo</td><td>point-in-time restore</td></tr>
+    <tr><td>retenção de longo prazo</td><td>long-term retention (LTR)</td></tr>
+    <tr><td>ponto de extremidade privado, ponto de extremidade de serviço</td><td>private endpoint, service endpoint</td></tr>
+    <tr><td>emparelhamento de rede virtual</td><td>virtual network peering</td></tr>
+    <tr><td>balanceador de carga, gateway de aplicativo</td><td>Load Balancer, Application Gateway</td></tr>
+    <tr><td>gerenciamento de API</td><td>API Management</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>30 · 90 · 180 dias</b></td><td>Permanência mínima nas camadas cool, cold e archive do Blob</td></tr>
+    <tr><td class="num"><b>até 4</b></td><td>Secundárias legíveis da active geo-replication do SQL Database</td></tr>
+    <tr><td class="num"><b>7 · 30 · 35 dias</b></td><td>Janelas do backup contínuo do Cosmos DB</td></tr>
+    <tr><td class="num"><b>2 anos · 12 anos</b></td><td>Teto da retenção interativa e da retenção total de uma tabela do Log Analytics</td></tr>
+    <tr><td class="num"><b>6 níveis</b></td><td>Profundidade da árvore de management groups</td></tr>
+    <tr><td class="num"><b>10 anos</b></td><td>Retenção de longo prazo (LTR) do SQL Database</td></tr>
+    <tr><td class="num"><b>5</b></td><td>Níveis de consistência do Cosmos DB</td></tr>
+    <tr><td class="num"><b>3 anos</b></td><td>Prazo máximo de reserva de VM</td></tr>
+    <tr><td class="num"><b>8 semanas</b></td><td>Atraso das versões traduzidas da prova</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Leia o último parágrafo do enunciado primeiro: ele diz o que escolher. Depois grife requisitos e restrições.</li>
+    <li>Palavras decisivas: <i>menor custo</i> e <i>menor esforço operacional</i> (PaaS, serverless), <i>sem alterar o código</i> (Managed Instance, VM), <i>perda zero ou quase zero</i> (replicação síncrona, zonas), <i>entre regiões</i> (geo-replicação, ASR, Front Door), <i>sem credenciais</i> (identidade gerenciada), <i>IP privado</i> (private endpoint).</li>
+    <li>Elimine alternativas que violam um requisito, mesmo que sejam boas em geral.</li>
+    <li>Primeira passada rápida; marque e volte nas difíceis. Agende com uma conta Microsoft pessoal, não a da empresa.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
