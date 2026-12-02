@@ -1,0 +1,1501 @@
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8>
+<script src="../assets/prefs.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icons/icon.svg" type="image/svg+xml"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>AB-900 em 7 dias · Simulado e plano de estudo · Microsoft Certification Learning Hub</title>
+<meta name="description" content="Simulado gratuito para o exame AB-900 (Microsoft 365 Copilot and Agent Administration Fundamentals): plano de 7 dias, 128 questões comentadas em modo treino e prova, 9 laboratórios e pegadinhas. Material independente, em português.">
+<link rel="canonical" href="https://cleybersilva.github.io/simulados-microsoft/ab-900/">
+<meta property="og:title" content="Simulado AB-900 · Microsoft Certification Learning Hub">
+<meta property="og:description" content="Plano de 7 dias, 128 questões, 9 labs. Gratuito e em português.">
+<meta property="og:image" content="https://cleybersilva.github.io/simulados-microsoft/icons/og.png">
+<meta property="og:url" content="https://cleybersilva.github.io/simulados-microsoft/ab-900/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<style>
+/* Layout: study console — fixed blueprint sidebar (domains with weight bars) beside a single reading column; on phones the sidebar folds into a scrolling tab strip. */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#14202E; --muted:#576577; --line:#D7DEE7;
+  --accent:#0E6A87; --accent-soft:#DFEFF5; --warn:#A85107; --warn-soft:#FBEBD6;
+  --good:#1D7748; --good-soft:#DFF2E7; --bad:#B0233B; --bad-soft:#F8E1E6;
+  --code-bg:#E9EEF4;
+  --purple:#6B3FBF; --purple-soft:#EEE7FA; --accent-ink:#0E6A87; --surface2:#F7F9FB;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D131A; --surface:#141D27; --ink:#E4EAF1; --muted:#95A3B4; --line:#253140;
+  --accent:#55B6D4; --accent-soft:#11303B; --warn:#EFA650; --warn-soft:#382813;
+  --good:#52C38D; --good-soft:#11311F; --bad:#F27689; --bad-soft:#3A1720; --code-bg:#1C2733; --purple:#B794F6; --purple-soft:#2A2140; --accent-ink:#7FD0E8; --surface2:#18222E; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0D131A; --surface:#141D27; --ink:#E4EAF1; --muted:#95A3B4; --line:#253140;
+  --accent:#55B6D4; --accent-soft:#11303B; --warn:#EFA650; --warn-soft:#382813;
+  --good:#52C38D; --good-soft:#11311F; --bad:#F27689; --bad-soft:#3A1720; --code-bg:#1C2733; --purple:#B794F6; --purple-soft:#2A2140; --accent-ink:#7FD0E8; --surface2:#18222E; color-scheme:dark;}
+
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:15px/1.6 var(--f-body);margin:0}
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+aside{border-right:1px solid var(--line);padding-block:28px;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:20px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
+main{padding-block:32px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));min-width:0}
+.col{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+
+.brand{display:flex;flex-direction:column;gap:4px}
+.brand .code{font:700 34px/1 var(--f-display);letter-spacing:-.02em}
+.brand .sub{color:var(--muted);font-size:13px}
+.count{background:var(--accent-soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.count b{font:700 26px/1 var(--f-display);color:var(--accent)}
+.count span{font-size:12.5px;color:var(--muted)}
+.meter{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+
+nav{display:flex;flex-direction:column;gap:2px}
+.navlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px;font-weight:600}
+nav a{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:14px}
+nav a:hover{background:var(--code-bg)}
+nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav a .pct{font:500 11.5px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+nav a .wbar{grid-column:1/-1;height:4px;background:var(--line);border-radius:99px;position:relative}
+nav a .wbar i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:99px;opacity:.75}
+nav a .done{color:var(--good);font-size:12px;margin-left:4px}
+.side-foot{margin-top:auto;font-size:12px;color:var(--muted)}
+.side-foot a{color:var(--accent)}
+
+h1{font:700 clamp(28px,4vw,38px)/1.1 var(--f-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font:700 21px/1.25 var(--f-display);margin:8px 0 0;text-wrap:balance}
+h3{font:600 15px/1.3 var(--f-body);margin:4px 0 0}
+p{margin:0;max-width:68ch}
+.lead{font-size:16.5px;color:var(--ink)}
+.eyebrow{font:500 12px var(--f-mono);color:var(--accent);letter-spacing:.04em}
+.muted{color:var(--muted)}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:68ch}
+code{font:500 .88em var(--f-mono);background:var(--code-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font:13px/1.55 var(--f-mono);background:var(--code-bg);padding:14px 16px;border-radius:8px;margin:0;overflow-x:auto}
+pre code{background:none;padding:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px}
+.note b{color:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+
+button{font:600 14px var(--f-body);cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button.primary:hover{filter:brightness(1.08)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spacer{flex:1}
+
+/* day plan */
+.days{display:flex;flex-direction:column;gap:10px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 14px}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.day.past{opacity:.82}
+.day .dl{font:700 15px/1.2 var(--f-display);grid-row:span 3}
+.day .dl small{display:block;font:500 11px var(--f-mono);color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.day.today .dl small{color:var(--accent)}
+.day.exam{border-style:dashed}
+.day .dt{font-weight:600}
+.tasks{list-style:none;padding:0;gap:4px;margin-top:4px}
+.tasks label{display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:14px}
+.tasks input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.tasks input:checked+span{color:var(--muted);text-decoration:line-through}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font:700 24px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* steps (suggestion lifecycle) */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:s;max-width:none}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.steps li::before{content:counter(s);font:700 13px var(--f-mono);color:var(--muted);display:block}
+.steps li b{display:block}
+.steps li.filter{border-color:var(--accent);background:var(--accent-soft)}
+.steps li.filter::before{color:var(--accent)}
+
+/* quiz */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.mode h3{font:700 17px var(--f-display);margin:0}
+.mode p{font-size:13.5px;color:var(--muted)}
+.mode .row{margin-top:auto}
+select{font:14px var(--f-body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.qhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted)}
+.chip{font:500 11.5px var(--f-mono);padding:3px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.timer{font:600 15px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.low{color:var(--bad)}
+.qtext{font:600 17px/1.45 var(--f-body)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;font-weight:400;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:11px 14px;line-height:1.45}
+.opt .k{font:600 13px var(--f-mono);color:var(--muted);padding-top:1px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{opacity:1;cursor:default}
+.fb{border-radius:10px;padding:12px 14px;font-size:14.5px}
+.fb.ok{background:var(--good-soft)} .fb.ok b{color:var(--good)}
+.fb.no{background:var(--bad-soft)} .fb.no b{color:var(--bad)}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.score .big{font:700 52px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.pass{font:600 13px var(--f-mono);padding:4px 10px;border-radius:99px}
+.pass.y{background:var(--good-soft);color:var(--good)} .pass.n{background:var(--bad-soft);color:var(--bad)}
+.dbar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13.5px}
+.dbar .tr{height:8px;background:var(--line);border-radius:99px;position:relative;overflow:hidden}
+.dbar .tr i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:99px}
+.dbar .tr .line70{position:absolute;top:-2px;bottom:-2px;left:70%;width:2px;background:var(--ink);opacity:.5}
+.dbar span:last-child{font:500 12.5px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.review{display:flex;flex-direction:column;gap:10px}
+.rv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface);font-size:14px;display:flex;flex-direction:column;gap:6px}
+.rv.bad{border-left:3px solid var(--bad)} .rv.good{border-left:3px solid var(--good)}
+.history{font-size:13.5px}
+.empty{color:var(--muted);font-size:14px}
+
+.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mode .best{font:500 12.5px var(--f-mono);color:var(--muted)}
+.mode .best b{color:var(--ink)}
+.fb{display:flex;flex-direction:column;gap:8px;line-height:1.5}
+.fb .ans{font-size:15px}
+.fb a,.rv a{color:var(--accent);font-weight:600;text-decoration:none;font-size:14px}
+.fb a:hover,.rv a:hover{text-decoration:underline}
+/* recursos trazidos do GH-900 */
+.col>*{min-width:0}
+main .col>section.col,#chooser,#quiz{width:100%}
+.bm,.bmrow>div{min-width:0;overflow-wrap:anywhere}
+.count .sync{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+.count .sync.ok{color:var(--good)}
+.day.past .dl small{color:var(--good)}
+.day .dd{font-size:13px;color:var(--muted)}
+.tasks li{display:flex;align-items:flex-start;gap:4px;flex-wrap:wrap}
+.tasks li label{flex:1;min-width:0}
+.tasks .go{font-size:12.5px;color:var(--accent-ink);text-decoration:none;margin-left:6px;white-space:nowrap;padding-top:1px}
+.tasks button.go{border:0;background:none;padding:1px 0 0 6px;font:500 12.5px var(--f-body);cursor:pointer}
+.tasks .go:hover{text-decoration:underline}
+.exam-tip{border-left:3px solid var(--purple);background:var(--purple-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px;display:flex;flex-direction:column;gap:6px}
+.exam-tip b.t{color:var(--purple);font:600 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fact b{display:block;font:700 19px/1.15 var(--f-display);font-variant-numeric:tabular-nums}
+.fact span{font-size:12.5px;color:var(--muted)}
+.peg td:first-child{width:38%;font-weight:600}
+.bm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.bm .bmh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:600;font-size:14px}
+.bm .bmh span.muted{font-weight:400;font-size:12.5px}
+.bmrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;font-size:13.5px;padding:6px 0;border-top:1px solid var(--line)}
+.bmrow:first-of-type{border-top:0}
+.bmrow a{color:var(--ink);text-decoration:none}
+.bmrow a:hover{color:var(--accent-ink);text-decoration:underline}
+.bmrow label{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:12.5px;color:var(--muted);cursor:pointer}
+.bmrow label input,.ck{accent-color:var(--accent);width:15px;height:15px}
+.bmrow .ms{display:block;font-size:12px;color:var(--muted)}
+.bmrow .ms a{color:var(--accent-ink)}
+.bmrow .lablink{font-size:12px;color:var(--purple);font-weight:600;margin-left:6px}
+.chipbtn{font:500 13px var(--f-body);padding:6px 12px;border-radius:99px}
+.chipbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+details.lab{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0}
+details.lab[open]{border-color:var(--accent)}
+details.lab.done{opacity:.78}
+details.lab summary{cursor:pointer;list-style:none;padding:14px 16px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+details.lab summary::-webkit-details-marker{display:none}
+details.lab summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+details.lab summary .ln{font:700 13px var(--f-mono);color:var(--purple)}
+details.lab summary .lt{font:600 15.5px/1.3 var(--f-body)}
+details.lab summary .lm{font-size:12.5px;color:var(--muted);grid-column:2}
+details.lab summary .ok{font:600 12px var(--f-mono);color:var(--good)}
+details.lab .lb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)}
+details.lab ol{font-size:14.5px}
+details.lab .req{font:500 11.5px var(--f-mono);padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);margin-left:6px;display:inline-block;max-width:100%}
+details.lab .req.ent{background:var(--warn-soft);color:var(--warn)}
+details.lab .chk{background:var(--good-soft);border-radius:8px;padding:10px 12px;font-size:14px}
+details.lab .chk b{color:var(--good)}
+details.lab .pg{background:var(--purple-soft);border-radius:8px;padding:10px 12px;font-size:14px}
+details.lab .pg b{color:var(--purple)}
+details.lab .links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px}
+details.lab .links a{color:var(--accent-ink);text-decoration:none;font-weight:600}
+details.lab .links a:hover{text-decoration:underline}
+details.lab label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;font-weight:600}
+details.lab label input{accent-color:var(--good);width:17px;height:17px}
+.copyrow{display:flex;justify-content:flex-end}
+.copyrow button{font-size:12.5px;padding:5px 10px}
+@media (max-width:600px){.bmrow{grid-template-columns:minmax(0,1fr)}.bmrow label{white-space:normal}details.lab summary{grid-template-columns:44px minmax(0,1fr)}details.lab summary .ok{grid-column:2}}
+@media (max-width:700px){.vers{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding-block:18px 10px;padding-right:max(16px, env(safe-area-inset-right, 0px));padding-left:max(16px, env(safe-area-inset-left, 0px));gap:14px}
+  .brandrow{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+  nav{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:6px}
+  nav .navlabel{display:none}
+  nav a{white-space:nowrap;grid-template-columns:auto auto}
+  nav a .wbar{display:none}
+  .side-foot{display:none}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .modes,.stats{grid-template-columns:minmax(0,1fr)}
+  .dbar{grid-template-columns:110px minmax(0,1fr) 48px}
+  .day{grid-template-columns:minmax(0,1fr)}
+  .day .dl{grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Tema AI-200 · "cobalto": painel de controle escuro (sidebar fixa em tinta) ao lado de uma folha clara com
+   cantos retos, títulos marcados por régua lateral e blocos de código sempre escuros, como num terminal. */
+:root{
+  --bg:#F4F5FA; --surface:#FFFFFF; --surface2:#ECEEF7; --ink:#171A2B; --muted:#5A5F78; --line:#D9DCEA;
+  --accent:#3B3DCF; --accent-soft:#E5E6FB; --accent-ink:#3133B4;
+  --warn:#965800; --warn-soft:#FAEDD4; --good:#1C774A; --good-soft:#DCF0E4; --bad:#B0283A; --bad-soft:#F8DFE3;
+  --code-bg:#EAECF6; --purple:#0B7584; --purple-soft:#DAEFF1;
+  --side-bg:#14173A; --side-ink:#E8E9F8; --side-muted:#A4A8CC; --side-line:#2B2F5C; --side-hover:#1E2250; --side-accent:#A3A5FF; --side-good:#7EDDAA;
+  --pre-bg:#151832; --pre-ink:#E2E4FF; --pre-line:#2A2E55;
+  --f-display:"Sora", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
+  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF;
+  --warn:#EFAE55; --warn-soft:#38290F; --good:#58C991; --good-soft:#113121; --bad:#F27B8B; --bad-soft:#3A1620;
+  --code-bg:#1D2140; --purple:#5BC6D2; --purple-soft:#113139;
+  --side-bg:#090A17; --side-line:#1F2240; --side-hover:#161935;
+  --pre-bg:#0A0C1A; --pre-line:#22264A; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
+  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF;
+  --warn:#EFAE55; --warn-soft:#38290F; --good:#58C991; --good-soft:#113121; --bad:#F27B8B; --bad-soft:#3A1620;
+  --code-bg:#1D2140; --purple:#5BC6D2; --purple-soft:#113139;
+  --side-bg:#090A17; --side-line:#1F2240; --side-hover:#161935;
+  --pre-bg:#0A0C1A; --pre-line:#22264A; color-scheme:dark;}
+
+body{font:16px/1.6 var(--f-body)}
+h1{font-weight:700;letter-spacing:-.025em}
+h2{font:700 20px/1.3 var(--f-display);border-left:4px solid var(--accent);padding-left:12px;margin-top:14px}
+h3{font-family:var(--f-display);font-weight:600}
+.eyebrow{align-self:flex-start;background:var(--accent-soft);color:var(--accent-ink);padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.08em;font:600 11px var(--f-mono)}
+code{color:var(--accent-ink);background:var(--code-bg)}
+pre{background:var(--pre-bg);color:var(--pre-ink);border:1px solid var(--pre-line);border-radius:var(--r)}
+pre code{color:inherit}
+code,pre,.chip,.eyebrow{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0} /* <=> e <-> precisam aparecer literais */
+.tbl,.panel,.mode,.day,.stat,.fact,details.lab,.rv,.opt,.fb,.note,.exam-tip,button,select,.bm,.count{border-radius:var(--r)}
+th{background:var(--surface2);font-family:var(--f-mono);font-size:11px}
+.note,.exam-tip{border-left-width:4px}
+
+/* sidebar escura nos dois temas */
+aside{background:var(--side-bg);color:var(--side-ink);border-right:0}
+aside .brand .code{color:var(--side-ink);font-family:var(--f-mono);font-weight:500;letter-spacing:-.04em}
+aside .brand .code::before{content:"exam ";font:500 12px var(--f-mono);color:var(--side-accent);letter-spacing:.08em;vertical-align:super}
+aside .brand .sub,aside .navlabel,aside .side-foot{color:var(--side-muted)}
+aside .side-foot a{color:var(--side-accent)}
+aside .count{background:var(--side-hover);border:1px solid var(--side-line)}
+aside .count b{color:var(--side-accent)}
+aside .count span,aside .sync{color:var(--side-muted)}
+aside .sync{border-top-color:var(--side-line)}
+aside .sync.ok{color:var(--side-good)}
+aside .meter{background:var(--side-line)}
+aside .meter i{background:var(--side-accent)}
+nav a{color:var(--side-ink);border-radius:var(--r)}
+nav a:hover{background:var(--side-hover)}
+nav a[aria-current="page"]{background:var(--side-accent);color:var(--side-bg)}
+nav a .pct{color:var(--side-muted)}
+nav a[aria-current="page"] .pct{color:var(--side-bg)}
+nav a .wbar{background:var(--side-line)}
+nav a .wbar i{background:var(--side-accent);opacity:1}
+nav a .done{color:var(--side-good)}
+nav a[aria-current="page"] .done{color:var(--side-bg)}
+nav a:focus-visible{outline-color:var(--side-accent)}
+
+/* plano e cartões */
+.day{border-left:4px solid var(--line)}
+.day.today{border-color:var(--accent);border-left-color:var(--accent);box-shadow:none}
+.day.past{border-left-color:var(--good)}
+.day .dl{font-family:var(--f-mono);font-weight:500}
+.fact b,.stat b{color:var(--accent-ink);font-family:var(--f-display)}
+.mode h3{color:var(--accent-ink)}
+.chip{font-family:var(--f-mono);border-radius:4px}
+.qtext{font:600 18px/1.45 var(--f-body)}
+.opt .k{background:var(--surface2);border-radius:4px;text-align:center;padding:1px 0}
+.score .big{color:var(--accent-ink)}
+details.lab summary .ln{color:var(--accent-ink)}
+
+/* Central de acessibilidade do hub aplicada ao simulado (classes definidas por ../assets/prefs.js) */
+html.a11y-font body{zoom:var(--a11y-scale,1)}
+html.a11y-spacing body{line-height:1.9;letter-spacing:.03em;word-spacing:.12em}
+html.a11y-spacing p,html.a11y-spacing li{margin-bottom:.8em}
+html.a11y-reading-font{--f-body:"Atkinson Hyperlegible","Lexend",Verdana,Tahoma,sans-serif;--f-display:"Atkinson Hyperlegible","Lexend",Verdana,Tahoma,sans-serif}
+html.a11y-reading-font body,html.a11y-reading-font .qtext{font-family:var(--f-body)}
+html.a11y-contrast{--ink:#000;--muted:#1a1a1a;--line:#000;--bg:#fff;--surface:#fff;--surface2:#fff;--accent:#002f87;--accent-ink:#002f87;--side-bg:#000;--side-ink:#fff;--side-muted:#f0f0f0;--side-accent:#9fd8ff;--side-line:#fff}
+html.a11y-contrast[data-theme="dark"]{--ink:#fff;--muted:#f0f0f0;--line:#fff;--bg:#000;--surface:#000;--surface2:#000;--accent:#9fd8ff;--accent-ink:#9fd8ff}
+@media (prefers-color-scheme:dark){html.a11y-contrast:not([data-theme="light"]){--ink:#fff;--muted:#f0f0f0;--line:#fff;--bg:#000;--surface:#000;--surface2:#000;--accent:#9fd8ff;--accent-ink:#9fd8ff}}
+html.a11y-contrast .opt,html.a11y-contrast .panel,html.a11y-contrast .mode,html.a11y-contrast .day{border-width:2px}
+html.a11y-reduce-motion *,html.a11y-reduce-motion *::before,html.a11y-reduce-motion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html.a11y-focus aside .side-foot,html.a11y-focus aside .count{display:none}
+/* WCAG 2.2: contraste do status de sincronização e alvo mínimo de 24px nos links soltos */
+aside #syncst{color:var(--side-muted)}
+aside .side-foot a,.bmrow a,.lablink{display:inline-block;min-height:24px;line-height:24px;padding-block:2px}
+
+</style>
+
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">AB-900</span><span class="sub">Copilot e Agent Administration Fundamentals · 3 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 7 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 7 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Objetos e segurança do M365<span class="done" data-done="d1"></span></span><span class="pct">30–35%</span><span class="wbar"><i style="left:75%;width:12.5%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Proteção e governança de dados<span class="done" data-done="d2"></span></span><span class="pct">35–40%</span><span class="wbar"><i style="left:87.5%;width:12.5%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Copilot e agentes<span class="done" data-done="d3"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:62.5%;width:12.5%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–40% do exame. Conteúdo baseado no guia oficial do AB-900 (skills measured de 14/out/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft 365 Certified: Copilot and Agent Administration Fundamentals</div>
+  <h1>Plano de 7 dias</h1>
+  <p class="lead">Cerca de 1 a 2 horas por dia. O AB-900 é a porta de entrada para administrar um ambiente Microsoft 365 com IA: os objetos principais do tenant (licenças, Exchange, SharePoint, Teams, Entra ID), a proteção e a governança de dados com Microsoft Purview e SharePoint Advanced Management, e a administração básica do Microsoft 365 Copilot e de agentes. A prova é conceitual: pede para escolher o objeto, o portal ou o recurso certo para cada cenário. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>45 min</b><span>para responder, segundo a página da certificação</span></div>
+    <div class="fact"><b>3</b><span>domínios; proteção e governança de dados pesa mais</span></div>
+    <div class="fact"><b>Beginner</b><span>nível da certificação, perfil de administrador</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>A prova tem versão em português do Brasil, mas os nomes de portais, recursos e funções aparecem em inglês. Aprenda a diferença entre itens parecidos: <b>grupo de distribuição x grupo do Microsoft 365 x grupo de segurança</b>, <b>app registration x enterprise application</b>, <b>política de retenção x rótulo de retenção</b>, <b>restricted access control x restricted content discovery</b>, <b>licença mensal x pay-as-you-go</b>. Veja <a href="#relatos" style="color:var(--accent)">o formato e as fontes oficiais</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 30–35%</div>
+  <h1>Objetos e segurança do Microsoft 365</h1>
+  <p class="lead">Os objetos do tenant e quem os gerencia: licenças, domínios, caixas de correio e grupos do Exchange, sites e permissões do SharePoint, equipes e políticas do Teams. Depois, os princípios de segurança (Zero Trust, autenticação, autorização, Defender XDR) e os recursos do Microsoft Entra ID.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Licenças, domínios e o centro de administração do Microsoft 365</h2>
+  <ul>
+    <li><b>Licença</b> é um pacote de <b>planos de serviço</b> (por exemplo, Exchange Online, SharePoint, Teams). O acesso a cada recurso depende de o usuário ter o plano correspondente <b>ativo</b>. Desmarcar um plano na licença remove só aquele serviço.</li>
+    <li>Licenças são atribuídas a <b>usuários</b>, diretamente (centro de administração do Microsoft 365, página do usuário ou Billing &gt; Licenses) ou por <b>grupo</b> (licenciamento baseado em grupo do Microsoft Entra ID: quem entra no grupo recebe a licença, quem sai a perde).</li>
+    <li>Um usuário sem licença do serviço não acessa o recurso (por exemplo, sem plano do Exchange Online não há caixa de correio). Funções como <b>License Administrator</b> permitem gerenciar licenças com <b>menor privilégio</b>, sem usar o administrador global.</li>
+    <li>O Copilot é um <b>complemento</b> por usuário: exige uma licença de base qualificada do Microsoft 365 (o Domínio 3 aprofunda).</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Tarefa de organização</th><th>Onde fazer</th></tr>
+    <tr><td>Adicionar e verificar domínio (<code>contoso.com.br</code>)</td><td>Centro de administração do Microsoft 365 &gt; Settings &gt; <b>Domains</b> (registro TXT ou MX no DNS)</td></tr>
+    <tr><td>Configurações da organização (nome, temas, políticas do tenant)</td><td>Settings &gt; <b>Org settings</b></td></tr>
+    <tr><td>Criar usuários, atribuir licenças e funções</td><td>Users &gt; <b>Active users</b></td></tr>
+    <tr><td>Ver assinaturas e licenças disponíveis</td><td>Billing &gt; <b>Licenses</b></td></tr>
+  </table></div>
+
+  <h2 id="d1-2">2. Exchange: caixas de correio e grupos</h2>
+  <p>O <b>centro de administração do Exchange</b> (EAC) gerencia os <b>destinatários</b> do Exchange Online.</p>
+  <div class="tbl"><table>
+    <tr><th>Objeto</th><th>Para que serve</th></tr>
+    <tr><td><b>Caixa de correio de usuário</b></td><td>E-mail e calendário de uma pessoa licenciada</td></tr>
+    <tr><td><b>Caixa compartilhada</b> (shared mailbox)</td><td>Vários usuários leem e enviam por um mesmo endereço (suporte@, financeiro@), sem login próprio. Em geral não exige licença (dentro do limite de tamanho)</td></tr>
+    <tr><td><b>Caixa de recurso</b> (sala ou equipamento)</td><td>Salas e equipamentos reserváveis pelo calendário</td></tr>
+    <tr><td><b>Contato de e-mail</b> (mail contact)</td><td>Endereço externo que aparece na lista de endereços; não tem caixa nem login no tenant</td></tr>
+    <tr><td><b>Grupo de distribuição</b></td><td>Enviar uma mensagem a muitas pessoas; <b>não</b> concede permissões</td></tr>
+    <tr><td><b>Grupo de segurança habilitado para e-mail</b></td><td>E-mail <b>e</b> concessão de permissões em recursos</td></tr>
+    <tr><td><b>Grupo do Microsoft 365</b></td><td>Colaboração: caixa e calendário do grupo, site do SharePoint, plano e, opcionalmente, uma equipe do Teams</td></tr>
+  </table></div>
+  <ul>
+    <li>Regra prática: precisa só <b>distribuir e-mail</b> → grupo de distribuição. Precisa <b>conceder acesso</b> → grupo de segurança. Precisa de <b>espaço de trabalho</b> → grupo do Microsoft 365.</li>
+  </ul>
+
+  <h2 id="d1-3">3. SharePoint: sites, bibliotecas, pastas e permissões</h2>
+  <ul>
+    <li><b>Hierarquia:</b> site → biblioteca de documentos (ou lista) → pastas e arquivos. O <b>centro de administração do SharePoint</b> gerencia sites, compartilhamento e configurações do tenant.</li>
+    <li><b>Site de equipe:</b> colaboração entre membros, normalmente conectado a um grupo do Microsoft 365. <b>Site de comunicação:</b> divulgar informação a uma audiência ampla, com poucos autores.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Grupo padrão do site</th><th>Nível</th><th>Quem entra</th></tr>
+    <tr><td><b>Owners</b> (proprietários)</td><td>Controle total: gerencia permissões e estrutura</td><td>Donos do site ou do grupo</td></tr>
+    <tr><td><b>Members</b> (membros)</td><td>Edição: cria, altera e exclui conteúdo</td><td>Colaboradores</td></tr>
+    <tr><td><b>Visitors</b> (visitantes)</td><td>Leitura</td><td>Quem só consulta</td></tr>
+  </table></div>
+  <ul>
+    <li>Em site <b>conectado a grupo</b>, os proprietários do grupo viram Owners e os membros do grupo viram Members: gerencie o acesso <b>pelo grupo</b>.</li>
+    <li><b>Herança de permissões:</b> bibliotecas, pastas e arquivos herdam do site. Ao <b>quebrar a herança</b>, o item passa a ter permissões próprias. Muitas exceções complicam a governança e alimentam o <b>oversharing</b> (Domínio 2).</li>
+    <li>Funções: <b>SharePoint Administrator</b> gerencia o SharePoint no centro de administração; o <b>proprietário do site</b> gerencia o site dele.</li>
+    <li><b>Links de compartilhamento</b> têm escopos (qualquer pessoa, pessoas da organização, pessoas específicas): quanto mais amplo, maior o risco.</li>
+  </ul>
+
+  <h2 id="d1-4">4. Teams: equipes, canais e políticas</h2>
+  <ul>
+    <li>Cada <b>equipe</b> tem por trás um <b>grupo do Microsoft 365</b>, com caixa e calendário do grupo e um <b>site do SharePoint</b>, onde os arquivos dos canais ficam.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Canal</th><th>Quem vê</th></tr>
+    <tr><td><b>Padrão</b></td><td>Todos os membros da equipe</td></tr>
+    <tr><td><b>Privado</b></td><td>Só um subconjunto de membros da equipe</td></tr>
+    <tr><td><b>Compartilhado</b></td><td>Pessoas da equipe e de fora dela ou da organização, sem adicioná-las à equipe</td></tr>
+  </table></div>
+  <ul>
+    <li>O <b>centro de administração do Teams</b> gerencia equipes, usuários, reuniões e <b>políticas</b> (reunião, mensagens, aplicativos). A política é <b>atribuída</b> a usuários ou grupos: por exemplo, uma política de reunião sem gravação atribuída ao jurídico.</li>
+  </ul>
+
+  <h2 id="d1-5">5. Princípios de segurança: Zero Trust, autorização, autenticação e Defender XDR</h2>
+  <div class="tbl"><table>
+    <tr><th>Princípio Zero Trust</th><th>Na prática</th></tr>
+    <tr><td><b>Verificar explicitamente</b></td><td>Autenticar e autorizar com todos os sinais: identidade, local, dispositivo, serviço, risco</td></tr>
+    <tr><td><b>Usar acesso com privilégio mínimo</b></td><td>Só o necessário e pelo tempo necessário (just-in-time, just-enough)</td></tr>
+    <tr><td><b>Assumir violação</b></td><td>Segmentar, criptografar e monitorar como se o invasor já estivesse dentro</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Autenticação</b> comprova quem você é. <b>Autorização</b> define o que você pode acessar. Nessa ordem.</li>
+    <li><b>MFA:</b> dois ou mais fatores de categorias diferentes (algo que você sabe, tem ou é). Métodos <b>resistentes a phishing</b>: chave FIDO2, Windows Hello for Business e autenticação por certificado. SMS e senha são os mais fracos. O <b>Microsoft Authenticator</b> permite <b>login sem senha</b>.</li>
+    <li><b>Proteção contra ameaças:</b> o <b>Defender for Office 365</b> protege e-mail e colaboração (Safe Links, Safe Attachments, anti-phishing). O <b>Microsoft Defender XDR</b> unifica detecção e resposta entre e-mail, identidades, endpoints e apps em <b>incidentes</b> no portal do Defender; o <b>Threat analytics</b> traz inteligência sobre ameaças emergentes e a exposição do tenant.</li>
+  </ul>
+
+  <h2 id="d1-6">6. Microsoft Entra ID: Conditional Access, SSO, usuários e grupos</h2>
+  <ul>
+    <li><b>Microsoft Entra ID</b> é o serviço de identidade e acesso na nuvem que autentica usuários e aplicativos do Microsoft 365.</li>
+    <li><b>Conditional Access:</b> políticas do tipo <b>se-então</b>. Sinais (usuário, grupo, aplicativo, local, dispositivo, risco) levam a controles (<b>exigir MFA</b>, exigir dispositivo em conformidade, bloquear). O modo <b>somente relatório</b> (report-only) mede o impacto sem impor.</li>
+    <li><b>SSO:</b> uma identidade para vários aplicativos: menos senhas, menos chamados de redefinição, controle central. Não substitui MFA.</li>
+    <li><b>Objeto de segurança certo:</b> conceda acesso a <b>grupos</b>, não a pessoas, quando várias precisam do mesmo acesso. Grupos podem ter participação atribuída ou dinâmica.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Quero…</th><th>Uso</th></tr>
+    <tr><td>Exigir MFA fora da rede corporativa</td><td>Política de <b>Conditional Access</b></td></tr>
+    <tr><td>Testar a política sem bloquear ninguém</td><td>Modo <b>report-only</b> e ferramenta <b>What If</b></td></tr>
+    <tr><td>Entrar uma vez e abrir vários apps</td><td><b>SSO</b></td></tr>
+    <tr><td>Dar o mesmo acesso a 50 pessoas</td><td>Um <b>grupo de segurança</b></td></tr>
+  </table></div>
+
+  <h2 id="d1-7">7. Diagnóstico de login, Secure Score, auditoria, PIM e aplicativos</h2>
+  <div class="tbl"><table>
+    <tr><th>Ferramenta</th><th>Para quê</th></tr>
+    <tr><td><b>Sign-in logs</b> (logs de login)</td><td>Cada tentativa de login, com resultado de MFA e <b>quais políticas de Conditional Access</b> foram aplicadas. Primeiro lugar para investigar bloqueio</td></tr>
+    <tr><td><b>Conditional Access What If</b></td><td>Simula quais políticas se aplicariam a um usuário e cenário</td></tr>
+    <tr><td><b>ID Protection</b></td><td>Detecta <b>usuários de risco</b> e <b>logins de risco</b> (credencial vazada, local incomum)</td></tr>
+    <tr><td><b>Identity Secure Score</b></td><td>Pontuação da postura de segurança de identidade com recomendações</td></tr>
+    <tr><td><b>Audit logs</b> do Entra</td><td>Alterações no diretório: usuários, grupos, funções, aplicativos (quem mudou o quê)</td></tr>
+    <tr><td><b>Auditoria do Purview</b></td><td>Atividade de usuários e administradores nos serviços do Microsoft 365 (arquivos, e-mail, Copilot)</td></tr>
+    <tr><td><b>PIM</b> (Privileged Identity Management)</td><td>Funções privilegiadas <b>just-in-time</b>: elegíveis, ativação com limite de tempo, justificativa, aprovação e histórico</td></tr>
+  </table></div>
+  <ul>
+    <li><b>App registrations</b> (registros de aplicativo): a <b>definição</b> do aplicativo no tenant onde foi criado (identificador, segredos, permissões, URIs de redirecionamento). <b>Enterprise applications</b>: a <b>instância</b> do aplicativo no tenant (service principal), onde se configuram SSO, atribuição de usuários e consentimento.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Grupo de distribuição concede acesso a um site?</td><td><b>Não</b>; use grupo de segurança ou do Microsoft 365</td></tr>
+    <tr><td>Contato de e-mail tem caixa e login?</td><td><b>Não</b>; só aparece na lista de endereços</td></tr>
+    <tr><td>Visitors, Members ou Owners edita?</td><td><b>Members</b> editam; Visitors leem; Owners gerenciam</td></tr>
+    <tr><td>Equipe do Teams guarda arquivos onde?</td><td>No <b>site do SharePoint</b> do grupo por trás da equipe</td></tr>
+    <tr><td>Autentica x autoriza</td><td>Autenticação = quem é; autorização = o que pode</td></tr>
+    <tr><td>Método mais resistente a phishing</td><td><b>FIDO2</b> (não SMS)</td></tr>
+    <tr><td>Quem bloqueou o login?</td><td><b>Sign-in logs</b>, aba Conditional Access</td></tr>
+    <tr><td>Quem mudou uma função?</td><td><b>Audit logs</b> do Entra</td></tr>
+    <tr><td>App registration x enterprise application</td><td>Definição do app x instância no tenant</td></tr>
+    <tr><td>Função privilegiada só quando necessária</td><td><b>PIM</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 35–40%</div>
+  <h1>Proteção e governança de dados</h1>
+  <p class="lead">O domínio mais pesado da prova. Como o Microsoft Purview protege e governa dados, como o Copilot acessa e respeita esses dados, como identificar riscos e investigar, e como achar e corrigir o compartilhamento excessivo (oversharing) no SharePoint.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. As soluções do Microsoft Purview</h2>
+  <div class="tbl"><table>
+    <tr><th>Solução</th><th>O que faz</th><th>Exemplo de uso</th></tr>
+    <tr><td><b>Information Protection</b></td><td>Classifica e protege com <b>rótulos de confidencialidade</b> (criptografia, marcas, restrições de uso)</td><td>Marcar contratos como Confidencial e criptografar</td></tr>
+    <tr><td><b>Data Loss Prevention (DLP)</b></td><td>Detecta informações confidenciais e <b>bloqueia, avisa ou alerta</b> sobre o compartilhamento em e-mail, SharePoint, OneDrive, Teams, endpoints e também no Copilot</td><td>Impedir cartão de crédito saindo por e-mail</td></tr>
+    <tr><td><b>Insider Risk Management</b></td><td>Detecta <b>risco interno</b> a partir de indicadores de atividade (downloads em massa, cópia para USB, saídas)</td><td>Funcionário em saída copiando arquivos</td></tr>
+    <tr><td><b>Communication Compliance</b></td><td>Detecta conduta inadequada ou violação de políticas em <b>mensagens</b>, com revisores</td><td>Linguagem ofensiva no Teams</td></tr>
+    <tr><td><b>DSPM for AI</b></td><td>Visibilidade das <b>interações com IA</b> (Copilot e outras), riscos de dados, avaliações de risco e políticas recomendadas</td><td>Ver como a empresa usa IA e proteger</td></tr>
+    <tr><td><b>Data Lifecycle Management</b></td><td><b>Retenção</b>: manter, excluir, ou manter e depois excluir</td><td>Guardar contratos por 7 anos</td></tr>
+  </table></div>
+  <ul>
+    <li>Alertas e casos geram <b>trabalho de analista</b>: IRM e Communication Compliance não tomam ação disciplinar; apontam para investigação.</li>
+    <li>O IRM oferece <b>pseudonimização</b> dos usuários na triagem, para proteger a privacidade.</li>
+  </ul>
+
+  <h2 id="d2-2">2. Rótulos de confidencialidade, classificação e retenção</h2>
+  <ul>
+    <li><b>Rótulos de confidencialidade</b> classificam e protegem <b>arquivos, e-mails, reuniões</b> e também <b>contêineres</b> (sites do SharePoint, equipes do Teams, grupos do Microsoft 365). Podem criptografar, aplicar marca d'água e restringir uso, e acompanham o conteúdo onde ele estiver.</li>
+    <li><b>Classificação de dados:</b> <b>tipos de informação confidencial</b> (SITs, padrões como CPF e cartão), <b>classificadores treináveis</b> (aprendem categorias de documentos a partir de exemplos) e <b>correspondência exata de dados</b> (EDM, compara com valores reais da empresa).</li>
+    <li>Os rótulos podem ser aplicados <b>manual ou automaticamente</b> (rotulagem automática por SIT ou classificador).</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Retenção</th><th>Escopo</th><th>Observação</th></tr>
+    <tr><td><b>Política de retenção</b></td><td>Locais inteiros (caixas, sites, equipes, chats)</td><td>Aplicação em lote, sem decisão do usuário</td></tr>
+    <tr><td><b>Rótulo de retenção</b></td><td>Itens individuais</td><td>Manual ou automático; regras mais granulares</td></tr>
+  </table></div>
+  <ul>
+    <li>Configurações: <b>reter</b>, <b>excluir</b> ou <b>reter e depois excluir</b>.</li>
+    <li>Em conflito, a <b>retenção prevalece sobre a exclusão</b>: o usuário apaga, mas o conteúdo é preservado até o fim do período.</li>
+  </ul>
+
+  <h2 id="d2-3">3. O Copilot e a segurança dos dados</h2>
+  <ul>
+    <li><b>Como acessa dados:</b> o Microsoft 365 Copilot usa o <b>Microsoft Graph</b> para obter, <b>com as permissões do usuário</b>, o contexto de trabalho (e-mails, arquivos, reuniões, chats, calendário). Esse contexto é acrescentado ao prompt (<b>grounding</b>) antes do modelo responder.</li>
+    <li><b>Permissões:</b> o Copilot <b>nunca amplia</b> o acesso. Se o usuário não pode abrir um arquivo, o Copilot não o usa. Por isso o risco real não é o Copilot em si, mas permissões amplas demais (oversharing).</li>
+    <li><b>Privacidade:</b> segundo a documentação, prompts, respostas e dados acessados pelo Graph <b>não são usados para treinar</b> os modelos de base, e o serviço opera dentro do limite de serviço do Microsoft 365.</li>
+    <li><b>Controles que se aplicam:</b>
+      <ul>
+        <li><b>Purview:</b> rótulos (o Copilot respeita direitos de uso da criptografia; o conteúdo gerado herda o rótulo de <b>maior prioridade</b> das fontes), DLP (inclusive o local do Copilot), auditoria das interações, retenção, eDiscovery e Communication Compliance.</li>
+        <li><b>Defender:</b> proteção contra ameaças e resposta a incidentes no ambiente.</li>
+      </ul></li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Princípio de IA responsável</th><th>Ideia</th></tr>
+    <tr><td><b>Equidade</b> (fairness)</td><td>Tratar as pessoas de forma justa, sem viés</td></tr>
+    <tr><td><b>Confiabilidade e segurança</b></td><td>Funcionar de modo previsível e seguro</td></tr>
+    <tr><td><b>Privacidade e segurança</b></td><td>Proteger dados e respeitar a privacidade</td></tr>
+    <tr><td><b>Inclusão</b></td><td>Beneficiar e empoderar a todos</td></tr>
+    <tr><td><b>Transparência</b></td><td>Entender como e por que o sistema responde</td></tr>
+    <tr><td><b>Responsabilidade</b> (accountability)</td><td>Pessoas respondem pelos sistemas e por seus efeitos</td></tr>
+  </table></div>
+  <ul>
+    <li>Boa prática: <b>revisar o conteúdo gerado</b> antes de usá-lo; a IA generativa pode errar.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Identificar riscos de proteção e governança</h2>
+  <div class="tbl"><table>
+    <tr><th>Ferramenta</th><th>Quando usar</th></tr>
+    <tr><td><b>Compliance Manager</b></td><td>Medir a conformidade com regulamentos e padrões: <b>avaliações</b>, <b>pontuação</b> e <b>ações de melhoria</b></td></tr>
+    <tr><td><b>Data Explorer</b> (Content explorer na documentação de classificação)</td><td>Ver <b>quais itens</b> contêm informações confidenciais e que rótulos têm</td></tr>
+    <tr><td><b>Activity explorer</b></td><td>Linha do tempo de <b>atividades</b> com rótulos, DLP e retenção</td></tr>
+    <tr><td><b>Insider Risk Management</b></td><td>Revisar <b>alertas</b> de risco interno, investigar e abrir casos</td></tr>
+    <tr><td><b>Alertas de DLP</b></td><td>Investigar e resolver os alertas de violação de política de DLP (Purview e Defender)</td></tr>
+    <tr><td><b>Communication Compliance</b></td><td>Revisar mensagens sinalizadas: dentro ou fora da política, ou escalar</td></tr>
+    <tr><td><b>DSPM for AI</b></td><td>Descobrir e gerenciar a <b>atividade de IA</b>; <b>avaliações de risco de dados</b> apontam dados sensíveis e compartilhamento excessivo</td></tr>
+    <tr><td><b>Content search</b> (eDiscovery)</td><td>Localizar <b>arquivos e e-mails</b> em Exchange, SharePoint, OneDrive e Teams; o eDiscovery acrescenta casos, preservação (hold) e exportação</td></tr>
+    <tr><td><b>Auditoria</b></td><td>Registrar e pesquisar atividade de usuários e admins, incluindo interações com o Copilot</td></tr>
+  </table></div>
+
+  <h2 id="d2-5">5. Oversharing no SharePoint e SharePoint Advanced Management</h2>
+  <ul>
+    <li><b>Oversharing</b> é o compartilhamento com mais gente do que o necessário (links amplos, conteúdo para &quot;todos&quot;, herança quebrada, sites sem dono). O Copilot passa a <b>expor com facilidade</b> o que antes ninguém achava.</li>
+    <li>Sequência sensata: <b>descobrir</b> (relatórios), <b>corrigir</b> (permissões, links, restrições), <b>proteger</b> (rótulos, DLP) e <b>acompanhar</b>.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Recurso (SharePoint Advanced Management)</th><th>O que faz</th></tr>
+    <tr><td><b>Relatórios de governança de acesso a dados</b> (centro de administração do SharePoint, Reports)</td><td>Identificam <b>sites com compartilhamento excessivo</b>: conteúdo para todos (exceto externos), links de compartilhamento, itens com rótulos</td></tr>
+    <tr><td><b>Restricted access control</b></td><td>Limita o acesso ao site <b>aos membros de um grupo</b>, mesmo que alguém compartilhe com outros</td></tr>
+    <tr><td><b>Restricted content discovery</b></td><td>Tira o conteúdo do site da <b>pesquisa e do Copilot</b>, <b>sem mudar permissões</b></td></tr>
+    <tr><td><b>Revisão de acesso e ciclo de vida de sites</b></td><td>Donos revisam quem acessa; sites inativos são tratados</td></tr>
+  </table></div>
+  <ul>
+    <li>Ferramentas de investigação: relatórios de governança, <b>DSPM for AI</b> (avaliações de risco), rótulos de confidencialidade e as configurações de compartilhamento do tenant.</li>
+    <li>O SharePoint Advanced Management está disponível com a licença do Microsoft 365 Copilot (ou pode ser licenciado à parte), conforme a documentação.</li>
+  </ul>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>O Copilot vê dados que o usuário não pode abrir?</td><td><b>Não</b>; herda as permissões do usuário</td></tr>
+    <tr><td>Dados do tenant treinam o modelo de base?</td><td><b>Não</b>, segundo a documentação de privacidade</td></tr>
+    <tr><td>Rótulo do conteúdo gerado pelo Copilot</td><td>O de <b>maior prioridade</b> entre as fontes</td></tr>
+    <tr><td>Política x rótulo de retenção</td><td>Política = locais; rótulo = itens</td></tr>
+    <tr><td>Retenção x exclusão</td><td>A <b>retenção prevalece</b></td></tr>
+    <tr><td>DLP em simulação</td><td>Só <b>registra</b>, não bloqueia</td></tr>
+    <tr><td>Content search x Activity explorer</td><td>Encontrar <b>conteúdo</b> x ver <b>atividade</b></td></tr>
+    <tr><td>Audit do Entra x auditoria do Purview</td><td>Mudanças no diretório x atividade nos serviços</td></tr>
+    <tr><td>Restricted access control x restricted content discovery</td><td>Limita <b>acesso</b> x tira de <b>pesquisa e Copilot</b></td></tr>
+    <tr><td>Causa do Copilot mostrar o que não devia</td><td><b>Oversharing</b>, não falha do Copilot</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 25–30%</div>
+  <h1>Administração de Copilot e agentes</h1>
+  <p class="lead">O que o Copilot e os agentes oferecem, como o Copilot é licenciado e cobrado (licença mensal ou pay-as-you-go), como acompanhar uso e adoção, como gerenciar prompts e como controlar o acesso, a criação, a aprovação e o monitoramento de agentes.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Recursos do Copilot e de agentes</h2>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>O que é</th></tr>
+    <tr><td><b>Copilot Chat</b></td><td>Chat com IA protegido pela conta corporativa, fundamentado principalmente na web</td></tr>
+    <tr><td><b>Microsoft 365 Copilot</b></td><td>Assistente <b>licenciado</b>, integrado aos aplicativos, que também usa os <b>dados de trabalho</b> do usuário (Graph)</td></tr>
+    <tr><td><b>Agentes</b></td><td>Assistentes <b>especializados</b> em um tema ou processo, com instruções, conhecimento e ações próprios</td></tr>
+    <tr><td><b>Researcher</b></td><td>Agente de raciocínio para <b>pesquisa aprofundada</b> em várias etapas, combinando dados de trabalho e web</td></tr>
+    <tr><td><b>Analyst</b></td><td>Agente de raciocínio para <b>análise de dados</b>: planilhas, tendências, gráficos</td></tr>
+    <tr><td><b>Agentes personalizados</b></td><td>Criados para um caso próprio (RH, atendimento) com o <b>Agent Builder</b>, agentes do SharePoint ou o <b>Copilot Studio</b>, para cenários mais completos</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Modelo de cobrança</th><th>Quando faz sentido</th></tr>
+    <tr><td><b>Licença mensal</b> por usuário</td><td>Uso frequente e previsível; exige licença de base qualificada do Microsoft 365</td></tr>
+    <tr><td><b>Pay-as-you-go</b> (consumo)</td><td>Uso eventual ou sazonal, inclusive de agentes (como os do SharePoint) por usuários sem licença; cobrado numa <b>assinatura do Azure</b> por meio de uma <b>política de cobrança</b></td></tr>
+  </table></div>
+  <ul>
+    <li>Recursos do Copilot podem ser <b>habilitados ou desabilitados</b> pelo administrador: desmarcando o plano do Copilot na licença do usuário, ou por políticas de recursos específicos (por exemplo, o uso da web nas respostas).</li>
+  </ul>
+
+  <h2 id="d3-2">2. Administração básica do Copilot</h2>
+  <ul>
+    <li><b>Atribuir licenças:</b> no centro de administração do Microsoft 365 (Users &gt; Active users ou Billing &gt; Licenses), diretamente ou por <b>grupo</b> (licenciamento baseado em grupo). Confirme a licença de base.</li>
+    <li><b>Cobrança pay-as-you-go:</b> criar e monitorar <b>políticas de cobrança</b> ligadas a uma assinatura do Azure, definindo o escopo coberto; acompanhar custo e definir orçamento no Cost Management do Azure.</li>
+    <li><b>Uso e adoção:</b> relatório de uso do Copilot no centro de administração (Reports &gt; Usage); <b>Copilot Dashboard</b> do Viva Insights e <b>Copilot Analytics</b> para adoção e impacto no negócio.</li>
+    <li><b>Prompts:</b> o usuário pode <b>salvar</b> prompts úteis, <b>compartilhar</b> com outras pessoas, <b>agendar</b> a execução recorrente e <b>excluir</b> o que não precisa mais.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Administração básica de agentes</h2>
+  <ul>
+    <li><b>Acesso dos usuários:</b> no centro de administração do Microsoft 365, o administrador define se um agente fica disponível para todos, para <b>usuários ou grupos específicos</b> ou para ninguém.</li>
+    <li><b>Criar um agente:</b> Agent Builder do Copilot (linguagem natural), agente do SharePoint (a partir de um site) ou Copilot Studio (conectores, ações e fluxos).</li>
+    <li><b>Aprovação:</b> agentes e aplicativos integrados enviados à organização passam por <b>revisão do administrador</b>, que pode <b>aprovar, bloquear ou remover</b>.</li>
+    <li><b>Monitoramento:</b> inventário e métricas de uso e <b>ciclo de vida</b> (criação, publicação, atualização, desativação) no <b>centro de administração do Microsoft 365</b>; ambientes, políticas e propriedade dos agentes do Copilot Studio no <b>centro de administração do Power Platform</b>.</li>
+    <li>O agente trabalha com as <b>permissões do usuário</b> e de suas conexões: revise escopo de dados e ações, e mantenha auditoria e proteção ativas.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Copilot Chat x Microsoft 365 Copilot</td><td>Chat na web com conta corporativa x licenciado com <b>dados de trabalho</b></td></tr>
+    <tr><td>Pesquisa em várias etapas x análise de planilhas</td><td><b>Researcher</b> x <b>Analyst</b></td></tr>
+    <tr><td>Copilot sem licença de base</td><td>Exige licença <b>qualificada</b> do Microsoft 365</td></tr>
+    <tr><td>Uso eventual, sem licença por usuário</td><td><b>Pay-as-you-go</b> com política de cobrança e assinatura do Azure</td></tr>
+    <tr><td>Desligar o Copilot de um usuário só</td><td>Desmarcar o <b>plano</b> na licença dele</td></tr>
+    <tr><td>Relatório de uso x Copilot Dashboard</td><td>Administração x adoção e impacto para líderes</td></tr>
+    <tr><td>Agente simples sem código x mais completo</td><td>Agent Builder ou SharePoint x <b>Copilot Studio</b></td></tr>
+    <tr><td>Onde governar agentes do Copilot Studio</td><td>Centro de administração do <b>Power Platform</b> (e o do Microsoft 365)</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Objetos e segurança do Microsoft 365</option><option value="2" selected>2 · Proteção e governança de dados</option><option value="3">3 · Copilot e agentes</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer num tenant de teste do Microsoft 365</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">A prova é conceitual, mas ver os portais e os recursos funcionando fixa a diferença entre objetos parecidos. Os labs usam um tenant de estudo (trial do Microsoft 365 E5) e usuários de teste. Cada lab informa a licença necessária: os de Copilot exigem licença ou trial do Microsoft 365 Copilot, e o pay-as-you-go cobra por consumo numa assinatura do Azure.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 tenant de teste</b><span>3 usuários de teste; nunca o tenant da empresa</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e use só um tenant de estudo, com dados fictícios. No fim de cada lab, siga a limpeza (grupos, políticas, sites e licenças de teste). Políticas do Purview e relatórios podem levar de minutos a horas para refletir.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Objetos e segurança</button>
+    <button class="chipbtn" data-lf="d2">2 · Dados</button>
+    <button class="chipbtn" data-lf="d3">3 · Copilot e agentes</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">Os módulos vêm dos caminhos oficiais do Microsoft Learn sobre administração do Microsoft 365, proteção de dados com o Purview e <b>Explore Microsoft 365 Copilot and agent administration</b>. Marque quando concluir cada um.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O AB-900 (Microsoft 365 Copilot and Agent Administration Fundamentals) leva à certificação <b>Microsoft 365 Certified: Copilot and Agent Administration Fundamentals</b>. Ela demonstra como apoiar, proteger e governar um ambiente Microsoft 365 com IA, no nível iniciante e para o perfil de administrador.</p>
+  <h2>O que as páginas oficiais dizem</h2>
+  <ul>
+    <li><b>Público:</b> quem conhece o Microsoft 365 (serviços principais, segurança, identidade e acesso, proteção de dados e governança) e o Microsoft 365 Copilot e agentes, e os centros de administração do Exchange Online, SharePoint, Teams, Microsoft Entra e Microsoft Purview, com experiência em ferramentas de produtividade com IA e em gestão moderna de TI.</li>
+    <li><b>Duração:</b> a página da certificação informa <b>45 minutos</b> para responder. A prova é supervisionada (proctored) e pode ter componentes interativos.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idiomas:</b> inglês, árabe (Arábia Saudita), japonês, chinês simplificado, chinês tradicional, coreano, alemão, francês, indonésio, italiano, <b>português (Brasil)</b>, russo e espanhol. Se a prova não estiver no seu idioma, dá para pedir 30 minutos extras. Versões traduzidas são atualizadas cerca de oito semanas depois da versão em inglês.</li>
+    <li><b>Domínios e pesos:</b> objetos e segurança do Microsoft 365 (30 a 35%), proteção e governança de dados do Microsoft 365 e do Copilot (35 a 40%), administração básica de Copilot e agentes (25 a 30%).</li>
+    <li><b>Renovação:</b> o guia informa que certificações associate, expert e specialty expiram anualmente e podem ser renovadas por avaliação gratuita. Fundamentals não está nessa lista; confirme na página de renovação.</li>
+    <li><b>Reprovação:</b> a primeira nova tentativa pode ser feita 24 horas depois; as seguintes seguem a política de retake.</li>
+    <li><b>Practice assessment:</b> nova experiência no AI Skills Navigator (<code>aka.ms/AB900-PA</code>), que se aproxima mais da experiência da prova. Sandbox do exame: <code>aka.ms/examdemo</code>.</li>
+    <li><b>Agendamento:</b> pela Pearson VUE; estudantes e educadores podem agendar pela Certiport. Use uma conta Microsoft pessoal, não a da empresa.</li>
+  </ul>
+  <h2>Versão do guia</h2>
+  <div class="note"><b>Atenção:</b> o guia vigente traz as habilidades medidas em <b>14 de outubro de 2026</b>. Estude pela lista atual de habilidades, que é a que vale, e confira o guia antes de agendar. Os nomes de recursos do Copilot, de agentes e de portais mudam com frequência: prefira sempre a documentação oficial atual. Material de terceiros anterior a essa data pode estar desatualizado.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano; o Domínio 2 (proteção e governança de dados) é o mais pesado.</li>
+    <li>Faça o practice assessment oficial no dia 7 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e costumam trazer respostas desatualizadas. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900" target="_blank" rel="noopener">Guia oficial de estudo do AB-900 (Microsoft Learn, skills measured de 14/out/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-900/" target="_blank" rel="noopener">Página do exame AB-900 e da certificação Copilot and Agent Administration Fundamentals</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification" target="_blank" rel="noopener">Renovação de certificações Microsoft</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-copilot-agent-administration/" target="_blank" rel="noopener">Explore Microsoft 365 Copilot and agent administration (caminho do Microsoft Learn)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é uma confusão comum entre objetos, recursos ou portais parecidos.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Distribuir e-mail x conceder acesso x colaborar</td><td>Grupo de <b>distribuição</b> x grupo de <b>segurança</b> x grupo do <b>Microsoft 365</b></td></tr>
+    <tr><td>Vários usuários, um endereço, sem login próprio</td><td><b>Caixa compartilhada</b></td></tr>
+    <tr><td>Endereço externo na lista de endereços</td><td><b>Contato de e-mail</b></td></tr>
+    <tr><td>Grupos padrão do site do SharePoint</td><td>Owners = controle total; Members = edição; Visitors = leitura</td></tr>
+    <tr><td>Canal visível a um subconjunto da equipe</td><td>Canal <b>privado</b>; com gente de fora da equipe, <b>compartilhado</b></td></tr>
+    <tr><td>Princípios do Zero Trust</td><td>Verificar explicitamente, privilégio mínimo, assumir violação</td></tr>
+    <tr><td>Autentica x autoriza</td><td><b>Entra ID</b> autentica; permissões e funções autorizam</td></tr>
+    <tr><td>Testar Conditional Access sem bloquear</td><td>Modo <b>report-only</b> e <b>What If</b></td></tr>
+    <tr><td>Por que o login foi bloqueado?</td><td><b>Sign-in logs</b>, aba Conditional Access</td></tr>
+    <tr><td>Função privilegiada só quando preciso</td><td><b>PIM</b></td></tr>
+    <tr><td>Definição do app x instância no tenant</td><td><b>App registration</b> x <b>enterprise application</b></td></tr>
+    <tr><td>Classificar e criptografar arquivos</td><td><b>Rótulos de confidencialidade</b> (Information Protection)</td></tr>
+    <tr><td>Impedir dados sensíveis saindo</td><td><b>DLP</b></td></tr>
+    <tr><td>Comportamento de risco do próprio funcionário</td><td><b>Insider Risk Management</b>; mensagens inadequadas = <b>Communication Compliance</b></td></tr>
+    <tr><td>Retenção: locais x itens</td><td>Política de retenção x rótulo de retenção; a retenção prevalece sobre a exclusão</td></tr>
+    <tr><td>Medir conformidade com regulamentos</td><td><b>Compliance Manager</b></td></tr>
+    <tr><td>Achar conteúdo x ver atividade</td><td><b>Content search</b> (eDiscovery) x <b>Activity explorer</b> e auditoria</td></tr>
+    <tr><td>O Copilot acessa o quê?</td><td>Só o que o <b>usuário</b> já pode acessar, via Microsoft Graph</td></tr>
+    <tr><td>Resposta do Copilot expõe arquivo antigo</td><td><b>Oversharing</b>: corrija permissões e links</td></tr>
+    <tr><td>Limitar acesso x tirar da pesquisa e do Copilot</td><td>Restricted access control x restricted content discovery</td></tr>
+    <tr><td>Pesquisa profunda x análise de dados</td><td><b>Researcher</b> x <b>Analyst</b></td></tr>
+    <tr><td>Licença mensal x consumo</td><td>Licença por usuário x <b>pay-as-you-go</b> com política de cobrança e assinatura do Azure</td></tr>
+    <tr><td>Admin do Copilot x liderança de negócio</td><td>Relatório de uso x <b>Copilot Dashboard</b> e Copilot Analytics</td></tr>
+    <tr><td>Governar agentes</td><td>Centro de administração do <b>Microsoft 365</b> e do <b>Power Platform</b></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>caixa de correio compartilhada</td><td>shared mailbox</td></tr>
+    <tr><td>grupo de distribuição, grupo de segurança</td><td>distribution group, security group</td></tr>
+    <tr><td>biblioteca de documentos</td><td>document library</td></tr>
+    <tr><td>canal privado, canal compartilhado</td><td>private channel, shared channel</td></tr>
+    <tr><td>confiança zero</td><td>Zero Trust</td></tr>
+    <tr><td>acesso condicional</td><td>Conditional Access</td></tr>
+    <tr><td>logon único</td><td>single sign-on (SSO)</td></tr>
+    <tr><td>registros de aplicativo, aplicativos empresariais</td><td>app registrations, enterprise applications</td></tr>
+    <tr><td>rótulo de confidencialidade</td><td>sensitivity label</td></tr>
+    <tr><td>prevenção contra perda de dados</td><td>data loss prevention (DLP)</td></tr>
+    <tr><td>gerenciamento de risco interno</td><td>Insider Risk Management</td></tr>
+    <tr><td>conformidade de comunicação</td><td>Communication Compliance</td></tr>
+    <tr><td>política de retenção, rótulo de retenção</td><td>retention policy, retention label</td></tr>
+    <tr><td>compartilhamento excessivo</td><td>oversharing</td></tr>
+    <tr><td>controle de acesso restrito</td><td>restricted access control</td></tr>
+    <tr><td>pagamento conforme o uso</td><td>pay-as-you-go</td></tr>
+    <tr><td>agente personalizado</td><td>custom agent</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>45 min</b></td><td>Tempo de prova informado na página da certificação</td></tr>
+    <tr><td class="num"><b>30–35%</b></td><td>Domínio 1: objetos e segurança do Microsoft 365</td></tr>
+    <tr><td class="num"><b>35–40%</b></td><td>Domínio 2: proteção e governança de dados</td></tr>
+    <tr><td class="num"><b>25–30%</b></td><td>Domínio 3: administração de Copilot e agentes</td></tr>
+    <tr><td class="num"><b>3 princípios</b></td><td>Zero Trust: verificar, privilégio mínimo, assumir violação</td></tr>
+    <tr><td class="num"><b>6 princípios</b></td><td>IA responsável: equidade, confiabilidade e segurança, privacidade e segurança, inclusão, transparência, responsabilidade</td></tr>
+    <tr><td class="num"><b>3 grupos padrão</b></td><td>Site do SharePoint: Owners, Members e Visitors</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Espera mínima para refazer a prova após a primeira reprovação</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: não trave em nenhuma questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>só distribuir e-mail</i> → grupo de distribuição; <i>conceder acesso</i> → grupo de segurança; <i>quem bloqueou o login</i> → sign-in logs; <i>mudança de configuração</i> → audit logs; <i>itens individuais</i> → rótulo; <i>locais inteiros</i> → política; <i>tirar da pesquisa e do Copilot sem mudar permissões</i> → restricted content discovery; <i>uso eventual</i> → pay-as-you-go.</li>
+    <li>Lembre: o Copilot herda as permissões do usuário; o problema costuma ser o <b>oversharing</b>.</li>
+    <li>Desconfie de alternativas absolutas como “sempre” e “nunca”, a não ser em regras que você decorou.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY="ab900-estudo-v1";
+var S={tasks:{},studied:{},wrong:[],history:[],best:{},bm:{},mod:{},labs:{},updatedAt:0};
+function applyState(p){S.tasks=p.tasks||{};S.studied=p.studied||{};S.wrong=Array.isArray(p.wrong)?p.wrong:[];S.history=Array.isArray(p.history)?p.history:[];S.best=p.best||{};S.bm=p.bm||{};S.mod=p.mod||{};S.labs=p.labs||{};S.updatedAt=p.updatedAt||0;}
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")applyState(p);}}catch(e){}
+function save(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}scheduleRemote();}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function fmt(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var DN={d1:"Objetos e segurança do Microsoft 365",d2:"Proteção e governança de dados",d3:"Administração de Copilot e agentes"};
+
+/* ---------- Plano (sem datas) ---------- */
+var PLAN=[
+ {label:"Dia 1",title:"Diagnóstico e objetos do Microsoft 365",desc:"Simulado 1 + Lab 0 + Domínio 1, partes 1 a 4",tasks:[
+   ["n1","Fazer o Simulado 1 no modo treino como diagnóstico","simulados"],
+   ["n2","Ler Sobre a prova (formato, duração e o que mudou)","relatos"],
+   ["n3","Estudar licenças, grupos e o centro de administração do Microsoft 365","d1-1"],
+   ["n4","Estudar Exchange: caixas de correio e grupos de distribuição","d1-2"],
+   ["n5","Estudar SharePoint (sites, bibliotecas, pastas e permissões) e Teams","d1-3"],
+   ["k0","Lab 0: tenant de estudo e contas de teste","laboratorios"]]},
+ {label:"Dia 2",title:"Segurança do Microsoft 365",desc:"Domínio 1, partes 4 a 7",tasks:[
+   ["n6","Estudar Teams: equipes, canais e políticas","d1-4"],
+   ["n7","Estudar Zero Trust, autorização, autenticação, proteção contra ameaças e Defender XDR","d1-5"],
+   ["n8","Estudar Entra ID, Conditional Access, SSO, usuários e grupos","d1-6"],
+   ["n9","Estudar diagnóstico de login, Identity Secure Score, auditoria, PIM e aplicativos","d1-7"],
+   ["k1","Labs 1, 2 e 3 (licenças por grupo, Exchange e Teams, SharePoint)","laboratorios"],
+   ["n10","Simulado do Domínio 1","d1q"]]},
+ {label:"Dia 3",title:"Microsoft Purview",desc:"Domínio 2, partes 1 e 2",tasks:[
+   ["n11","Estudar as soluções do Purview: proteção, DLP, risco interno, conformidade, DSPM for AI e ciclo de vida","d2-1"],
+   ["n12","Estudar rótulos de confidencialidade, classificação e retenção","d2-2"],
+   ["m1","Documentação: módulos de Purview e proteção de dados","marcadores"],
+   ["k2","Lab 5 (rótulo, DLP em simulação e retenção)","laboratorios"]]},
+ {label:"Dia 4",title:"Dados e o Copilot",desc:"Domínio 2, partes 3 e 4",tasks:[
+   ["n13","Estudar como o Copilot acessa dados, Microsoft Graph, permissões e IA responsável","d2-3"],
+   ["n14","Estudar Compliance Manager, Data Explorer, IRM, alertas de DLP, Communication Compliance, Activity Explorer, DSPM for AI e eDiscovery","d2-4"],
+   ["k3","Lab 6 (auditoria, Content search e Compliance Manager)","laboratorios"]]},
+ {label:"Dia 5",title:"Oversharing no SharePoint",desc:"Domínio 2, parte 5",tasks:[
+   ["n15","Estudar oversharing, relatórios de governança de acesso e SharePoint Advanced Management","d2-5"],
+   ["k4","Lab 7 (relatório de governança de acesso a dados)","laboratorios"],
+   ["n16","Simulado do Domínio 2","d2q"]]},
+ {label:"Dia 6",title:"Copilot e agentes",desc:"Domínio 3",tasks:[
+   ["n17","Estudar recursos do Copilot e agentes, licença mensal x pay-as-you-go, Researcher, Analyst e agentes personalizados","d3-1"],
+   ["n18","Estudar tarefas de administração do Copilot: licenças, cobrança, uso e prompts","d3-2"],
+   ["n19","Estudar tarefas de administração de agentes: acesso, criação, aprovação e monitoramento","d3-3"],
+   ["k5","Lab 8 (licenças, relatórios de uso, cobrança e agentes)","laboratorios"],
+   ["n20","Simulado do Domínio 3","d3q"]]},
+ {label:"Dia 7",title:"Simulados completos e practice oficial",desc:"Fechamento",tasks:[
+   ["n21","Simulado 2 no modo prova","simulados"],
+   ["n22","Fazer o practice assessment oficial (AI Skills Navigator)","ms"],
+   ["n23","Simulado 3 no modo prova (meta: 85%)","simulados"],
+   ["n24","Revisar erros e ler Pegadinhas e cola","pegadinhas"],
+   ["n25","Testar a interface no sandbox do exame","sandbox"]]},
+ {label:"Prova",title:"Dia da prova",exam:true,desc:"",tasks:[
+   ["n26","Ler só a tabela Pegadinhas e cola","pegadinhas"],
+   ["n27","Fazer a prova: marcar e voltar nas difíceis",""]]}
+];
+var GO={simulados:["#simulados","Simulados"],pegadinhas:["#pegadinhas","Abrir"],marcadores:["#marcadores","Marcadores"],laboratorios:["#laboratorios","Labs"],relatos:["#relatos","Abrir"],
+ ms:["https://aka.ms/AB900-PA","Abrir ↗"],sandbox:["https://aka.ms/examdemo","Abrir ↗"]};
+
+/* ---------- Banco de questões ---------- */
+var Q=[
+ // D1 · Objetos e segurança do Microsoft 365
+ {id:"a1",d:"d1",r:"assignlic",p:"A administradora atribuiu a uma analista a licença Microsoft 365 E5, mas desmarcou o plano do Exchange Online dentro da licença. O que acontece com a analista?",o:["Ela continua com e-mail, porque o plano é herdado do tenant","Ela perde todos os serviços da licença","Ela passa a usar uma caixa de correio compartilhada automaticamente","Ela fica sem caixa de correio do Exchange Online, mas mantém os demais serviços da licença"],c:3,e:"Cada licença é um pacote de planos de serviço. Desmarcar um plano remove só o acesso àquele serviço (Exchange Online); os outros planos continuam ativos. O acesso nunca é herdado do tenant sem licença."},
+ {id:"a2",d:"d1",r:"grouplic",p:"Uma universidade contrata 300 funcionários por semestre e quer que cada novo membro do grupo `Docentes` receba automaticamente a licença correta, sem atribuição manual. O que usar?",o:["Uma política de retenção no Purview","Uma regra de fluxo de e-mail no Exchange","Licenciamento baseado em grupo no Microsoft Entra ID","Uma política de reunião do Teams"],c:2,e:"No licenciamento baseado em grupo, a licença é atribuída ao grupo e todo membro (atual e futuro) a recebe. Retenção, fluxo de e-mail e política de reunião não atribuem licenças."},
+ {id:"a4",d:"d1",r:"roles",p:"Uma empresa quer que um técnico do help desk apenas atribua e remova licenças, sem acesso às demais configurações do tenant. Qual abordagem segue o menor privilégio?",o:["Atribuir a função Global Administrator","Atribuir uma função de menor privilégio, como License Administrator","Compartilhar a conta do administrador global","Torná-lo proprietário de todos os grupos"],c:1,e:"Menor privilégio significa dar a função mais restrita que resolve a tarefa. License Administrator gerencia licenças; Global Administrator tem poder total e não deve ser usado para isso."},
+ {id:"a5",d:"d1",r:"admin",p:"A empresa registrou o domínio `contoso.com.br` e quer usá-lo nos endereços de e-mail dos usuários. Onde o administrador adiciona e verifica o domínio?",o:["No centro de administração do Microsoft 365, em Settings > Domains","No Microsoft Teams, nas configurações da equipe","Na biblioteca de documentos do SharePoint","No Outlook de cada usuário"],c:0,e:"Domínios personalizados são adicionados e verificados (por registro TXT ou MX no DNS) no centro de administração do Microsoft 365, em Settings > Domains."},
+ {id:"a7",d:"d1",r:"eac",p:"Um administrador precisa criar uma caixa de correio compartilhada e gerenciar contatos de e-mail. Qual portal é o indicado?",o:["Centro de administração do Teams","Centro de administração do SharePoint","Portal do Microsoft Entra apenas","Centro de administração do Exchange"],c:3,e:"Caixas de correio, grupos de distribuição, contatos e recursos são objetos de destinatário gerenciados no centro de administração do Exchange (Exchange admin center)."},
+ {id:"a8",d:"d1",r:"mbx",p:"Quatro atendentes precisam ler e responder o endereço `suporte@contoso.com` sem que ele tenha senha própria nem exija licença individual. Qual objeto atende?",o:["Grupo de segurança","Contato de e-mail","Caixa de correio compartilhada (shared mailbox)","Caixa de correio de sala"],c:2,e:"A caixa compartilhada permite que vários usuários com permissão leiam e enviem pelo mesmo endereço, sem login próprio. Em geral não exige licença (dentro do limite de tamanho). Contato e grupo de segurança não têm caixa."},
+ {id:"a9",d:"d1",r:"dl",p:"O RH quer enviar um comunicado para todos do setor financeiro com um único endereço. O grupo não será usado para conceder permissões. Qual objeto é o mais simples?",o:["Função de administrador","Grupo de distribuição","Política de DLP","Biblioteca de documentos"],c:1,e:"O grupo de distribuição serve apenas para distribuir mensagens. Ele não concede acesso a recursos; para isso seria necessário um grupo de segurança ou um grupo do Microsoft 365."},
+ {id:"a10",d:"d1",r:"groups",p:"Uma equipe de projeto precisa de caixa de entrada compartilhada, calendário, site do SharePoint e, se quiser, uma equipe no Teams, tudo gerenciado pela mesma lista de membros. Qual objeto fornece isso?",o:["Grupo do Microsoft 365","Grupo de distribuição","Contato de e-mail","Caixa de correio de recurso"],c:0,e:"O grupo do Microsoft 365 é a base de colaboração: provê caixa compartilhada, calendário, site do SharePoint, e é o grupo por trás de uma equipe do Teams. O grupo de distribuição só distribui e-mail."},
+ {id:"a11",d:"d1",r:"groups",p:"Um administrador precisa de um único grupo para enviar e-mail aos membros e também conceder permissões a um recurso. Qual tipo de grupo atende às duas necessidades?",o:["Grupo de distribuição simples","Contato de e-mail","Grupo dinâmico de dispositivos","Grupo de segurança habilitado para e-mail (mail-enabled security group)"],c:3,e:"O grupo de segurança habilitado para e-mail combina as duas funções: tem endereço de e-mail e também pode ser usado em permissões. O grupo de distribuição simples não concede permissões."},
+ {id:"a12",d:"d1",r:"recip",p:"A empresa quer permitir que as pessoas reservem a sala de reuniões `Sala-Recife` pelo calendário. Qual objeto do Exchange representa a sala?",o:["Grupo de segurança","Contato de e-mail","Caixa de correio de sala (room mailbox)","Caixa de correio compartilhada com licença E5"],c:2,e:"Caixas de correio de recurso (sala ou equipamento) têm calendário reservável e aceitam ou recusam convites automaticamente. Contatos e grupos não têm calendário."},
+ {id:"a14",d:"d1",r:"spperm",p:"Qual é a organização correta de armazenamento de arquivos no SharePoint?",o:["Biblioteca contém sites, que contêm pastas","Site contém bibliotecas de documentos, que contêm pastas e arquivos","Pasta contém bibliotecas, que contêm sites","Arquivo contém pastas, que contêm bibliotecas"],c:1,e:"Um site contém uma ou mais bibliotecas de documentos; as bibliotecas guardam pastas e arquivos."},
+ {id:"a15",d:"d1",r:"spperm",p:"Em um site de equipe do SharePoint, um estagiário deve apenas ler os documentos, sem editar. A qual grupo padrão do site ele deve pertencer?",o:["Visitors (Visitantes), com permissão de leitura","Members (Membros), com permissão de edição","Owners (Proprietários), com controle total","Global Administrators"],c:0,e:"Os grupos padrão são Owners (controle total), Members (edição) e Visitors (leitura). Quem só precisa ler vai para Visitors."},
+ {id:"a16",d:"d1",r:"spperm",p:"Um colaborador precisa adicionar, editar e excluir arquivos em um site do SharePoint, mas não deve alterar a estrutura nem as permissões do site. Qual grupo padrão serve?",o:["Visitors (Visitantes)","Owners (Proprietários)","Site collection administrators","Members (Membros)"],c:3,e:"Members têm permissão de edição: criam, alteram e excluem conteúdo. Owners também gerenciam permissões e a estrutura do site."},
+ {id:"a17",d:"d1",r:"spadmin",p:"Qual função do Microsoft 365 permite gerenciar todos os sites e a configuração do SharePoint no centro de administração do SharePoint, sem ser Global Administrator?",o:["Teams Administrator","Exchange Administrator","SharePoint Administrator","Billing Administrator"],c:2,e:"A função SharePoint Administrator concede acesso total ao centro de administração do SharePoint. As demais funções cuidam de outros serviços."},
+ {id:"a18",d:"d1",r:"spperm",p:"Um site de equipe está conectado a um grupo do Microsoft 365. Uma pessoa é adicionada como membro do grupo. O que acontece no site?",o:["Ela não ganha acesso ao site","Ela passa a ter permissão de membro (edição) no site","Ela vira proprietária do site","Ela só recebe acesso de leitura em pastas selecionadas"],c:1,e:"Em sites conectados a grupos, os membros do grupo viram Members do site e os proprietários do grupo viram Owners. Por isso gerenciar o grupo é a forma recomendada de gerenciar o acesso."},
+ {id:"a20",d:"d1",r:"spperm",p:"Uma pasta de uma biblioteca teve a herança de permissões quebrada e recebeu permissões exclusivas. Qual é o efeito prático?",o:["A pasta deixa de herdar as permissões da biblioteca e usa as próprias","A pasta é excluída da busca","A pasta passa a ser somente leitura para todos","A pasta é movida para a lixeira"],c:0,e:"Ao quebrar a herança, a pasta passa a ter permissões próprias, que não acompanham mais as da biblioteca. Muitas exceções dificultam a governança e podem causar compartilhamento excessivo."},
+ {id:"a21",d:"d1",r:"teams",p:"Um departamento quer um espaço de conversa e arquivos, com um canal visível a todos e outro restrito a um subgrupo da liderança, dentro da mesma equipe. Qual recurso do Teams resolve?",o:["Canal padrão","Grupo de distribuição","Chat de 1:1","Canal privado"],c:3,e:"O canal privado é visível apenas a um subconjunto de membros da equipe. O canal padrão é visível a todos os membros."},
+ {id:"a22",d:"d1",r:"teams",p:"Duas empresas parceiras querem colaborar em um canal sem que os convidados precisem ser adicionados à equipe nem trocar de tenant. Qual tipo de canal atende?",o:["Canal padrão","Canal privado sem membros externos","Canal compartilhado","Grupo de distribuição"],c:2,e:"O canal compartilhado permite colaborar com pessoas dentro e fora da organização sem adicioná-las à equipe nem exigir troca de tenant."},
+ {id:"a23",d:"d1",r:"teampol",p:"A empresa precisa impedir a gravação de reuniões apenas para os funcionários do jurídico. Qual é a abordagem?",o:["Excluir a equipe do jurídico","Criar uma política de reuniões do Teams sem gravação e atribuí-la ao grupo do jurídico","Remover o plano do Exchange da licença","Criar um grupo de distribuição"],c:1,e:"Políticas do Teams (reuniões, mensagens, aplicativos) controlam recursos por usuário ou grupo. Gravação é uma configuração da política de reuniões."},
+ {id:"a24",d:"d1",r:"teams",p:"Todo grupo do Microsoft 365 criado por uma equipe do Teams está associado a qual conjunto de recursos?",o:["Caixa de correio e calendário do grupo e site do SharePoint","Uma máquina virtual","Um grupo de dispositivos do Intune","Uma assinatura do Azure"],c:0,e:"Cada equipe do Teams tem por trás um grupo do Microsoft 365, com caixa de correio, calendário e um site do SharePoint, onde os arquivos dos canais ficam guardados."},
+ {id:"a25",d:"d1",r:"teampol",p:"Em qual portal o administrador gerencia equipes, canais e políticas do Teams?",o:["Centro de administração do Exchange","Portal do Purview","Portal do Intune","Centro de administração do Teams"],c:3,e:"O centro de administração do Teams concentra equipes, canais, usuários, reuniões e políticas do Teams."},
+ {id:"a26",d:"d1",r:"zt",p:"Ao exigir MFA e verificar o estado do dispositivo e a localização em todo acesso, a organização aplica qual princípio do Zero Trust?",o:["Assumir violação","Acesso por rede confiável","Verificar explicitamente","Segurança por obscuridade"],c:2,e:"Verificar explicitamente significa autenticar e autorizar sempre com todos os sinais disponíveis (identidade, local, dispositivo, serviço, risco). Rede interna não é mais considerada confiável por padrão."},
+ {id:"a27",d:"d1",r:"zt",p:"Conceder só o acesso necessário, pelo tempo necessário, com acesso just-in-time, corresponde a qual princípio do Zero Trust?",o:["Verificar explicitamente","Usar acesso com privilégio mínimo","Assumir violação","Confiar no perímetro"],c:1,e:"Privilégio mínimo limita o acesso ao necessário e ao tempo necessário, por exemplo com acesso just-in-time e adaptativo."},
+ {id:"a28",d:"d1",r:"zt",p:"Segmentar redes, criptografar dados e usar análises para detectar ameaças partem de qual premissa do Zero Trust?",o:["Assumir violação","Verificar explicitamente","Privilégio mínimo","Perímetro seguro"],c:0,e:"Assumir violação significa projetar como se o invasor já estivesse dentro: minimiza o raio de impacto, segmenta, criptografa e monitora."},
+ {id:"a29",d:"d1",r:"authm",p:"Qual afirmação diferencia corretamente autenticação e autorização?",o:["Autenticação define permissões; autorização verifica a senha","As duas são sinônimos","Autorização acontece antes de qualquer identidade ser conhecida","Autenticação verifica quem você é; autorização define o que você pode acessar"],c:3,e:"Autenticar é comprovar a identidade (por exemplo, senha e MFA). Autorizar é decidir a que recursos essa identidade tem acesso (por exemplo, funções e permissões)."},
+ {id:"a30",d:"d1",r:"authm",p:"Qual método de autenticação é considerado resistente a phishing?",o:["SMS com código","Pergunta de segurança","Chave de segurança FIDO2","Senha com 20 caracteres"],c:2,e:"FIDO2 (chaves de segurança), Windows Hello for Business e autenticação por certificado são métodos resistentes a phishing. Código por SMS e senhas podem ser interceptados ou enganados."},
+ {id:"a31",d:"d1",r:"mfa",p:"Qual combinação caracteriza a autenticação multifator?",o:["Duas senhas diferentes","Duas ou mais categorias, como algo que você sabe e algo que você tem","Uma senha mais uma pergunta de segurança","Um código enviado a dois e-mails"],c:1,e:"MFA exige fatores de categorias diferentes: algo que você sabe (senha), algo que você tem (telefone, chave) e algo que você é (biometria). Duas senhas são o mesmo fator."},
+ {id:"a32",d:"d1",r:"passwordless",p:"A empresa quer reduzir o risco de roubo de senha permitindo que os usuários entrem sem digitar senha, com o aplicativo no celular. Qual opção usar?",o:["Autenticação sem senha com o Microsoft Authenticator","Reutilizar a mesma senha em todos os apps","Desabilitar o MFA","Enviar a senha por e-mail"],c:0,e:"O Microsoft Authenticator oferece login sem senha com aprovação no aplicativo, protegido por biometria ou PIN. As demais opções aumentam o risco."},
+ {id:"a33",d:"d1",r:"xdr",p:"A equipe de segurança quer correlacionar alertas de e-mail, identidades, endpoints e aplicativos em incidentes únicos, em um portal. Qual solução oferece isso?",o:["Microsoft Planner","Exchange Online Protection apenas","Centro de administração do SharePoint","Microsoft Defender XDR"],c:3,e:"O Defender XDR unifica detecção, investigação e resposta entre e-mail, identidade, endpoints e apps de nuvem, agrupando alertas relacionados em incidentes."},
+ {id:"a34",d:"d1",r:"mdo",p:"Qual solução protege e-mails e ferramentas de colaboração contra phishing e anexos maliciosos com recursos como Safe Links e Safe Attachments?",o:["Microsoft Purview eDiscovery","Azure DNS","Microsoft Defender for Office 365","Microsoft Planner"],c:2,e:"Defender for Office 365 protege e-mail e colaboração (Teams, SharePoint, OneDrive) contra phishing, malware e links maliciosos."},
+ {id:"a35",d:"d1",r:"threat",p:"Um analista quer ler relatórios sobre ameaças emergentes e ver se o tenant está exposto, dentro do portal do Defender. Qual recurso usar?",o:["Content search","Threat analytics","Activity explorer","Compliance Manager"],c:1,e:"Threat analytics é a inteligência de ameaças do Defender: descreve ameaças emergentes e mostra o impacto e a exposição do tenant. Os demais recursos pertencem ao Purview."},
+ {id:"a36",d:"d1",r:"entra",p:"Qual serviço é o provedor de identidade e acesso na nuvem usado para autenticar usuários do Microsoft 365?",o:["Microsoft Entra ID","Microsoft Teams","SharePoint Online","Microsoft Purview"],c:0,e:"O Microsoft Entra ID é o serviço de gerenciamento de identidade e acesso na nuvem, que autentica usuários e aplicativos do Microsoft 365."},
+ {id:"a37",d:"d1",r:"ca",p:"A empresa quer exigir MFA sempre que alguém acessar o Exchange Online de fora da rede corporativa. Qual recurso do Entra ID aplica essa regra?",o:["Retenção do Purview","Política de reunião do Teams","Rótulo de confidencialidade","Política de Conditional Access"],c:3,e:"Conditional Access combina sinais (usuário, local, dispositivo, aplicativo, risco) e decide controles como exigir MFA, exigir dispositivo em conformidade ou bloquear."},
+ {id:"a38",d:"d1",r:"ca",p:"Antes de aplicar para todos uma nova política de Conditional Access, o administrador quer ver quem seria afetado, sem bloquear ninguém. O que usar?",o:["Excluir a política","Habilitar para todos e observar","Modo somente relatório (report-only)","Remover o MFA"],c:2,e:"No modo somente relatório, a política é avaliada e registrada nos logs de login, mas não é imposta, o que permite medir o impacto antes de ativar."},
+ {id:"a39",d:"d1",r:"sso",p:"Qual benefício o logon único (SSO) traz para os usuários e para o suporte?",o:["Elimina a necessidade de MFA","Menos senhas para lembrar e menos chamados de redefinição","Dá permissão de administrador","Desativa o Conditional Access"],c:1,e:"Com SSO o usuário entra uma vez e acessa vários aplicativos com a mesma identidade, o que reduz senhas e chamados. SSO não substitui MFA nem concede privilégios."},
+ {id:"a40",d:"d1",r:"entragroups",p:"Cinquenta pessoas do jurídico precisam do mesmo acesso a um recurso. Qual prática de administração é a mais adequada?",o:["Criar um grupo de segurança e conceder o acesso ao grupo","Conceder o acesso individualmente a cada pessoa","Compartilhar uma conta única","Tornar todos administradores globais"],c:0,e:"Conceder acesso a grupos simplifica a administração e a revisão: entrar ou sair do grupo altera o acesso, sem mexer em cada recurso."},
+ {id:"a41",d:"d1",r:"signins",p:"Um usuário relata que foi bloqueado ao entrar, e o administrador quer descobrir qual política de Conditional Access causou o bloqueio. Onde olhar?",o:["Biblioteca de documentos do SharePoint","Política de retenção","Caixa de correio compartilhada","Logs de login (sign-in logs) do Entra, na aba de Conditional Access"],c:3,e:"Os logs de login registram cada tentativa e mostram quais políticas de Conditional Access foram aplicadas e o resultado. A ferramenta What If também simula o efeito das políticas."},
+ {id:"a42",d:"d1",r:"idp",p:"Qual recurso do Microsoft Entra detecta usuários e logins de risco, como login de local incomum ou credencial vazada?",o:["Microsoft Planner","SharePoint Advanced Management","Microsoft Entra ID Protection","Exchange Online Protection"],c:2,e:"O ID Protection detecta riscos de identidade e oferece relatórios de usuários de risco e logins de risco, além de permitir políticas automáticas de resposta."},
+ {id:"a43",d:"d1",r:"iss",p:"O que o Identity Secure Score do Microsoft Entra mostra?",o:["O saldo de licenças disponíveis","Uma pontuação da postura de segurança de identidade, com recomendações de melhoria","A quantidade de e-mails enviados","A velocidade da rede do tenant"],c:1,e:"O Identity Secure Score mede a postura de segurança de identidade da organização e lista ações recomendadas para aumentar a pontuação."},
+ {id:"a44",d:"d1",r:"audit",p:"Um administrador quer saber quem alterou uma função administrativa e quando. Qual log do Entra registra essas alterações de configuração?",o:["Logs de auditoria (audit logs)","Logs de login (sign-in logs)","Relatório de licenças","Histórico de e-mails"],c:0,e:"Os logs de auditoria registram alterações no diretório (usuários, grupos, funções, aplicativos). Os logs de login registram tentativas de autenticação. Para atividade de usuários e administradores nos serviços do Microsoft 365, existe também a auditoria do Purview."},
+ {id:"a45",d:"d1",r:"pim",p:"A empresa quer que os administradores usem funções privilegiadas só quando necessário, por tempo limitado, com justificativa e, se preciso, aprovação. Qual recurso usar?",o:["Licenciamento baseado em grupo","Safe Links","Rótulos de retenção","Privileged Identity Management (PIM)"],c:3,e:"O PIM oferece ativação just-in-time e com limite de tempo de funções privilegiadas, com aprovação, justificativa e auditoria, em linha com o privilégio mínimo."},
+ {id:"a46",d:"d1",r:"appreg",p:"Um desenvolvedor registra no Entra ID um aplicativo próprio para autenticar usuários. O que representa o registro de aplicativo (app registration)?",o:["Uma licença de usuário","Uma política de DLP","A definição do aplicativo, com identificador, permissões e URIs de redirecionamento","Uma caixa de correio de recurso"],c:2,e:"O registro de aplicativo é a configuração do aplicativo no tenant onde ele foi criado (identificador, segredos ou certificados, permissões, URIs). A instância usada no tenant aparece em Enterprise applications."},
+ {id:"a47",d:"d1",r:"entapps",p:"Onde o administrador atribui usuários a um aplicativo SaaS e configura o SSO dele no tenant?",o:["Biblioteca de documentos","Enterprise applications no Entra","Política de reunião do Teams","Caixa de correio de sala"],c:1,e:"Enterprise applications representa a instância (service principal) do aplicativo no tenant: nela se configuram SSO, atribuição de usuários e consentimento."},
+ // D2 · Proteção e governança de dados
+ {id:"b1",d:"d2",r:"ip",p:"A empresa quer classificar documentos como Confidencial e aplicar criptografia e marca d'água automaticamente. Qual solução do Microsoft Purview oferece isso?",o:["Microsoft Purview Information Protection","Microsoft Purview Communication Compliance","Microsoft Purview Insider Risk Management","Microsoft Purview eDiscovery"],c:0,e:"Information Protection usa rótulos de confidencialidade para classificar e proteger conteúdo (criptografia, marcação). Communication Compliance e Insider Risk detectam comportamento; eDiscovery localiza conteúdo para investigações."},
+ {id:"b2",d:"d2",r:"dlp",p:"Um banco quer impedir que funcionários enviem números de cartão de crédito por e-mail ou compartilhem arquivos com esses dados fora da empresa. Qual solução usar?",o:["Microsoft Purview Compliance Manager","Threat analytics","Identity Secure Score","Microsoft Purview Data Loss Prevention (DLP)"],c:3,e:"O DLP identifica informações confidenciais (por exemplo, cartão de crédito) e bloqueia ou alerta sobre o compartilhamento em e-mail, SharePoint, OneDrive, Teams e endpoints."},
+ {id:"b3",d:"d2",r:"irm",p:"A empresa quer detectar um funcionário que, perto de pedir demissão, baixa em massa arquivos confidenciais e copia para um USB. Qual solução é apropriada?",o:["Microsoft Purview Data Lifecycle Management","Conditional Access","Microsoft Purview Insider Risk Management","Safe Links"],c:2,e:"O Insider Risk Management analisa indicadores de atividade (downloads em massa, cópia para dispositivos, saídas) para identificar riscos internos como roubo de dados."},
+ {id:"b4",d:"d2",r:"cc",p:"O departamento de conformidade precisa detectar linguagem ofensiva ou discriminatória em mensagens do Teams e do Exchange, com revisão por pessoas autorizadas. Qual solução usar?",o:["Microsoft Purview Information Protection","Microsoft Purview Communication Compliance","Microsoft Entra Privileged Identity Management","Exchange Online Protection"],c:1,e:"Communication Compliance monitora comunicações (Teams, Exchange e outros canais) em busca de conteúdo inadequado ou que viole políticas, e organiza a revisão por revisores designados."},
+ {id:"b5",d:"d2",r:"dspm",p:"O CISO quer um ponto central para descobrir como funcionários usam o Copilot e outras ferramentas de IA, ver os riscos de dados e aplicar políticas recomendadas com poucos cliques. Qual solução usar?",o:["Microsoft Purview Data Security Posture Management (DSPM) for AI","Azure Monitor","Microsoft Planner","Centro de administração do Teams"],c:0,e:"O DSPM for AI dá visibilidade das interações com IA, avalia riscos de dados (como compartilhamento excessivo) e oferece políticas recomendadas de proteção."},
+ {id:"b6",d:"d2",r:"dlm",p:"A política interna exige guardar contratos por 7 anos e depois excluí-los. Qual solução do Purview administra esse requisito?",o:["Microsoft Purview Communication Compliance","Defender for Office 365","SharePoint Advanced Management","Microsoft Purview Data Lifecycle Management"],c:3,e:"O Data Lifecycle Management usa políticas e rótulos de retenção para manter, excluir ou manter e depois excluir conteúdo, conforme requisitos legais e internos."},
+ {id:"b7",d:"d2",r:"labels",p:"Qual é um caso de uso típico dos rótulos de confidencialidade (sensitivity labels)?",o:["Atribuir licenças a usuários","Criar equipes no Teams","Classificar e proteger arquivos e e-mails, com criptografia e restrições de uso","Medir o consumo de armazenamento"],c:2,e:"Rótulos de confidencialidade classificam o conteúdo e podem aplicar criptografia, marcas visuais e restrições de acesso e uso, acompanhando o item onde quer que ele esteja."},
+ {id:"b8",d:"d2",r:"labels",p:"Um arquivo é rotulado como `Altamente Confidencial` com criptografia que permite visualização apenas ao jurídico. Um usuário de outro departamento pede ao Copilot um resumo desse arquivo. O que acontece?",o:["O Copilot resume o arquivo mesmo assim","O Copilot não consegue usar o conteúdo, porque o usuário não tem direito de uso sobre ele","O Copilot remove a criptografia do arquivo","O arquivo é copiado para a conta do usuário"],c:1,e:"O Copilot respeita as permissões e os direitos de uso de rótulos com criptografia: só usa o conteúdo se o usuário puder acessá-lo e extraí-lo."},
+ {id:"b9",d:"d2",r:"labels",p:"Quando o Copilot gera uma resposta a partir de itens com rótulos de confidencialidade diferentes, o que acontece com o rótulo do conteúdo gerado?",o:["O resultado herda o rótulo de maior prioridade entre os itens usados","O resultado nunca recebe rótulo","O resultado recebe sempre o rótulo Público","O rótulo é escolhido aleatoriamente"],c:0,e:"O conteúdo gerado herda o rótulo de confidencialidade de maior prioridade entre as fontes referenciadas, o que preserva a proteção."},
+ {id:"b10",d:"d2",r:"classif",p:"Quais elementos o Purview usa para identificar automaticamente dados sensíveis, como CPF ou número de cartão, em arquivos e e-mails?",o:["Políticas de reunião do Teams","Funções de administrador do Entra","Regras de fluxo de e-mail","Tipos de informação confidencial (SITs) e classificadores treináveis"],c:3,e:"A classificação de dados usa tipos de informação confidencial (padrões como CPF e cartões) e classificadores treináveis (modelos de aprendizado de máquina para categorias de conteúdo)."},
+ {id:"b11",d:"d2",r:"classif",p:"Um tipo de documento não tem padrão fixo de números, mas pode ser reconhecido pelo conteúdo, como contratos de aluguel. Qual recurso de classificação ajuda?",o:["Tipo de informação confidencial baseado só em regex","Política de reunião","Classificador treinável (trainable classifier)","Grupo de distribuição"],c:2,e:"Classificadores treináveis aprendem a reconhecer categorias de documentos a partir de exemplos. Um SIT baseado em padrão (regex) serve para dados com formato definido."},
+ {id:"b12",d:"d2",r:"retention",p:"Qual é a diferença entre uma política de retenção e um rótulo de retenção?",o:["A política só funciona no Teams; o rótulo só no Exchange","A política se aplica a locais inteiros (como caixas de correio e sites); o rótulo se aplica a itens individuais","São a mesma coisa","O rótulo criptografa o item; a política não faz nada"],c:1,e:"Políticas de retenção são aplicadas a locais (caixas, sites, equipes). Rótulos de retenção são aplicados a itens específicos, manual ou automaticamente, e podem ter regras mais granulares."},
+ {id:"b13",d:"d2",r:"retention",p:"Uma política de retenção exige guardar mensagens por 3 anos, e um usuário apaga uma mensagem no segundo ano. O que acontece?",o:["O conteúdo é preservado nos locais de retenção, porque a retenção prevalece sobre a exclusão","O conteúdo some imediatamente de todos os lugares","O Copilot recria a mensagem","A política é desativada"],c:0,e:"Quando há conflito, a retenção prevalece sobre a exclusão: o conteúdo é preservado até o fim do período, mesmo que o usuário o apague."},
+ {id:"b14",d:"d2",r:"retention",p:"A empresa quer manter documentos por 5 anos e depois excluí-los automaticamente. Qual configuração de retenção descreve isso?",o:["Somente excluir","Somente reter para sempre","Rotular como público","Reter e depois excluir (retain and then delete)"],c:3,e:"A configuração de retain and then delete mantém o item durante o período e o exclui depois, atendendo a requisitos de guarda e descarte."},
+ {id:"b15",d:"d2",r:"cop",p:"Ao responder a um prompt, o Microsoft 365 Copilot pode usar quais dados de trabalho do usuário?",o:["Todos os dados do tenant, independentemente de permissão","Somente dados públicos da internet","Os que o próprio usuário já tem permissão para acessar, como e-mails, arquivos, reuniões e chats","Dados de outros tenants"],c:2,e:"O Copilot usa os dados do Microsoft Graph aos quais o usuário já tem acesso, respeitando as permissões. Ele não amplia permissões."},
+ {id:"b16",d:"d2",r:"priv",p:"Qual afirmação sobre o uso dos prompts e das respostas do Microsoft 365 Copilot está de acordo com a documentação de privacidade?",o:["Os prompts são publicados a outros clientes","Os dados do tenant não são usados para treinar os modelos de base","Os dados do tenant treinam automaticamente os modelos de base","O Copilot ignora os controles de conformidade do tenant"],c:1,e:"A Microsoft informa que prompts, respostas e dados acessados pelo Graph não são usados para treinar os modelos de base e que o Copilot opera dentro do limite de serviço do Microsoft 365."},
+ {id:"b17",d:"d2",r:"arch",p:"Qual é o papel do Microsoft Graph no funcionamento do Copilot?",o:["Fornece o acesso aos dados e às relações do usuário (e-mails, arquivos, reuniões, chats) usados para fundamentar as respostas","Substitui o modelo de linguagem","Cria licenças","Gerencia a impressão"],c:0,e:"O Copilot usa o Microsoft Graph para obter, com as permissões do usuário, o contexto do trabalho (e-mails, arquivos, calendário, chats) que fundamenta o prompt (grounding)."},
+ {id:"b18",d:"d2",r:"arch",p:"O que significa fundamentar (grounding) um prompt no Microsoft 365 Copilot?",o:["Apagar o prompt depois da resposta","Traduzir o prompt para inglês","Bloquear o prompt por padrão","Acrescentar ao prompt dados relevantes do contexto do usuário antes de enviá-lo ao modelo"],c:3,e:"No grounding o Copilot enriquece o prompt com informações relevantes obtidas pelo Graph e por fontes permitidas, para que a resposta seja específica ao contexto do usuário."},
+ {id:"b19",d:"d2",r:"aisec",p:"Um funcionário não tem acesso à pasta de remuneração. O que o Copilot responde se ele pedir um resumo desses dados?",o:["Resume mesmo assim, porque o Copilot é um serviço do tenant","Pede a senha do administrador","Não os usa, porque respeita as permissões existentes do usuário","Exibe os dados em uma janela temporária"],c:2,e:"O Copilot herda as permissões do usuário. Ele não consegue contornar controles de acesso, por isso o conteúdo sem permissão não é usado."},
+ {id:"b20",d:"d2",r:"copilotpurview",p:"Quais controles do Purview ajudam a proteger dados usados pelo Copilot?",o:["Somente a política de reunião do Teams","Rótulos de confidencialidade, DLP, retenção, auditoria e eDiscovery","Somente o tamanho da caixa de correio","Somente licenças"],c:1,e:"As soluções do Purview se aplicam às interações com o Copilot: rótulos e criptografia protegem o conteúdo, DLP limita o uso, auditoria registra, retenção preserva e eDiscovery localiza."},
+ {id:"b21",d:"d2",r:"rai",p:"Quais são os princípios de IA responsável da Microsoft?",o:["Equidade, confiabilidade e segurança, privacidade e segurança, inclusão, transparência e responsabilidade","Velocidade, custo, volume, cor, tamanho e peso","Disponibilidade, escala, latência, throughput, backup e DNS","Rótulos, retenção, DLP, auditoria, busca e relatório"],c:0,e:"São seis princípios: equidade, confiabilidade e segurança, privacidade e segurança, inclusão, transparência e responsabilidade (accountability)."},
+ {id:"b22",d:"d2",r:"rai",p:"Um revisor pede que o Copilot explique de onde vieram as informações e que o time possa auditar as decisões do sistema. Qual princípio de IA responsável isso reforça?",o:["Inclusão","Equidade","Disponibilidade","Transparência"],c:3,e:"Transparência é entender como e por que o sistema produz resultados, incluindo fontes e limitações. Responsabilidade trata de quem responde pelas decisões e pelos efeitos."},
+ {id:"b23",d:"d2",r:"rai",p:"O Copilot deve funcionar bem para pessoas de diferentes idiomas, habilidades e contextos. Qual princípio de IA responsável descreve isso?",o:["Confiabilidade e segurança","Responsabilidade","Inclusão","Privacidade"],c:2,e:"Inclusão busca que os sistemas de IA beneficiem e empoderem a todos, considerando diversidade de pessoas e necessidades. Equidade trata de tratar as pessoas de modo justo, sem viés."},
+ {id:"b24",d:"d2",r:"cm",p:"A equipe de conformidade quer medir a postura da organização em relação a uma regulamentação, com recomendações de ações de melhoria e pontuação. Qual solução do Purview usar?",o:["Microsoft Purview Activity Explorer","Microsoft Purview Compliance Manager","Microsoft Purview Communication Compliance","SharePoint Advanced Management"],c:1,e:"O Compliance Manager avalia a conformidade com regulamentos e padrões, atribui pontuação e sugere ações de melhoria com orientação de implementação."},
+ {id:"b25",d:"d2",r:"cm",p:"No Compliance Manager, o que é uma ação de melhoria (improvement action)?",o:["Uma tarefa recomendada para reduzir riscos e elevar a pontuação de conformidade","Uma licença adicional","Um alerta de DLP","Um tipo de rótulo de retenção"],c:0,e:"Ações de melhoria são passos recomendados (técnicos ou de processo) que, quando implementados, aumentam a pontuação de conformidade."},
+ {id:"b26",d:"d2",r:"contentexp",p:"O time de dados quer descobrir quais arquivos e e-mails do tenant contêm informações confidenciais e quais rótulos foram aplicados, vendo os itens. Qual recurso do Purview mostra essa visão?",o:["Threat analytics","Identity Secure Score","Centro de administração do Teams","Data Explorer (Content explorer, na documentação de classificação de dados)"],c:3,e:"A visão de itens classificados lista onde está o conteúdo com tipos de informação confidencial e rótulos. O guia do exame usa o nome Data Explorer; a documentação de classificação descreve essa visão como Content explorer."},
+ {id:"b27",d:"d2",r:"actexp",p:"Qual recurso do Purview mostra uma linha do tempo de atividades como rótulos aplicados, alterados ou removidos e ações do DLP, para análise de tendências?",o:["Content search","Compliance Manager","Activity explorer","Conditional Access What If"],c:2,e:"O Activity explorer exibe eventos de atividade sobre conteúdo com rótulos e proteção (aplicação, mudança e remoção de rótulos, ações de DLP), com filtros e linha do tempo."},
+ {id:"b28",d:"d2",r:"irm",p:"No Insider Risk Management, o que acontece depois que uma política detecta atividade com pontuação de risco acima do limite?",o:["O usuário é demitido automaticamente","Um alerta é gerado para o analista investigar e agir","A licença do usuário é excluída","O tenant é bloqueado"],c:1,e:"As políticas geram alertas com severidade para analistas, que investigam e decidem a ação, como abrir um caso. O sistema não toma ações disciplinares automáticas."},
+ {id:"b29",d:"d2",r:"dlpalerts",p:"Um alerta de DLP indica que um usuário tentou compartilhar dados de cartão fora da empresa. Onde o analista investiga e responde ao alerta?",o:["Na página de alertas de DLP do portal do Purview","No centro de administração do Exchange, em Recipients","Na lista de licenças","No Planner"],c:0,e:"Os alertas de DLP aparecem no Purview (e no Defender), com detalhes da regra, do usuário, do conteúdo e da severidade, e podem ser atribuídos, investigados e resolvidos."},
+ {id:"b30",d:"d2",r:"cc",p:"Um revisor de Communication Compliance recebe uma mensagem sinalizada como possível violação da política de conduta. Qual é a ação adequada?",o:["Excluir o tenant","Remover todas as licenças","Desativar o Teams","Revisar o item e marcar como dentro da política, fora da política ou escalar"],c:3,e:"Os revisores analisam as mensagens sinalizadas e resolvem (por exemplo, dentro ou fora da política), podendo escalar para outros revisores ou abrir um caso."},
+ {id:"b31",d:"d2",r:"dspm",p:"No DSPM for AI, qual funcionalidade ajuda a identificar sites do SharePoint com dados sensíveis que podem estar expostos ao Copilot por excesso de compartilhamento?",o:["Pontuação de Conditional Access","Relatório de licenças","Avaliações de risco de dados (data risk assessments)","Alerta de reunião"],c:2,e:"As avaliações de risco de dados do DSPM for AI identificam dados sensíveis e compartilhamento excessivo em sites, e orientam correções, como rótulos e restrições."},
+ {id:"b32",d:"d2",r:"csearch",p:"Um advogado precisa localizar e-mails e arquivos que mencionam um projeto, nas caixas e nos sites do SharePoint de vários usuários. Qual ferramenta do Purview usar?",o:["Activity explorer","Content search do Purview eDiscovery","Identity Secure Score","Safe Links"],c:1,e:"A Content search pesquisa e-mails, arquivos e mensagens em Exchange, SharePoint, OneDrive e Teams com consultas, e permite visualizar estimativas e exportar resultados, conforme as permissões."},
+ {id:"b33",d:"d2",r:"ediscovery",p:"Qual função típica do Purview eDiscovery vai além de uma simples busca?",o:["Criar casos, colocar locais em preservação (hold) e exportar evidências","Atribuir licenças","Criar rótulos de reunião","Calcular o Identity Secure Score"],c:0,e:"O eDiscovery gerencia casos: busca, preservação (hold), revisão e exportação de conteúdo para fins legais e investigativos."},
+ {id:"b34",d:"d2",r:"paudit",p:"Para investigar quem acessou, compartilhou ou excluiu um arquivo e quais prompts foram enviados ao Copilot, qual recurso do Purview registra essas atividades?",o:["Compliance Manager","Trainable classifiers","Safe Attachments","Auditoria (Audit)"],c:3,e:"A auditoria do Purview registra atividades de usuários e administradores nos serviços do Microsoft 365, incluindo interações com o Copilot, e permite pesquisa e exportação do log."},
+ {id:"b35",d:"d2",r:"dlp",p:"O administrador quer que o Copilot deixe de usar, nas respostas, arquivos com um rótulo de confidencialidade específico. Qual solução do Purview pode ser configurada para isso?",o:["Política de reuniões do Teams","Retenção de caixa de correio","Política de DLP com o local do Microsoft 365 Copilot","Safe Links"],c:2,e:"O DLP tem um local para o Microsoft 365 Copilot, em que é possível restringir que o Copilot processe itens com determinados rótulos ou conteúdo sensível."},
+ {id:"b36",d:"d2",r:"sam",p:"Um tenant começa a implantar o Copilot e teme que arquivos antigos, compartilhados para a empresa toda, apareçam em respostas. Qual é a causa raiz do problema?",o:["Falta de licença do Exchange","Compartilhamento excessivo de permissões (oversharing) no SharePoint","Atualização do Teams","DNS mal configurado"],c:1,e:"O Copilot só mostra o que o usuário pode acessar; se arquivos foram compartilhados com todos, ele pode exibi-los. A correção é governar permissões e compartilhamento, não bloquear o Copilot."},
+ {id:"b37",d:"d2",r:"dag",p:"Um administrador quer listar os sites do SharePoint que contêm conteúdo compartilhado com todos na organização, antes de liberar o Copilot. Qual recurso usar?",o:["Relatórios de governança de acesso a dados (data access governance) do SharePoint Advanced Management","Relatório de uso do Exchange","Plano de licenças","Auditoria do Entra"],c:0,e:"Os relatórios de governança de acesso a dados identificam sites com compartilhamento excessivo, como conteúdo para todos (exceto externos), links de compartilhamento e itens com rótulos."},
+ {id:"b38",d:"d2",r:"dag",p:"Em qual centro de administração o administrador executa os relatórios de governança de acesso a dados?",o:["Centro de administração do Exchange","Portal do Intune","Centro de administração do Teams","Centro de administração do SharePoint"],c:3,e:"Os relatórios ficam no centro de administração do SharePoint, em Reports > Data access governance, e exigem recursos do SharePoint Advanced Management."},
+ {id:"b39",d:"d2",r:"rac",p:"Um site de RH deve ser acessado apenas por membros do grupo `RH`, mesmo que alguém compartilhe arquivos com outras pessoas por engano. Qual recurso do SharePoint Advanced Management impõe isso?",o:["Restricted content discovery","Retenção de sites","Controle de acesso restrito do site (restricted access control)","Rótulo público"],c:2,e:"O controle de acesso restrito limita o acesso ao site e ao seu conteúdo aos membros de um grupo especificado, mesmo que o item tenha sido compartilhado com outras pessoas."},
+ {id:"b40",d:"d2",r:"rcd",p:"O administrador quer impedir que o conteúdo de um site apareça nas respostas do Copilot e na pesquisa da organização, sem alterar as permissões do site. Qual recurso usar?",o:["Controle de acesso restrito","Restricted content discovery (descoberta de conteúdo restrita)","Exclusão do site","Licença adicional"],c:1,e:"Restricted content discovery remove o conteúdo do site da pesquisa da organização e do Copilot, sem mudar as permissões. Os usuários com acesso ainda podem abrir os arquivos diretamente."},
+ {id:"b41",d:"d2",r:"sam",p:"Qual conjunto de recursos do SharePoint Advanced Management ajuda a reduzir o risco de oversharing antes do Copilot?",o:["Relatórios de governança de acesso, controle de acesso restrito, revisões de acesso a sites e políticas de ciclo de vida de sites","Rotação de senhas, firewall e VPN","Planner, Forms e Sway","Intune e Autopilot"],c:0,e:"O SharePoint Advanced Management reúne relatórios de governança de acesso a dados, controles de acesso restrito, revisões de acesso aos sites e gerenciamento do ciclo de vida de sites inativos."},
+ {id:"b42",d:"d2",r:"spcopilot",p:"Qual é a ordem sensata para reduzir o risco de oversharing antes do lançamento do Copilot?",o:["Liberar o Copilot para todos e corrigir depois","Desativar o SharePoint","Remover todos os rótulos","Identificar o compartilhamento excessivo, corrigir permissões e aplicar rótulos e controles, e depois monitorar"],c:3,e:"O guia de implantação orienta a descobrir onde há exposição (relatórios), corrigir permissões e aplicar proteção (rótulos, DLP, restrições) e acompanhar de forma contínua."},
+ {id:"b43",d:"d2",r:"sam",p:"Qual é a diferença entre restricted access control e restricted content discovery?",o:["São o mesmo recurso","O primeiro apaga arquivos; o segundo cria rótulos","O primeiro limita quem acessa o site; o segundo tira o conteúdo da pesquisa e do Copilot sem mudar permissões","O primeiro vale só para o Exchange"],c:2,e:"Restricted access control muda o acesso efetivo ao site (apenas o grupo definido). Restricted content discovery só controla o que é indexado para pesquisa e Copilot; quem tem permissão ainda abre o arquivo."},
+ {id:"b44",d:"d2",r:"audit",p:"Qual diferença descreve corretamente os logs de auditoria do Entra e a auditoria do Purview?",o:["São idênticos","O Entra registra alterações no diretório; o Purview registra atividades dos usuários e administradores nos serviços do Microsoft 365","O Entra audita só o Teams","O Purview audita só licenças"],c:1,e:"Os audit logs do Entra cobrem mudanças no diretório (usuários, grupos, funções, aplicativos). A auditoria do Purview cobre atividades nos serviços do Microsoft 365, como acesso e compartilhamento de arquivos."},
+ {id:"b45",d:"d2",r:"irm",p:"Por que o Insider Risk Management oferece a opção de ocultar os nomes de usuário (pseudonimização) para os analistas?",o:["Para proteger a privacidade dos usuários durante a triagem inicial","Para reduzir o custo da licença","Para acelerar o DNS","Para bloquear o login"],c:0,e:"A pseudonimização protege a privacidade, exibindo identificadores em vez de nomes durante a análise, e é um dos controles de privacidade do recurso."},
+ {id:"b46",d:"d2",r:"labels",p:"Quais itens podem receber um rótulo de confidencialidade, além de arquivos e e-mails?",o:["Apenas arquivos","Somente licenças","Somente impressoras","Reuniões, sites e grupos (contêineres)"],c:3,e:"Os rótulos também podem ser aplicados a reuniões e a contêineres como sites do SharePoint, equipes do Teams e grupos do Microsoft 365, controlando privacidade e compartilhamento."},
+ {id:"b47",d:"d2",r:"aisec",p:"Quando o administrador usa o Defender e o Purview em conjunto no ambiente com Copilot, qual benefício é esperado?",o:["Eliminação de todas as licenças","Desativação do MFA","Detecção de ameaças e riscos e a proteção e a governança do conteúdo, com visibilidade das interações","Remoção do Entra ID"],c:2,e:"O Defender cuida de ameaças e incidentes; o Purview protege e governa dados (rótulos, DLP, auditoria, retenção). Juntos dão defesa em camadas para o uso do Copilot."},
+ {id:"b48",d:"d2",r:"transp",p:"Qual orientação de uso responsável vale para o conteúdo gerado pelo Copilot?",o:["Confiar sempre, sem revisar","Revisar a resposta antes de usar, porque a IA generativa pode errar","Publicar sem leitura","Apagar os prompts"],c:1,e:"A documentação de IA responsável recomenda revisão humana: o conteúdo gerado pode conter imprecisões e deve ser verificado antes do uso."},
+ {id:"b49",d:"d2",r:"classif",p:"Qual recurso permite identificar com alta precisão dados sensíveis específicos da empresa, como uma lista de números de matrícula, comparando com um conjunto de dados real?",o:["Correspondência exata de dados (exact data match)","Retenção","Política de reunião","Reputação de domínio"],c:0,e:"A correspondência exata de dados (EDM) compara o conteúdo com um banco de valores sensíveis reais, reduzindo falsos positivos em relação a padrões genéricos."},
+ // D3 · Administração de Copilot e agentes
+ {id:"c1",d:"d3",r:"cop",p:"Uma empresa quer que todos os funcionários usem um chat com IA protegido por conta corporativa, mas só uma equipe piloto receberá respostas baseadas em e-mails, arquivos e reuniões do trabalho. Qual diferença orienta a decisão?",o:["Os dois são idênticos e usam os mesmos dados","O Copilot Chat lê os dados de trabalho; o Microsoft 365 Copilot só usa a internet","O Microsoft 365 Copilot não respeita permissões","O Copilot Chat usa a internet e a conta corporativa; o Microsoft 365 Copilot (licenciado) também usa os dados de trabalho do usuário pelo Graph"],c:3,e:"O Copilot Chat é o chat com IA protegido pela conta corporativa, fundamentado na web. O Microsoft 365 Copilot, que exige licença, acrescenta o acesso aos dados de trabalho (Graph) e integração nos aplicativos."},
+ {id:"c2",d:"d3",r:"licensing",p:"Qual afirmação sobre o modelo de licença mensal do Microsoft 365 Copilot está correta?",o:["Uma licença cobre todos os usuários do tenant","A licença é por dispositivo","É uma licença por usuário, adicional às licenças qualificadas do Microsoft 365","Não exige licença qualificada de base"],c:2,e:"O Microsoft 365 Copilot é licenciado por usuário e é um complemento às licenças qualificadas do Microsoft 365. A atribuição é feita a cada usuário (diretamente ou por grupo)."},
+ {id:"c3",d:"d3",r:"payg",p:"Uma área ocasional quer que usuários sem licença do Copilot usem agentes e paguem só pelo uso medido. Qual modelo se aplica?",o:["Licença mensal por usuário para todos","Pay-as-you-go, com uma política de cobrança ligada a uma assinatura do Azure","Compra de hardware","Assinatura do Teams Premium"],c:1,e:"No pay-as-you-go o consumo é medido e cobrado por meio de uma política de cobrança vinculada a uma assinatura do Azure, sem exigir a licença mensal de cada usuário."},
+ {id:"c4",d:"d3",r:"payg",p:"Qual pré-requisito é necessário para configurar a cobrança pay-as-you-go do Copilot?",o:["Uma assinatura do Azure vinculada por uma política de cobrança","Uma impressora","Um domínio extra","Uma caixa de correio compartilhada"],c:0,e:"O consumo é cobrado na assinatura do Azure associada à política de cobrança configurada no centro de administração."},
+ {id:"c5",d:"d3",r:"payg",p:"Em qual cenário a licença mensal do Copilot tende a ser a melhor opção em vez do pay-as-you-go?",o:["Um usuário que usa o agente uma vez por trimestre","Um serviço que ninguém usa","Uma conta sem licença de base","Usuários que usam o Copilot todos os dias em vários aplicativos"],c:3,e:"Para uso intenso e previsível por usuário, a licença mensal costuma compensar. Para uso eventual ou sazonal, o pay-as-you-go cobra só o que for consumido."},
+ {id:"c6",d:"d3",r:"payg",p:"No contexto do pay-as-you-go, o que muda para agentes criados no SharePoint e usados por pessoas sem licença do Copilot?",o:["Eles ficam bloqueados para sempre","Eles são gratuitos e ilimitados","O uso pode ser cobrado por consumo, por meio da política de cobrança configurada","Passam a exigir licença de Exchange"],c:2,e:"O guia compara a licença mensal com o pay-as-you-go, inclusive para o SharePoint: usuários sem licença podem consumir agentes mediante cobrança por uso, enquanto o uso por licenciados está coberto pela licença."},
+ {id:"c7",d:"d3",r:"cop",p:"Qual alternativa permite ao administrador desativar o Microsoft 365 Copilot para um usuário, mantendo as demais licenças?",o:["Excluir a conta do usuário","Desmarcar o plano do Copilot dentro das opções da licença do usuário","Remover o domínio","Desativar o Exchange para todos"],c:1,e:"Cada licença permite ativar ou desativar planos individuais; desmarcar o plano do Copilot remove o acesso sem afetar o resto da licença."},
+ {id:"c8",d:"d3",r:"cop",p:"Qual recurso do Copilot o administrador pode ligar ou desligar para reduzir o risco de saída de informação da empresa, como a pesquisa na web?",o:["A busca na web nas respostas do Copilot","O calendário","A caixa de correio","O login único"],c:0,e:"Há controles administrativos para recursos específicos do Copilot, como o uso da web na fundamentação das respostas, que podem ser habilitados ou desabilitados por política."},
+ {id:"c9",d:"d3",r:"researcher",p:"Uma analista precisa de um relatório aprofundado sobre um concorrente, combinando e-mails, arquivos e reuniões da empresa com fontes da web, em várias etapas de raciocínio. Qual agente é o indicado?",o:["Analyst","Um grupo de distribuição","Um canal compartilhado","Researcher"],c:3,e:"O Researcher é um agente de raciocínio para pesquisa aprofundada em várias etapas, combinando dados de trabalho e da web. O Analyst foca em análise de dados."},
+ {id:"c10",d:"d3",r:"researcher",p:"Um gerente financeiro quer carregar uma planilha com vendas e pedir tendências, gráficos e previsões com raciocínio passo a passo. Qual agente é o mais adequado?",o:["Researcher","Restricted content discovery","Analyst","Safe Attachments"],c:2,e:"O Analyst é voltado a análise de dados: interpreta planilhas e outros dados, executa análises e gera visualizações e insights. O Researcher faz pesquisa ampla de informações."},
+ {id:"c11",d:"d3",r:"studio",p:"A empresa quer um assistente próprio que responda perguntas de RH usando o manual interno e seguindo regras específicas. Qual abordagem é a certa?",o:["Criar um grupo de distribuição","Criar um agente personalizado (custom agent), por exemplo no Copilot Studio","Alterar a política de retenção","Comprar mais armazenamento"],c:1,e:"Agentes personalizados são criados para um caso específico, com conhecimento e instruções próprios. Podem ser criados com ferramentas como o Agent Builder e o Copilot Studio."},
+ {id:"c12",d:"d3",r:"cop",p:"Qual é a diferença entre as capacidades internas do Copilot e as de um agente?",o:["O Copilot é o assistente geral; agentes são especializados em tarefas ou áreas, com conhecimento e ações próprios","Agentes são o mesmo que licenças","O Copilot funciona só com e-mail","Agentes não usam IA"],c:0,e:"O Copilot é o assistente geral, integrado aos aplicativos. Agentes são assistentes focados em um tema ou processo, com instruções, conhecimento e ações definidos."},
+ {id:"c13",d:"d3",r:"assignlic",p:"Em qual portal o administrador atribui a licença do Microsoft 365 Copilot a um usuário?",o:["No Planner","No Excel","No Outlook do usuário","No centro de administração do Microsoft 365, em Users > Active users ou Billing > Licenses"],c:3,e:"As licenças são atribuídas no centro de administração do Microsoft 365, pela página do usuário (Active users) ou pela página de licenças (Billing > Licenses)."},
+ {id:"c14",d:"d3",r:"assignlic",p:"Uma empresa quer atribuir a licença do Copilot a todos os membros do grupo `Pilotos` e manter a lista em dia à medida que pessoas entram e saem. Qual abordagem é a melhor?",o:["Atribuição manual a cada novo membro","Rótulo de retenção","Licenciamento baseado em grupo no Entra ID","Uma regra de fluxo de e-mail"],c:2,e:"Com o licenciamento baseado em grupo, a licença segue a participação no grupo: quem entra recebe, quem sai perde. Isso evita atribuições manuais."},
+ {id:"c15",d:"d3",r:"setup",p:"Antes de atribuir o Copilot a um usuário, qual verificação básica evita erro de atribuição?",o:["Excluir a caixa de correio","Conferir que o usuário já tem uma licença de base qualificada do Microsoft 365","Desativar o MFA","Remover o grupo do usuário"],c:1,e:"O Copilot é um complemento: o usuário precisa de uma licença qualificada do Microsoft 365 como base para receber a licença do Copilot."},
+ {id:"c16",d:"d3",r:"payg",p:"Qual é o objetivo de uma política de cobrança (billing policy) no pay-as-you-go?",o:["Definir a assinatura do Azure que será cobrada e quais usuários ou serviços são cobertos","Definir a senha dos usuários","Criar grupos do Teams","Bloquear e-mails externos"],c:0,e:"A política de cobrança associa o consumo a uma assinatura do Azure e define o escopo (usuários ou grupos) coberto pela cobrança por consumo."},
+ {id:"c17",d:"d3",r:"payg",p:"Como o administrador acompanha e controla os gastos com pay-as-you-go do Copilot?",o:["Contando e-mails","Verificando a quantidade de equipes do Teams","Observando só o Identity Secure Score","Monitorando o consumo e os custos da política de cobrança e da assinatura do Azure, e definindo limites"],c:3,e:"O consumo aparece na política de cobrança e na assinatura do Azure vinculada (Cost Management), onde é possível acompanhar custos e definir orçamentos ou limites."},
+ {id:"c18",d:"d3",r:"usage",p:"O administrador quer saber quantos usuários licenciados usaram o Copilot nos últimos 30 dias. Onde encontrar o relatório?",o:["Na biblioteca do SharePoint","No registro DNS do domínio","No centro de administração do Microsoft 365, em Reports > Usage, na página do Microsoft 365 Copilot","No Outlook de cada usuário"],c:2,e:"O centro de administração do Microsoft 365 tem relatórios de uso do Copilot, com usuários ativos e uso por aplicativo."},
+ {id:"c19",d:"d3",r:"dashboard",p:"A liderança quer acompanhar a adoção do Copilot com métricas como usuários ativos, por departamento, em um painel para negócio. Qual recurso usar?",o:["Safe Links","Painel do Copilot (Copilot Dashboard) do Viva Insights e o Copilot Analytics","O arquivo hosts","Compliance Manager"],c:1,e:"O Copilot Dashboard, do Viva Insights, mostra a adoção e o impacto do Copilot na organização. O Copilot Analytics amplia essa visão com mais análises."},
+ {id:"c20",d:"d3",r:"usage",p:"Qual é a principal diferença de propósito entre o relatório de uso do centro de administração e o painel do Copilot (Copilot Dashboard)?",o:["O relatório de uso apoia a administração e a atribuição de licenças; o painel apoia a liderança de negócio com adoção e impacto","São idênticos","O painel só mostra e-mails","O relatório só mostra licenças de Teams"],c:0,e:"O relatório do admin center é uma visão operacional de uso e licenças. O painel do Viva Insights traz métricas de adoção e impacto para líderes e gestores."},
+ {id:"c21",d:"d3",r:"gallery",p:"Um usuário quer reaproveitar um prompt que funcionou bem, em vez de redigitar. O que o Copilot oferece?",o:["Excluir o histórico do tenant","Remover o plano do Exchange","Trocar a licença","Salvar o prompt para usar de novo"],c:3,e:"O Copilot permite salvar prompts em uma coleção pessoal para reutilizar, além de usar prompts da galeria."},
+ {id:"c22",d:"d3",r:"gallery",p:"Uma gestora quer que a equipe use o mesmo prompt de resumo semanal. O que ela pode fazer?",o:["Enviar a senha da conta","Criar uma licença extra","Compartilhar o prompt com as pessoas da equipe","Exportar o log de auditoria"],c:2,e:"Prompts salvos podem ser compartilhados com outras pessoas, para padronizar tarefas recorrentes."},
+ {id:"c23",d:"d3",r:"gallery",p:"Um usuário precisa que o Copilot gere automaticamente um resumo todas as sextas. Qual recurso resolve?",o:["Criar um grupo de distribuição","Agendar o prompt (scheduled prompt)","Alterar a política de retenção","Excluir o prompt"],c:1,e:"Prompts agendados executam sozinhos em uma frequência definida, e o resultado fica disponível para o usuário."},
+ {id:"c24",d:"d3",r:"gallery",p:"Um prompt salvo não é mais necessário. O que o usuário pode fazer para manter sua coleção organizada?",o:["Excluir o prompt","Excluir a conta","Desativar o Copilot do tenant","Trocar o domínio"],c:0,e:"Prompts salvos podem ser editados e excluídos pelo próprio usuário para manter a coleção organizada."},
+ {id:"c25",d:"d3",r:"agents",p:"A empresa quer que só o time de marketing possa usar um agente publicado no tenant. O que o administrador deve configurar?",o:["Exclusão do agente","Atribuição de licença do Exchange","Rótulo de retenção","Disponibilidade do agente para usuários ou grupos específicos no centro de administração"],c:3,e:"No centro de administração do Microsoft 365, o administrador define quem pode usar cada agente: todos, usuários ou grupos específicos, ou ninguém."},
+ {id:"c26",d:"d3",r:"agents",p:"Antes de um agente criado por um funcionário ser disponibilizado à organização, qual etapa de governança o administrador pode exigir?",o:["Reinício do computador","Conversão em caixa de correio","Revisão e aprovação do administrador","Mudança do nome do domínio"],c:2,e:"Agentes enviados para a organização passam por um fluxo de aprovação do administrador, que pode aprovar, bloquear ou remover."},
+ {id:"c27",d:"d3",r:"agents",p:"O administrador descobre que um agente de terceiros solicita permissões que a empresa não aprova. O que pode fazer?",o:["Compartilhar o agente com todos","Bloquear o agente ou não aprovar sua disponibilização","Ignorar a solicitação","Excluir o tenant"],c:1,e:"O administrador pode bloquear agentes e aplicativos integrados que não atendam às políticas da organização, controlando o que os usuários podem usar."},
+ {id:"c28",d:"d3",r:"studio",p:"Um funcionário sem conhecimento técnico quer criar um agente simples, em linguagem natural, que responda sobre documentos de um site do SharePoint. Qual ferramenta é a mais direta?",o:["Criador de agentes (Agent Builder) no Copilot, ou um agente do SharePoint","Compilar um aplicativo em C","Criar um banco de dados SQL","Configurar um firewall"],c:0,e:"O Agent Builder do Copilot e os agentes do SharePoint permitem criar agentes em linguagem natural, sem código. Cenários mais avançados usam o Copilot Studio."},
+ {id:"c29",d:"d3",r:"studio",p:"Uma equipe de TI quer um agente com ações, conectores e fluxos mais elaborados do que um agente simples. Qual ferramenta atende?",o:["Microsoft Planner","Exchange admin center","Microsoft Forms","Microsoft Copilot Studio"],c:3,e:"O Copilot Studio é a plataforma para criar e gerenciar agentes mais completos, com conectores, ações e fluxos de trabalho."},
+ {id:"c30",d:"d3",r:"ppac",p:"Em qual portal o administrador gerencia ambientes, políticas de dados e propriedade dos agentes criados com o Copilot Studio?",o:["Centro de administração do Exchange","Portal do Entra apenas para licenças","Centro de administração do Power Platform","Planner"],c:2,e:"Agentes do Copilot Studio vivem em ambientes do Power Platform; o centro de administração do Power Platform gerencia ambientes, políticas e governança dessas soluções."},
+ {id:"c31",d:"d3",r:"agents",p:"Qual local do centro de administração do Microsoft 365 oferece uma visão dos agentes disponíveis, com informações de uso e ciclo de vida?",o:["A página de domínios","A seção de agentes do centro de administração (inventário de agentes)","A página de faturas","A fila de e-mail"],c:1,e:"O centro de administração do Microsoft 365 reúne a gestão de agentes: inventário, disponibilidade, aprovação, bloqueio e métricas de uso."},
+ {id:"c32",d:"d3",r:"agents",p:"O que significa gerenciar o ciclo de vida (lifecycle) de um agente?",o:["Acompanhar a criação, a publicação, as atualizações, o uso e a retirada do agente","Trocar a senha do agente todo mês","Excluir o Teams","Medir a velocidade da internet"],c:0,e:"O ciclo de vida abrange a criação, a aprovação, a publicação, a atualização, o monitoramento e a desativação ou remoção do agente."},
+ {id:"c33",d:"d3",r:"ppac",p:"A administradora quer saber quais agentes do Copilot Studio estão ativos nos ambientes da empresa e quem é o proprietário de cada um. Onde combinar as informações?",o:["Somente o Outlook","Somente o OneDrive pessoal","Somente o Planner","Centro de administração do Microsoft 365 e centro de administração do Power Platform"],c:3,e:"Os dois centros se complementam: o do Microsoft 365 cobre inventário e disponibilidade; o do Power Platform cobre ambientes, governança e propriedade dos agentes do Copilot Studio."},
+ {id:"c34",d:"d3",r:"ext",p:"Como os agentes ampliam o Copilot além do que ele faz sozinho?",o:["Substituindo as licenças","Desligando o Graph","Conectando conhecimento e ações específicas, como dados de outros sistemas","Removendo as políticas de segurança"],c:2,e:"Agentes e extensões acrescentam conhecimento e ações próprias (fontes de dados, conectores e fluxos), expandindo o Copilot para processos específicos."},
+ {id:"c35",d:"d3",r:"agents",p:"Qual conduta de segurança o administrador deve manter ao liberar agentes aos usuários?",o:["Conceder acesso total de administrador ao agente","Lembrar que o agente respeita as permissões do usuário, mas revisar o escopo de dados e o acesso concedido","Desativar a auditoria","Remover os rótulos de confidencialidade"],c:1,e:"Agentes operam com as permissões do usuário e de suas conexões; o administrador deve revisar quais dados e ações cada agente pode acessar e manter auditoria e proteção ativas."},
+ {id:"c36",d:"d3",r:"usage",p:"Para decidir se vale ampliar a compra de licenças do Copilot, qual informação o administrador deve consultar primeiro?",o:["Adoção e uso por usuário e por aplicativo nos relatórios do Copilot","O tamanho das caixas de correio","O número de domínios","A quantidade de grupos de distribuição"],c:0,e:"Relatórios de adoção e uso mostram quem usa o Copilot e quais recursos, base para realocar ou ampliar licenças e para ações de treinamento."}
+];
+
+
+/* ---------- Links de "Saiba mais" ---------- */
+var LA="https://learn.microsoft.com/";
+var LINK={
+ assignlic:["Atribuir licenças a usuários",LA+"microsoft-365/admin/manage/assign-licenses-to-users"],
+ lic:["Assinaturas e licenças do Microsoft 365",LA+"microsoft-365/commerce/licenses/subscriptions-and-licenses"],
+ grouplic:["Licenciamento no Microsoft Entra ID",LA+"entra/fundamentals/licensing"],
+ roles:["Funções integradas do Microsoft Entra",LA+"entra/identity/role-based-access-control/permissions-reference"],
+ admin:["Centro de administração do Microsoft 365",LA+"microsoft-365/admin/"],
+ groups:["Comparar tipos de grupos",LA+"microsoft-365/admin/create-groups/compare-groups"],
+ eac:["Centro de administração do Exchange",LA+"exchange/exchange-admin-center"],
+ mbx:["Caixas de correio de usuário no Exchange Online",LA+"exchange/recipients-in-exchange-online/manage-user-mailboxes/manage-user-mailboxes"],
+ dl:["Grupos de distribuição",LA+"exchange/recipients-in-exchange-online/manage-distribution-groups/manage-distribution-groups"],
+ recip:["Destinatários no Exchange Online",LA+"exchange/recipients-in-exchange-online/recipients-in-exchange-online"],
+ spperm:["Compartilhamento e permissões no SharePoint",LA+"sharepoint/modern-experience-sharing-permissions"],
+ spadmin:["Função de administrador do SharePoint",LA+"sharepoint/sharepoint-admin-role"],
+ spsca:["Administradores de coleção de sites",LA+"sharepoint/manage-site-collection-administrators"],
+ teams:["Visão geral do Microsoft Teams",LA+"microsoftteams/teams-overview"],
+ teampol:["Políticas do Teams",LA+"microsoftteams/teams-policies"],
+ zt:["Zero Trust",LA+"security/zero-trust/zero-trust-overview"],
+ authm:["Métodos de autenticação do Entra ID",LA+"entra/identity/authentication/concept-authentication-methods"],
+ mfa:["Autenticação multifator",LA+"entra/identity/authentication/concept-mfa-howitworks"],
+ passwordless:["Autenticação sem senha",LA+"entra/identity/authentication/concept-authentication-passwordless"],
+ xdr:["Microsoft Defender XDR",LA+"defender-xdr/microsoft-365-defender"],
+ mdo:["Defender for Office 365",LA+"defender-office-365/mdo-about"],
+ threat:["Threat analytics",LA+"defender-xdr/threat-analytics"],
+ entra:["Microsoft Entra ID",LA+"entra/fundamentals/whatis"],
+ ca:["Conditional Access",LA+"entra/identity/conditional-access/overview"],
+ sso:["Single sign-on",LA+"entra/identity/enterprise-apps/what-is-single-sign-on"],
+ entragroups:["Grupos no Microsoft Entra ID",LA+"entra/fundamentals/concept-learn-about-groups"],
+ signins:["Logs de login do Entra",LA+"entra/identity/monitoring-health/concept-sign-ins"],
+ idp:["Microsoft Entra ID Protection",LA+"entra/id-protection/overview-identity-protection"],
+ iss:["Identity Secure Score",LA+"entra/identity/monitoring-health/concept-identity-secure-score"],
+ audit:["Logs de auditoria do Entra",LA+"entra/identity/monitoring-health/concept-audit-logs"],
+ pim:["Privileged Identity Management",LA+"entra/id-governance/privileged-identity-management/pim-configure"],
+ appreg:["Modelo de aplicativo do Microsoft identity platform",LA+"entra/identity-platform/application-model"],
+ entapps:["Gerenciamento de aplicativos (Enterprise applications)",LA+"entra/identity/enterprise-apps/what-is-application-management"],
+ purview:["Microsoft Purview",LA+"purview/purview"],
+ ip:["Purview Information Protection",LA+"purview/information-protection"],
+ dlp:["Purview Data Loss Prevention",LA+"purview/dlp-learn-about-dlp"],
+ irm:["Purview Insider Risk Management",LA+"purview/insider-risk-management"],
+ cc:["Purview Communication Compliance",LA+"purview/communication-compliance"],
+ dspm:["Purview DSPM for AI",LA+"purview/dspm-for-ai"],
+ dlm:["Purview Data Lifecycle Management",LA+"purview/data-lifecycle-management"],
+ labels:["Rótulos de confidencialidade",LA+"purview/sensitivity-labels"],
+ classif:["Classificação de dados",LA+"purview/data-classification-overview"],
+ sit:["Tipos de informação confidencial",LA+"purview/sit-sensitive-information-type-learn-about"],
+ trainable:["Classificadores treináveis",LA+"purview/trainable-classifiers-learn-about"],
+ retention:["Políticas e rótulos de retenção",LA+"purview/retention"],
+ cm:["Compliance Manager",LA+"purview/compliance-manager"],
+ contentexp:["Content explorer",LA+"purview/data-classification-content-explorer"],
+ actexp:["Activity explorer",LA+"purview/data-classification-activity-explorer"],
+ dlpalerts:["Alertas de DLP",LA+"purview/dlp-alerts-dashboard-get-started"],
+ csearch:["Content search",LA+"purview/ediscovery-content-search"],
+ ediscovery:["Purview eDiscovery",LA+"purview/ediscovery"],
+ paudit:["Auditoria do Purview",LA+"purview/audit-solutions-overview"],
+ cop:["Visão geral do Microsoft 365 Copilot",LA+"copilot/microsoft-365/microsoft-365-copilot-overview"],
+ priv:["Dados, privacidade e segurança do Copilot",LA+"copilot/microsoft-365/microsoft-365-copilot-privacy"],
+ arch:["Arquitetura do Microsoft 365 Copilot",LA+"copilot/microsoft-365/microsoft-365-copilot-architecture"],
+ aisec:["Segurança do Microsoft 365 Copilot",LA+"copilot/microsoft-365/microsoft-365-copilot-ai-security"],
+ copilotpurview:["Purview e o Microsoft 365 Copilot",LA+"purview/ai-m365-copilot-considerations"],
+ rai:["Uso responsável de IA",LA+"azure/ai-services/responsible-use-of-ai-overview"],
+ transp:["Nota de transparência do Microsoft 365 Copilot",LA+"copilot/microsoft-365/microsoft-365-copilot-transparency-note"],
+ sam:["SharePoint Advanced Management",LA+"sharepoint/advanced-management"],
+ dag:["Relatórios de governança de acesso a dados",LA+"sharepoint/data-access-governance-reports"],
+ rac:["Restricted access control",LA+"sharepoint/restricted-access-control"],
+ rcd:["Restricted content discovery",LA+"sharepoint/restricted-content-discovery"],
+ spcopilot:["Preparar o SharePoint para o Copilot",LA+"sharepoint/get-ready-copilot-sharepoint-advanced-management"],
+ sitelc:["Gerenciamento do ciclo de vida de sites",LA+"sharepoint/site-lifecycle-management"],
+ licensing:["Licenciamento do Microsoft 365 Copilot",LA+"copilot/microsoft-365/microsoft-365-copilot-licensing"],
+ payg:["Pay-as-you-go do Copilot",LA+"copilot/microsoft-365/pay-as-you-go/overview"],
+ researcher:["Agente Researcher",LA+"copilot/microsoft-365/researcher-agent"],
+ studio:["Microsoft Copilot Studio",LA+"microsoft-copilot-studio/fundamentals-what-is-copilot-studio"],
+ setup:["Configurar o Microsoft 365 Copilot",LA+"copilot/microsoft-365/microsoft-365-copilot-setup"],
+ usage:["Relatório de uso do Microsoft 365 Copilot",LA+"microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"],
+ dashboard:["Copilot Dashboard (Viva Insights)",LA+"viva/insights/org-team-insights/copilot-dashboard"],
+ gallery:["Galeria de prompts do Copilot",LA+"copilot/microsoft-365/copilot-prompt-gallery"],
+ agents:["Gerenciar agentes e aplicativos integrados",LA+"microsoft-365/admin/manage/manage-copilot-agents-integrated-apps"],
+ ppac:["Centro de administração do Power Platform",LA+"power-platform/admin/"],
+ ext:["Extensibilidade do Microsoft 365 Copilot",LA+"microsoft-365-copilot/extensibility/overview"],
+ ccs:["Copilot Control System",LA+"copilot/microsoft-365/copilot-control-system/overview"]
+};
+var DLINK={d1:"entra",d2:"purview",d3:"cop"};
+var RMAP={};
+var WEIGHT={d1:7,d2:8,d3:5};
+
+/* ---------- Documentação oficial (marcadores) ---------- */
+var ML="https://learn.microsoft.com/";
+var MSMOD={
+ m_tenant:["Provision and brand a Microsoft 365 tenant","training/modules/provision-brand-microsoft-365-tenant/",1],
+ m_lic:["License Microsoft 365 and AI services at scale","training/modules/license-microsoft-365-ai-services/",1],
+ m_exch:["Configure Exchange Online and Microsoft Teams workloads","training/modules/configure-exchange-teams/",1],
+ m_ident:["Provision and govern identities in Microsoft Entra","training/modules/provision-govern-identities-entra/",1],
+ m_auth:["Implement authentication and access in Microsoft Entra","training/modules/implement-authentication-access-entra/",1],
+ m_mdo:["Secure email and collaboration with Microsoft Defender for Office 365","training/modules/secure-email-collaboration-defender-office365/",1],
+ m_prot:["Protect information with Microsoft Purview information protection","training/modules/protect-information-purview/",2],
+ m_dlp:["Prevent data loss and govern the data lifecycle with Microsoft Purview","training/modules/prevent-data-loss-lifecycle-purview/",2],
+ m_copsec:["Examine data security and compliance in Microsoft 365 Copilot","training/modules/examine-data-security-microsoft-365-copilot/",2],
+ m_aipv:["Secure Microsoft 365 Copilot interactions with Microsoft Purview","training/modules/purview-ai-secure-copilot/",2],
+ m_audit:["Conduct investigations with Microsoft Purview Audit","training/modules/purview-audit-search-investigate/",2],
+ m_irm:["Create and manage Insider Risk Management policies","training/modules/purview-create-manage-insider-risk-policy/",2],
+ m_sp:["Govern SharePoint and OneDrive for Microsoft Copilot","training/modules/govern-sharepoint-onedrive-copilot/",2],
+ m_expl:["Explore Microsoft 365 Copilot and agents","training/modules/explore-microsoft-365-copilot-agents/",3],
+ m_admcop:["Perform basic administrative tasks for Microsoft 365 Copilot","training/modules/perform-admin-tasks-microsoft-365-copilot/",3],
+ m_admag:["Perform basic administrative tasks for Microsoft 365 Copilot agents","training/modules/perform-admin-tasks-microsoft-365-copilot-agents/",3],
+ m_spend:["Control usage-based AI consumption and spending","training/modules/control-usage-based-ai-consumption-spending/",3]};
+var MODDOM={m_tenant:"1",m_lic:"1",m_exch:"1",m_ident:"1",m_auth:"1",m_mdo:"1",m_prot:"2",m_dlp:"2",m_copsec:"2",m_aipv:"2",m_audit:"2",m_irm:"2",m_sp:"2",m_expl:"3",m_admcop:"3",m_admag:"3",m_spend:"3"};
+var MAPMS={
+ d1:[["m_tenant","m_lic"],["m_exch"],["m_exch"],["m_exch"],["m_mdo","m_auth"],["m_ident","m_auth"],["m_auth","m_ident"]],
+ d2:[["m_prot","m_dlp","m_irm"],["m_prot","m_dlp"],["m_copsec","m_aipv"],["m_audit","m_aipv","m_irm"],["m_sp"]],
+ d3:[["m_expl","m_spend"],["m_admcop","m_spend"],["m_admag"]]};
+
+/* ---------- Laboratórios ---------- */
+var LABS=[
+ {id:"l0",d:"d0",tp:[],t:"Preparação do laboratório",min:25,req:"Trial de 30 dias do Microsoft 365 E5; para o Lab 8, trial ou licença do Microsoft 365 Copilot (se não houver, faça só a parte sem Copilot)",goal:"Ter um tenant de estudo com três usuários de teste, um administrador e o PowerShell pronto antes de qualquer lab.",
+  steps:["Use um tenant de estudo ou um trial do Microsoft 365 E5, nunca o tenant da empresa. Procure a oferta de trial na página oficial do Microsoft 365 para empresas; se não estiver disponível na sua região, use um tenant de teste que sua instituição tenha liberado para estudo.","Entre no <b>centro de administração do Microsoft 365</b> como administrador global do tenant de estudo e anote o domínio padrão (<code>seudominio.onmicrosoft.com</code>).","Em <b>Users</b> &gt; <b>Active users</b>, crie três usuários de teste: <code>ana.teste</code>, <code>bruno.teste</code> e <code>carla.teste</code>, com senha temporária e troca no primeiro login.","Atribua a licença E5 à Ana e ao Bruno. Deixe a Carla sem licença, para comparar o que muda.","Instale os módulos do PowerShell que os labs usam e conecte-se ao Microsoft Graph."],
+  code:"Install-Module Microsoft.Graph -Scope CurrentUser\nInstall-Module ExchangeOnlineManagement -Scope CurrentUser\nInstall-Module Microsoft.Online.SharePoint.PowerShell -Scope CurrentUser\n\nConnect-MgGraph -Scopes 'User.ReadWrite.All','Group.ReadWrite.All','Organization.Read.All'\nGet-MgDomain | Select-Object Id, IsDefault\nGet-MgSubscribedSku | Select-Object SkuPartNumber, ConsumedUnits\nGet-MgUser | Select-Object DisplayName, UserPrincipalName",
+  check:["O comando <code>Get-MgUser</code> lista Ana, Bruno e Carla.","<code>Get-MgSubscribedSku</code> mostra a licença E5 com 2 unidades consumidas."],peg:"",ms:["m_tenant"]},
+ {id:"l1",d:"d1",tp:["d1-1","d1-6"],t:"Licenças por grupo e planos de serviço",min:25,req:"Trial de 30 dias do Microsoft 365 E5",goal:"Atribuir a licença a um grupo, ver o licenciamento por grupo funcionar e desligar um plano de serviço.",
+  steps:["No <b>centro de administração do Microsoft Entra</b>, crie o grupo de segurança <code>Docentes-Lic</code> (afiliação atribuída) e adicione o Bruno.","Em <b>Licenses</b> do grupo, atribua a licença E5. Aguarde alguns minutos e confira o estado do processamento.","Abra a licença do Bruno no centro de administração do Microsoft 365: ela aparece como herdada do grupo.","Na licença do grupo, desmarque o plano <b>Exchange Online</b> e salve. Confira o que muda para o Bruno.","Adicione a Carla ao grupo e veja que ela recebe a licença sem atribuição manual.","Limpeza: exclua o grupo e confirme que as licenças foram removidas."],
+  code:"$sku = Get-MgSubscribedSku | Where-Object SkuPartNumber -eq 'SPE_E5'   # confira o nome com Get-MgSubscribedSku\n$g = New-MgGroup -DisplayName 'Docentes-Lic' -MailEnabled:$false -MailNickname 'docenteslic' -SecurityEnabled\n$u = Get-MgUser -UserId 'bruno.teste@<dominio>'\nNew-MgGroupMember -GroupId $g.Id -DirectoryObjectId $u.Id\nSet-MgGroupLicense -GroupId $g.Id -AddLicenses @{SkuId=$sku.SkuId} -RemoveLicenses @()\nGet-MgUserLicenseDetail -UserId $u.Id | Select-Object SkuPartNumber\n\n# limpeza\nRemove-MgGroup -GroupId $g.Id",
+  check:["O Bruno recebeu a licença pelo grupo, sem atribuição manual.","Desmarcar o plano do Exchange tirou só o e-mail; o resto da licença continua."],peg:"Licença vale por usuário e pode vir de grupo; desmarcar um plano remove só aquele serviço.",ms:["m_lic"]},
+ {id:"l2",d:"d1",tp:["d1-2","d1-4"],t:"Exchange e Teams: caixas, grupos, equipes e políticas",min:35,req:"Trial de 30 dias do Microsoft 365 E5",goal:"Criar os objetos do Exchange que mais caem na prova e uma equipe do Teams com canal privado e política de reunião.",
+  steps:["No <b>centro de administração do Exchange</b>, crie a <b>caixa de correio compartilhada</b> <code>Suporte</code> e dê a ela acesso total à Ana.","Crie o <b>grupo de distribuição</b> <code>Financeiro-DL</code> com o Bruno como membro e envie um e-mail de teste ao endereço do grupo.","Compare, em <b>Recipients</b>, os tipos: usuário, compartilhada, sala, contato e grupos.","No <b>Teams</b>, crie a equipe <code>Projeto Piloto</code> com a Ana, adicione o Bruno e crie um <b>canal privado</b> só com a Ana.","No <b>centro de administração do Teams</b>, abra a equipe, veja o grupo do Microsoft 365 por trás dela e confira o site do SharePoint.","Em <b>Meetings</b> &gt; <b>Meeting policies</b>, crie a política <code>SemGravacao</code> com gravação desativada e atribua à Carla."],
+  code:"Connect-ExchangeOnline\nNew-Mailbox -Shared -Name 'Suporte' -DisplayName 'Suporte' -Alias suporte\nAdd-MailboxPermission -Identity suporte -User ana.teste@<dominio> -AccessRights FullAccess -AutoMapping $true\nNew-DistributionGroup -Name 'Financeiro-DL' -Type Distribution -Members bruno.teste@<dominio>\nGet-Recipient -ResultSize 50 | Select-Object Name, RecipientTypeDetails\n\n# limpeza\nRemove-DistributionGroup -Identity 'Financeiro-DL' -Confirm:$false\nRemove-Mailbox -Identity suporte -Confirm:$false",
+  check:["A Ana vê a caixa Suporte no Outlook e o Bruno recebeu o e-mail do grupo.","A equipe tem um grupo do Microsoft 365 e um site do SharePoint associados."],peg:"Grupo de distribuição não concede permissão; toda equipe do Teams é um grupo do Microsoft 365.",ms:["m_exch"]},
+ {id:"l3",d:"d1",tp:["d1-3"],t:"SharePoint: sites, bibliotecas e permissões",min:30,req:"Trial de 30 dias do Microsoft 365 E5",goal:"Entender o modelo de permissões do SharePoint e enxergar quem tem acesso a quê.",
+  steps:["No <b>centro de administração do SharePoint</b>, crie um site de equipe <code>Financeiro-Teste</code> (conectado a um grupo) e um site de comunicação <code>Noticias-Teste</code>.","No site de equipe, crie a biblioteca <code>Contratos</code> e a pasta <code>Confidenciais</code>.","Adicione a Ana como proprietária, o Bruno como membro e a Carla como visitante. Confira as permissões efetivas de cada um.","Na pasta, <b>quebre a herança</b> e deixe só a Ana. Veja o Bruno perder o acesso à pasta, mas não à biblioteca.","Crie um link de compartilhamento <b>Pessoas da sua organização</b> para um arquivo e veja em <b>Manage access</b> quem alcança o arquivo.","Limpeza: exclua os dois sites."],
+  code:"Connect-SPOService -Url https://<tenant>-admin.sharepoint.com\nGet-SPOSite -Limit All | Select-Object Url, Template, Owner\nGet-SPOSite -Identity https://<tenant>.sharepoint.com/sites/Financeiro-Teste | Select-Object SharingCapability, Owner\n\n# limpeza\nRemove-SPOSite -Identity https://<tenant>.sharepoint.com/sites/Financeiro-Teste -Confirm:$false\nRemove-SPOSite -Identity https://<tenant>.sharepoint.com/sites/Noticias-Teste -Confirm:$false",
+  check:["Visitor só lê; Member edita; Owner gerencia permissões.","A pasta com herança quebrada tem permissões próprias."],peg:"Muitas pastas com permissões exclusivas e links amplos são a raiz do oversharing.",ms:["m_exch"]},
+ {id:"l4",d:"d1",tp:["d1-5","d1-6","d1-7"],t:"Entra ID: Conditional Access, logs, Secure Score e PIM",min:40,req:"Trial de 30 dias do Microsoft 365 E5 (Entra ID P1 e P2 incluídos)",goal:"Testar uma política de Conditional Access sem bloquear ninguém, investigar logins e conhecer Secure Score e PIM.",
+  steps:["No Entra, crie a política <code>MFA no Exchange (relatório)</code> para o Bruno, aplicativo <b>Office 365 Exchange Online</b>, exigindo MFA, com o estado <b>Report-only</b>.","Numa janela anônima, entre como Bruno no Outlook na web.","Abra <b>Sign-in logs</b>, localize o login e veja na aba <b>Conditional Access</b> o resultado do modo somente relatório.","Rode a ferramenta <b>What If</b> para o Bruno e o mesmo aplicativo.","Abra <b>Audit logs</b> e encontre o registro da criação da política.","Abra o <b>Identity Secure Score</b> e leia duas recomendações; depois explore <b>ID Protection</b> (usuários e logins de risco).","Em <b>PIM</b>, torne a Ana elegível à função <b>Global Reader</b>, ative-a por 1 hora com justificativa e veja o registro.","Limpeza: exclua a política e remova a elegibilidade."],
+  code:"Connect-MgGraph -Scopes 'AuditLog.Read.All'\nGet-MgAuditLogSignIn -Top 5 | Select-Object UserPrincipalName, AppDisplayName, ConditionalAccessStatus\nGet-MgAuditLogDirectoryAudit -Top 5 | Select-Object ActivityDisplayName, ActivityDateTime",
+  check:["O login do Bruno mostra a política em modo somente relatório, sem bloqueio.","O audit log registra a criação da política e a ativação da função no PIM."],peg:"Report-only mede o impacto sem impor; sign-in logs mostram logins, audit logs mostram mudanças de configuração.",ms:["m_auth"]},
+ {id:"l5",d:"d2",tp:["d2-1","d2-2"],t:"Purview: rótulo, DLP em simulação e retenção",min:45,req:"Trial de 30 dias do Microsoft 365 E5",goal:"Criar e publicar um rótulo de confidencialidade, uma política de DLP em simulação e uma retenção, e ver cada um agir.",
+  steps:["No portal do <b>Microsoft Purview</b>, em <b>Information Protection</b>, crie o rótulo <code>Confidencial-Estudo</code> (escopo de arquivos e e-mails, com marca d'água) e publique-o para a Ana e o Bruno. Aguarde a propagação.","No Word, entre como Ana, aplique o rótulo a um documento e veja a marca.","Em <b>Data loss prevention</b>, crie uma política com o tipo de informação confidencial de cartão de crédito para Exchange, SharePoint, OneDrive e Teams, e deixe em <b>modo de simulação</b>.","Envie, da Ana ao Bruno, um e-mail com o número de teste <code>4111 1111 1111 1111</code> e consulte depois os alertas e o <b>Activity explorer</b> (pode levar horas).","Em <b>Data lifecycle management</b>, crie uma política de retenção de 1 ano para o site <code>Financeiro-Teste</code> (reter) e anote a diferença para um rótulo de retenção.","Limpeza: despublique e exclua o rótulo, exclua as políticas."],
+  code:"Connect-IPPSSession\nGet-Label | Select-Object DisplayName, Priority\nGet-DlpCompliancePolicy | Select-Object Name, Mode\nGet-RetentionCompliancePolicy | Select-Object Name, Enabled",
+  check:["O documento mostra o rótulo e a marca d'água.","A política de DLP aparece em simulação e registra a correspondência, sem bloquear o e-mail."],peg:"Políticas de retenção valem para locais; rótulos de retenção para itens. DLP em simulação só registra.",ms:["m_prot","m_dlp"]},
+ {id:"l6",d:"d2",tp:["d2-3","d2-4"],t:"Auditoria, Content search e Compliance Manager",min:35,req:"Trial de 30 dias do Microsoft 365 E5",goal:"Investigar atividade de usuários, pesquisar conteúdo e avaliar a postura de conformidade.",
+  steps:["No Purview, abra <b>Audit</b>, defina o período das últimas 24 horas e filtre pelo usuário Ana; procure atividades como acesso a arquivo e exclusão.","Em <b>eDiscovery</b>, adicione seu usuário ao grupo de funções <b>eDiscovery Manager</b> e crie uma <b>Content search</b> por uma palavra que você enviou em um e-mail de teste, nas caixas da Ana e do Bruno.","Veja a estimativa de resultados e a prévia. Não exporte dados reais.","Em <b>Compliance Manager</b>, abra uma avaliação padrão e leia duas ações de melhoria e a pontuação.","Em <b>Data classification</b>, abra o <b>Content explorer</b> e o <b>Activity explorer</b> e veja o que apareceu do Lab 5.","Opcional: em <b>DSPM for AI</b>, leia as recomendações e a avaliação de risco de dados."],
+  code:"Connect-IPPSSession\nSearch-UnifiedAuditLog -StartDate (Get-Date).AddDays(-1) -EndDate (Get-Date) -UserIds ana.teste@<dominio> -ResultSize 50 | Select-Object CreationDate, Operations",
+  check:["A auditoria mostra as atividades da Ana.","A Content search estimou resultados nas caixas escolhidas."],peg:"Audit registra atividade; Content search encontra conteúdo; Compliance Manager mede a postura e sugere ações.",ms:["m_audit"]},
+ {id:"l7",d:"d2",tp:["d2-5"],t:"Oversharing: governança de acesso a dados no SharePoint",min:40,req:"Licença do Microsoft 365 Copilot ou do SharePoint Advanced Management (a licença do Copilot inclui o SAM). Sem ela, faça só os passos 1, 2 e 6",goal:"Encontrar compartilhamento excessivo com relatórios e conter o risco antes de liberar o Copilot.",
+  steps:["Crie o site <code>RH-Teste</code> e suba três arquivos. Compartilhe um deles com <b>Pessoas da sua organização</b> e outro com um grupo pequeno.","Confira em <b>Manage access</b> quem alcança cada arquivo.","No <b>centro de administração do SharePoint</b>, em <b>Reports</b> &gt; <b>Data access governance</b>, execute o relatório de conteúdo compartilhado com todos (exceto externos) e o de links de compartilhamento.","Abra o relatório gerado e localize o <code>RH-Teste</code>.","Em <b>Active sites</b> &gt; <code>RH-Teste</code> &gt; <b>Policies</b>, aplique o <b>Restricted access control</b> a um grupo só da Ana e, depois, o <b>Restricted content discovery</b> em outro site, e compare o efeito.","Sem a licença do SAM: reduza o escopo dos links, remova a herança onde necessário e rotule os arquivos com o rótulo do Lab 5.","Limpeza: remova as restrições e exclua o site."],
+  code:"Connect-SPOService -Url https://<tenant>-admin.sharepoint.com\nGet-SPOSite -Identity https://<tenant>.sharepoint.com/sites/RH-Teste | Select-Object Url, SharingCapability, LockState",
+  check:["O relatório de governança listou o site com conteúdo compartilhado amplamente.","Com o controle de acesso restrito, o Bruno perdeu o acesso mesmo com o link."],peg:"Restricted access control muda o acesso; restricted content discovery só tira o conteúdo de pesquisa e Copilot.",ms:["m_sp"]},
+ {id:"l8",d:"d3",tp:["d3-1","d3-2","d3-3"],t:"Administração do Copilot e de agentes",min:45,req:"Licença ou trial do Microsoft 365 Copilot (se houver); o pay-as-you-go exige uma assinatura do Azure e cobra pelo consumo, então use um orçamento baixo e remova a política ao fim",goal:"Atribuir e retirar a licença do Copilot, ler relatórios de uso, configurar cobrança por consumo e governar um agente.",
+  steps:["No <b>centro de administração do Microsoft 365</b>, atribua a licença do Microsoft 365 Copilot à Ana (a licença E5 já está nela). Para o Bruno, desmarque o plano do Copilot.","Entre como Ana no Copilot, use um prompt, <b>salve</b> o prompt, compartilhe-o com o Bruno e agende um resumo semanal.","No centro de administração, abra <b>Reports</b> &gt; <b>Usage</b> &gt; <b>Microsoft 365 Copilot</b> e leia os usuários ativos (os dados podem demorar). Abra também o <b>Copilot Dashboard</b> do Viva Insights.","Em <b>Copilot</b> &gt; <b>Billing</b>, crie uma <b>política de cobrança pay-as-you-go</b> vinculada a uma assinatura do Azure, cobrindo só o grupo de teste. Defina um orçamento baixo em Cost Management.","Como Ana, crie um agente simples no <b>Agent Builder</b> com instruções e um site do SharePoint como conhecimento.","No centro de administração, abra o <b>inventário de agentes</b>, defina a disponibilidade do agente só para o grupo de teste e pratique <b>bloquear</b> e <b>remover</b>.","No <b>centro de administração do Power Platform</b>, localize o ambiente em que os agentes do Copilot Studio ficam.","Limpeza: exclua o agente, a política de cobrança e a licença."],
+  code:"# Atribuição por PowerShell (confira o SkuPartNumber do Copilot com Get-MgSubscribedSku)\nConnect-MgGraph -Scopes 'User.ReadWrite.All','Organization.Read.All'\n$sku = Get-MgSubscribedSku | Where-Object SkuPartNumber -like '*COPILOT*'\nSet-MgUserLicense -UserId 'ana.teste@<dominio>' -AddLicenses @{SkuId=$sku.SkuId} -RemoveLicenses @()\nGet-MgUserLicenseDetail -UserId 'ana.teste@<dominio>' | Select-Object SkuPartNumber\n\n# limpeza\nSet-MgUserLicense -UserId 'ana.teste@<dominio>' -AddLicenses @() -RemoveLicenses @($sku.SkuId)",
+  check:["A Ana usa o Copilot; o Bruno não vê o recurso.","O agente só está disponível para o grupo definido e consta no inventário."],peg:"Licença mensal por usuário x pay-as-you-go por consumo em assinatura do Azure; o administrador aprova, bloqueia e acompanha agentes.",ms:["m_admcop","m_admag"]}
+];
+var VIEWS=["plano","d1","d2","d3","simulados","pegadinhas","marcadores","relatos","laboratorios"];
+
+function dayDone(day){return day.tasks.every(function(t){return S.tasks[t[0]];});}
+function renderPlan(){
+  var cur=-1;PLAN.forEach(function(d,i){if(cur<0&&!dayDone(d))cur=i;});
+  var html="";
+  PLAN.forEach(function(day,i){
+    var done=dayDone(day),isCur=i===cur;
+    var cls="day"+(isCur?" today":"")+(done?" past":"")+(day.exam?" exam":"");
+    var tag=done?"concluído":(isCur?"agora":"");
+    html+='<div class="'+cls+'"><div class="dl">'+day.label+(tag?"<small>"+tag+"</small>":"")+'</div><div class="dt">'+esc(day.title)+'</div>'+(day.desc?'<div class="dd">'+esc(day.desc)+'</div>':'')+'<ul class="tasks">';
+    day.tasks.forEach(function(tk){
+      var go="",g=tk[2];
+      if(g){
+        if(/^d\d+q$/.test(g)){go='<button class="go" data-goquiz="'+g.slice(1,-1)+'">Fazer</button>';}
+        else if(GO[g]){var ext=GO[g][0].indexOf("http")===0;go='<a class="go" href="'+GO[g][0]+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+GO[g][1]+'</a>';}
+        else if(/^d\d(-\d+)?$/.test(g)){go='<a class="go" href="#'+g+'">Ler</a>';}
+      }
+      html+='<li><label><input type="checkbox" id="task-'+tk[0]+'" data-task="'+tk[0]+'"'+(S.tasks[tk[0]]?" checked":"")+'><span>'+esc(tk[1])+'</span></label>'+go+'</li>';
+    });
+    html+="</ul></div>";
+  });
+  document.getElementById("days").innerHTML=html;
+  var c=document.getElementById("cd"),cs=document.getElementById("cdsub");
+  if(cur<0){c.textContent="Pronto";cs.textContent="plano concluído · boa prova";}
+  else if(PLAN[cur].exam){c.textContent="Prova";cs.textContent="todos os 7 dias concluídos";}
+  else{c.textContent=PLAN[cur].label;cs.textContent="de 7 · "+PLAN[cur].title;}
+}
+function renderMeters(){
+  var all=0,done=0;PLAN.forEach(function(d){d.tasks.forEach(function(t){all++;if(S.tasks[t[0]])done++;});});
+  document.getElementById("planbar").style.width=(all?done/all*100:0)+"%";
+  document.getElementById("plantxt").textContent=done+" de "+all+" tarefas do plano";
+  var best=S.history.reduce(function(m,h){return Math.max(m,h.pct);},-1);
+  document.getElementById("stBest").textContent=best<0?"—":best+"%";
+  document.getElementById("stRuns").textContent=S.history.length;
+  var w=S.wrong.filter(function(id){return QI[id];}).length;
+  document.getElementById("stWrong").textContent=w;
+  document.getElementById("navwrong").textContent=w?w+" a revisar":"";
+  document.getElementById("errinfo").textContent=w?w+" questões que você errou e ainda não acertou.":"Nenhum erro pendente. Faça um simulado primeiro.";
+  document.getElementById("errbtn").disabled=!w;
+  Object.keys(DN).forEach(function(d){
+    var el=document.querySelector('[data-done="'+d+'"]');if(el)el.textContent=S.studied[d]?" ✓":"";
+    var b=document.querySelector('button.study[data-d="'+d+'"]');if(b)b.textContent=S.studied[d]?"Estudado ✓ (desmarcar)":"Marcar como estudado";
+  });
+  renderHistory();
+}
+document.addEventListener("change",function(e){
+  var t=e.target;if(t.dataset&&t.dataset.task){S.tasks[t.dataset.task]=t.checked;save();renderPlan();renderMeters();}
+});
+var QI={};Q.forEach(function(q){QI[q.id]=q;});
+document.getElementById("bankinfo").textContent="Banco com "+Q.length+" questões · 3 simulados";
+Q.forEach(function(q){if(!q.r)q.r=RMAP[q.id]||DLINK[q.d];});
+/* três simulados fixos: cada domínio dividido em três partes iguais, sem repetição */
+var VERS=[[],[],[]];(function(){var cnt={};Q.forEach(function(q){var k=cnt[q.d]||0;q.v=k%3;cnt[q.d]=k+1;VERS[q.v].push(q);});})();
+var Z=null,tick=null;
+function pick(mode,dom,ver){
+  if(mode==="v"||mode==="vp")return shuffle(VERS[ver].slice());
+  if(mode==="aleatorio"){var out=[];Object.keys(WEIGHT).forEach(function(d){out=out.concat(shuffle(Q.filter(function(q){return q.d===d;})).slice(0,WEIGHT[d]));});return shuffle(out);}
+  if(mode==="dominio"){var ds=String(dom).split("");return shuffle(Q.filter(function(q){return ds.indexOf(q.d.slice(1))>=0;}));}
+  if(mode==="erros")return shuffle(Q.filter(function(q){return S.wrong.indexOf(q.id)>=0;}));
+  return shuffle(Q.slice());
+}
+function start(mode,dom,ver){
+  var list=pick(mode,dom,ver);if(!list.length)return;
+  Z={mode:mode,dom:dom,ver:ver,items:list.map(function(q){return {q:q,order:shuffle(q.o.map(function(_,i){return i;})),a:null,checked:false};}),i:0,exam:mode==="vp",endAt:null};
+  if(Z.exam&&!(window.MSLH&&MSLH.get("noTimer"))){Z.endAt=Date.now()+Math.round(list.length*100/60*(window.MSLH?MSLH.get("examTime"):1))*60000;}
+  document.getElementById("chooser").hidden=true;document.getElementById("quiz").hidden=false;
+  if(location.hash!=="#simulados")location.hash="#simulados";
+  clearInterval(tick);if(Z.endAt){tick=setInterval(updTimer,1000);}
+  renderQ();window.scrollTo(0,0);
+}
+function modeName(){
+  if(Z.mode==="v")return "Simulado "+(Z.ver+1)+" · treino";
+  if(Z.mode==="vp")return "Simulado "+(Z.ver+1)+" · prova";
+  if(Z.mode==="aleatorio")return "Aleatório";
+  if(Z.mode==="erros")return "Revisar erros";
+  var ds=String(Z.dom).split("");return ds.length>1?"Domínios "+ds.join(", ").replace(/, (\d)$/," e $1"):"Domínio "+ds[0]+" · "+DN["d"+ds[0]];
+}
+function updTimer(){
+  if(!Z||!Z.endAt)return;var ms=Z.endAt-Date.now(),el=document.getElementById("tmr");
+  if(ms<=0){finish();return;}
+  var m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);
+  if(el){el.textContent=m+":"+String(s).padStart(2,"0");el.classList.toggle("low",ms<5*60000);}
+}
+function learnMore(q){var l=LINK[q.r];return l?'<a href="'+l[1]+'" target="_blank" rel="noopener">Saiba mais: '+esc(l[0])+' ↗</a>':'';}
+function explain(it){
+  var q=it.q,ok=it.a===q.c,letter="ABCD".charAt(it.order.indexOf(q.c));
+  return '<div class="fb '+(ok?"ok":"no")+'" role="status"><b>'+(it.a===null?"Sem resposta.":(ok?"Correto.":"Incorreto."))+'</b>'+
+    '<div class="ans">Resposta correta: <b>'+letter+'</b> · '+fmt(q.o[q.c])+'</div>'+
+    '<div><b>Por quê:</b> '+fmt(q.e)+'</div>'+learnMore(q)+'</div>';
+}
+function renderQ(){
+  var it=Z.items[Z.i],q=it.q,n=Z.items.length,last=Z.i===n-1;
+  var h='<div class="qhead"><span class="chip">'+esc(modeName())+'</span><span>Questão '+(Z.i+1)+' de '+n+'</span><span>Domínio '+q.d.slice(1)+' · '+DN[q.d]+'</span><span class="spacer"></span>'+(Z.endAt?'<span class="timer" id="tmr" aria-live="off"></span>':'')+'</div>';
+  h+='<div class="meter"><i style="width:'+((Z.i)/n*100)+'%"></i></div>';
+  h+='<div class="qtext">'+fmt(q.p)+'</div><div class="opts">';
+  it.order.forEach(function(oi,pos){
+    var cls="opt";
+    if(it.checked){if(oi===q.c)cls+=" right";else if(it.a===oi)cls+=" wrong";}
+    else if(it.a===oi)cls+=" sel";
+    h+='<button class="'+cls+'" data-opt="'+oi+'"'+(it.checked?" disabled":"")+' aria-pressed="'+(it.a===oi)+'"><span class="k">'+"ABCD".charAt(pos)+'</span><span>'+fmt(q.o[oi])+'</span></button>';
+  });
+  h+='</div>';
+  if(it.checked)h+=explain(it);
+  h+='<div class="row"><button data-act="sair">Sair</button><span class="spacer"></span>';
+  h+='<button data-act="prev"'+(Z.i===0?" disabled":"")+'>Anterior</button>';
+  if(Z.exam){
+    h+=last?'<button class="primary" data-act="fim">Entregar</button>':'<button class="primary" data-act="next">Próxima</button>';
+    h+='</div><p class="muted" style="font-size:13px">'+Z.items.filter(function(x){return x.a!==null;}).length+' de '+n+' respondidas. Modo prova: as respostas aparecem só no fim, como no exame.</p>';
+  }else{
+    if(!it.checked)h+='<button class="primary" data-act="check"'+(it.a===null?" disabled":"")+'>Verificar resposta</button>';
+    h+=last?'<button class="'+(it.checked?"primary":"")+'" data-act="fim">Ver resultado</button>':'<button class="'+(it.checked?"primary":"")+'" data-act="next">'+(it.checked||it.a!==null?"Próxima":"Pular")+'</button>';
+    h+='</div>';
+  }
+  document.getElementById("quiz").innerHTML=h;updTimer();
+}
+function finish(){
+  clearInterval(tick);tick=null;
+  var by={},right=0,n=Z.items.length;
+  Z.items.forEach(function(it){
+    var d=it.q.d;by[d]=by[d]||{r:0,t:0};by[d].t++;
+    var ok=it.a===it.q.c;if(ok){right++;by[d].r++;}
+    var k=S.wrong.indexOf(it.q.id);
+    if(ok&&k>=0)S.wrong.splice(k,1);
+    if(!ok&&k<0)S.wrong.push(it.q.id);
+  });
+  var pct=Math.round(right/n*100);
+  if(Z.mode==="v"||Z.mode==="vp"){S.best=S.best||{};var key="s"+Z.ver;S.best[key]=Math.max(S.best[key]||0,pct);}
+  S.history.unshift({when:new Date().toISOString(),mode:modeName(),r:right,t:n,pct:pct});S.history=S.history.slice(0,30);save();
+  var h='<div class="eyebrow">'+esc(modeName())+'</div><h1>Resultado</h1>';
+  h+='<div class="score"><span class="big">'+pct+'%</span><div><div>'+right+' de '+n+' corretas</div><span class="pass '+(pct>=70?"y":"n")+'">'+(pct>=70?"acima da linha de 70%":"abaixo da linha de 70%")+'</span></div></div>';
+  h+='<div class="panel"><h3>Por domínio</h3>';
+  Object.keys(DN).forEach(function(k){if(!by[k])return;var p=Math.round(by[k].r/by[k].t*100);
+    h+='<div class="dbar"><span>'+k.slice(1)+' · '+DN[k]+'</span><span class="tr"><i style="width:'+p+'%;background:'+(p>=70?"var(--good)":"var(--bad)")+'"></i><span class="line70"></span></span><span>'+by[k].r+'/'+by[k].t+'</span></div>';});
+  h+='<p class="muted" style="font-size:12.5px">A marca vertical indica 70%, aproximação da nota de corte.</p></div>';
+  var rv=Z.items.filter(function(it){return Z.exam||it.a!==it.q.c;});
+  h+='<h2>'+(Z.exam?"Correção completa":"Questões para revisar")+'</h2><div class="review">';
+  if(!rv.length)h+='<p class="empty">Nenhum erro neste simulado.</p>';
+  rv.forEach(function(it){var ok=it.a===it.q.c;
+    h+='<div class="rv '+(ok?"good":"bad")+'"><div><b>'+fmt(it.q.p)+'</b></div>';
+    if(!ok)h+='<div>Sua resposta: '+(it.a===null?"<i>em branco</i>":fmt(it.q.o[it.a]))+'</div>';
+    h+='<div>Correta: <b>'+fmt(it.q.o[it.q.c])+'</b></div><div class="muted"><b>Por quê:</b> '+fmt(it.q.e)+'</div>'+learnMore(it.q)+'</div>';});
+  h+='</div><div class="row"><button class="primary" data-act="sair">Voltar aos simulados</button>'+(S.wrong.length?'<button data-start="erros">Revisar erros ('+S.wrong.length+')</button>':'')+'</div>';
+  document.getElementById("quiz").innerHTML=h;window.scrollTo(0,0);
+  Z=null;renderMeters();
+}
+function exitQuiz(){clearInterval(tick);tick=null;Z=null;document.getElementById("quiz").hidden=true;document.getElementById("chooser").hidden=false;renderMeters();}
+function renderHistory(){
+  var b=S.best||{};
+  [0,1,2].forEach(function(v){var el=document.getElementById("best"+v);if(el)el.innerHTML=b["s"+v]!==undefined?'Melhor nota: <b>'+b["s"+v]+'%</b>':'Ainda não feito';});
+  var el=document.getElementById("history");
+  if(!S.history.length){el.innerHTML='<p class="empty">Nenhum simulado feito ainda. Comece pelo Simulado 1 no modo treino.</p>';return;}
+  var h='<div class="tbl"><table><tr><th>Quando</th><th>Modo</th><th>Acertos</th><th>Nota</th></tr>';
+  S.history.slice(0,12).forEach(function(x){var d=new Date(x.when);
+    h+='<tr><td class="num">'+String(d.getDate()).padStart(2,"0")+'/'+String(d.getMonth()+1).padStart(2,"0")+' '+String(d.getHours()).padStart(2,"0")+':'+String(d.getMinutes()).padStart(2,"0")+'</td><td>'+esc(x.mode)+'</td><td class="num">'+x.r+'/'+x.t+'</td><td class="num"><b style="color:'+(x.pct>=70?"var(--good)":"var(--bad)")+'">'+x.pct+'%</b></td></tr>';});
+  el.innerHTML=h+'</table></div>';
+}
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.start){var m=b.dataset.start;start(m,m==="dominio"?document.getElementById("domsel").value:null,b.dataset.ver!==undefined?Number(b.dataset.ver):null);return;}
+  if(b.dataset.quiz){start("dominio",b.dataset.quiz.slice(1),null);return;}
+  if(b.dataset.goquiz){start("dominio",b.dataset.goquiz,null);return;}
+  if(b.classList.contains("study")){var d=b.dataset.d;S.studied[d]=!S.studied[d];save();renderMeters();return;}
+  if(b.dataset.opt!==undefined&&Z){var it=Z.items[Z.i];if(it.checked)return;it.a=Number(b.dataset.opt);renderQ();return;}
+  var a=b.dataset.act;if(!a)return;
+  if(a==="sair"){exitQuiz();return;}
+  if(!Z)return;
+  if(a==="check"){var c=Z.items[Z.i];if(c.a===null)return;c.checked=true;renderQ();var f=document.querySelector("#quiz .fb");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"});}
+  else if(a==="next"){Z.i++;renderQ();window.scrollTo(0,0);}
+  else if(a==="prev"){Z.i--;renderQ();window.scrollTo(0,0);}
+  else if(a==="fim"){finish();}
+});
+
+var NMOD=Object.keys(MSMOD).length;
+function modLink(k){var m=MSMOD[k];return '<a href="'+ML+m[1]+'" target="_blank" rel="noopener">'+esc(m[0])+' ↗</a>';}
+function topics(d){var out=[];document.querySelectorAll('section[data-view="'+d+'"] h2[id]').forEach(function(h){if(/-peg$/.test(h.id))return;var i=Number(h.id.split("-")[1])-1;out.push({id:h.id,label:h.textContent.replace(/^\d+\.\s*/,"").trim(),ms:(MAPMS[d]&&MAPMS[d][i])||[]});});return out;}
+function bmRows(d){return topics(d).map(function(t){var b=S.bm[t.id]||{};
+  var lk=labsFor(t.id).map(function(x){return '<a class="lablink" href="#lab-'+x.id+'">'+(S.labs[x.id]?"✓ ":"")+'Lab '+x.id.slice(1)+'</a>';}).join("");
+  return '<div class="bmrow"><div><a href="#'+t.id+'">'+esc(t.label)+'</a>'+lk+'<span class="ms">Microsoft Learn: '+t.ms.map(modLink).join(" · ")+'</span></div>'+
+  '<label><input type="checkbox" data-bm="'+t.id+'" data-k="h"'+(b.h?" checked":"")+'>Estudei aqui</label>'+
+  '<label><input type="checkbox" data-bm="'+t.id+'" data-k="m"'+(b.m?" checked":"")+'>Li no MS Learn</label></div>';}).join("");}
+function bmCount(d){var t=topics(d),h=0,m=0;t.forEach(function(x){var b=S.bm[x.id]||{};if(b.h)h++;if(b.m)m++;});return {n:t.length,h:h,m:m};}
+function renderBM(){
+  var TH=0,TM=0,TN=0,all="";
+  Object.keys(DN).forEach(function(d){var c=bmCount(d);TH+=c.h;TM+=c.m;TN+=c.n;
+    var head='<div class="bmh">Marcadores · Domínio '+d.slice(1)+' · '+DN[d]+'<span class="muted">'+c.h+'/'+c.n+' aqui · '+c.m+'/'+c.n+' no MS Learn</span></div>';
+    var box=document.querySelector('.bm[data-d="'+d+'"]');if(box)box.innerHTML=head+bmRows(d);
+    all+='<div class="bm">'+head+bmRows(d)+'</div>';});
+  document.getElementById("bmall").innerHTML=all;
+  var md=Object.keys(MSMOD).filter(function(k){return S.mod[k];}).length;
+  document.getElementById("bmHere").textContent=TH+"/"+TN;document.getElementById("bmMs").textContent=TM+"/"+TN;document.getElementById("bmMod").textContent=md+"/"+NMOD;
+  document.getElementById("navbm").textContent=TN?Math.round((TH+TM)/(2*TN)*100)+"%":"";
+  var h='<table><tr><th>Dom.</th><th>Página oficial</th><th>Domínios</th><th>Concluído</th></tr>';
+  Object.keys(MSMOD).sort(function(a,b){return MSMOD[a][2]-MSMOD[b][2];}).forEach(function(k){
+    h+='<tr><td class="num">'+MSMOD[k][2]+'</td><td>'+modLink(k)+'</td><td class="num">'+MODDOM[k]+'</td><td><input type="checkbox" data-mod="'+k+'"'+(S.mod[k]?" checked":"")+' aria-label="Concluído" class="ck"></td></tr>';});
+  document.getElementById("modlist").innerHTML=h+'</table>';
+}
+document.addEventListener("change",function(e){var t=e.target;
+  if(t.dataset&&t.dataset.bm){var b=S.bm[t.dataset.bm]||{};b[t.dataset.k]=t.checked;S.bm[t.dataset.bm]=b;save();renderBM();}
+  else if(t.dataset&&t.dataset.mod){S.mod[t.dataset.mod]=t.checked;save();renderBM();}
+});
+var LF="all";
+function labsFor(topic){return LABS.filter(function(x){return x.tp.indexOf(topic)>=0;});}
+function labHTML(x){
+  var n=x.id.slice(1),done=!!S.labs[x.id],dn=x.d==="d0"?"Preparação":"Domínio "+x.d.slice(1)+" · "+DN[x.d];
+  var ent=/hora/.test(x.req);
+  var h='<details class="lab'+(done?" done":"")+'" id="lab-'+x.id+'"><summary><span class="ln">LAB '+n+'</span><span class="lt">'+x.t+'</span>'+(done?'<span class="ok">✓ feito</span>':'<span></span>')+
+   '<span class="lm">'+dn+' · ~'+x.min+' min<span class="req'+(ent?" ent":"")+'">'+x.req+'</span></span></summary><div class="lb">';
+  h+='<p><b>Objetivo:</b> '+x.goal+'</p><ol>'+x.steps.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ol>';
+  if(x.code)h+='<pre><code>'+esc(x.code)+'</code></pre><div class="copyrow"><button data-copy="'+x.id+'">Copiar código</button></div>';
+  h+='<div class="chk"><b>Confira:</b><ul>'+x.check.map(function(c){return "<li>"+c+"</li>";}).join("")+'</ul></div>';
+  if(x.peg)h+='<div class="pg"><b>Pegadinha que este lab fixa:</b> '+x.peg+'</div>';
+  h+='<div class="links">'+x.tp.map(function(t){var el=document.getElementById(t);return '<a href="#'+t+'">Teoria: '+esc(el?el.textContent.replace(/^\d+\.\s*/,"").trim():t)+'</a>';}).join("")+
+    x.ms.map(function(k){return '<a href="'+ML+MSMOD[k][1]+'" target="_blank" rel="noopener">MS Learn: '+esc(MSMOD[k][0])+' ↗</a>';}).join("")+'</div>';
+  h+='<label><input type="checkbox" data-lab="'+x.id+'"'+(done?" checked":"")+'>Fiz este lab e conferi o resultado</label></div></details>';
+  return h;
+}
+function renderLabs(){
+  var list=LABS.filter(function(x){if(LF==="all")return true;if(LF==="pend")return !S.labs[x.id];return x.d===LF||(LF==="d1"&&x.d==="d0");});
+  var open={};document.querySelectorAll("details.lab[open]").forEach(function(d){open[d.id]=1;});
+  document.getElementById("lablist").innerHTML=list.map(labHTML).join("")||'<p class="empty">Nenhum lab pendente aqui.</p>';
+  Object.keys(open).forEach(function(id){var d=document.getElementById(id);if(d)d.open=true;});
+  var done=LABS.filter(function(x){return S.labs[x.id];}),rest=LABS.filter(function(x){return !S.labs[x.id];}).reduce(function(m,x){return m+x.min;},0);
+  document.getElementById("labDone").textContent=done.length+"/"+LABS.length;
+  document.getElementById("labMin").textContent=(Math.round(rest/6)/10).toString().replace(".",",")+" h";
+  document.getElementById("navlab").textContent=done.length+"/"+LABS.length;
+}
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.lab){S.labs[t.dataset.lab]=t.checked;save();renderLabs();renderBM();}});
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-lf]");if(b){LF=b.dataset.lf;document.querySelectorAll("[data-lf]").forEach(function(x){x.classList.toggle("on",x===b);});renderLabs();return;}
+  var c=e.target.closest("[data-copy]");if(c){var x=LABS.filter(function(l){return l.id===c.dataset.copy;})[0];
+    var fail=function(){c.textContent="Selecione e copie manualmente";var pre=c.parentNode.previousElementSibling;if(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}};
+    try{navigator.clipboard.writeText(x.code).then(function(){c.textContent="Copiado ✓";setTimeout(function(){c.textContent="Copiar código";},1500);},fail);}catch(err){fail();}}
+});
+/* ---------- Sincronização com a conta Claude ---------- */
+var SY={ref:null,busy:false,again:false,t:null};
+function syncMsg(t,ok){var el=document.getElementById("syncst");if(el){el.textContent=t;el.className="sync"+(ok?" ok":"");}}
+function scheduleRemote(){if(!SY.ref)return;clearTimeout(SY.t);SY.t=setTimeout(pushRemote,1200);}
+function pushRemote(){if(!SY.ref)return;if(SY.busy){SY.again=true;return;}SY.busy=true;
+  SY.ref.set({state:JSON.stringify(S),updatedAt:S.updatedAt||Date.now()}).then(function(){syncMsg("Progresso salvo na sua conta Claude ✓",true);},function(e){syncMsg(e&&e.code==="quota_exceeded"?"Sem espaço na conta; salvo só neste navegador":"Não consegui salvar na conta agora; salvo neste navegador");}).then(function(){SY.busy=false;if(SY.again){SY.again=false;pushRemote();}});}
+function localHasData(){return Object.keys(S.tasks).length||S.history.length||Object.keys(S.labs).length||Object.keys(S.bm).length||Object.keys(S.mod).length||Object.keys(S.studied).length;}
+function rerenderAll(){renderPlan();renderMeters();renderLabs();renderBM();}
+(async function(){
+  try{
+    if(!window.claude||typeof window.claude.use!=="function"){syncMsg("Salvo só neste navegador");return;}
+    var db=await window.claude.use("db"),user=await window.claude.use("user");
+    if(!db||!user){syncMsg("Salvo só neste navegador (abra logado no claude.ai para sincronizar)");return;}
+    var id=await user.id();if(!id){syncMsg("Salvo só neste navegador");return;}
+    var ref=db.collection("data/users/"+id).doc("ab900");
+    var timer=setTimeout(function(){syncMsg("A conta ainda não respondeu; salvando neste navegador");},10000);
+    var snap;
+    try{snap=await ref.get();}catch(e){clearTimeout(timer);syncMsg("Não consegui ler a conta; salvo neste navegador");return;}
+    clearTimeout(timer);SY.ref=ref;
+    var remote=null;
+    if(snap.exists){try{var d=snap.data();remote=JSON.parse(d.state);remote.updatedAt=d.updatedAt||remote.updatedAt||0;}catch(e){remote=null;}}
+    var localT=S.updatedAt||0;
+    if(remote&&(!localHasData()||remote.updatedAt>=localT)){applyState(remote);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}rerenderAll();syncMsg("Progresso carregado da sua conta Claude ✓",true);}
+    else if(localHasData()){if(!S.updatedAt)S.updatedAt=Date.now();pushRemote();}
+    else syncMsg("Sincronização ativa: o progresso fica salvo na sua conta Claude",true);
+  }catch(e){syncMsg("Salvo só neste navegador");}
+})();
+/* ---------- Rotas ---------- */
+var cur=null;
+function route(){
+  var h=location.hash.slice(1),sub=null,mm=h.match(/^(d\d)-([a-z0-9]+)$/);if(mm){sub=h;h=mm[1];}
+  var lm=h.match(/^lab-(l\d+)$/);if(lm){sub=h;h="laboratorios";if(LF!=="all"){LF="all";document.querySelectorAll("[data-lf]").forEach(function(x){x.classList.toggle("on",x.dataset.lf==="all");});renderLabs();}var dd=document.getElementById(sub);if(dd)dd.open=true;}
+  if(h==="hoje")h="plano";
+  if(VIEWS.indexOf(h)<0)h="plano";
+  document.querySelectorAll("[data-view]").forEach(function(s){s.hidden=s.dataset.view!==h;});
+  document.querySelectorAll("[data-nav]").forEach(function(a){if(a.dataset.nav===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  if(h==="simulados"&&!Z){document.getElementById("quiz").hidden=true;document.getElementById("chooser").hidden=false;}
+  if(sub){var se=document.getElementById(sub);if(se)setTimeout(function(){se.scrollIntoView({block:"start"});},0);}
+  else if(cur!==null&&cur!==h)window.scrollTo(0,0);
+  cur=h;
+}
+window.addEventListener("hashchange",route);
+
+[0,1,2].forEach(function(v){var card=document.querySelectorAll(".vers .mode")[v];if(!card)return;var n=VERS[v].length;
+  card.querySelector(".vn").textContent=n+" questões · peso da prova";card.querySelector(".vt").textContent="Prova · "+(window.MSLH&&MSLH.get("noTimer")?"sem cronômetro":Math.round(n*100/60*(window.MSLH?MSLH.get("examTime"):1))+" min");});
+renderPlan();renderMeters();renderLabs();renderBM();route();
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});}
+function focusPre(){document.querySelectorAll("pre:not([tabindex])").forEach(function(p){p.tabIndex=0;});}
+focusPre();window.addEventListener("hashchange",function(){setTimeout(focusPre,0);});
+})();
+</script>
+</body>
+</html>
