@@ -1,0 +1,4 @@
+{ "code": "SC-200", "title": "Security Operations Analyst Associate", "exam": "Microsoft Security Operations Analyst",
+  "description": "Operações de segurança com Microsoft Defender XDR e Microsoft Sentinel: configurar automação, ingestão de dados e detecções, responder a incidentes em endpoint, e-mail, identidade e nuvem, e caçar ameaças com KQL, advanced hunting e o data lake do Sentinel.",
+  "guideUpdated": "2026-10-21",
+  "published": true }

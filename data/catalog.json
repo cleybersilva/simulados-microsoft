@@ -1318,7 +1318,137 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-200",
-   "status": "soon"
+   "status": "available",
+   "path": "sc-200/",
+   "storageKey": "sc200-estudo-v1",
+   "exam": "Microsoft Security Operations Analyst",
+   "description": "Operações de segurança com Microsoft Defender XDR e Microsoft Sentinel: configurar automação, ingestão de dados e detecções, responder a incidentes em endpoint, e-mail, identidade e nuvem, e caçar ameaças com KQL, advanced hunting e o data lake do Sentinel.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 14,
+    "simulados": 3,
+    "planDays": 10,
+    "planTasks": 42,
+    "labHours": 11,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Ambiente de operações de segurança",
+      "questions": 58
+     },
+     {
+      "id": "d2",
+      "name": "Resposta a incidentes",
+      "questions": 45
+     },
+     {
+      "id": "d3",
+      "name": "Caça a ameaças",
+      "questions": 25
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 40,
+      "domain": "d0",
+      "cost": "Trial de 30 dias (Microsoft 365 E5) e assinatura Azure"
+     },
+     {
+      "id": "l1",
+      "title": "Notificações por e-mail e alert tuning no Defender XDR",
+      "minutes": 30,
+      "domain": "d1",
+      "cost": "Trial de 30 dias (Microsoft 365 E5)"
+     },
+     {
+      "id": "l2",
+      "title": "Defender for Endpoint: device group, automação e regras ASR",
+      "minutes": 60,
+      "domain": "d1",
+      "cost": "Custo baixo (VM Windows B2s por poucas horas)"
+     },
+     {
+      "id": "l3",
+      "title": "Workspace do Sentinel, roles, tiers e retenção",
+      "minutes": 35,
+      "domain": "d1",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l4",
+      "title": "Windows Security Events via AMA com data collection rule",
+      "minutes": 45,
+      "domain": "d1",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l5",
+      "title": "Azure Activity, tabela custom e threat intelligence",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l6",
+      "title": "Analytics rules: agendada, NRT e cobertura MITRE",
+      "minutes": 45,
+      "domain": "d1",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l7",
+      "title": "Automation rule e playbook do Sentinel",
+      "minutes": 45,
+      "domain": "d1",
+      "cost": "Custo baixo (Logic Apps)"
+     },
+     {
+      "id": "l8",
+      "title": "Custom detection rule no Defender XDR",
+      "minutes": 35,
+      "domain": "d1",
+      "cost": "Trial de 30 dias (Microsoft 365 E5)"
+     },
+     {
+      "id": "l9",
+      "title": "Investigação no Defender for Endpoint: timeline, live response e pacote",
+      "minutes": 50,
+      "domain": "d2",
+      "cost": "Custo baixo (VM do Lab 2)"
+     },
+     {
+      "id": "l10",
+      "title": "Incidente ponta a ponta: e-mail, identidade e Sentinel",
+      "minutes": 60,
+      "domain": "d2",
+      "cost": "Trial de 30 dias (Microsoft 365 E5)"
+     },
+     {
+      "id": "l11",
+      "title": "Purview Audit, Content search e Graph activity logs",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Trial de 30 dias (Microsoft 365 E5)"
+     },
+     {
+      "id": "l12",
+      "title": "Advanced hunting, KQL e threat analytics",
+      "minutes": 50,
+      "domain": "d3",
+      "cost": "Trial de 30 dias (Microsoft 365 E5)"
+     },
+     {
+      "id": "l13",
+      "title": "Hunting no Sentinel, data lake, summary rules e KQL jobs",
+      "minutes": 60,
+      "domain": "d3",
+      "cost": "Custo baixo a médio (ingestão e consultas no data lake)"
+     }
+    ]
+   }
   },
   {
    "code": "SC-300",

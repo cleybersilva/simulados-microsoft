@@ -1,0 +1,1528 @@
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8>
+<script src="../assets/prefs.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icons/icon.svg" type="image/svg+xml"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>SC-200 em 10 dias · Simulado e plano de estudo · Microsoft Certification Learning Hub</title>
+<meta name="description" content="Simulado gratuito para o exame SC-200 (Security Operations Analyst Associate): plano de 10 dias, 128 questões comentadas em modo treino e prova, 14 laboratórios e pegadinhas. Material independente, em português.">
+<link rel="canonical" href="https://cleybersilva.github.io/simulados-microsoft/sc-200/">
+<meta property="og:title" content="Simulado SC-200 · Microsoft Certification Learning Hub">
+<meta property="og:description" content="Plano de 10 dias, 128 questões, 14 labs. Gratuito e em português.">
+<meta property="og:image" content="https://cleybersilva.github.io/simulados-microsoft/icons/og.png">
+<meta property="og:url" content="https://cleybersilva.github.io/simulados-microsoft/sc-200/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<style>
+/* Layout: study console — fixed blueprint sidebar (domains with weight bars) beside a single reading column; on phones the sidebar folds into a scrolling tab strip. */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#14202E; --muted:#576577; --line:#D7DEE7;
+  --accent:#0E6A87; --accent-soft:#DFEFF5; --warn:#A85107; --warn-soft:#FBEBD6;
+  --good:#1D7748; --good-soft:#DFF2E7; --bad:#B0233B; --bad-soft:#F8E1E6;
+  --code-bg:#E9EEF4;
+  --purple:#6B3FBF; --purple-soft:#EEE7FA; --accent-ink:#0E6A87; --surface2:#F7F9FB;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D131A; --surface:#141D27; --ink:#E4EAF1; --muted:#95A3B4; --line:#253140;
+  --accent:#55B6D4; --accent-soft:#11303B; --warn:#EFA650; --warn-soft:#382813;
+  --good:#52C38D; --good-soft:#11311F; --bad:#F27689; --bad-soft:#3A1720; --code-bg:#1C2733; --purple:#B794F6; --purple-soft:#2A2140; --accent-ink:#7FD0E8; --surface2:#18222E; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0D131A; --surface:#141D27; --ink:#E4EAF1; --muted:#95A3B4; --line:#253140;
+  --accent:#55B6D4; --accent-soft:#11303B; --warn:#EFA650; --warn-soft:#382813;
+  --good:#52C38D; --good-soft:#11311F; --bad:#F27689; --bad-soft:#3A1720; --code-bg:#1C2733; --purple:#B794F6; --purple-soft:#2A2140; --accent-ink:#7FD0E8; --surface2:#18222E; color-scheme:dark;}
+
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:15px/1.6 var(--f-body);margin:0}
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+aside{border-right:1px solid var(--line);padding-block:28px;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:20px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
+main{padding-block:32px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));min-width:0}
+.col{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+
+.brand{display:flex;flex-direction:column;gap:4px}
+.brand .code{font:700 34px/1 var(--f-display);letter-spacing:-.02em}
+.brand .sub{color:var(--muted);font-size:13px}
+.count{background:var(--accent-soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.count b{font:700 26px/1 var(--f-display);color:var(--accent)}
+.count span{font-size:12.5px;color:var(--muted)}
+.meter{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+
+nav{display:flex;flex-direction:column;gap:2px}
+.navlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px;font-weight:600}
+nav a{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:14px}
+nav a:hover{background:var(--code-bg)}
+nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav a .pct{font:500 11.5px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+nav a .wbar{grid-column:1/-1;height:4px;background:var(--line);border-radius:99px;position:relative}
+nav a .wbar i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:99px;opacity:.75}
+nav a .done{color:var(--good);font-size:12px;margin-left:4px}
+.side-foot{margin-top:auto;font-size:12px;color:var(--muted)}
+.side-foot a{color:var(--accent)}
+
+h1{font:700 clamp(28px,4vw,38px)/1.1 var(--f-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font:700 21px/1.25 var(--f-display);margin:8px 0 0;text-wrap:balance}
+h3{font:600 15px/1.3 var(--f-body);margin:4px 0 0}
+p{margin:0;max-width:68ch}
+.lead{font-size:16.5px;color:var(--ink)}
+.eyebrow{font:500 12px var(--f-mono);color:var(--accent);letter-spacing:.04em}
+.muted{color:var(--muted)}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:68ch}
+code{font:500 .88em var(--f-mono);background:var(--code-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font:13px/1.55 var(--f-mono);background:var(--code-bg);padding:14px 16px;border-radius:8px;margin:0;overflow-x:auto}
+pre code{background:none;padding:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px}
+.note b{color:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+
+button{font:600 14px var(--f-body);cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button.primary:hover{filter:brightness(1.08)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spacer{flex:1}
+
+/* day plan */
+.days{display:flex;flex-direction:column;gap:10px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 14px}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.day.past{opacity:.82}
+.day .dl{font:700 15px/1.2 var(--f-display);grid-row:span 3}
+.day .dl small{display:block;font:500 11px var(--f-mono);color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.day.today .dl small{color:var(--accent)}
+.day.exam{border-style:dashed}
+.day .dt{font-weight:600}
+.tasks{list-style:none;padding:0;gap:4px;margin-top:4px}
+.tasks label{display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:14px}
+.tasks input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.tasks input:checked+span{color:var(--muted);text-decoration:line-through}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font:700 24px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* steps (suggestion lifecycle) */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:s;max-width:none}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.steps li::before{content:counter(s);font:700 13px var(--f-mono);color:var(--muted);display:block}
+.steps li b{display:block}
+.steps li.filter{border-color:var(--accent);background:var(--accent-soft)}
+.steps li.filter::before{color:var(--accent)}
+
+/* quiz */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.mode h3{font:700 17px var(--f-display);margin:0}
+.mode p{font-size:13.5px;color:var(--muted)}
+.mode .row{margin-top:auto}
+select{font:14px var(--f-body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.qhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted)}
+.chip{font:500 11.5px var(--f-mono);padding:3px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.timer{font:600 15px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.low{color:var(--bad)}
+.qtext{font:600 17px/1.45 var(--f-body)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;font-weight:400;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:11px 14px;line-height:1.45}
+.opt .k{font:600 13px var(--f-mono);color:var(--muted);padding-top:1px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{opacity:1;cursor:default}
+.fb{border-radius:10px;padding:12px 14px;font-size:14.5px}
+.fb.ok{background:var(--good-soft)} .fb.ok b{color:var(--good)}
+.fb.no{background:var(--bad-soft)} .fb.no b{color:var(--bad)}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.score .big{font:700 52px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.pass{font:600 13px var(--f-mono);padding:4px 10px;border-radius:99px}
+.pass.y{background:var(--good-soft);color:var(--good)} .pass.n{background:var(--bad-soft);color:var(--bad)}
+.dbar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13.5px}
+.dbar .tr{height:8px;background:var(--line);border-radius:99px;position:relative;overflow:hidden}
+.dbar .tr i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:99px}
+.dbar .tr .line70{position:absolute;top:-2px;bottom:-2px;left:70%;width:2px;background:var(--ink);opacity:.5}
+.dbar span:last-child{font:500 12.5px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.review{display:flex;flex-direction:column;gap:10px}
+.rv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface);font-size:14px;display:flex;flex-direction:column;gap:6px}
+.rv.bad{border-left:3px solid var(--bad)} .rv.good{border-left:3px solid var(--good)}
+.history{font-size:13.5px}
+.empty{color:var(--muted);font-size:14px}
+
+.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mode .best{font:500 12.5px var(--f-mono);color:var(--muted)}
+.mode .best b{color:var(--ink)}
+.fb{display:flex;flex-direction:column;gap:8px;line-height:1.5}
+.fb .ans{font-size:15px}
+.fb a,.rv a{color:var(--accent);font-weight:600;text-decoration:none;font-size:14px}
+.fb a:hover,.rv a:hover{text-decoration:underline}
+/* recursos trazidos do GH-900 */
+.col>*{min-width:0}
+main .col>section.col,#chooser,#quiz{width:100%}
+.bm,.bmrow>div{min-width:0;overflow-wrap:anywhere}
+.count .sync{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+.count .sync.ok{color:var(--good)}
+.day.past .dl small{color:var(--good)}
+.day .dd{font-size:13px;color:var(--muted)}
+.tasks li{display:flex;align-items:flex-start;gap:4px;flex-wrap:wrap}
+.tasks li label{flex:1;min-width:0}
+.tasks .go{font-size:12.5px;color:var(--accent-ink);text-decoration:none;margin-left:6px;white-space:nowrap;padding-top:1px}
+.tasks button.go{border:0;background:none;padding:1px 0 0 6px;font:500 12.5px var(--f-body);cursor:pointer}
+.tasks .go:hover{text-decoration:underline}
+.exam-tip{border-left:3px solid var(--purple);background:var(--purple-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px;display:flex;flex-direction:column;gap:6px}
+.exam-tip b.t{color:var(--purple);font:600 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fact b{display:block;font:700 19px/1.15 var(--f-display);font-variant-numeric:tabular-nums}
+.fact span{font-size:12.5px;color:var(--muted)}
+.peg td:first-child{width:38%;font-weight:600}
+.bm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.bm .bmh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:600;font-size:14px}
+.bm .bmh span.muted{font-weight:400;font-size:12.5px}
+.bmrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;font-size:13.5px;padding:6px 0;border-top:1px solid var(--line)}
+.bmrow:first-of-type{border-top:0}
+.bmrow a{color:var(--ink);text-decoration:none}
+.bmrow a:hover{color:var(--accent-ink);text-decoration:underline}
+.bmrow label{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:12.5px;color:var(--muted);cursor:pointer}
+.bmrow label input,.ck{accent-color:var(--accent);width:15px;height:15px}
+.bmrow .ms{display:block;font-size:12px;color:var(--muted)}
+.bmrow .ms a{color:var(--accent-ink)}
+.bmrow .lablink{font-size:12px;color:var(--purple);font-weight:600;margin-left:6px}
+.chipbtn{font:500 13px var(--f-body);padding:6px 12px;border-radius:99px}
+.chipbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+details.lab{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0}
+details.lab[open]{border-color:var(--accent)}
+details.lab.done{opacity:.78}
+details.lab summary{cursor:pointer;list-style:none;padding:14px 16px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+details.lab summary::-webkit-details-marker{display:none}
+details.lab summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+details.lab summary .ln{font:700 13px var(--f-mono);color:var(--purple)}
+details.lab summary .lt{font:600 15.5px/1.3 var(--f-body)}
+details.lab summary .lm{font-size:12.5px;color:var(--muted);grid-column:2}
+details.lab summary .ok{font:600 12px var(--f-mono);color:var(--good)}
+details.lab .lb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)}
+details.lab ol{font-size:14.5px}
+details.lab .req{font:500 11.5px var(--f-mono);padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);margin-left:6px;display:inline-block;max-width:100%}
+details.lab .req.ent{background:var(--warn-soft);color:var(--warn)}
+details.lab .chk{background:var(--good-soft);border-radius:8px;padding:10px 12px;font-size:14px}
+details.lab .chk b{color:var(--good)}
+details.lab .pg{background:var(--purple-soft);border-radius:8px;padding:10px 12px;font-size:14px}
+details.lab .pg b{color:var(--purple)}
+details.lab .links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px}
+details.lab .links a{color:var(--accent-ink);text-decoration:none;font-weight:600}
+details.lab .links a:hover{text-decoration:underline}
+details.lab label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;font-weight:600}
+details.lab label input{accent-color:var(--good);width:17px;height:17px}
+.copyrow{display:flex;justify-content:flex-end}
+.copyrow button{font-size:12.5px;padding:5px 10px}
+@media (max-width:600px){.bmrow{grid-template-columns:minmax(0,1fr)}.bmrow label{white-space:normal}details.lab summary{grid-template-columns:44px minmax(0,1fr)}details.lab summary .ok{grid-column:2}}
+@media (max-width:700px){.vers{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding-block:18px 10px;padding-right:max(16px, env(safe-area-inset-right, 0px));padding-left:max(16px, env(safe-area-inset-left, 0px));gap:14px}
+  .brandrow{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+  nav{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:6px}
+  nav .navlabel{display:none}
+  nav a{white-space:nowrap;grid-template-columns:auto auto}
+  nav a .wbar{display:none}
+  .side-foot{display:none}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .modes,.stats{grid-template-columns:minmax(0,1fr)}
+  .dbar{grid-template-columns:110px minmax(0,1fr) 48px}
+  .day{grid-template-columns:minmax(0,1fr)}
+  .day .dl{grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Tema AI-200 · "cobalto": painel de controle escuro (sidebar fixa em tinta) ao lado de uma folha clara com
+   cantos retos, títulos marcados por régua lateral e blocos de código sempre escuros, como num terminal. */
+:root{
+  --bg:#F4F5FA; --surface:#FFFFFF; --surface2:#ECEEF7; --ink:#171A2B; --muted:#5A5F78; --line:#D9DCEA;
+  --accent:#3B3DCF; --accent-soft:#E5E6FB; --accent-ink:#3133B4;
+  --warn:#965800; --warn-soft:#FAEDD4; --good:#1C774A; --good-soft:#DCF0E4; --bad:#B0283A; --bad-soft:#F8DFE3;
+  --code-bg:#EAECF6; --purple:#0B7584; --purple-soft:#DAEFF1;
+  --side-bg:#14173A; --side-ink:#E8E9F8; --side-muted:#A4A8CC; --side-line:#2B2F5C; --side-hover:#1E2250; --side-accent:#A3A5FF; --side-good:#7EDDAA;
+  --pre-bg:#151832; --pre-ink:#E2E4FF; --pre-line:#2A2E55;
+  --f-display:"Sora", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
+  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF;
+  --warn:#EFAE55; --warn-soft:#38290F; --good:#58C991; --good-soft:#113121; --bad:#F27B8B; --bad-soft:#3A1620;
+  --code-bg:#1D2140; --purple:#5BC6D2; --purple-soft:#113139;
+  --side-bg:#090A17; --side-line:#1F2240; --side-hover:#161935;
+  --pre-bg:#0A0C1A; --pre-line:#22264A; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
+  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF;
+  --warn:#EFAE55; --warn-soft:#38290F; --good:#58C991; --good-soft:#113121; --bad:#F27B8B; --bad-soft:#3A1620;
+  --code-bg:#1D2140; --purple:#5BC6D2; --purple-soft:#113139;
+  --side-bg:#090A17; --side-line:#1F2240; --side-hover:#161935;
+  --pre-bg:#0A0C1A; --pre-line:#22264A; color-scheme:dark;}
+
+body{font:16px/1.6 var(--f-body)}
+h1{font-weight:700;letter-spacing:-.025em}
+h2{font:700 20px/1.3 var(--f-display);border-left:4px solid var(--accent);padding-left:12px;margin-top:14px}
+h3{font-family:var(--f-display);font-weight:600}
+.eyebrow{align-self:flex-start;background:var(--accent-soft);color:var(--accent-ink);padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.08em;font:600 11px var(--f-mono)}
+code{color:var(--accent-ink);background:var(--code-bg)}
+pre{background:var(--pre-bg);color:var(--pre-ink);border:1px solid var(--pre-line);border-radius:var(--r)}
+pre code{color:inherit}
+code,pre,.chip,.eyebrow{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0} /* <=> e <-> precisam aparecer literais */
+.tbl,.panel,.mode,.day,.stat,.fact,details.lab,.rv,.opt,.fb,.note,.exam-tip,button,select,.bm,.count{border-radius:var(--r)}
+th{background:var(--surface2);font-family:var(--f-mono);font-size:11px}
+.note,.exam-tip{border-left-width:4px}
+
+/* sidebar escura nos dois temas */
+aside{background:var(--side-bg);color:var(--side-ink);border-right:0}
+aside .brand .code{color:var(--side-ink);font-family:var(--f-mono);font-weight:500;letter-spacing:-.04em}
+aside .brand .code::before{content:"exam ";font:500 12px var(--f-mono);color:var(--side-accent);letter-spacing:.08em;vertical-align:super}
+aside .brand .sub,aside .navlabel,aside .side-foot{color:var(--side-muted)}
+aside .side-foot a{color:var(--side-accent)}
+aside .count{background:var(--side-hover);border:1px solid var(--side-line)}
+aside .count b{color:var(--side-accent)}
+aside .count span,aside .sync{color:var(--side-muted)}
+aside .sync{border-top-color:var(--side-line)}
+aside .sync.ok{color:var(--side-good)}
+aside .meter{background:var(--side-line)}
+aside .meter i{background:var(--side-accent)}
+nav a{color:var(--side-ink);border-radius:var(--r)}
+nav a:hover{background:var(--side-hover)}
+nav a[aria-current="page"]{background:var(--side-accent);color:var(--side-bg)}
+nav a .pct{color:var(--side-muted)}
+nav a[aria-current="page"] .pct{color:var(--side-bg)}
+nav a .wbar{background:var(--side-line)}
+nav a .wbar i{background:var(--side-accent);opacity:1}
+nav a .done{color:var(--side-good)}
+nav a[aria-current="page"] .done{color:var(--side-bg)}
+nav a:focus-visible{outline-color:var(--side-accent)}
+
+/* plano e cartões */
+.day{border-left:4px solid var(--line)}
+.day.today{border-color:var(--accent);border-left-color:var(--accent);box-shadow:none}
+.day.past{border-left-color:var(--good)}
+.day .dl{font-family:var(--f-mono);font-weight:500}
+.fact b,.stat b{color:var(--accent-ink);font-family:var(--f-display)}
+.mode h3{color:var(--accent-ink)}
+.chip{font-family:var(--f-mono);border-radius:4px}
+.qtext{font:600 18px/1.45 var(--f-body)}
+.opt .k{background:var(--surface2);border-radius:4px;text-align:center;padding:1px 0}
+.score .big{color:var(--accent-ink)}
+details.lab summary .ln{color:var(--accent-ink)}
+
+/* Central de acessibilidade do hub aplicada ao simulado (classes definidas por ../assets/prefs.js) */
+html.a11y-font body{zoom:var(--a11y-scale,1)}
+html.a11y-spacing body{line-height:1.9;letter-spacing:.03em;word-spacing:.12em}
+html.a11y-spacing p,html.a11y-spacing li{margin-bottom:.8em}
+html.a11y-reading-font{--f-body:"Atkinson Hyperlegible","Lexend",Verdana,Tahoma,sans-serif;--f-display:"Atkinson Hyperlegible","Lexend",Verdana,Tahoma,sans-serif}
+html.a11y-reading-font body,html.a11y-reading-font .qtext{font-family:var(--f-body)}
+html.a11y-contrast{--ink:#000;--muted:#1a1a1a;--line:#000;--bg:#fff;--surface:#fff;--surface2:#fff;--accent:#002f87;--accent-ink:#002f87;--side-bg:#000;--side-ink:#fff;--side-muted:#f0f0f0;--side-accent:#9fd8ff;--side-line:#fff}
+html.a11y-contrast[data-theme="dark"]{--ink:#fff;--muted:#f0f0f0;--line:#fff;--bg:#000;--surface:#000;--surface2:#000;--accent:#9fd8ff;--accent-ink:#9fd8ff}
+@media (prefers-color-scheme:dark){html.a11y-contrast:not([data-theme="light"]){--ink:#fff;--muted:#f0f0f0;--line:#fff;--bg:#000;--surface:#000;--surface2:#000;--accent:#9fd8ff;--accent-ink:#9fd8ff}}
+html.a11y-contrast .opt,html.a11y-contrast .panel,html.a11y-contrast .mode,html.a11y-contrast .day{border-width:2px}
+html.a11y-reduce-motion *,html.a11y-reduce-motion *::before,html.a11y-reduce-motion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html.a11y-focus aside .side-foot,html.a11y-focus aside .count{display:none}
+/* WCAG 2.2: contraste do status de sincronização e alvo mínimo de 24px nos links soltos */
+aside #syncst{color:var(--side-muted)}
+aside .side-foot a,.bmrow a,.lablink{display:inline-block;min-height:24px;line-height:24px;padding-block:2px}
+
+</style>
+
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">SC-200</span><span class="sub">Security Operations Analyst · 3 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Ambiente de operações<span class="done" data-done="d1"></span></span><span class="pct">40–45%</span><span class="wbar"><i style="left:80%;width:10%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Resposta a incidentes<span class="done" data-done="d2"></span></span><span class="pct">35–40%</span><span class="wbar"><i style="left:70%;width:10%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Caça a ameaças<span class="done" data-done="d3"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:40%;width:10%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–50% do exame. Conteúdo baseado no guia oficial do SC-200 (habilidades medidas em 21/out/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Security Operations Analyst Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O SC-200 cobra o trabalho do analista de SOC: configurar o Defender XDR e o Sentinel, responder a incidentes em endpoint, e-mail, identidade e nuvem, e caçar ameaças com KQL. O Domínio 1 pesa até 45%, então ele ocupa os primeiros dias. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>3</b><span>domínios; configuração do ambiente pesa mais</span></div>
+    <div class="fact"><b>KQL</b><span>presente nos três domínios</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>O guia vigente trata o <b>Microsoft Defender XDR</b> e o <b>Microsoft Sentinel</b> como uma plataforma só (portal Defender), inclui <b>data lake</b>, <b>Sentinel graph</b>, <b>KQL jobs</b>, <b>summary rules</b>, <b>notebooks</b>, o <b>Sentinel MCP server</b> e <b>Security Copilot</b>. Veja <a href="#relatos" style="color:var(--accent)">Sobre a prova</a> para o que mudou.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 40–45% · o mais pesado</div>
+  <h1>Gerenciar o ambiente de operações de segurança</h1>
+  <p class="lead">Três blocos: configurar a automação do Defender XDR e do Sentinel, configurar a plataforma e a ingestão de dados do Sentinel, e configurar detecções.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Notificações, alert tuning e correlação no Defender XDR</h2>
+  <ul>
+    <li><b>E-mail:</b> em <i>Settings &gt; Microsoft Defender XDR &gt; Email notifications</i> há abas separadas para <b>Incidents</b>, <b>Actions</b> (ações manuais e automáticas) e <b>Threat analytics</b> (relatórios novos ou atualizados, por tipo ou tag). Incidentes podem ser filtrados por severidade e service source.</li>
+    <li><b>Alert tuning</b> (antes alert suppression): regra com condições sobre o alerta e a evidência e ação <b>Hide alert</b> ou <b>Resolve alert</b>. Ocultar evita incidente novo; o alerta segue em <code>AlertInfo</code> e <code>AlertEvidence</code>. As regras built-in não se aplicam a alertas de custom detection nem de Custom TI.</li>
+    <li><b>Correlação:</b> o Defender agrega alertas relacionados (e-mail, identidade, endpoint, apps) no mesmo incidente. Em Defender for Endpoint, a feature <b>Restrict correlation to within scoped device groups</b> impede correlação entre grupos de times diferentes.</li>
+    <li>Regras de notificação de alertas podem ser escopadas por <b>device groups</b>.</li>
+  </ul>
+
+  <h2 id="d1-2">2. Defender for Endpoint: advanced features, regras, coleta e ASR</h2>
+  <ul>
+    <li><b>Advanced features</b> (Settings &gt; Endpoints): live response (e a execução de scripts não assinados, que aumenta o risco), correlação restrita a device groups, bloqueio de arquivos e outras integrações.</li>
+    <li><b>Indicadores (IoC):</b> arquivo, IP, URL/domínio e certificado, com ação <b>Allow</b>, <b>Alert</b> ou <b>Block</b>. Bloqueio de domínio em outros navegadores exige network protection.</li>
+    <li><b>Custom data collection:</b> coleta eventos adicionais além da telemetria padrão para hunting. Exige um workspace do Sentinel conectado e usa <b>tags dinâmicas</b> (Asset rule management) para escolher os dispositivos.</li>
+    <li><b>Regras ASR</b> (attack surface reduction): modos <b>Audit</b>, <b>Warn</b>, <b>Block</b> e Disabled (nem toda regra aceita Warn). Rollout recomendado: audit, avaliar eventos e exclusões, depois warn ou block por grupos. Os eventos aparecem em <code>DeviceEvents</code> com <code>ActionType</code> iniciado em <code>Asr</code>.</li>
+  </ul>
+  <pre><code>DeviceEvents
+| where ActionType startswith "Asr"
+| summarize eventos = count() by ActionType, DeviceName</code></pre>
+
+  <h2 id="d1-3">3. AIR, automatic attack disruption, device groups e níveis de automação</h2>
+  <div class="tbl"><table>
+    <tr><th>Nível de automação</th><th>Comportamento</th></tr>
+    <tr><td><b>Full - remediate threats automatically</b></td><td>Recomendado e padrão em tenants novos; remedia sozinho</td></tr>
+    <tr><td>Semi - require approval for core folders</td><td>Aprovação só para pastas centrais</td></tr>
+    <tr><td>Semi - require approval for non-temp folders</td><td>Aprovação fora de pastas temporárias</td></tr>
+    <tr><td>Semi - require approval for all folders</td><td>Aprovação para toda remediação (Action Center)</td></tr>
+    <tr><td>No automated response</td><td>Nada automático (também usado para excluir um grupo)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Device groups:</b> definem escopo de acesso (grupos de usuários do Entra), nível de automação e regras de associação por nome, domínio, tag ou SO. São avaliados por <b>rank</b>.</li>
+    <li><b>Automatic attack disruption:</b> age no nível do incidente, com sinais correlacionados do XDR, em ataques de alta confiança (ransomware, BEC). Ações: contain device, contain IP, disable user, revoke session. Tudo pode ser desfeito no Action Center. É possível <b>excluir</b> usuários, dispositivos ou IPs.</li>
+    <li><b>Atenção:</b> a documentação avisa que, a partir de 1º/set/2026, o AIR deixa de rodar como experiência separada e de ser disparado manualmente; para investigação sob demanda, rode uma verificação completa do antivírus.</li>
+  </ul>
+
+  <h2 id="d1-4">4. Automation rules e playbooks do Sentinel</h2>
+  <ul>
+    <li><b>Automation rule:</b> ações simples sem código: atribuir dono, mudar status, severidade, adicionar tag ou tarefa, executar playbook. Gatilhos: criação ou atualização de incidente, e criação de alerta. Roda em <b>ordem</b> definida; as seguintes veem o estado deixado pelas anteriores. Aceita <b>data de expiração</b> (bom para pentest).</li>
+    <li><b>Playbook:</b> workflow do <b>Azure Logic Apps</b> (Consumption ou Standard), recurso separado e com custo próprio. Gatilhos: incidente, alerta ou entidade. Uma automation rule de incidente só executa playbook de gatilho de incidente.</li>
+    <li>Para uma automation rule executar um playbook em outro resource group, a conta de serviço do Sentinel precisa de permissão explícita ali (concedida por um Owner).</li>
+    <li>Executar manualmente exige <b>Microsoft Sentinel Playbook Operator</b>.</li>
+  </ul>
+
+  <h2 id="d1-5">5. Plataforma do Sentinel: roles, tiers, retenção, workbooks e SOC optimization</h2>
+  <div class="tbl"><table>
+    <tr><th>Role</th><th>Pode</th></tr>
+    <tr><td>Microsoft Sentinel Reader</td><td>Ver dados, incidentes e regras</td></tr>
+    <tr><td>Microsoft Sentinel Responder</td><td>Reader + gerenciar incidentes</td></tr>
+    <tr><td>Microsoft Sentinel Contributor</td><td>Responder + criar e editar regras, workbooks e conteúdo (Content hub no resource group)</td></tr>
+    <tr><td>Microsoft Sentinel Playbook Operator</td><td>Listar e executar playbooks manualmente</td></tr>
+    <tr><td>Microsoft Sentinel Automation Contributor</td><td>Para o Sentinel anexar playbooks a automation rules (não é para usuários)</td></tr>
+    <tr><td>Logic App Contributor</td><td>Criar e editar playbooks</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Tiers:</b> <b>analytics</b> (consulta rápida, detecções; retenção padrão 30 dias, até 2 anos) e <b>data lake</b> (armazenamento barato e frio, retenção total de até 12 anos, acessado por KQL jobs, notebooks e summary rules, sem analytics rules em tempo real). Dados de <b>XDR</b> ficam 30 dias no analytics tier; estender até 90 dias gera custo de ingestão.</li>
+    <li>No portal Defender, configurar tabelas exige <b>Data (manage)</b> em Data operations (Unified RBAC) ou permissão de escrita no workspace.</li>
+    <li><b>Workbooks:</b> painéis interativos sobre os dados do workspace (parâmetros, KQL, gráficos).</li>
+    <li><b>SOC optimization:</b> recomendações de <b>cobertura</b> (ameaças sem detecção, com tagging MITRE) e de <b>valor dos dados</b> (tabelas caras sem uso em detecção).</li>
+  </ul>
+
+  <h2 id="d1-6">6. Ingestão de dados no Sentinel</h2>
+  <div class="tbl"><table>
+    <tr><th>Fonte</th><th>Mecanismo</th><th>Tabela</th></tr>
+    <tr><td>Eventos de segurança do Windows</td><td><b>Windows Security Events via AMA</b> + DCR (conjuntos All, Common, Minimal ou XPath)</td><td><code>SecurityEvent</code></td></tr>
+    <tr><td>Estações já em WEF</td><td>Windows Forwarded Events (assinatura <b>push</b>/source initiated via GPO é a mais escalável)</td><td><code>WindowsEvent</code></td></tr>
+    <tr><td>Linux, auth e daemons</td><td><b>Syslog via AMA</b> (facilities e níveis na DCR)</td><td><code>Syslog</code></td></tr>
+    <tr><td>Firewalls e appliances CEF</td><td><b>CEF via AMA</b>: appliance envia a um forwarder Linux (rsyslog ou syslog-ng) com AMA; fora do Azure, Azure Arc</td><td><code>CommonSecurityLog</code></td></tr>
+    <tr><td>Azure Activity log</td><td>Diagnostic settings, em escala por <b>Azure Policy</b> com remediation task</td><td><code>AzureActivity</code></td></tr>
+    <tr><td>Recursos PaaS (Key Vault etc.)</td><td>Diagnostic settings do recurso</td><td>por recurso</td></tr>
+    <tr><td>Entra ID</td><td>Conector Entra ID (diagnostic settings do tenant)</td><td><code>SigninLogs</code>, <code>AuditLogs</code></td></tr>
+    <tr><td>Threat intelligence</td><td>Upload API (STIX), conector TAXII, conector Defender Threat Intelligence, TIP</td><td>tabelas de indicadores</td></tr>
+    <tr><td>Logs de aplicação</td><td>DCR + <b>tabela custom</b> (sufixo <code>_CL</code>)</td><td><code>Nome_CL</code></td></tr>
+  </table></div>
+  <ul>
+    <li>A <b>DCR</b> decide o que coletar e pode filtrar e transformar. Para tabelas custom o stream da DCR precisa casar com o nome da tabela.</li>
+    <li><b>Matching analytics</b> do Defender Threat Intelligence gera alertas só para os indicadores que batem com seus dados, sem ingerir o feed inteiro.</li>
+  </ul>
+  <pre><code>Security!*[System[(EventID=4625 or EventID=4740)]]    # XPath da DCR
+
+az monitor log-analytics workspace table create -g rg --workspace-name law \
+  -n AppLogs_CL --columns TimeGenerated=datetime Message=string</code></pre>
+
+  <h2 id="d1-7">7. Detecções: custom detections, analytics rules, MITRE e anomalias</h2>
+  <ul>
+    <li><b>Custom detection rule</b> (Defender XDR): nasce de uma consulta de advanced hunting. Retorne <code>Timestamp</code> (ou <code>TimeGenerated</code>) e, para tabelas do MDE, <code>DeviceId</code> e <code>ReportId</code>. Frequência agendada ou <b>Continuous (NRT)</b>; ações automáticas (isolar, colocar em quarentena). Máximo de <b>150 alertas por execução</b>. Dá para ver o histórico de execuções, editar, desligar e religar.</li>
+    <li><b>Analytics rules</b> do Sentinel: <b>scheduled</b> (frequência e lookback de 5 min a 14 dias; alert threshold; frequência menor que o lookback gera sobreposição), <b>NRT</b> (roda a cada minuto, até 50 regras, fontes com atraso de ingestão menor que 12 h), <b>threat intelligence</b> (compara indicadores com logs), <b>Fusion</b> e regras de <b>ML/anomalia</b>.</li>
+    <li><b>MITRE ATT&amp;CK:</b> página de cobertura mostra táticas e técnicas das regras ativas e dos modelos disponíveis.</li>
+    <li><b>Anomalias:</b> sinais ajustáveis por parâmetros, que enriquecem hunting e detecções sem criar incidente por si.</li>
+  </ul>
+  <pre><code>SecurityEvent
+| where EventID == 4625
+| summarize falhas = count() by TargetAccount, IpAddress, bin(TimeGenerated, 5m)
+| where falhas &gt; 5</code></pre>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Alert tuning notifica?</td><td><b>Não</b>; oculta ou resolve. Notificação é Email notifications</td></tr>
+    <tr><td>Custom data collection precisa de</td><td>Workspace do Sentinel conectado + <b>tags dinâmicas</b></td></tr>
+    <tr><td>Qual nível de automação é o recomendado</td><td><b>Full</b></td></tr>
+    <tr><td>Analista nível 1 gerencia incidentes</td><td><b>Responder</b> (Contributor também edita regras)</td></tr>
+    <tr><td>Executar playbook manualmente</td><td><b>Playbook Operator</b></td></tr>
+    <tr><td>Logs de 7 anos, baratos, sem detecção em tempo real</td><td><b>Data lake tier</b></td></tr>
+    <tr><td>Retenção padrão do analytics tier</td><td><b>30 dias</b>, até 2 anos</td></tr>
+    <tr><td>Firewall CEF</td><td>CEF via AMA em <b>forwarder Linux</b> (<code>CommonSecurityLog</code>)</td></tr>
+    <tr><td>Tabela custom</td><td>Sufixo <code>_CL</code> + <b>DCR</b></td></tr>
+    <tr><td>Custom detection: colunas do MDE</td><td>Timestamp, <b>DeviceId</b>, <b>ReportId</b>; máx. 150 alertas</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 35–40%</div>
+  <h1>Responder a incidentes de segurança</h1>
+  <p class="lead">Do triage ao fechamento: incidentes e alertas no Defender XDR, cargas de e-mail, Purview, nuvem e aplicativos, identidades, Sentinel e Copilot, endpoint e atividades do Microsoft 365.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Alertas e incidentes no Defender XDR</h2>
+  <ul>
+    <li>A <b>fila de incidentes</b> filtra e ordena por severidade, status, service source, tags e dono. Priorize por risco e ativos afetados.</li>
+    <li>Na página do incidente: <b>Attack story</b>, <b>Alerts</b>, <b>Assets</b>, <b>Investigations</b> e <b>Evidence and response</b>. Alertas de várias cargas (e-mail, identidade, endpoint, apps) são correlacionados no mesmo incidente.</li>
+    <li>Ações de gestão: atribuir, mudar status, <b>mesclar incidentes</b> (merge), <b>mover alertas</b> entre incidentes, criar incidente manual, comentar e usar <b>tarefas</b> para padronizar o fluxo.</li>
+    <li>Ao resolver, registre <b>classificação</b> (true positive, false positive, informational) e <b>determinação</b> (por exemplo, phishing). Isso alimenta métricas e correlação.</li>
+  </ul>
+
+  <h2 id="d2-2">2. Defender for Office 365, Purview, Defender for Cloud e Defender for Cloud Apps</h2>
+  <ul>
+    <li><b>Defender for Office 365:</b> <b>Threat Explorer</b> filtra mensagens entregues e remedia em lote (quarentena, soft delete, hard delete, mover para inbox ou junk), com ações no Action Center. <b>ZAP</b> remove retroativamente malware, phishing e spam já entregues. <b>AIR</b> (Plan 2) abre investigação para mensagem reportada, URL clicada etc. e gera ações <b>pendentes de aprovação</b>. A tabela <code>UrlClickEvents</code> mostra quem clicou.</li>
+    <li><b>Purview:</b> alertas de <b>DLP</b> e de <b>insider risk</b> aparecem no Defender XDR, entram na correlação e permitem pivô ao Purview. Insider risk mantém papéis e privacidade próprios.</li>
+    <li><b>Defender for Cloud:</b> alertas com severidade, tática MITRE e passos de remediação; <b>workflow automation</b> dispara Logic Apps; com Defender for Servers P2 o MDE dá telemetria e ações no dispositivo.</li>
+    <li><b>Defender for Cloud Apps:</b> políticas de <b>anomalia</b> (impossible travel, país incomum, mass download, regras de inbox suspeitas), investigação de <b>apps OAuth</b> com app governance (revogar ou banir), <b>Cloud Discovery</b> (marcar <i>unsanctioned</i> e bloquear nos endpoints via integração com MDE).</li>
+  </ul>
+
+  <h2 id="d2-3">3. Entra ID Protection e Defender for Identity</h2>
+  <ul>
+    <li><b>Entra ID Protection:</b> detecta riscos de usuário (credenciais vazadas) e de entrada (anonymous IP, atypical travel, password spray). Políticas baseadas em risco ficam no <b>Conditional Access</b>: <i>sign-in risk</i> exige MFA; <i>user risk</i> exige troca de senha.</li>
+    <li><b>Remediação:</b> autoatendimento (MFA + redefinir senha) ou admin reseta. <b>Dismiss user risk</b> limpa o risco; <b>Confirm user compromised</b> define como alto. Roles: <b>Security Reader</b> vê; <b>Security Operator</b> dispensa e confirma; <b>Security Administrator</b> configura políticas.</li>
+    <li><b>Defender for Identity:</b> sensor nos <b>domain controllers</b> (e AD FS, AD CS). Alertas por fase: reconhecimento, credenciais comprometidas (DCSync), movimento lateral (Pass-the-Ticket) e domain dominance. <b>Lateral movement paths</b> mostram o caminho até contas sensíveis.</li>
+    <li>Ações como <b>Disable user in AD</b> e <b>Force password reset</b> exigem uma <b>conta de ação gMSA</b> configurada.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Incidentes do Sentinel, ataques complexos, Security Copilot e case management</h2>
+  <ul>
+    <li><b>Sentinel:</b> grafo do incidente e páginas de entidade para expandir a investigação; <b>bookmarks</b> anexam resultados de hunting ao incidente; comentários, tarefas, classificação ao fechar; <b>UEBA</b> (<code>BehaviorAnalytics</code>, <code>IdentityInfo</code>) compara o comportamento com o padrão da entidade e dos pares; playbooks manuais exigem Playbook Operator.</li>
+    <li><b>Ataques complexos:</b> multi-stage, multi-domain e lateral movement são tratados pela correlação do XDR e pelas regras Fusion; leia a attack story em ordem cronológica.</li>
+    <li><b>Security Copilot embarcado</b> no Defender: resumo do incidente, <b>guided response</b>, relatório do incidente, análise de script e arquivo, geração de KQL. <b>Agentes</b> como o <b>Phishing Triage Agent</b> classificam e explicam o veredito de e-mails reportados. Valide sempre com evidências.</li>
+    <li><b>Case management:</b> agrupa incidentes relacionados em casos, com responsáveis, tarefas e prazos.</li>
+  </ul>
+
+  <h2 id="d2-5">5. Defender for Endpoint: timeline, live response, pacote e disruption</h2>
+  <div class="tbl"><table>
+    <tr><th>Ação no dispositivo</th><th>O que faz</th></tr>
+    <tr><td><b>Isolate device</b></td><td>Corta a conectividade (exceto ao serviço; isolamento seletivo permite apps)</td></tr>
+    <tr><td><b>Restrict app execution</b></td><td>Só binários assinados pela Microsoft; dispositivo segue conectado</td></tr>
+    <tr><td><b>Run antivirus scan</b></td><td>Verificação rápida ou completa</td></tr>
+    <tr><td><b>Collect investigation package</b></td><td>.zip forense (autoruns, conexões, processos, programas instalados...)</td></tr>
+    <tr><td><b>Live response</b></td><td>Shell remoto: básicos (<code>processes</code>, <code>connections</code>, <code>getfile</code>) e avançados (<code>run</code>, <code>putfile</code>, <code>library</code>, <code>remediate</code>)</td></tr>
+    <tr><td><b>Contain device</b></td><td>Bloqueia o dispositivo não gerenciado para os demais</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Timeline:</b> eventos de processo, rede, arquivo, registro e logon em ordem cronológica, com filtros e marcação; mostra até <b>6 meses</b>.</li>
+    <li><b>Evidência e entidades:</b> páginas de arquivo (prevalência, assinatura, <b>deep analysis</b> em sandbox, <b>stop and quarantine</b>), IP, URL e usuário; <b>indicadores</b> bloqueiam em todo o tenant.</li>
+    <li><b>Attack disruption:</b> incidentes tratados trazem a indicação; ações aparecem no <b>Action Center</b> (History) e podem ser <b>desfeitas</b>.</li>
+  </ul>
+
+  <h2 id="d2-6">6. Atividades do Microsoft 365: Audit, Content search e Graph activity logs</h2>
+  <ul>
+    <li><b>Purview Audit:</b> pesquisa no portal, com <code>Search-UnifiedAuditLog</code> (Exchange Online PowerShell) ou na API de Management Activity. Role <b>View-Only Audit Logs</b> ou <b>Audit Logs</b>. <b>Standard</b> retém <b>180 dias</b>; <b>Premium</b> retém 1 ano nas cargas principais (até 10 anos com licença adicional) e traz eventos como <code>MailItemsAccessed</code>.</li>
+    <li><b>Content search</b> (Purview eDiscovery): escolhe locais (mailboxes, sites, Teams), usa consulta KQL com condições, prévia e exportação. <b>Search and purge</b> apaga itens (soft ou hard delete) e exige a role <b>Search And Purge</b>.</li>
+    <li><b>Microsoft Graph activity logs:</b> registram requisições HTTP à API do Graph por app, usuário e IP. Habilite pela <b>diagnostic setting do Entra ID</b> (categoria MicrosoftGraphActivityLogs) para o workspace; tabela <code>MicrosoftGraphActivityLogs</code>. Use para achar abuso de app registrado.</li>
+  </ul>
+  <pre><code>Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-1) -EndDate (Get-Date) -Operations MailItemsAccessed
+
+MicrosoftGraphActivityLogs
+| where TimeGenerated &gt; ago(1d)
+| summarize requisicoes = count() by AppId, RequestUri</code></pre>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Remover e-mail já entregue em 40 caixas</td><td><b>Threat Explorer</b> + remediação (ZAP é automático)</td></tr>
+    <tr><td>Limpar risco de usuário legítimo</td><td><b>Dismiss user risk</b> (Confirm compromised põe em alto)</td></tr>
+    <tr><td>Operar riscos sem configurar políticas</td><td><b>Security Operator</b></td></tr>
+    <tr><td>Disable user no AD pelo Defender</td><td>Conta de ação <b>gMSA</b> do Defender for Identity</td></tr>
+    <tr><td>Execute comandos avançados em live response</td><td>Permissão <b>advanced</b> + feature habilitada</td></tr>
+    <tr><td>Só apps assinados pela Microsoft</td><td><b>Restrict app execution</b> (Isolate corta rede)</td></tr>
+    <tr><td>Retenção do Audit Standard</td><td><b>180 dias</b></td></tr>
+    <tr><td>MailItemsAccessed</td><td>Audit <b>Standard</b> (E3/E5, habilitado por padrão; antes era só Premium)</td></tr>
+    <tr><td>Logs de requisições ao Graph</td><td>Graph activity logs via diagnostic settings do Entra</td></tr>
+    <tr><td>Desfazer contenção da attack disruption</td><td>Action Center, <b>undo</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 20–25%</div>
+  <h1>Caça a ameaças</h1>
+  <p class="lead">Advanced hunting com KQL no Defender XDR, threat analytics, hunting graph e a caça na plataforma Sentinel: consultas, data lake, KQL jobs, summary rules, notebooks e o MCP server.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Tabelas e KQL do advanced hunting</h2>
+  <div class="tbl"><table>
+    <tr><th>Quero ver</th><th>Tabela</th></tr>
+    <tr><td>Processos e linha de comando</td><td><code>DeviceProcessEvents</code></td></tr>
+    <tr><td>Conexões de rede do dispositivo</td><td><code>DeviceNetworkEvents</code></td></tr>
+    <tr><td>Arquivos, registro, logons, DLLs</td><td><code>DeviceFileEvents</code>, <code>DeviceRegistryEvents</code>, <code>DeviceLogonEvents</code>, <code>DeviceImageLoadEvents</code></td></tr>
+    <tr><td>Inventário de dispositivos</td><td><code>DeviceInfo</code></td></tr>
+    <tr><td>E-mails, anexos, URLs, pós-entrega</td><td><code>EmailEvents</code>, <code>EmailAttachmentInfo</code>, <code>EmailUrlInfo</code>, <code>EmailPostDeliveryEvents</code></td></tr>
+    <tr><td>Quem clicou no link</td><td><code>UrlClickEvents</code></td></tr>
+    <tr><td>Logons de AD e nuvem, eventos de diretório</td><td><code>IdentityLogonEvents</code>, <code>IdentityDirectoryEvents</code>, <code>IdentityInfo</code></td></tr>
+    <tr><td>Atividade em apps de nuvem</td><td><code>CloudAppEvents</code></td></tr>
+    <tr><td>Alertas e suas evidências</td><td><code>AlertInfo</code>, <code>AlertEvidence</code></td></tr>
+  </table></div>
+  <ul>
+    <li>Advanced hunting consulta <b>30 dias</b> de dados brutos do Defender XDR. Com o Sentinel no portal, também consulta tabelas do workspace.</li>
+    <li>Operadores: <code>where</code>, <code>project</code>, <code>extend</code>, <code>summarize</code> (<code>count</code>, <code>dcount</code>, <code>arg_max</code>, <code>make_set</code>), <code>join</code> (<code>inner</code>, <code>leftouter</code>, <code>leftanti</code>), <code>bin</code>, <code>has</code> (termo inteiro, usa índice) versus <code>contains</code> (substring), <code>let</code>, <code>mv-expand</code>, <code>parse_json</code>.</li>
+    <li>Boas práticas: filtre por <b>tempo e colunas cedo</b>; prefira <code>has</code>; limite colunas com <code>project</code>.</li>
+    <li>Funções úteis: <code>FileProfile()</code> (prevalência, assinante, reputação), <code>DeviceFromIP()</code>, <code>AssignedIPAddresses()</code>. Consulta útil vira <b>custom detection rule</b>.</li>
+  </ul>
+  <pre><code>DeviceProcessEvents
+| where Timestamp &gt; ago(7d)
+| summarize arg_max(Timestamp, *) by DeviceId
+
+EmailEvents
+| where Timestamp &gt; ago(7d) and AttachmentCount &gt; 0
+| join kind=leftanti (AlertEvidence | project NetworkMessageId) on NetworkMessageId</code></pre>
+
+  <h2 id="d3-2">2. Threat analytics, hunting graph e Sentinel graph</h2>
+  <ul>
+    <li><b>Threat analytics:</b> relatórios sobre ameaças em evidência (analyst report), com <b>ativos impactados</b>, incidentes relacionados, <b>exposição e mitigações</b> e consultas sugeridas. Pode gerar e-mail quando há relatório novo ou atualizado.</li>
+    <li><b>Hunting graph:</b> a partir dos resultados do advanced hunting, exibe entidades e relações como grafo; a análise de <b>blast radius</b> mostra o que mais pode ser alcançado a partir de um ativo comprometido. Retorne colunas que identifiquem as entidades (boas práticas de mapeamento).</li>
+    <li><b>Sentinel graph:</b> modela relações entre usuários, dispositivos e recursos para ver caminhos de ataque; faz parte da plataforma com o <b>data lake</b> (onboarding pelo portal Defender), com grafos customizados e <b>identity attack graph</b>.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Hunting na plataforma Sentinel</h2>
+  <ul>
+    <li><b>Hunting queries:</b> consultas prontas e personalizadas, favoritos, resultados por tática MITRE, <b>bookmarks</b> e conversão em <b>analytics rule</b>. <b>Hunts</b> organizam hipótese, consultas, bookmarks e conclusões.</li>
+    <li><b>Data lake:</b> armazenamento de baixo custo em escala. <b>KQL jobs</b> executam consultas únicas ou agendadas sobre o lake e gravam o resultado em tabela. <b>Summary rules</b> agregam dados em agenda para tabela de resumo (<code>_CL</code>), reduzindo custo e volume. Há comparação oficial entre KQL jobs, summary rules e search jobs.</li>
+    <li><b>Notebooks:</b> Jupyter e Spark no VS Code com a extensão do Sentinel, para análise avançada e ML sobre o lake; podem rodar como jobs.</li>
+    <li><b>Sentinel MCP server:</b> expõe ferramentas (exploração de dados, triagem, criação de agentes) a agentes de IA pelo Model Context Protocol, com autenticação Entra e as permissões do usuário; usado em Security Copilot, Copilot Studio, VS Code e outros.</li>
+  </ul>
+  <pre><code>SecurityEvent
+| where EventID == 4625
+| summarize Falhas = count() by bin(TimeGenerated, 1h), Computer, IpAddress    // consulta de uma summary rule</code></pre>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Quem clicou no link do e-mail</td><td><code>UrlClickEvents</code> (EmailUrlInfo só lista a URL)</td></tr>
+    <tr><td>Evento mais recente por dispositivo</td><td><code>summarize arg_max(Timestamp, *) by DeviceId</code></td></tr>
+    <tr><td>Linhas sem correspondência</td><td><code>join kind=leftanti</code></td></tr>
+    <tr><td>Busca rápida por termo</td><td><code>has</code>, não <code>contains</code></td></tr>
+    <tr><td>Retenção do advanced hunting</td><td><b>30 dias</b></td></tr>
+    <tr><td>Alcance do dano a partir de uma conta</td><td><b>Hunting graph</b> com blast radius</td></tr>
+    <tr><td>Agregar logs gigantes em tabela barata</td><td><b>Summary rule</b></td></tr>
+    <tr><td>Consultar anos de logs frios e gravar resultado</td><td><b>KQL job</b> no data lake</td></tr>
+    <tr><td>Hunting virar alerta recorrente</td><td>Analytics rule (Sentinel) ou custom detection (Defender)</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1" selected>1 · Ambiente de operações</option><option value="2">2 · Resposta a incidentes</option><option value="3">3 · Caça a ameaças</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer num tenant de estudo e numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema da prova, com portal Defender, Azure CLI, PowerShell e KQL. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-sc200</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use um tenant de estudo com o <b>trial de 30 dias do Microsoft 365 E5</b> e uma assinatura Azure pessoal, nunca os da empresa, e nenhum dado real. O Sentinel cobra por ingestão e armazenamento, e a VM do Lab 2 cobra por hora: ao fim, rode <code>az group delete -n rg-sc200 --yes --no-wait</code> e cancele o trial se não for usá-lo.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Ambiente</button>
+    <button class="chipbtn" data-lf="d2">2 · Incidentes</button>
+    <button class="chipbtn" data-lf="d3">3 · Caça</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">A leitura de referência é a documentação de cada produto citado nas habilidades medidas (Defender XDR, Defender for Endpoint, Sentinel, Entra, Purview). Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e o que mudou</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O SC-200 (Microsoft Security Operations Analyst) leva à certificação <b>Microsoft Certified: Security Operations Analyst Associate</b>. O candidato faz triage, responde a incidentes, caça ameaças e constrói detecções com Defender XDR, Sentinel, Entra ID, Purview e Defender for Cloud.</p>
+  <h2>O que o guia e a página da certificação dizem</h2>
+  <ul>
+    <li><b>Habilidades medidas:</b> versão de 21/out/2026. Pesos: Gerenciar o ambiente de operações de segurança <b>40–45%</b>, Responder a incidentes <b>35–40%</b>, Caça a ameaças <b>20–25%</b>.</li>
+    <li><b>Duração:</b> 100 minutos para a avaliação, com supervisão (proctored). Podem existir componentes interativos.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idiomas:</b> inglês, japonês, chinês (simplificado e tradicional), coreano, francês, alemão, espanhol, <b>português (Brasil)</b> e italiano.</li>
+    <li><b>Refazer:</b> 24 horas depois da primeira tentativa; as demais seguem a política de retake.</li>
+    <li><b>Prática:</b> practice assessment oficial (<code>aka.ms/SC200-PA</code>), avaliação legada em <code>aka.ms/SC200-LearnPA</code>, sandbox da interface (<code>aka.ms/examdemo</code>) e vídeo de preparação (<code>aka.ms/SC200-ExamPrep</code>).</li>
+    <li><b>Renovação:</b> associate expira em 12 meses; renova com avaliação online gratuita no Microsoft Learn.</li>
+  </ul>
+  <h2>O que mudou nesta versão</h2>
+  <div class="tbl"><table>
+    <tr><th>Tema</th><th>Como aparece agora</th></tr>
+    <tr><td>Plataforma</td><td>Defender XDR e Sentinel como uma só plataforma no portal Defender, com <b>data lake</b> e tiers (analytics, data lake, XDR)</td></tr>
+    <tr><td>Ingestão</td><td>Windows Security Events via AMA, WEF, Syslog e CEF via AMA, Azure Activity por Policy, threat indicators e tabelas custom</td></tr>
+    <tr><td>IA</td><td>Investigação com <b>agentic AI</b> e Security Copilot embarcado; hunting com <b>notebooks</b> e <b>Sentinel MCP server</b></td></tr>
+    <tr><td>Hunting</td><td><b>Hunting graph</b> (blast radius), <b>Sentinel graph</b>, <b>KQL jobs</b> e <b>summary rules</b></td></tr>
+    <tr><td>Resposta</td><td>Case management, attack disruption, Purview Audit, Content search e <b>Microsoft Graph activity logs</b></td></tr>
+  </table></div>
+  <div class="note"><b>Atenção:</b> o guia mudou de forma que conteúdo antigo de Microsoft 365 Defender e de Sentinel no portal Azure pode estar defasado. Confira o guia e a documentação atual antes de agendar.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra portais, KQL e configurações.</li>
+    <li>Faça o practice assessment oficial no dia 9 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200" target="_blank" rel="noopener">Guia oficial de estudo do SC-200 (Microsoft Learn)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/" target="_blank" rel="noopener">Página da certificação (Microsoft Learn)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem estuda por material antigo de Microsoft 365 Defender e Sentinel no portal Azure.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>E-mail de incidente, de ação e de threat analytics</td><td>Abas de <b>Email notifications</b> do Defender XDR</td></tr>
+    <tr><td>Parar de gerar incidente de um alerta benigno</td><td><b>Alert tuning</b> com Hide alert</td></tr>
+    <tr><td>Bloquear domínio em todos os dispositivos MDE</td><td><b>Indicador</b> de URL/domínio com Block</td></tr>
+    <tr><td>Modo seguro de lançar regra ASR</td><td>Audit, análise, depois Warn ou Block</td></tr>
+    <tr><td>Nível de automação recomendado</td><td><b>Full</b></td></tr>
+    <tr><td>Contenção automática de um servidor crítico</td><td><b>Exclusão</b> da disruption ou No automated response</td></tr>
+    <tr><td>Automation rule executa playbook de</td><td>O <b>mesmo gatilho</b> (incidente com incidente)</td></tr>
+    <tr><td>Analista que gerencia incidentes</td><td><b>Sentinel Responder</b></td></tr>
+    <tr><td>Retenção barata de 7 anos</td><td><b>Data lake tier</b></td></tr>
+    <tr><td>Firewall CEF</td><td><b>CEF via AMA</b> em forwarder Linux</td></tr>
+    <tr><td>Eventos 4625 e 4740 apenas</td><td><b>DCR</b> com XPath</td></tr>
+    <tr><td>Azure Activity em 40 assinaturas</td><td><b>Azure Policy</b> + remediation</td></tr>
+    <tr><td>Custom detection: colunas do MDE</td><td>Timestamp, <b>DeviceId</b>, <b>ReportId</b></td></tr>
+    <tr><td>Remover phishing entregue</td><td>Threat Explorer + remediação</td></tr>
+    <tr><td>Limpar risco de usuário legítimo</td><td><b>Dismiss user risk</b></td></tr>
+    <tr><td>Desabilitar usuário do AD pelo Defender</td><td>Conta de ação <b>gMSA</b> do MDI</td></tr>
+    <tr><td>Só apps Microsoft rodam</td><td><b>Restrict app execution</b></td></tr>
+    <tr><td>Evidências forenses do dispositivo</td><td><b>Collect investigation package</b></td></tr>
+    <tr><td>Quem clicou no link</td><td><code>UrlClickEvents</code></td></tr>
+    <tr><td>Evento mais recente por dispositivo</td><td><code>arg_max(Timestamp, *) by DeviceId</code></td></tr>
+    <tr><td>Agregar logs gigantes</td><td><b>Summary rule</b></td></tr>
+    <tr><td>Consultar o data lake e gravar resultado</td><td><b>KQL job</b></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>ajuste de alertas, supressão</td><td>alert tuning, suppression</td></tr>
+    <tr><td>redução da superfície de ataque</td><td>attack surface reduction (ASR)</td></tr>
+    <tr><td>interrupção automática de ataque</td><td>automatic attack disruption</td></tr>
+    <tr><td>regras de automação, playbooks (manuais de resposta)</td><td>automation rules, playbooks</td></tr>
+    <tr><td>regra de coleta de dados</td><td>data collection rule (DCR)</td></tr>
+    <tr><td>caça avançada</td><td>advanced hunting</td></tr>
+    <tr><td>análise de ameaças</td><td>threat analytics</td></tr>
+    <tr><td>raio de explosão</td><td>blast radius</td></tr>
+    <tr><td>resposta ao vivo</td><td>live response</td></tr>
+    <tr><td>pacote de investigação</td><td>investigation package</td></tr>
+    <tr><td>lago de dados</td><td>data lake</td></tr>
+    <tr><td>regras de resumo</td><td>summary rules</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>100 min</b></td><td>Duração da avaliação</td></tr>
+    <tr><td class="num"><b>5 min a 14 dias</b></td><td>Frequência e lookback de analytics rule agendada</td></tr>
+    <tr><td class="num"><b>1 min · 50</b></td><td>Execução da regra NRT e limite de regras NRT</td></tr>
+    <tr><td class="num"><b>150</b></td><td>Alertas por execução de custom detection</td></tr>
+    <tr><td class="num"><b>30 dias · 2 anos</b></td><td>Retenção padrão do analytics tier e máximo</td></tr>
+    <tr><td class="num"><b>até 12 anos</b></td><td>Retenção total no data lake tier</td></tr>
+    <tr><td class="num"><b>30 dias</b></td><td>Dados brutos no advanced hunting</td></tr>
+    <tr><td class="num"><b>6 meses</b></td><td>Timeline do dispositivo no MDE</td></tr>
+    <tr><td class="num"><b>180 dias</b></td><td>Retenção do Audit (Standard)</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Espera para refazer a prova após a primeira tentativa</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: cerca de 1 minuto por questão (100 minutos); marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>menor privilégio</i> → role mais baixa que faz o trabalho; <i>sem código</i> → automation rule; <i>barato e raramente consultado</i> → data lake; <i>escopo por filial</i> → device groups; <i>ver relações e alcance</i> → graph.</li>
+    <li>Em KQL, confira a tabela primeiro (Device, Email, Identity, CloudApp) e o operador (<code>has</code>, <code>arg_max</code>, <code>leftanti</code>).</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY="sc200-estudo-v1";
+var S={tasks:{},studied:{},wrong:[],history:[],best:{},bm:{},mod:{},labs:{},updatedAt:0};
+function applyState(p){S.tasks=p.tasks||{};S.studied=p.studied||{};S.wrong=Array.isArray(p.wrong)?p.wrong:[];S.history=Array.isArray(p.history)?p.history:[];S.best=p.best||{};S.bm=p.bm||{};S.mod=p.mod||{};S.labs=p.labs||{};S.updatedAt=p.updatedAt||0;}
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")applyState(p);}}catch(e){}
+function save(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}scheduleRemote();}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function fmt(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var DN={d1:"Ambiente de operações de segurança",d2:"Resposta a incidentes",d3:"Caça a ameaças"};
+
+/* ---------- Plano (sem datas) ---------- */
+var PLAN=[
+ {label:"Dia 1",title:"Diagnóstico e preparação",desc:"Simulado 1 + Lab 0",tasks:[
+   ["n1","Fazer o Simulado 1 no modo treino como diagnóstico","simulados"],
+   ["n2","Anotar os domínios com mais erros",""],
+   ["n3","Ler Sobre a prova (formato, mudanças e o que é novo)","relatos"],
+   ["k0","Lab 0: trial do Microsoft 365 E5, assinatura Azure, workspace e alerta de orçamento","laboratorios"]]},
+ {label:"Dia 2",title:"Defender XDR e Defender for Endpoint",desc:"Domínio 1, partes 1 e 2",tasks:[
+   ["n4","Estudar notificações, alert tuning e correlação no Defender XDR","d1-1"],
+   ["n5","Estudar advanced features, indicadores, custom data collection e regras ASR","d1-2"],
+   ["m1","Documentação: notificações por e-mail, advanced features e ASR","marcadores"],
+   ["k1","Labs 1 e 2 (notificações e tuning, MDE com device groups e ASR)","laboratorios"]]},
+ {label:"Dia 3",title:"Plataforma e ingestão do Sentinel",desc:"Domínio 1, partes 5 e 6",tasks:[
+   ["n6","Estudar roles, tiers e retenção, workbooks e SOC optimization","d1-5"],
+   ["n7","Estudar conectores, AMA, DCR, WEF, Syslog/CEF, Azure Activity, TI e tabelas _CL","d1-6"],
+   ["m2","Documentação: roles, tiers e retenção, CEF via AMA e DCR","marcadores"],
+   ["k2","Labs 3, 4 e 5 (workspace e roles, Windows Security Events via AMA, Azure Activity e tabela custom)","laboratorios"]]},
+ {label:"Dia 4",title:"Automação e detecções",desc:"Domínio 1, partes 3, 4 e 7",tasks:[
+   ["n8","Estudar AIR, automatic attack disruption e níveis de automação","d1-3"],
+   ["n9","Estudar automation rules e playbooks do Sentinel","d1-4"],
+   ["n10","Estudar custom detections, analytics rules, MITRE e anomalies","d1-7"],
+   ["n11","Simulado do Domínio 1","d1q"],
+   ["k3","Labs 6, 7 e 8 (analytics rules, automação, custom detection)","laboratorios"]]},
+ {label:"Dia 5",title:"Incidentes no Defender XDR",desc:"Domínio 2, partes 1 e 2",tasks:[
+   ["n12","Estudar fila de incidentes, correlação e case management","d2-1"],
+   ["n13","Estudar Defender for Office 365, Purview, Defender for Cloud e Defender for Cloud Apps","d2-2"],
+   ["k4","Lab 10, parte 1 (incidente ponta a ponta e e-mail)","laboratorios"]]},
+ {label:"Dia 6",title:"Identidades, Sentinel e Copilot",desc:"Domínio 2, partes 3 e 4",tasks:[
+   ["n14","Estudar Entra ID Protection e Defender for Identity","d2-3"],
+   ["n15","Estudar incidentes do Sentinel, ataques complexos e Security Copilot","d2-4"],
+   ["k5","Lab 10, parte 2 (usuário de risco e incidente no Sentinel)","laboratorios"]]},
+ {label:"Dia 7",title:"Endpoint e atividades do Microsoft 365",desc:"Domínio 2, partes 5 e 6",tasks:[
+   ["n16","Estudar timeline, live response, pacote de investigação e ações no dispositivo","d2-5"],
+   ["n17","Estudar Purview Audit, Content search e Microsoft Graph activity logs","d2-6"],
+   ["n18","Simulado do Domínio 2","d2q"],
+   ["k6","Labs 9 e 11 (investigação no MDE, Audit e Graph activity logs)","laboratorios"]]},
+ {label:"Dia 8",title:"Caça a ameaças",desc:"Domínio 3",tasks:[
+   ["n19","Estudar tabelas e KQL do advanced hunting","d3-1"],
+   ["n20","Estudar threat analytics, hunting graph e Sentinel graph","d3-2"],
+   ["n21","Estudar hunting no Sentinel, KQL jobs, summary rules, notebooks e MCP","d3-3"],
+   ["n22","Simulado do Domínio 3","d3q"],
+   ["k7","Labs 12 e 13 (advanced hunting, data lake e summary rules)","laboratorios"]]},
+ {label:"Dia 9",title:"Simulado completo e practice oficial",desc:"Simulado 2 + practice",tasks:[
+   ["n23","Simulado 2 no modo prova","simulados"],
+   ["n24","Fazer o practice assessment oficial (AI Skills Navigator)","ms"],
+   ["n25","Assistir ao vídeo oficial de preparação","video"],
+   ["n26","Revisar erros até zerar a lista","simulados"]]},
+ {label:"Dia 10",title:"Segundo simulado completo e pegadinhas",desc:"Fechamento",tasks:[
+   ["n27","Simulado 3 no modo prova (meta: 85%)","simulados"],
+   ["n28","Revisar erros e reler os domínios onde ficou abaixo de 70%","simulados"],
+   ["n29","Ler Pegadinhas e cola duas vezes, incluindo números e glossário","pegadinhas"],
+   ["n30","Testar a interface no sandbox do exame","sandbox"]]},
+ {label:"Prova",title:"Dia da prova",exam:true,desc:"",tasks:[
+   ["n31","Ler só a tabela Pegadinhas e cola","pegadinhas"],
+   ["n32","Fazer a prova: marcar e voltar nas difíceis",""]]}
+];
+var GO={simulados:["#simulados","Simulados"],pegadinhas:["#pegadinhas","Abrir"],marcadores:["#marcadores","Marcadores"],laboratorios:["#laboratorios","Labs"],relatos:["#relatos","Abrir"],
+ ms:["https://aka.ms/SC200-PA","Abrir ↗"],video:["https://aka.ms/SC200-ExamPrep","Abrir ↗"],sandbox:["https://aka.ms/examdemo","Abrir ↗"]};
+
+/* ---------- Banco de questões ---------- */
+var Q=[
+ // D1 · Ambiente de operações de segurança
+ {id:"a1",d:"d1",r:"notifinc",p:"O SOC da Contoso quer receber e-mail sempre que um incidente de severidade alta for criado no Microsoft Defender XDR, mas só para incidentes vindos do EDR. Onde configurar?",o:["Uma automation rule do Microsoft Sentinel com ação de e-mail","Settings > Endpoints > Advanced features","Uma regra de alert tuning com ação Resolve","Settings > Microsoft Defender XDR > Email notifications, aba Incidents, filtrando service source e severidade"],c:3,e:"As notificações de incidentes ficam em Settings > Microsoft Defender XDR > Email notifications e permitem filtrar por service source e severidade. Alert tuning suprime alertas, não notifica."},
+ {id:"a2",d:"d1",r:"notifact",p:"A gestora de segurança quer ser avisada por e-mail quando uma ação de resposta (manual ou automática, como isolamento de dispositivo) for executada. O que configurar?",o:["Email notifications de vulnerabilidades no Defender for Endpoint","Email notifications, aba Actions, no Defender XDR","Uma regra de supressão no Defender for Cloud","Um workbook do Sentinel"],c:1,e:"A aba Actions das notificações por e-mail do Defender XDR cobre ações manuais e automáticas (AIR e attack disruption). Notificações de vulnerabilidade são outro recurso."},
+ {id:"a3",d:"d1",r:"notifta",p:"Os analistas querem receber e-mail quando a Microsoft publicar ou atualizar relatórios de threat analytics com uma tag específica. Isso é possível?",o:["Não; threat analytics só aparece no portal","Sim, em Email notifications, aba Threat analytics, escolhendo todos os relatórios ou só os de um tipo ou tag","Só com um playbook do Logic Apps lendo a API","Só com Security Copilot"],c:1,e:"As notificações de threat analytics avisam sobre relatórios novos ou atualizados e podem ser filtradas por tipo ou tag."},
+ {id:"a4",d:"d1",r:"notifinc",p:"Uma regra de notificação de alertas do Defender for Endpoint deve avisar o time de filiais apenas sobre alertas dos dispositivos delas. Com RBAC habilitado, como fazer?",o:["Escolher os device groups das filiais na regra de notificação","Desabilitar o RBAC do Defender for Endpoint","Criar uma regra ASR por filial","Criar um workspace do Sentinel por filial"],c:0,e:"A regra de notificação pode escopar por device groups; com RBAC, os destinatários recebem só o que está no escopo dos grupos da regra."},
+ {id:"a5",d:"d1",r:"alerts",p:"Um script legítimo de inventário dispara diariamente o mesmo alerta do Defender for Endpoint nos servidores. O time quer que esses alertas parem de gerar incidentes sem desligar a detecção para outros casos. O que usar?",o:["Excluir os servidores do onboarding","Desligar o Defender Antivirus nos servidores","Regra de alert tuning com condições sobre a evidência e ação Hide alert","Rebaixar a severidade no portal a cada ocorrência"],c:2,e:"Alert tuning (antigo alert suppression) oculta ou resolve alertas automaticamente quando as condições batem. Hide alert evita a criação de incidente; o alerta continua em AlertInfo e AlertEvidence."},
+ {id:"a6",d:"d1",r:"scheduled",p:"Uma scheduled analytics rule do Sentinel precisa olhar as últimas 24 horas e rodar a cada hora. Isso é válido e qual a faixa permitida para os dois parâmetros?",o:["Válido; a faixa é de 1 minuto a 30 dias","Inválido; o lookback máximo é 1 hora","Válido; frequência e lookback vão de 5 minutos a 14 dias, e a frequência não pode ser maior que o lookback","Inválido; frequência e lookback precisam ser iguais"],c:2,e:"Frequência e lookback aceitam de 5 minutos a 14 dias. Frequência menor que o lookback causa sobreposição (possíveis duplicatas); maior não é permitida porque criaria lacunas."},
+ {id:"a7",d:"d1",r:"alerts",p:"Você criou uma regra personalizada para ocultar alertas de um processo benigno. Ela vai afetar os alertas gerados por suas custom detection rules?",o:["Sim, sempre","As regras built-in de tuning não se aplicam a custom detections e Custom TI; regras próprias dependem das condições configuradas","Não, porque custom detections não geram alertas","Só se a regra estiver no Sentinel"],c:1,e:"A documentação diz que as regras built-in de alert tuning não se aplicam a alertas de custom detection rules e Custom TI. Sua regra própria vale conforme as condições que você definir."},
+ {id:"a8",d:"d1",r:"inc",p:"Por que alertas de e-mail, identidade e endpoint de um mesmo ataque aparecem juntos num único incidente no portal Defender?",o:["Porque o analista precisa agrupá-los manualmente","Porque o mecanismo de correlação do Defender agrega alertas relacionados ao mesmo ataque","Porque todos vêm da mesma tabela SecurityEvent","Porque o Sentinel cria um incidente por alerta"],c:1,e:"O Defender correlaciona automaticamente alertas de várias fontes em incidentes que contam a história do ataque. Com o Sentinel no portal Defender, a correlação também usa os dados do Sentinel."},
+ {id:"a9",d:"d1",r:"mdeadv",p:"Uma empresa com device groups por país quer que alertas de dispositivos de grupos diferentes não sejam correlacionados no mesmo incidente. Qual advanced feature ligar?",o:["Restrict correlation to within scoped device groups","Automatically resolve alerts","Download quarantined files","Hide potential duplicate device records"],c:0,e:"Restrict correlation to within scoped device groups limita a correlação ao escopo dos grupos, útil quando times diferentes cuidam de grupos diferentes."},
+ {id:"a10",d:"d1",r:"mdeadv",p:"O time precisa executar scripts PowerShell não assinados numa sessão de live response durante a investigação. O que fazer antes?",o:["Habilitar Allow unsigned script execution in live response em Advanced features","Atribuir a role Microsoft Sentinel Contributor","Instalar o Azure Monitor Agent","Desligar o tamper protection"],c:0,e:"Live response e a execução de scripts não assinados são advanced features. Liberar scripts não assinados aumenta o risco; use só se necessário."},
+ {id:"a11",d:"d1",r:"nrt",p:"O SOC quer detectar em cerca de um minuto a criação de uma conta em grupo privilegiado. Qual tipo de analytics rule do Sentinel?",o:["Scheduled com frequência de 5 minutos","Near-real-time (NRT)","Anomaly","Fusion"],c:1,e:"Regras NRT rodam a cada minuto sobre os eventos ingeridos no minuto anterior, usando o tempo de ingestão, com atraso embutido de dois minutos."},
+ {id:"a12",d:"d1",r:"ioc",p:"Um domínio de phishing foi confirmado. O SOC quer bloquear o acesso a ele em todos os dispositivos gerenciados pelo Defender for Endpoint. Qual recurso usar?",o:["Custom data collection","Indicador (IoC) de URL/domínio com ação Block","Regra ASR em modo audit","Alert tuning com ação Resolve"],c:1,e:"Indicadores de arquivo, IP, URL/domínio e certificado permitem permitir, alertar ou bloquear. Para domínios em navegadores de terceiros, a network protection precisa estar ativa."},
+ {id:"a13",d:"d1",r:"customcol",p:"Para caçar scripts maliciosos, o time quer coletar no Defender for Endpoint eventos além da telemetria padrão, só de estações administrativas. O que é necessário para custom data collection?",o:["Um workspace do Microsoft Sentinel conectado e device tags dinâmicas para escolher os dispositivos","Um Windows Event Collector com WEF","Uma regra ASR em block mode","Apenas uma licença Defender for Business"],c:0,e:"Custom data collection exige workspace do Sentinel conectado (os eventos vão para ele) e targeting por tags dinâmicas configuradas em Asset Rule Management."},
+ {id:"a14",d:"d1",r:"nrt",p:"Qual destes é um limite documentado das regras NRT do Sentinel?",o:["Só podem consultar a tabela SecurityEvent","Não podem mapear entidades","Não disparam automation rules","No máximo 50 regras NRT por cliente e fontes com atraso de ingestão menor que 12 horas"],c:3,e:"A documentação cita até 50 regras NRT e funcionamento correto só com fontes de atraso menor que 12 horas. Elas mapeiam entidades e disparam automação normalmente."},
+ {id:"a15",d:"d1",r:"asr",p:"A empresa vai ativar uma regra ASR que pode quebrar aplicações de linha de negócio. Qual a abordagem recomendada?",o:["Ativar direto em Block em todos os dispositivos","Começar em Audit mode, avaliar os eventos e depois ir para Block (ou Warn) gradualmente","Ativar em Warn e nunca ir para Block","Ativar só no Sentinel"],c:1,e:"O caminho recomendado é Audit, análise do impacto e exclusões necessárias, e depois Block ou Warn em grupos crescentes."},
+ {id:"a16",d:"d1",r:"asr",p:"Qual modo de regra ASR mostra ao usuário um aviso que ele pode ignorar para continuar?",o:["Audit","Warn","Block","Disabled"],c:1,e:"Warn bloqueia mas permite ao usuário desbloquear. Nem toda regra ASR suporta Warn; a referência indica quais."},
+ {id:"a17",d:"d1",r:"autolevels",p:"Em um device group, as ações de remediação do AIR devem esperar aprovação para todos os arquivos. Qual nível de automação?",o:["Full - remediate threats automatically","Semi - require approval for all folders","Semi - require approval for non-temp folders","No automated response"],c:1,e:"Semi - require approval for all folders exige aprovação para todas as remediações. As ações pendentes ficam no Action Center."},
+ {id:"a18",d:"d1",r:"scheduled",p:"Uma scheduled rule deve gerar alerta só quando a consulta retornar mais de 10 resultados numa execução. Qual configuração?",o:["Suppression de 10 horas","Lookback de 10 minutos","Alert threshold: is greater than 10","Event grouping por entidade"],c:2,e:"O alert threshold define o número de resultados necessário em cada execução para gerar alerta (maior, menor ou igual)."},
+ {id:"a19",d:"d1",r:"autolevels",p:"Qual nível de automação a Microsoft recomenda para device groups do Defender for Endpoint?",o:["No automated response","Semi - require approval for core folders","Full - remediate threats automatically","Semi - require approval for all folders"],c:2,e:"Full automation é o recomendado e o padrão para tenants criados a partir de 16/ago/2020 sem device groups definidos."},
+ {id:"a20",d:"d1",r:"devgroups",p:"Os técnicos de uma subsidiária só devem ver e responder a alertas dos dispositivos da subsidiária. Como estruturar no Defender for Endpoint?",o:["Device group com regra de associação por tag ou domínio e acesso dado ao grupo de usuários do Entra correspondente","Uma regra ASR por subsidiária","Um indicador de bloqueio","Um tenant separado"],c:0,e:"Device groups definem escopo de acesso (via grupos de usuários do Entra), nível de automação e filtros. Grupos são avaliados por ordem de rank."},
+ {id:"a21",d:"d1",r:"disruptcfg",p:"Um servidor crítico de produção não pode ser contido automaticamente pela automatic attack disruption. O que configurar?",o:["Desabilitar o Defender XDR","Colocar a regra ASR em Audit","Remover a licença E5 do administrador","Exclusão de automatic attack disruption para o dispositivo (ou nível No automated response no device group)"],c:3,e:"A documentação permite excluir usuários, dispositivos e IPs da contenção automática; também é possível excluir um device group definindo No automated response."},
+ {id:"a22",d:"d1",r:"disrupt",p:"Quais ações a automatic attack disruption pode tomar para conter um ataque em andamento?",o:["Conter dispositivo, conter IP, desabilitar usuário no AD (via Defender for Identity) e revogar sessão no Entra ID","Apagar a caixa de correio do usuário","Apenas criar um incidente no Sentinel","Apenas enviar e-mail ao SOC"],c:0,e:"A disruption age no nível do incidente com ações como contain device, contain IP, isolate device, disable user e revoke session, e todas podem ser desfeitas pelo time."},
+ {id:"a23",d:"d1",r:"disrupt",p:"Qual a diferença entre automatic attack disruption e um bloqueio por indicador?",o:["Não há diferença","A disruption avalia o ataque inteiro no nível do incidente, com sinais correlacionados; o indicador bloqueia um IoC isolado","O indicador é automático e a disruption é manual","A disruption só funciona no Sentinel"],c:1,e:"A documentação destaca que a disruption usa sinais XDR correlacionados e age no nível do incidente, diferente de prevenção baseada em um único IoC."},
+ {id:"a24",d:"d1",r:"air",p:"A documentação do Defender for Endpoint informa uma mudança no AIR a partir de 1º/set/2026. Qual?",o:["O AIR passou a exigir aprovação para tudo","O AIR deixou de rodar como experiência de investigação separada e de ser disparado manualmente; as capacidades seguem na pilha padrão de proteção","O AIR foi movido para o Sentinel","O AIR passou a ser pago à parte"],c:1,e:"A página de níveis de automação avisa que, a partir de 1º/set/2026, o AIR não roda mais como experiência separada nem pode ser disparado manualmente; para investigação sob demanda, rode uma verificação completa do antivírus."},
+ {id:"a25",d:"d1",r:"autorules",p:"No Microsoft Sentinel, o SOC quer atribuir automaticamente todo incidente de uma regra específica a um analista e adicionar uma tag, sem Logic Apps. O que usar?",o:["Automation rule com gatilho de criação de incidente e ações de atribuir dono e adicionar tag","Watchlist","Playbook com gatilho de entidade","Workbook"],c:0,e:"Automation rules executam ações simples (dono, status, severidade, tags, tarefas) sem playbook. Playbooks são para lógica mais complexa e sistemas externos."},
+ {id:"a26",d:"d1",r:"autorules",p:"Um pentest autorizado vai gerar incidentes ruidosos nesta semana. Como fechá-los automaticamente só durante o período?",o:["Criar um custom table","Excluir a analytics rule","Mudar a retenção da tabela","Automation rule que fecha os incidentes, com data de expiração"],c:3,e:"Automation rules aceitam data de expiração; depois dela a regra é desabilitada. A documentação cita exatamente o caso de testes de invasão."},
+ {id:"a27",d:"d1",r:"autorules",p:"Duas automation rules de criação de incidente mudam a severidade. Como o Sentinel decide o resultado?",o:["Aleatoriamente","Pela ordem definida: regras posteriores avaliam o incidente no estado deixado pelas anteriores","A regra mais antiga sempre vence","As duas são ignoradas"],c:1,e:"Automation rules rodam na ordem configurada; as seguintes veem o estado já alterado. Regras com gatilho de atualização têm fila própria."},
+ {id:"a28",d:"d1",r:"autorules",p:"Uma automation rule baseada em gatilho de incidente precisa executar um playbook. Qual tipo de playbook ela pode chamar?",o:["Somente playbooks com gatilho de entidade","Somente playbooks com gatilho de incidente","Qualquer Logic App da assinatura","Somente playbooks com gatilho de alerta"],c:1,e:"Regras com gatilho de incidente só executam playbooks de gatilho de incidente; regras de gatilho de alerta só executam playbooks de alerta."},
+ {id:"a29",d:"d1",r:"playbooks",p:"Uma automation rule não consegue executar um playbook que está em outro resource group. Qual a causa mais provável?",o:["Falta a role Workbook Contributor","A conta de serviço do Sentinel não tem permissão explícita no resource group do playbook","O playbook está em Logic Apps Standard","O incidente está fechado"],c:1,e:"O Sentinel usa uma conta de serviço para executar playbooks a partir de automation rules; ela precisa de permissão explícita (concedida por um Owner) no resource group do playbook."},
+ {id:"a30",d:"d1",r:"playbooks",p:"Um playbook precisa isolar o dispositivo no Defender for Endpoint e abrir chamado no ITSM quando surgir um incidente. Sobre qual serviço os playbooks do Sentinel são construídos?",o:["Azure Functions","Azure Logic Apps","Azure Automation runbooks","Power BI"],c:1,e:"Playbooks são workflows do Azure Logic Apps (Consumption ou Standard), recurso separado, com custos do Logic Apps."},
+ {id:"a31",d:"d1",r:"roles",p:"Analistas de nível 1 precisam ver dados e gerenciar incidentes no Sentinel, sem criar analytics rules. Qual role com menor privilégio?",o:["Microsoft Sentinel Reader","Microsoft Sentinel Responder","Microsoft Sentinel Contributor","Owner"],c:1,e:"Responder tem as permissões de Reader e gerencia incidentes. Contributor também cria e edita recursos como analytics rules."},
+ {id:"a32",d:"d1",r:"roles",p:"Um analista deve apenas listar e executar playbooks manualmente, sem editá-los. Qual role?",o:["Logic App Contributor","Microsoft Sentinel Playbook Operator","Microsoft Sentinel Automation Contributor","Microsoft Sentinel Reader"],c:1,e:"Playbook Operator lista, vê e executa playbooks manualmente. Logic App Contributor cria e edita. Automation Contributor é para o Sentinel anexar playbooks a automation rules, não para usuários."},
+ {id:"a33",d:"d1",r:"roles",p:"Um engenheiro precisa instalar soluções do Content hub. Qual role e escopo a documentação recomenda?",o:["Microsoft Sentinel Contributor no resource group","Log Analytics Reader","Microsoft Sentinel Responder no workspace","Security Reader no Entra ID"],c:0,e:"Gerenciar conteúdo do Content hub requer Microsoft Sentinel Contributor no nível do resource group."},
+ {id:"a34",d:"d1",r:"ti",p:"O SOC quer que o Sentinel gere alertas quando indicadores de threat intelligence da Microsoft baterem com os logs, sem ingerir o feed inteiro. O que habilitar?",o:["Um summary rule","O conector CEF","A analytics rule de matching analytics do Defender Threat Intelligence","Uma watchlist manual"],c:2,e:"Com matching analytics, só os indicadores que batem com seus dados são ingeridos e geram alertas de alta fidelidade."},
+ {id:"a35",d:"d1",r:"tiers",p:"A auditoria exige guardar logs de firewall por 7 anos a baixo custo, raramente consultados e sem uso em detecções em tempo real. Qual tier?",o:["Analytics tier com 7 anos","Data lake tier","Tabela Basic sem retenção","XDR default tier"],c:1,e:"O data lake tier é o armazenamento frio de baixo custo, com retenção total de até 12 anos, acessado por KQL jobs, notebooks e summary rules, sem analytics rules em tempo real."},
+ {id:"a36",d:"d1",r:"tiers",p:"Qual a retenção padrão no analytics tier e até quanto ela pode ser estendida?",o:["90 dias, até 12 anos","30 dias, até 2 anos (com cobrança proporcional)","7 dias, até 1 ano","180 dias, até 5 anos"],c:1,e:"Por padrão o analytics tier guarda 30 dias, extensível até 2 anos. Tabelas de soluções do Sentinel podem ir a 90 dias sem custo."},
+ {id:"a37",d:"d1",r:"tiers",p:"Os dados de advanced hunting do Defender XDR (ex.: DeviceProcessEvents) precisam ficar consultáveis por 90 dias no analytics tier. O que muda em custo?",o:["Nada: o XDR já guarda 180 dias","Estender de 30 para até 90 dias gera custo de ingestão, com armazenamento gratuito até 90","É impossível passar de 30 dias","Só é possível no Defender for Cloud"],c:1,e:"Dados XDR ficam 30 dias no analytics tier por padrão. Estender até 90 dias gera custo de ingestão, armazenamento grátis; além de 90 há custo de armazenamento."},
+ {id:"a38",d:"d1",r:"tiers",p:"Qual permissão do Unified RBAC é necessária para alterar tier e retenção de tabelas no portal Defender?",o:["Security data basics (read)","Data (manage), no grupo Data operations","Alerts (manage)","Live response (advanced)"],c:1,e:"Configurar tabelas pede Data (manage) em Data operations, ou permissões de escrita no workspace (ex.: Log Analytics Contributor)."},
+ {id:"a39",d:"d1",r:"socopt",p:"O CISO quer saber quais tabelas caras não são usadas por nenhuma detecção e quais ameaças não têm cobertura. Qual recurso do Sentinel ajuda?",o:["SOC optimization recommendations (data value e coverage)","Content search","Watchlists","Live response"],c:0,e:"SOC optimization traz recomendações de valor de dados (uso e plano) e de cobertura (baseadas em ameaças, em risco e tagging MITRE)."},
+ {id:"a40",d:"d1",r:"workbooks",p:"A diretoria quer um painel visual com tendência de incidentes e de logons falhos, com filtros por período. O que criar no Sentinel?",o:["Workbook","Indicador","Summary rule","Automation rule"],c:0,e:"Workbooks são painéis interativos sobre os dados do workspace, com parâmetros, consultas KQL e visualizações."},
+ {id:"a41",d:"d1",r:"wineventsets",p:"No conector Windows Security Events via AMA, qual conjunto de eventos traz trilha de auditoria completa (ex.: logon e logoff, 4624 e 4634) com volume reduzido?",o:["All events","Common","Minimal","Nenhum: precisa de WEF"],c:1,e:"Common é um conjunto padrão com trilha de auditoria completa e volume menor. Minimal cobre só eventos com alto valor de ameaça e não traz trilha completa. All traz tudo."},
+ {id:"a42",d:"d1",r:"dcr",p:"Você precisa coletar apenas os eventos 4625 e 4740 do log Security de alguns servidores via AMA. Como?",o:["Diagnostic setting no servidor","Content search","Conector CEF","Data collection rule com consulta XPath personalizada associada aos servidores"],c:3,e:"O conector via AMA usa data collection rules (DCRs), que permitem escolher conjuntos ou filtros personalizados (XPath) e associar os computadores."},
+ {id:"a43",d:"d1",r:"wef",p:"Uma empresa já centraliza eventos de milhares de estações num Windows Event Collector usando WEF. Qual modelo de assinatura a documentação aponta como mais simples e escalável?",o:["Collector initiated (pull)","Source initiated (push), configurado nos clientes via GPO","Push e pull ao mesmo tempo","Assinatura via Syslog"],c:1,e:"A assinatura WEF é push ou pull, não ambos. Source initiated (push) via GPO é o modelo mais flexível e escalável."},
+ {id:"a44",d:"d1",r:"mitre",p:"Antes de comprar novas fontes de dados, o arquiteto quer ver quais táticas e técnicas do MITRE ATT&CK já têm detecções ativas e quais modelos estão disponíveis. Onde ver?",o:["Página MITRE ATT&CK do Sentinel (coverage)","Content search","Action center","Threat analytics"],c:0,e:"A página MITRE mostra a cobertura das regras ativas (scheduled e NRT) e das detecções disponíveis por tática e técnica."},
+ {id:"a45",d:"d1",r:"cef",p:"Firewalls enviam CEF para o Sentinel. Qual a arquitetura com o conector CEF via AMA?",o:["Os firewalls enviam direto ao workspace pela internet","Os firewalls enviam ao daemon syslog (rsyslog ou syslog-ng) de um forwarder Linux com AMA, que manda ao workspace (CommonSecurityLog)","Instalar o AMA no próprio firewall","Usar WEF"],c:1,e:"Um forwarder Linux com rsyslog ou syslog-ng e AMA recebe as mensagens; se não for VM do Azure, precisa do Azure Arc. CEF vai para CommonSecurityLog e syslog para Syslog."},
+ {id:"a46",d:"d1",r:"anomalies",p:"Analistas querem sinais de comportamento anômalo, ajustáveis, para enriquecer a caça sem gerar incidentes ruidosos. O que usar no Sentinel?",o:["Regras NRT","Indicadores de bloqueio","Alert tuning","Customizable anomalies (regras de anomalia com ML)"],c:3,e:"Anomalias são sinais isolados, ajustáveis pelos parâmetros dos modelos, que somados em pontos diferentes da kill chain reforçam detecções e hunting."},
+ {id:"a47",d:"d1",r:"azact",p:"A empresa tem 40 assinaturas e quer garantir que todas enviem o Azure Activity log ao workspace do Sentinel, inclusive assinaturas novas. Como?",o:["Diagnostic setting manual em cada assinatura","Atribuir a Azure Policy do conector Azure Activity, com remediation task","Instalar o AMA em cada VM","Criar um custom table"],c:1,e:"O conector Azure Activity usa diagnostic settings gerenciadas por Azure Policy; a atribuição com remediação cobre assinaturas existentes e novas."},
+ {id:"a48",d:"d1",r:"diag",p:"Os logs de um Key Vault precisam chegar ao workspace do Sentinel. Qual o mecanismo?",o:["Diagnostic settings do recurso enviando ao Log Analytics","AMA no Key Vault","Conector CEF","WEF"],c:0,e:"Recursos PaaS do Azure enviam logs por diagnostic settings; em escala, isso é feito com Azure Policy."},
+ {id:"a49",d:"d1",r:"ti",p:"Uma plataforma de threat intelligence (TIP) do cliente precisa enviar objetos STIX ao Sentinel sem conector de dados. O que usar?",o:["Summary rule","Content search","Conector CEF via AMA","Threat Intelligence upload API"],c:3,e:"O upload API recebe objetos STIX por REST sem precisar de conector. Para feeds TAXII há o conector Threat Intelligence - TAXII, e para dados da Microsoft o conector Defender Threat Intelligence."},
+ {id:"a50",d:"d1",r:"customtable",p:"Logs de uma aplicação interna devem ir para uma tabela própria no workspace. Qual sufixo terá a tabela e o que define a transformação?",o:["_CL; uma data collection rule (DCR)","_KQL_CL; uma automation rule","_SRCH; um workbook","Sem sufixo; um playbook"],c:0,e:"Tabelas custom terminam em _CL e recebem dados por DCR, que pode filtrar e transformar. O stream da DCR precisa bater com o nome da tabela."},
+ {id:"a51",d:"d1",r:"cdr",p:"O time quer uma detecção no Defender XDR que rode em tempo quase real sobre DeviceProcessEvents e isole o dispositivo quando houver match. O que criar?",o:["Custom detection rule a partir de uma consulta de advanced hunting, com frequência Continuous (NRT) e ação automática de isolamento","Watchlist","Workbook","Alert tuning"],c:0,e:"Custom detections são consultas de advanced hunting agendadas que geram alertas e podem executar ações. Continuous (NRT) exige consulta compatível (tabela suportada e operadores aceitos)."},
+ {id:"a52",d:"d1",r:"cdr",p:"Quais colunas a consulta de uma custom detection sobre tabelas do Defender for Endpoint deve retornar para o alerta ficar com o escopo de device group correto?",o:["Somente AccountUpn","Timestamp (ou TimeGenerated), DeviceId e ReportId","Severity e Title","Somente RemoteIP"],c:1,e:"A documentação recomenda Timestamp/TimeGenerated e, para tabelas do MDE, DeviceId e ReportId, que garantem escopo de device group e a árvore de processos."},
+ {id:"a53",d:"d1",r:"cdr",p:"Quantos alertas uma custom detection rule pode gerar em cada execução?",o:["10","150","1.000","Sem limite"],c:1,e:"Cada regra gera no máximo 150 alertas por execução; ajuste a consulta para não alertar atividade normal."},
+ {id:"a54",d:"d1",r:"cef",p:"Servidores Linux de uma filial precisam enviar logs de autenticação (facilities auth e authpriv) ao Sentinel. Qual conector e qual tabela do workspace?",o:["Windows Security Events via AMA; tabela Syslog","CEF via AMA; os dados vão para a tabela SecurityEvent","Azure Activity; tabela AzureActivity","Syslog via AMA, com DCR escolhendo facilities e níveis; os dados vão para a tabela Syslog"],c:3,e:"Syslog via AMA coleta as facilities e os níveis escolhidos na DCR e grava em Syslog. CEF via AMA é para mensagens no formato CEF (CommonSecurityLog) e SecurityEvent é do Windows."},
+ {id:"a55",d:"d1",r:"fusion",p:"O SOC quer que o Sentinel correlacione automaticamente alertas de baixa fidelidade de produtos diferentes para apontar um ataque de vários estágios, sem escrever a lógica de correlação. Qual tipo de regra?",o:["Scheduled com join manual entre tabelas","Fusion (detecção avançada de ataque em vários estágios, baseada em ML)","Regra de alert tuning","NRT"],c:1,e:"A regra Fusion usa ML para ligar alertas e anomalias de várias fontes na kill chain e gerar um incidente de alta fidelidade. Scheduled e NRT dependem de uma consulta que você escreve."},
+ {id:"a56",d:"d1",r:"tirule",p:"Indicadores de ameaça já foram ingeridos no Sentinel. O SOC quer um alerta quando um IP malicioso conhecido aparecer nos logs de firewall. Qual abordagem?",o:["Summary rule diária","Analytics rule de threat intelligence (template que compara indicadores ativos com os logs)","Watchlist atualizada manualmente a cada semana","Workbook com a lista de indicadores"],c:1,e:"Os templates de analytics rules de threat intelligence comparam os indicadores ingeridos com os logs e geram alertas. Workbook só exibe e watchlist exige manutenção manual."},
+ {id:"a57",d:"d1",r:"cdrman",p:"Uma custom detection rule do Defender XDR gerou muitos falsos positivos. O time quer parar de executá-la enquanto ajusta a consulta, sem apagar a regra nem o histórico. O que fazer?",o:["Desinstalar o sensor dos dispositivos","Excluir a regra e recriá-la","Desligar a regra (turn off) em Custom detection rules, editar a consulta e religar","Mudar a retenção da tabela DeviceProcessEvents"],c:2,e:"Em Custom detection rules é possível ver o histórico de execuções, editar, desligar e religar a regra. Excluir perde a configuração e o histórico."},
+ {id:"a58",d:"d1",r:"connectors",p:"O SOC precisa ingerir no Sentinel os logs de entrada (sign-in) e de auditoria do Microsoft Entra ID. Qual caminho de coleta?",o:["CEF via AMA em um forwarder Linux","AMA instalado nos controladores de domínio, tabela SecurityEvent","Conector Microsoft Entra ID, que usa diagnostic settings do tenant para enviar SigninLogs e AuditLogs ao workspace","Windows Event Forwarding para um coletor"],c:2,e:"Entra ID é um serviço de nuvem: o conector configura diagnostic settings e entrega SigninLogs e AuditLogs. AMA, CEF e WEF servem para servidores, appliances e eventos do Windows."},
+
+ // D2 · Resposta a incidentes
+ {id:"b1",d:"d2",r:"incq",p:"Na fila de incidentes do Defender, o SOC quer tratar primeiro o que tem maior risco. Qual combinação de filtros e ordenação ajuda a priorizar?",o:["Somente a data de criação da conta do analista","Severidade, status e service source, observando alertas e ativos afetados","Apenas o nome do incidente","O tamanho do workspace do Sentinel"],c:1,e:"A fila permite filtrar e ordenar por severidade, status, service source, tags e dono, além de ver alertas e ativos afetados. A priorização por risco é a ideia central do triage."},
+ {id:"b2",d:"d2",r:"incmanage",p:"Ao encerrar um incidente confirmado como phishing real, qual dado o analista deve registrar para alimentar métricas e o aprendizado do sistema?",o:["O hash do arquivo mais recente","Classificação (true positive, false positive ou informational) e a determinação, como phishing","Somente um comentário em texto livre","Nada: o status Resolved basta"],c:1,e:"Ao resolver, o analista define a classificação e a determinação. Isso melhora métricas, relatórios e a qualidade das próximas correlações."},
+ {id:"b3",d:"d2",r:"incmerge",p:"Dois incidentes foram abertos separadamente, mas o analista percebe que fazem parte do mesmo ataque. Qual a ação adequada?",o:["Criar uma custom detection","Mesclar os incidentes manualmente (merge) ou mover os alertas relevantes para um deles","Fechar um e ignorar o outro","Excluir os alertas do segundo"],c:1,e:"O Defender permite mesclar incidentes e mover alertas entre incidentes para refletir a história real do ataque."},
+ {id:"b4",d:"d2",r:"inctasks",p:"O SOC quer padronizar os passos de resposta a ransomware (isolar, coletar evidências, notificar o jurídico) e acompanhar quem fez cada um. O que usar no incidente?",o:["Tarefas do incidente (tasks), criadas manualmente ou por automation rule ou playbook","Workbook","Indicador de arquivo","Watchlist"],c:0,e:"Tasks organizam o fluxo de trabalho do incidente, com responsáveis e status. No Sentinel podem ser adicionadas por automation rules e playbooks."},
+ {id:"b5",d:"d2",r:"incinv",p:"Um analista abre um incidente e quer ver a sequência de eventos relacionados, as entidades envolvidas e as ações de remediação sugeridas. Onde olhar primeiro no Defender?",o:["Na tabela Heartbeat","Somente no Azure Activity log","No relatório de licenças","Na página do incidente, abas Attack story, Alerts, Assets e Evidence and response"],c:3,e:"A página do incidente reúne attack story, alertas, ativos, investigações e evidências e respostas, que é o ponto de partida do triage."},
+ {id:"b6",d:"d2",r:"mdoexplorer",p:"Um e-mail de phishing já foi entregue em 40 caixas. Qual recurso do Defender for Office 365 permite achar as mensagens e agir sobre elas em massa (mover para quarentena ou excluir)?",o:["Live response","Alert tuning","Threat Explorer (Explorer) com ações de remediação, que ficam no Action Center","Content search do Purview com exportação manual"],c:2,e:"O Explorer filtra mensagens entregues por remetente, URL, assunto e outros campos e permite remediar em lote. As ações ficam no Action Center."},
+ {id:"b7",d:"d2",r:"mdozap",p:"Qual recurso remove retroativamente mensagens já entregues que passam a ser identificadas como malware, phishing ou spam?",o:["Safe Attachments dynamic delivery","Quarentena de usuário final","Zero-hour auto purge (ZAP)","Anti-spoofing"],c:2,e:"O ZAP age depois da entrega, movendo para quarentena ou junk conforme a política. Dynamic delivery entrega o texto enquanto o anexo é analisado."},
+ {id:"b8",d:"d2",r:"mdoair",p:"Um usuário reportou um e-mail suspeito e clicou no link antes de reportar. O que o Defender for Office 365 faz com a investigação e resposta automatizadas (AIR) para o caso?",o:["Apaga a caixa de correio do usuário","Nada: o AIR só funciona para dispositivos","Reinstala o Office","Abre uma investigação automática e gera ações pendentes de aprovação, como soft delete da mensagem e bloqueio de URL, no Action Center"],c:3,e:"No Defender for Office 365 Plan 2, alertas como mensagem reportada ou URL clicada disparam playbooks de AIR. As ações de remediação aparecem como pendentes para aprovação do SOC."},
+ {id:"b9",d:"d2",r:"purvdlp",p:"Um alerta de DLP do Purview indica que um usuário enviou dados de clientes para um e-mail pessoal. O SOC quer investigar no Defender. O que ele consegue ver?",o:["O alerta de DLP correlacionado em incidente, com a atividade do usuário e o contexto, e o link para o Purview para os detalhes da política","Apenas o conteúdo bruto do arquivo","Somente métricas de licença","Nada: DLP só aparece no Purview"],c:0,e:"Alertas do Purview (DLP e insider risk) aparecem no Defender XDR e entram na correlação de incidentes, com pivô para o portal Purview."},
+ {id:"b10",d:"d2",r:"purvirm",p:"Um alerta de insider risk mostra um funcionário em saída baixando muitos arquivos do SharePoint para um dispositivo pessoal. Como o SOC enxerga e trata esse alerta?",o:["Ignora: alertas de insider risk são informativos","Exclui a conta do funcionário","Vê o alerta no incidente do Defender XDR e colabora com o time de insider risk, que segue o fluxo e a privacidade próprios do Purview","Resolve sozinho, sem acesso ao Purview e sem envolver ninguém"],c:2,e:"Insider risk tem papéis e controles de privacidade próprios. O SOC enxerga o alerta no Defender XDR, mas a decisão segue o fluxo de insider risk."},
+ {id:"b11",d:"d2",r:"d4c",p:"No Defender for Cloud, um alerta de severidade alta indica execução suspeita em uma VM com Defender for Servers Plan 2. Qual o caminho recomendado para a resposta?",o:["Aguardar 30 dias","Ignorar: alertas do Defender for Cloud não geram incidentes","Excluir a VM sem investigar","Abrir o alerta, ler a descrição e os passos de remediação sugeridos e agir no recurso, usando a integração com o Defender for Endpoint quando aplicável"],c:3,e:"Cada alerta traz tática MITRE, entidades e passos de remediação. Com Defender for Servers, o MDE fornece telemetria e ações no dispositivo."},
+ {id:"b12",d:"d2",r:"d4c",p:"A equipe quer que alertas do Defender for Cloud disparem automaticamente um Logic App que abre chamado. Qual recurso configurar?",o:["Custom detection","Workflow automation do Defender for Cloud","Playbook de entidade do Sentinel","Alert tuning do Defender XDR"],c:1,e:"Workflow automation roda Logic Apps em resposta a alertas e recomendações. Para o Sentinel, a opção equivalente é automation rule mais playbook."},
+ {id:"b13",d:"d2",r:"mdca",p:"Um aplicativo OAuth com permissão de leitura de e-mail de todos os usuários foi consentido por um único usuário. Qual capacidade permite avaliar e revogar o app?",o:["Content search","App governance e a investigação de apps OAuth do Defender for Cloud Apps, com ação de revogar permissões ou banir o app","Regras ASR","Live response"],c:1,e:"O Defender for Cloud Apps com app governance mostra permissões, uso e risco dos apps OAuth e permite revogar ou banir."},
+ {id:"b14",d:"d2",r:"mdcaanom",p:"O Defender for Cloud Apps gerou o alerta de impossible travel para um usuário. O que o analista deve fazer para confirmar se é comprometimento?",o:["Redefinir a licença","Excluir o usuário","Revisar o activity log, IPs, ISPs, dispositivos e uso de VPN, e combinar com o risco do Entra ID Protection","Fechar como falso positivo sempre"],c:2,e:"As políticas de detecção de anomalias são probabilísticas. A investigação compara IPs, localização, dispositivo e contexto antes de classificar."},
+ {id:"b15",d:"d2",r:"mdca",p:"A empresa decidiu que um aplicativo de compartilhamento de arquivos descoberto é inaceitável. Como impedir o acesso nos dispositivos com Defender for Endpoint?",o:["Criar uma regra de alert tuning","Marcar o app como unsanctioned no Cloud Discovery e usar a integração com o Defender for Endpoint para bloquear","Ativar WEF","Excluir o app do Entra ID"],c:1,e:"Apps unsanctioned podem ser bloqueados nos endpoints via integração do Defender for Cloud Apps com o Defender for Endpoint."},
+ {id:"b16",d:"d2",r:"idp",p:"O Entra ID Protection classificou um usuário como risco alto por credenciais vazadas. Qual a remediação padrão para recuperar a conta?",o:["Redefinir a senha (autoatendimento com MFA ou pelo administrador) e investigar o uso da conta","Desabilitar o MFA","Somente dispensar o risco","Excluir o usuário"],c:0,e:"Credenciais vazadas exigem troca de senha. O usuário pode se autorremediar com MFA e redefinição de senha, ou o administrador reseta. Dispensar o risco só se for comprovadamente falso."},
+ {id:"b17",d:"d2",r:"idpinv",p:"Após investigar, o analista concluiu que a atividade foi legítima (usuário em viagem). Qual ação limpa o risco do usuário no Entra ID Protection?",o:["Confirm user compromised","Reset MFA methods","Block sign-in","Dismiss user risk"],c:3,e:"Dismiss user risk define o risco como nenhum. Confirm compromised define o risco como alto e alimenta o modelo."},
+ {id:"b18",d:"d2",r:"idpinv",p:"Qual role com menor privilégio permite a um analista ver e dispensar ou confirmar riscos de usuários e entradas no Entra ID Protection, sem configurar políticas?",o:["Security Administrator","Security Reader","Global Reader","Security Operator"],c:3,e:"Security Operator vê o relatório e pode dispensar ou confirmar riscos. Security Reader só visualiza; configurar políticas exige Security Administrator."},
+ {id:"b19",d:"d2",r:"idp",p:"A organização quer exigir MFA automaticamente quando uma entrada tem risco médio ou alto. Onde configurar?",o:["Regra ASR","Automation rule do Sentinel","Política do Defender for Cloud","Política de Conditional Access baseada em risco de entrada (sign-in risk)"],c:3,e:"As políticas baseadas em risco ficam no Conditional Access: sign-in risk exige MFA e user risk exige troca de senha."},
+ {id:"b20",d:"d2",r:"mdi",p:"O Defender for Identity detectou DCSync a partir de uma estação. O que isso indica e onde o sensor atua?",o:["Perda de licença","Erro de DNS externo","Tentativa de replicar credenciais do AD por uma conta não controladora; o sensor roda nos domain controllers e monitora o tráfego e eventos","Falha de impressora"],c:2,e:"DCSync é técnica de acesso a credenciais em que o atacante finge ser um DC para replicar hashes. O sensor instalado nos DCs detecta o padrão de replicação."},
+ {id:"b21",d:"d2",r:"mdi",p:"O SOC quer desabilitar rapidamente uma conta do AD local comprometida a partir do Defender XDR. O que o Defender for Identity precisa ter configurado?",o:["Somente a licença E3","Um playbook obrigatório","Um workspace do Sentinel por domínio","Uma conta de ação (gMSA) com permissões para executar ações de remediação no AD"],c:3,e:"Ações como Disable user in AD e Force password reset exigem uma conta de ação do Defender for Identity (gMSA) com as permissões necessárias."},
+ {id:"b22",d:"d2",r:"mdi",p:"Um alerta de lateral movement mostra uso de Pass-the-Ticket entre dois servidores. Qual recurso ajuda a ver quais contas sensíveis estão próximas do alvo?",o:["Content search","Lateral movement paths e a página da entidade no Defender for Identity","Threat analytics","Custom data collection"],c:1,e:"Os caminhos de movimento lateral mostram como um atacante pode chegar a contas sensíveis a partir de uma conta ou máquina comprometida."},
+ {id:"b23",d:"d2",r:"sentinv",p:"No Sentinel, o analista quer visualizar as entidades relacionadas a um incidente e como os alertas se ligam entre si para expandir a investigação. O que usar?",o:["O grafo do incidente (investigation graph) e as páginas de entidade","Um workbook de custos","Somente o Heartbeat","O conector de threat intelligence"],c:0,e:"O grafo do incidente mostra entidades e relações e permite expandir com consultas relacionadas. As páginas de entidade dão a linha do tempo e insights."},
+ {id:"b24",d:"d2",r:"sentinv",p:"O analista encontrou durante o hunting um resultado relevante e quer anexá-lo ao incidente para a equipe. O que usar?",o:["Exportar para planilha e enviar por e-mail","Bookmark do resultado, adicionado ao incidente","Alterar a retenção da tabela","Criar uma watchlist"],c:1,e:"Bookmarks preservam o resultado da consulta e podem ser associados a incidentes, mantendo a evidência dentro da investigação."},
+ {id:"b25",d:"d2",r:"ueba",p:"Qual recurso do Sentinel enriquece a investigação com o comportamento de usuários e entidades comparado ao padrão deles e de seus pares?",o:["SecurityEvent apenas","UEBA, com tabelas como BehaviorAnalytics e IdentityInfo","CommonSecurityLog","AzureActivity"],c:1,e:"User and Entity Behavior Analytics cria perfis e pontua anomalias; BehaviorAnalytics traz os enriquecimentos e IdentityInfo o contexto das identidades."},
+ {id:"b26",d:"d2",r:"playbooks",p:"Durante a investigação de um incidente, o analista precisa executar manualmente um playbook que revoga as sessões do usuário. Onde?",o:["No Content hub","No incidente, ação de executar playbook (manual) com um playbook de gatilho de incidente","Somente por agendamento","Apenas pela API"],c:1,e:"Playbooks de gatilho de incidente podem ser executados manualmente da página do incidente, desde que o analista tenha a role de Playbook Operator."},
+ {id:"b27",d:"d2",r:"copilot",p:"Um analista de nível 1 abre um incidente complexo e quer entender rápido o que aconteceu e quais os próximos passos. Qual recurso do Security Copilot embarcado no Defender ajuda?",o:["Regra ASR","Resumo do incidente e guided response com ações recomendadas","Workbook de custos","Content search"],c:1,e:"O Security Copilot embarcado resume o incidente e sugere respostas guiadas (triagem, contenção, investigação e remediação), que o analista executa ou ajusta."},
+ {id:"b28",d:"d2",r:"copilotagent",p:"O time recebe centenas de e-mails reportados por usuários como phishing. Qual agente de IA do Security Copilot ajuda a triar essas submissões?",o:["Conditional Access Optimization Agent","Threat Intelligence Briefing Agent","Vulnerability Remediation Agent","Phishing Triage Agent"],c:3,e:"O Phishing Triage Agent classifica e explica o veredito de e-mails reportados por usuários, deixando para o analista só os casos que exigem decisão."},
+ {id:"b29",d:"d2",r:"incinv",p:"Um ataque começou por e-mail de phishing, passou pelo roubo de token no Entra ID e terminou com execução em um endpoint. Qual característica do Defender XDR ajuda a investigar isso como um ataque único?",o:["Só funciona com dados do Azure","O Sentinel precisa ser desligado","Correlação de alertas de várias cargas (e-mail, identidade, endpoint, apps) em um único incidente com attack story","Cada produto exibe um incidente isolado"],c:2,e:"A correlação multiestágio e multidomínio do Defender XDR agrega os alertas e mostra a cadeia do ataque no mesmo incidente."},
+ {id:"b30",d:"d2",r:"casemgmt",p:"O SOC quer tratar um conjunto de incidentes relacionados como um caso, com responsável e tarefas. Qual recurso do portal Defender atende?",o:["Case management, que organiza incidentes, tarefas e responsáveis em torno de um caso","Workbook de custos","Indicador de bloqueio","Watchlist de ativos críticos"],c:0,e:"O case management do portal Defender organiza incidentes, tarefas e responsáveis em torno de um caso."},
+ {id:"b31",d:"d2",r:"mdetimeline",p:"O analista quer ver, em ordem cronológica, a árvore de processos, conexões de rede e alterações de arquivo de um dispositivo no dia do incidente. Onde?",o:["Threat analytics","Tabela AlertInfo apenas","Aba Timeline da página do dispositivo, filtrando por tipo de evento","Action Center"],c:2,e:"A timeline do dispositivo mostra eventos de processo, rede, arquivo, registro e logon, com filtros e marcação de eventos."},
+ {id:"b32",d:"d2",r:"mdetimeline",p:"Quanto tempo de histórico a timeline de um dispositivo no Defender for Endpoint mostra?",o:["7 dias","Até 6 meses de dados","24 horas","5 anos"],c:1,e:"A timeline do dispositivo exibe até seis meses de dados do dispositivo."},
+ {id:"b33",d:"d2",r:"live",p:"O analista precisa listar processos, coletar um arquivo suspeito e remediar remotamente em um servidor comprometido, sem acesso físico. Qual recurso?",o:["Syslog via AMA","Live response do Defender for Endpoint","Content search","Alert tuning"],c:1,e:"Live response abre um shell remoto seguro com comandos básicos e avançados para coletar forense e remediar."},
+ {id:"b34",d:"d2",r:"live",p:"O que o analista precisa para rodar o comando `run` (script da biblioteca) e `putfile` no dispositivo em live response?",o:["Somente a licença Defender for Business","Permissão de live response avançado (advanced), além de ativar o recurso nas advanced features","Somente a role Security Reader","Qualquer usuário do tenant"],c:1,e:"Comandos como `run`, `putfile`, `library` e `remediate` são avançados e exigem a permissão correspondente. O live response também precisa estar habilitado em Advanced features."},
+ {id:"b35",d:"d2",r:"invpkg",p:"O analista precisa levar evidências forenses do dispositivo (autoruns, processos, conexões, programas instalados) para análise em outra ferramenta. Qual ação?",o:["Restrict app execution","Isolate device","Run antivirus scan","Collect investigation package, a partir da página do dispositivo"],c:3,e:"Collect investigation package gera um .zip com dados forenses (como autoruns, conexões de rede, processos e informações do sistema) para download."},
+ {id:"b36",d:"d2",r:"invpkg",p:"Qual ação do dispositivo limita a execução a apenas aplicativos assinados pela Microsoft, mantendo o dispositivo conectado ao serviço?",o:["Collect investigation package","Initiate automated investigation","Restrict app execution","Isolate device"],c:2,e:"Restrict app execution aplica uma política de code integrity que só permite binários assinados pela Microsoft. Isolate corta a conectividade, exceto ao serviço."},
+ {id:"b37",d:"d2",r:"mdeevidence",p:"Um arquivo desconhecido apareceu num incidente. O analista quer ver prevalência, assinatura e executá-lo num sandbox. Qual recurso?",o:["Live response sem comando","Página do arquivo, com deep analysis","Content search","Workbook"],c:1,e:"A página de entidade do arquivo mostra prevalência, assinatura e alertas, e o deep analysis executa o arquivo em sandbox e gera um relatório de comportamento."},
+ {id:"b38",d:"d2",r:"mdeevidence",p:"Quais ações a partir da página de um arquivo o analista pode tomar para conter a ameaça em todo o tenant?",o:["Reiniciar o dispositivo","Stop and quarantine file e adicionar um indicador de bloqueio","Apenas comentar","Mudar a retenção"],c:1,e:"A ação stop and quarantine file e os indicadores de arquivo bloqueiam e removem o arquivo nos dispositivos."},
+ {id:"b39",d:"d2",r:"disrupt",p:"Como identificar um incidente em que a automatic attack disruption agiu e como desfazer uma contenção indevida?",o:["Só pelo Azure Activity log","Não é possível identificar","Só excluindo o incidente","O incidente traz a indicação de attack disruption; no Action Center, em History, desfaça (undo) a ação, como a contenção de dispositivo ou a desativação de usuário"],c:3,e:"Os incidentes ficam marcados e as ações aparecem no Action Center, onde podem ser desfeitas pelo time."},
+ {id:"b40",d:"d2",r:"audit",p:"Um analista suspeita de comprometimento de caixa de correio e quer saber quais itens foram acessados pelo atacante. Qual evento de auditoria ajuda?",o:["FileCopied apenas","MailItemsAccessed, do Exchange mailbox auditing no Purview Audit","DeviceFileEvents","AzureActivity"],c:1,e:"O evento MailItemsAccessed registra acesso a itens de e-mail (sync e bind) e hoje faz parte do Audit (Standard), habilitado por padrão para licenças E3/E5. É a principal evidência em investigações de BEC; os outros eventos não cobrem leitura de e-mail."},
+ {id:"b41",d:"d2",r:"auditsearch",p:"Quais são as formas de pesquisar o log de auditoria unificado do Purview?",o:["Apenas o portal do Azure","Portal Purview (Audit), cmdlet `Search-UnifiedAuditLog` no Exchange Online PowerShell e API","Somente Event Viewer","Somente o Sentinel"],c:1,e:"A pesquisa de auditoria está no portal Purview, no PowerShell e na Office 365 Management Activity API. É preciso ter a role View-Only Audit Logs ou Audit Logs."},
+ {id:"b42",d:"d2",r:"auditsearch",p:"Quanto tempo o Audit (Standard) retém os registros por padrão?",o:["1 ano","180 dias","10 anos","30 dias"],c:1,e:"Desde 2023 o Audit (Standard) retém 180 dias. O Premium retém 1 ano para as principais cargas (com opção de 10 anos com licença adicional)."},
+ {id:"b43",d:"d2",r:"ediscontent",p:"Para remover do ambiente um e-mail de phishing de várias caixas depois de localizá-lo, qual capacidade do Purview eDiscovery é usada?",o:["Workbook","Content search com a ação de purge (soft delete ou hard delete)","Live response","Alert tuning"],c:1,e:"A Content search localiza e a ação Search and purge exclui itens de caixas (soft ou hard delete). Exige a role Search And Purge."},
+ {id:"b44",d:"d2",r:"ediscontent",p:"Um analista precisa localizar, em várias caixas e sites, mensagens e arquivos com uma palavra e um intervalo de datas. Como definir o escopo e o filtro na Content search?",o:["Escrever uma regra ASR","Executar a consulta no Defender for Cloud","Usar o Event Viewer do servidor","Escolher os locais (mailboxes, sites, Teams) e montar uma consulta com palavras-chave (KQL) e condições"],c:3,e:"A Content search aceita locais de conteúdo e consultas KQL com condições (datas, remetente, tipo), com prévia e exportação."},
+ {id:"b45",d:"d2",r:"graphlogs",p:"Um atacante usou um aplicativo registrado para listar caixas de correio via API. Que fonte de log registra as requisições à API do Microsoft Graph, por app e IP?",o:["CommonSecurityLog","Microsoft Graph activity logs (tabela MicrosoftGraphActivityLogs), via diagnostic settings do Entra ID","SecurityEvent","Somente AzureActivity"],c:1,e:"Os Microsoft Graph activity logs registram requisições HTTP à API do Graph e são enviados ao workspace por diagnostic settings do Entra."},
+
+ // D3 · Caça a ameaças
+ {id:"c1",d:"d3",r:"ahschema",p:"Você quer caçar a execução de um binário suspeito e a linha de comando usada, em endpoints do Defender for Endpoint. Qual tabela do advanced hunting consultar?",o:["CloudAppEvents","IdentityLogonEvents","EmailEvents","DeviceProcessEvents"],c:3,e:"DeviceProcessEvents registra criação de processos, com linha de comando, processo pai e conta. EmailEvents é de e-mail, IdentityLogonEvents de logons de identidade e CloudAppEvents de apps de nuvem."},
+ {id:"c2",d:"d3",r:"ahschema",p:"Para descobrir quais dispositivos se conectaram a um IP malicioso, qual tabela é a mais adequada?",o:["AlertInfo","DeviceNetworkEvents","DeviceFileEvents","DeviceRegistryEvents"],c:1,e:"DeviceNetworkEvents guarda conexões de rede de saída e entrada, com IP, porta e processo iniciador."},
+ {id:"c3",d:"d3",r:"ahschema",p:"O SOC quer saber quais usuários clicaram em um link malicioso de um e-mail de phishing. Qual tabela traz os cliques em URLs protegidas pelo Safe Links?",o:["DeviceNetworkEvents","EmailAttachmentInfo","IdentityDirectoryEvents","UrlClickEvents"],c:3,e:"UrlClickEvents registra cliques em links tratados pelo Safe Links em e-mail e apps do Office. EmailUrlInfo lista URLs dentro das mensagens, mas não quem clicou."},
+ {id:"c4",d:"d3",r:"ahschema",p:"Qual tabela traz os eventos de autenticação do Active Directory local capturados pelo Defender for Identity, e de entradas em apps de nuvem?",o:["DeviceInfo","EmailPostDeliveryEvents","AlertEvidence","IdentityLogonEvents"],c:3,e:"IdentityLogonEvents reúne eventos de autenticação de AD local (Defender for Identity) e de serviços online. DeviceInfo é inventário de dispositivos."},
+ {id:"c5",d:"d3",r:"ahschema",p:"Que tabela liga cada alerta às suas entidades e evidências (arquivos, IPs, usuários, dispositivos)?",o:["AlertInfo","IdentityInfo","AlertEvidence","DeviceInfo"],c:2,e:"AlertEvidence lista as entidades de cada alerta; AlertInfo traz as propriedades do alerta (título, severidade, categoria)."},
+ {id:"c6",d:"d3",r:"ahretention",p:"Por quanto tempo os dados de advanced hunting do Defender XDR ficam disponíveis para consulta por padrão?",o:["180 dias","7 dias","30 dias","1 ano"],c:2,e:"O advanced hunting consulta até 30 dias de dados brutos. Para mais tempo, envie os dados ao Sentinel e use a retenção do workspace ou do data lake."},
+ {id:"c7",d:"d3",r:"kqlhunt",p:"Qual consulta retorna, para cada dispositivo, apenas o evento de processo mais recente?",o:["`DeviceProcessEvents | count by DeviceId`","`DeviceProcessEvents | distinct DeviceId`","`DeviceProcessEvents | top 1 by DeviceId`","`DeviceProcessEvents | summarize arg_max(Timestamp, *) by DeviceId`"],c:3,e:"`arg_max(Timestamp, *) by DeviceId` devolve a linha com o maior Timestamp por dispositivo. `distinct` retorna só a coluna, e `top 1` devolve uma linha no total."},
+ {id:"c8",d:"d3",r:"kqlhunt",p:"Você quer eventos de logon que NÃO têm um alerta correspondente em outra tabela. Qual tipo de join usar?",o:["`join kind=inner`","`join kind=leftouter` sem filtro","`union`","`join kind=leftanti`"],c:3,e:"leftanti devolve só as linhas da tabela da esquerda sem correspondência na direita. inner devolve só os pares que casam."},
+ {id:"c9",d:"d3",r:"kqlhunt",p:"Qual operador é mais eficiente para procurar um termo inteiro em uma coluna de texto, aproveitando o índice?",o:["`contains`","`matches regex` sempre","`has`","`like`"],c:2,e:"`has` procura termo inteiro e usa o índice de termos; `contains` procura substring e é mais lento. Em KQL não existe `like`."},
+ {id:"c10",d:"d3",r:"kqlhunt",p:"O que faz `| summarize count() by bin(Timestamp, 1h)`?",o:["Remove eventos duplicados","Conta eventos agrupados em janelas de uma hora","Ordena eventos por hora","Limita a consulta a 1 hora"],c:1,e:"`bin()` arredonda o tempo para o início de cada janela; com `summarize` isso gera uma série temporal."},
+ {id:"c11",d:"d3",r:"ahbp",p:"Uma consulta de hunting é lenta e pesada. Qual boa prática de desempenho recomendada pela documentação?",o:["Colocar o join antes de qualquer filtro","Filtrar por tempo e por colunas cedo, no início da consulta, e só então fazer join e agregações","Remover a coluna Timestamp","Usar `contains` em todas as colunas"],c:1,e:"Filtrar cedo reduz o volume processado. Preferir `has` a `contains` e limitar colunas com `project` também ajudam."},
+ {id:"c12",d:"d3",r:"ahfunc",p:"O analista quer enriquecer um SHA1 com prevalência global, assinante e reputação dentro da consulta. Qual função do advanced hunting?",o:["`SeenBy()`","`AssignedIPAddresses()`","`DeviceFromIP()`","`FileProfile()`"],c:3,e:"`FileProfile()` adiciona informações de prevalência, assinatura e reputação do arquivo. `DeviceFromIP()` e `AssignedIPAddresses()` mapeiam IPs para dispositivos."},
+ {id:"c13",d:"d3",r:"cdr",p:"Uma consulta de hunting útil virou rotina e deve alertar sempre que achar algo. O que fazer a partir do advanced hunting?",o:["Ligar o alert tuning","Criar uma watchlist","Criar uma custom detection rule a partir da consulta","Salvar no bloco de notas"],c:2,e:"No advanced hunting a consulta pode virar custom detection rule com frequência, entidades e ações de resposta."},
+ {id:"c14",d:"d3",r:"ta",p:"No Defender XDR, o analista quer saber se o ambiente está exposto a uma campanha de ransomware recém-divulgada, quais dispositivos estão vulneráveis e se já houve alertas. Onde olhar?",o:["Workbook de custos","Action Center","Threat analytics, no relatório da ameaça (impacto, ativos afetados, exposição e mitigações)","Tabela Heartbeat"],c:2,e:"Threat analytics traz o relatório do analista e mostra ativos impactados, incidentes relacionados e mitigações recomendadas para a ameaça."},
+ {id:"c16",d:"d3",r:"huntgraph",p:"Para visualizar como uma conta comprometida se relaciona com dispositivos, arquivos e IPs, e estimar o alcance do dano, qual recurso do advanced hunting usar?",o:["Tabela AlertInfo","Hunting graph, com a análise de blast radius","Regra ASR","Live response"],c:1,e:"O hunting graph exibe entidades e relações dos resultados, e o blast radius mostra o que mais pode ser alcançado a partir de um ativo comprometido."},
+ {id:"c17",d:"d3",r:"huntgraph",p:"O que é preciso cuidar para que os resultados de uma consulta possam ser exibidos como grafo?",o:["Desabilitar o advanced hunting","Retornar só a coluna Timestamp","Retornar colunas que identifiquem as entidades e seguir as boas práticas de mapeamento para grafo","Usar apenas `union`"],c:2,e:"O grafo é construído a partir das colunas retornadas; a documentação traz boas práticas de mapeamento para que nós e arestas sejam reconhecidos."},
+ {id:"c18",d:"d3",r:"sgraph",p:"Qual pré-requisito é necessário para usar o Microsoft Sentinel graph e o data lake?",o:["Apenas uma conta do Azure sem workspace","Instalar um agente em cada servidor","Integrar o workspace ao Defender e fazer o onboarding do data lake do Sentinel","Habilitar o conector CEF"],c:2,e:"O Sentinel graph e o data lake são parte da plataforma Sentinel e exigem o onboarding do data lake (pelo portal Defender)."},
+ {id:"c19",d:"d3",r:"sgraph",p:"Para que serve o Sentinel graph na caça a ameaças?",o:["Armazenar logs de firewall por 12 anos","Enviar e-mails de notificação","Gerar o inventário de licenças","Analisar relações entre entidades (usuários, dispositivos, recursos) para ver caminhos de ataque e o raio de impacto"],c:3,e:"O graph modela relacionamentos entre ativos e identidades para ajudar a identificar caminhos de ataque e avaliar blast radius."},
+ {id:"c20",d:"d3",r:"hunts",p:"No Sentinel, a equipe quer organizar uma caça com hipótese, consultas, bookmarks e resultados num só lugar. O que usar?",o:["Automation rule","Hunts (caça de ponta a ponta) com consultas de hunting e bookmarks","Watchlist","Workbook de custos"],c:1,e:"Hunts agrupam hipótese, consultas, bookmarks e incidentes criados, e permitem registrar as conclusões."},
+ {id:"c21",d:"d3",r:"huntq",p:"Uma consulta de hunting do Sentinel retornou resultados interessantes que merecem monitoramento contínuo e alerta. O que fazer?",o:["Aumentar a retenção da tabela","Imprimir os resultados","Excluir a consulta","Criar uma analytics rule a partir da consulta de hunting"],c:3,e:"Consultas de hunting podem ser promovidas a analytics rules, que rodam em agenda e geram alertas e incidentes."},
+ {id:"c22",d:"d3",r:"kqljobs",p:"Você precisa consultar dois anos de logs de firewall guardados no data lake tier e salvar o resultado agregado para uso posterior. Qual recurso?",o:["Alert tuning","KQL job no data lake, agendado ou único, gravando o resultado em uma tabela","Playbook","Regra NRT"],c:1,e:"KQL jobs executam consultas sobre dados do data lake e gravam os resultados em tabela, para análise posterior ou promoção ao tier analytics."},
+ {id:"c23",d:"d3",r:"kqljobs",p:"Qual a diferença de uma KQL job e um summary rule?",o:["São idênticos","KQL job roda consultas sobre dados do data lake e grava em tabela; summary rule agrega dados em agenda em uma tabela de resumo, tipicamente a partir de tabelas do workspace","KQL job só roda no Defender for Cloud","Summary rule só funciona sem KQL"],c:1,e:"Há uma página que compara KQL jobs, summary rules e search jobs; cada um tem origem, destino e uso típico diferentes."},
+ {id:"c24",d:"d3",r:"summary",p:"A empresa tem bilhões de linhas de logs de firewall e quer só um resumo diário por IP de origem em uma tabela barata para dashboards e detecções. O que criar?",o:["Um playbook","Uma watchlist","Uma automation rule","Summary rule que agrega os dados em agenda para uma tabela de resumo"],c:3,e:"Summary rules rodam a consulta em agenda, agregam e gravam em uma tabela personalizada (sufixo _CL), reduzindo volume e custo de consulta."},
+ {id:"c25",d:"d3",r:"mcp",p:"O analista quer que um agente de IA consulte dados do Sentinel com linguagem natural usando um protocolo aberto, respeitando as permissões dele. O que usar?",o:["Um conector CEF","Alert tuning","Sentinel MCP server (Model Context Protocol) e as ferramentas de exploração de dados","Um workbook"],c:2,e:"O Sentinel MCP server expõe ferramentas ao agente (exploração de dados, triagem e outras), com autenticação Entra e as permissões do usuário."},
+ {id:"c26",d:"d3",r:"nb",p:"Para análises avançadas, como ML e consultas em Spark sobre o data lake do Sentinel, qual ferramenta o analista usa?",o:["Notebooks (Jupyter) no VS Code com a extensão do Sentinel","Content search","Workbooks","Alert tuning"],c:0,e:"Os notebooks do data lake rodam Spark e usam a classe provider do Sentinel para ler e gravar tabelas; podem ser agendados como jobs."}
+
+];
+
+/* ---------- Links de "Saiba mais" ---------- */
+var LA="https://learn.microsoft.com/";
+var LINK={
+ notifinc:["Notificações de incidentes",LA+"defender-xdr/m365d-notifications-incidents"],
+ notifact:["Central de ações do Defender XDR",LA+"defender-xdr/m365d-action-center"],
+ notifta:["Notificações de threat analytics",LA+"defender-xdr/m365d-threat-analytics-notifications"],
+ alerts:["Investigar alertas no Defender XDR",LA+"defender-xdr/investigate-alerts"],
+ scheduled:["Regras analíticas agendadas",LA+"azure/sentinel/create-analytics-rules"],
+ inc:["Correlação de alertas e incidentes",LA+"defender-xdr/alerts-incidents-correlation"],
+ mdeadv:["Advanced features do Defender for Endpoint",LA+"defender-endpoint/advanced-features"],
+ nrt:["Regras NRT do Sentinel",LA+"azure/sentinel/near-real-time-rules"],
+ ioc:["Indicadores no Defender for Endpoint",LA+"defender-endpoint/manage-indicators"],
+ customcol:["Custom data collection no Defender for Endpoint",LA+"defender-endpoint/custom-data-collection"],
+ asr:["Regras de attack surface reduction",LA+"defender-endpoint/attack-surface-reduction"],
+ autolevels:["Níveis de automação do AIR",LA+"defender-endpoint/automation-levels"],
+ devgroups:["Device groups",LA+"defender-endpoint/machine-groups"],
+ disruptcfg:["Configurar automatic attack disruption",LA+"defender-xdr/configure-attack-disruption"],
+ disrupt:["Automatic attack disruption",LA+"defender-xdr/automatic-attack-disruption"],
+ air:["Investigação e resposta automatizadas",LA+"defender-xdr/m365d-autoir"],
+ autorules:["Automation rules do Sentinel",LA+"azure/sentinel/automate-incident-handling-with-automation-rules"],
+ playbooks:["Playbooks do Sentinel",LA+"azure/sentinel/automation/automate-responses-with-playbooks"],
+ roles:["Roles e permissões do Sentinel",LA+"azure/sentinel/roles"],
+ ti:["Threat intelligence no Sentinel",LA+"azure/sentinel/understand-threat-intelligence"],
+ tiers:["Tabelas, tiers e retenção",LA+"azure/sentinel/manage-table-tiers-retention"],
+ socopt:["SOC optimization",LA+"azure/sentinel/soc-optimization/soc-optimization-access"],
+ workbooks:["Workbooks do Sentinel",LA+"azure/sentinel/monitor-your-data"],
+ wineventsets:["Windows Security Events via AMA",LA+"azure/sentinel/data-connectors/windows-security-events-via-ama"],
+ dcr:["Data collection rules",LA+"azure/azure-monitor/data-collection/data-collection-rule-overview"],
+ wef:["Windows Forwarded Events",LA+"azure/sentinel/data-connectors/windows-forwarded-events"],
+ mitre:["Cobertura MITRE ATT&CK",LA+"azure/sentinel/mitre-coverage"],
+ cef:["CEF e Syslog via AMA",LA+"azure/sentinel/connect-cef-syslog-ama"],
+ anomalies:["Anomalias no Sentinel",LA+"azure/sentinel/soc-ml-anomalies"],
+ azact:["Conector Azure Activity",LA+"azure/sentinel/data-connectors/azure-activity"],
+ diag:["Diagnostic settings",LA+"azure/azure-monitor/platform/diagnostic-settings"],
+ customtable:["Tabelas customizadas",LA+"azure/azure-monitor/logs/create-custom-table"],
+ cdr:["Custom detection rules",LA+"defender-xdr/custom-detection-rules"],
+ cdrman:["Gerenciar custom detection rules",LA+"defender-xdr/custom-detection-manage"],
+ fusion:["Regras Fusion",LA+"azure/sentinel/configure-fusion-rules"],
+ tirule:["Indicadores em analytics rules",LA+"azure/sentinel/use-threat-indicators-in-analytics-rules"],
+ connectors:["Conectores baseados em diagnostic settings",LA+"azure/sentinel/connect-services-diagnostic-setting-based"],
+ incq:["Fila de incidentes",LA+"defender-xdr/incident-queue"],
+ incmanage:["Gerenciar incidentes",LA+"defender-xdr/manage-incidents"],
+ incmerge:["Mesclar incidentes manualmente",LA+"defender-xdr/merge-incidents-manually"],
+ inctasks:["Tarefas em incidentes",LA+"defender-xdr/split-incidents-into-tasks"],
+ incinv:["Investigar incidentes",LA+"defender-xdr/investigate-incidents"],
+ mdoexplorer:["Threat Explorer",LA+"defender-office-365/threat-explorer-real-time-detections-about"],
+ mdozap:["Zero-hour auto purge",LA+"defender-office-365/zero-hour-auto-purge"],
+ mdoair:["AIR no Defender for Office 365",LA+"defender-office-365/air-about"],
+ purvdlp:["Investigar alertas de DLP no Defender XDR",LA+"defender-xdr/dlp-investigate-alerts-defender"],
+ purvirm:["Investigar insider risk no Defender XDR",LA+"defender-xdr/irm-investigate-alerts-defender"],
+ d4c:["Responder a alertas no Defender for Cloud",LA+"azure/defender-for-cloud/managing-and-responding-alerts"],
+ mdca:["Defender for Cloud Apps",LA+"defender-cloud-apps/what-is-defender-for-cloud-apps"],
+ mdcaanom:["Políticas de detecção de anomalias",LA+"defender-cloud-apps/anomaly-detection-policy"],
+ idp:["Microsoft Entra ID Protection",LA+"entra/id-protection/overview-identity-protection"],
+ idpinv:["Investigar riscos no ID Protection",LA+"entra/id-protection/howto-identity-protection-investigate-risk"],
+ mdi:["Defender for Identity",LA+"defender-for-identity/what-is"],
+ sentinv:["Investigar incidentes no Sentinel",LA+"azure/sentinel/investigate-incidents"],
+ ueba:["UEBA no Sentinel",LA+"azure/sentinel/identify-threats-with-entity-behavior-analytics"],
+ copilot:["Security Copilot no Defender",LA+"defender-xdr/security-copilot-in-microsoft-365-defender"],
+ copilotagent:["Agentes do Security Copilot",LA+"copilot/security/microsoft-security-copilot"],
+ casemgmt:["Case management",LA+"defender-xdr/siem-defender-case-management"],
+ mdetimeline:["Investigar dispositivos",LA+"defender-endpoint/investigate-machines"],
+ live:["Live response",LA+"defender-endpoint/live-response"],
+ invpkg:["Ações de resposta em dispositivos",LA+"defender-endpoint/respond-machine-alerts"],
+ mdeevidence:["Investigar incidentes no Defender for Endpoint",LA+"defender-endpoint/investigate-incidents"],
+ audit:["Soluções de auditoria do Purview",LA+"purview/audit-solutions-overview"],
+ auditsearch:["Pesquisar o log de auditoria",LA+"purview/audit-search"],
+ ediscontent:["Content search do Purview",LA+"purview/ediscovery-content-search"],
+ graphlogs:["Microsoft Graph activity logs",LA+"graph/microsoft-graph-activity-logs-overview"],
+ ahschema:["Schema do advanced hunting",LA+"defender-xdr/advanced-hunting-schema-tables"],
+ ahretention:["Advanced hunting: visão geral",LA+"defender-xdr/advanced-hunting-overview"],
+ kqlhunt:["Linguagem de consulta do advanced hunting",LA+"defender-xdr/advanced-hunting-query-language"],
+ ahbp:["Boas práticas de consulta",LA+"defender-xdr/advanced-hunting-best-practices"],
+ ahfunc:["Função FileProfile()",LA+"defender-xdr/advanced-hunting-fileprofile-function"],
+ ta:["Threat analytics",LA+"defender-xdr/threat-analytics"],
+ huntgraph:["Hunting graph",LA+"defender-xdr/advanced-hunting-graph"],
+ sgraph:["Sentinel graph",LA+"azure/sentinel/datalake/sentinel-graph-overview"],
+ hunts:["Hunts no Sentinel",LA+"azure/sentinel/hunts"],
+ huntq:["Consultas de hunting personalizadas",LA+"azure/sentinel/hunts-custom-queries"],
+ kqljobs:["KQL jobs no data lake",LA+"azure/sentinel/datalake/kql-jobs"],
+ summary:["Summary rules",LA+"azure/sentinel/summary-rules"],
+ mcp:["Sentinel MCP server",LA+"azure/sentinel/datalake/sentinel-mcp-overview"],
+ nb:["Notebooks no data lake",LA+"azure/sentinel/datalake/notebooks-overview"],
+ kqlref:["Linguagem KQL",LA+"kusto/query/"]
+};
+var DLINK={d1:"autorules",d2:"incmanage",d3:"kqlhunt"};
+var RMAP={};
+var WEIGHT={d1:9,d2:7,d3:4};
+
+/* ---------- Documentação oficial (marcadores) ---------- */
+var ML="https://learn.microsoft.com/";
+var MSMOD={
+ notifinc:["Notificações de incidentes","defender-xdr/m365d-notifications-incidents",1],
+ alerts:["Investigar alertas no Defender XDR","defender-xdr/investigate-alerts",1],
+ scheduled:["Regras analíticas agendadas","azure/sentinel/create-analytics-rules",1],
+ mdeadv:["Advanced features do Defender for Endpoint","defender-endpoint/advanced-features",1],
+ customcol:["Custom data collection no Defender for Endpoint","defender-endpoint/custom-data-collection",1],
+ asr:["Regras de attack surface reduction","defender-endpoint/attack-surface-reduction",1],
+ autolevels:["Níveis de automação do AIR","defender-endpoint/automation-levels",1],
+ disrupt:["Automatic attack disruption","defender-xdr/automatic-attack-disruption",1],
+ autorules:["Automation rules do Sentinel","azure/sentinel/automate-incident-handling-with-automation-rules",1],
+ playbooks:["Playbooks do Sentinel","azure/sentinel/automation/automate-responses-with-playbooks",1],
+ roles:["Roles e permissões do Sentinel","azure/sentinel/roles",1],
+ tiers:["Tabelas, tiers e retenção","azure/sentinel/manage-table-tiers-retention",1],
+ socopt:["SOC optimization","azure/sentinel/soc-optimization/soc-optimization-access",1],
+ dcr:["Data collection rules","azure/azure-monitor/data-collection/data-collection-rule-overview",1],
+ cef:["CEF e Syslog via AMA","azure/sentinel/connect-cef-syslog-ama",1],
+ anomalies:["Anomalias no Sentinel","azure/sentinel/soc-ml-anomalies",1],
+ azact:["Conector Azure Activity","azure/sentinel/data-connectors/azure-activity",1],
+ cdr:["Custom detection rules","defender-xdr/custom-detection-rules",1],
+ incmanage:["Gerenciar incidentes","defender-xdr/manage-incidents",2],
+ mdoair:["AIR no Defender for Office 365","defender-office-365/air-about",2],
+ mdca:["Defender for Cloud Apps","defender-cloud-apps/what-is-defender-for-cloud-apps",2],
+ idpinv:["Investigar riscos no ID Protection","entra/id-protection/howto-identity-protection-investigate-risk",2],
+ mdi:["Defender for Identity","defender-for-identity/what-is",2],
+ sentinv:["Investigar incidentes no Sentinel","azure/sentinel/investigate-incidents",2],
+ copilot:["Security Copilot no Defender","defender-xdr/security-copilot-in-microsoft-365-defender",2],
+ live:["Live response","defender-endpoint/live-response",2],
+ invpkg:["Ações de resposta em dispositivos","defender-endpoint/respond-machine-alerts",2],
+ auditsearch:["Pesquisar o log de auditoria","purview/audit-search",2],
+ ediscontent:["Content search do Purview","purview/ediscovery-content-search",2],
+ graphlogs:["Microsoft Graph activity logs","graph/microsoft-graph-activity-logs-overview",2],
+ kqlhunt:["Linguagem de consulta do advanced hunting","defender-xdr/advanced-hunting-query-language",3],
+ ta:["Threat analytics","defender-xdr/threat-analytics",3],
+ huntgraph:["Hunting graph","defender-xdr/advanced-hunting-graph",3],
+ hunts:["Hunts no Sentinel","azure/sentinel/hunts",3],
+ kqljobs:["KQL jobs no data lake","azure/sentinel/datalake/kql-jobs",3],
+ summary:["Summary rules","azure/sentinel/summary-rules",3],
+ mcp:["Sentinel MCP server","azure/sentinel/datalake/sentinel-mcp-overview",3],
+ nb:["Notebooks no data lake","azure/sentinel/datalake/notebooks-overview",3]};
+var MODDOM={notifinc:"1",alerts:"1",scheduled:"1",mdeadv:"1",customcol:"1",asr:"1",autolevels:"1",disrupt:"1",autorules:"1",playbooks:"1",roles:"1",tiers:"1",socopt:"1",dcr:"1",cef:"1",anomalies:"1",azact:"1",cdr:"1",incmanage:"2",mdoair:"2",mdca:"2",idpinv:"2",mdi:"2",sentinv:"2",copilot:"2",live:"2",invpkg:"2",auditsearch:"2",ediscontent:"2",graphlogs:"2",kqlhunt:"3",ta:"3",huntgraph:"3",hunts:"3",kqljobs:"3",summary:"3",mcp:"3",nb:"3"};
+var MAPMS={
+ d1:[["notifinc","alerts"],["mdeadv","customcol","asr"],["autolevels","disrupt"],["autorules","playbooks"],["roles","tiers","socopt"],["cef","dcr","azact"],["cdr","scheduled","anomalies"]],
+ d2:[["incmanage"],["mdoair","mdca"],["idpinv","mdi"],["sentinv","copilot"],["live","invpkg"],["auditsearch","ediscontent","graphlogs"]],
+ d3:[["kqlhunt"],["ta","huntgraph"],["hunts","kqljobs","summary","nb","mcp"]]};
+
+/* ---------- Laboratórios ---------- */
+var LABS=[
+ {id:"l0",d:"d0",tp:[],t:"Preparação do laboratório",min:40,req:"Trial de 30 dias (Microsoft 365 E5) e assinatura Azure",goal:"Deixar tenant, assinatura e workspace prontos para todos os labs, com controle de custo.",
+  steps:["Crie um tenant de estudo com o <b>trial do Microsoft 365 E5</b> (nunca use o tenant da empresa) e confirme que o portal <code>security.microsoft.com</code> abre com Defender XDR e Entra ID P2.","Use uma assinatura Azure pessoal ou de estudo. Faça <code>az login</code> e confira a assinatura ativa.","Crie o resource group <code>rg-sc200</code>, o workspace do Log Analytics <code>law-sc200</code> e um <b>alerta de orçamento</b> baixo em Cost Management.","Atribua a si mesmo a role <b>Microsoft Sentinel Contributor</b> no resource group e, no portal Defender, adicione o workspace ao Microsoft Sentinel.","Anote: o Sentinel e o data lake cobram por ingestão e armazenamento, então use poucos dados e apague tudo ao final."],
+  code:"az login\naz account show -o table\naz group create -n rg-sc200 -l eastus2\naz monitor log-analytics workspace create -g rg-sc200 -n law-sc200 -l eastus2\naz role assignment create --assignee $(az ad signed-in-user show --query id -o tsv) \\\n  --role 'Microsoft Sentinel Contributor' --scope $(az group show -n rg-sc200 --query id -o tsv)\n\n# ao fim de cada dia\naz group delete -n rg-sc200 --yes --no-wait",
+  check:["<code>az group show -n rg-sc200</code> responde.","O workspace aparece no Sentinel e o alerta de orçamento está criado."],peg:"",ms:[]},
+ {id:"l1",d:"d1",tp:["d1-1"],t:"Notificações por e-mail e alert tuning no Defender XDR",min:30,req:"Trial de 30 dias (Microsoft 365 E5)",goal:"Receber e-mail de incidente, ajustar a severidade e ocultar um alerta benigno com regra de tuning.",
+  steps:["Em <b>Settings > Microsoft Defender XDR > Email notifications</b>, crie uma regra na aba <b>Incidents</b> para severidade alta e média, com o seu e-mail.","Crie uma regra na aba <b>Actions</b> e outra em <b>Threat analytics</b> (todos os relatórios).","Gere um alerta de teste (Lab 9 ou um alerta de exemplo) e confirme o e-mail.","Crie uma regra de <b>alert tuning</b> com condição sobre o título do alerta de teste e ação <b>Hide alert</b>.","Gere o alerta de novo e veja que não nasce um incidente novo; consulte <code>AlertInfo</code> para ver que o alerta continua registrado."],
+  code:"// Advanced hunting: alertas recentes e o serviço de origem\nAlertInfo\n| where Timestamp > ago(1d)\n| summarize alertas = count() by Title, Severity, ServiceSource\n| order by alertas desc",
+  check:["Chegou e-mail para incidente e para a ação executada.","O alerta ocultado não gerou incidente novo, mas aparece em AlertInfo."],peg:"Tuning oculta ou resolve alertas, não notifica; notificações têm abas separadas para incidentes, ações e threat analytics.",ms:["notifinc","alerts"]},
+ {id:"l2",d:"d1",tp:["d1-2","d1-3"],t:"Defender for Endpoint: device group, automação e regras ASR",min:60,req:"Custo baixo (VM Windows B2s por poucas horas)",goal:"Integrar um dispositivo, agrupá-lo, definir o nível de automação e testar uma regra ASR em audit.",
+  steps:["Crie uma VM Windows 11 pequena (ou use uma máquina de teste) e integre ao Defender for Endpoint com o script de onboarding em <b>Settings > Endpoints > Onboarding</b>.","Marque o dispositivo com a tag <code>lab-sc200</code> e crie um <b>device group</b> com regra de associação por essa tag e nível <b>Full - remediate threats automatically</b>.","Em <b>Advanced features</b>, confirme live response e a restrição de correlação a device groups.","Na VM, ative a regra ASR de proteção do LSASS em modo <b>Audit</b> e acione um evento de teste.","Veja os eventos da regra com a consulta abaixo e depois troque a regra para <b>Block</b> ou <b>Warn</b>."],
+  code:"az vm create -g rg-sc200 -n vm-sc200 --image Win2022Datacenter --size Standard_B2s \\\n  --admin-username labadmin --admin-password '<senha-forte>'\n\n# PowerShell elevado na VM: regra ASR do LSASS em audit\nSet-MpPreference -AttackSurfaceReductionRules_Ids 9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2 -AttackSurfaceReductionRules_Actions AuditMode\nGet-MpPreference | Select-Object -ExpandProperty AttackSurfaceReductionRules_Ids\n\n// Advanced hunting\nDeviceEvents\n| where ActionType startswith 'Asr'\n| project Timestamp, DeviceName, ActionType, FileName, InitiatingProcessFileName",
+  check:["O dispositivo aparece no device group com o nível Full.","A consulta mostra eventos <code>Asr...Audited</code>."],peg:"Rollout de ASR: audit, análise, depois block ou warn; Full é o nível recomendado de automação.",ms:["mdeadv","asr","customcol","autolevels"]},
+ {id:"l3",d:"d1",tp:["d1-5"],t:"Workspace do Sentinel, roles, tiers e retenção",min:35,req:"Custo baixo",goal:"Aplicar menor privilégio com roles do Sentinel e ajustar tier e retenção de uma tabela.",
+  steps:["No Sentinel, abra <b>Settings > Workspace roles</b> (ou IAM do workspace) e atribua <b>Microsoft Sentinel Responder</b> a um usuário de teste.","Confirme que o usuário vê incidentes mas não cria analytics rules.","Atribua <b>Microsoft Sentinel Playbook Operator</b> no resource group dos playbooks para executar playbooks manualmente.","Em <b>Table management</b>, veja o plano de cada tabela e mude a retenção interativa e a total de uma tabela de teste.","Abra <b>SOC optimization</b> e leia as recomendações de cobertura e de valor dos dados."],
+  code:"az role assignment create --assignee <usuario-de-teste> \\\n  --role 'Microsoft Sentinel Responder' --scope $(az monitor log-analytics workspace show -g rg-sc200 -n law-sc200 --query id -o tsv)\naz monitor log-analytics workspace table update -g rg-sc200 --workspace-name law-sc200 \\\n  -n SecurityEvent --retention-time 30 --total-retention-time 365\naz monitor log-analytics workspace table show -g rg-sc200 --workspace-name law-sc200 -n SecurityEvent -o table",
+  check:["O usuário de teste gerencia incidentes e não edita regras.","A retenção total da tabela mudou."],peg:"Responder gerencia incidentes; Contributor edita regras; Playbook Operator só executa playbooks. Analytics tier guarda 30 dias por padrão.",ms:["roles","tiers","socopt"]},
+ {id:"l4",d:"d1",tp:["d1-6"],t:"Windows Security Events via AMA com data collection rule",min:45,req:"Custo baixo",goal:"Coletar eventos de segurança de uma VM com uma DCR e filtrar por XPath.",
+  steps:["Instale o conector <b>Windows Security Events via AMA</b> pelo Content hub do Sentinel.","Crie a DCR escolhendo o conjunto <b>Common</b> e associe a VM do Lab 2 (o AMA é instalado junto).","Edite a DCR para usar uma consulta <b>XPath</b> personalizada só com 4625 e 4740.","Na VM, gere logons com falha e consulte a tabela.","Compare o volume entre Minimal, Common e All."],
+  code:"// XPath da DCR (eventos personalizados)\nSecurity!*[System[(EventID=4625 or EventID=4740)]]\n\n// KQL no workspace\nSecurityEvent\n| where TimeGenerated > ago(1h) and EventID in (4625, 4740)\n| summarize falhas = count() by Computer, TargetUserName, IpAddress",
+  check:["Eventos 4625 chegaram a SecurityEvent.","A DCR só coleta os IDs filtrados."],peg:"Common tem trilha completa com menos volume; Minimal não. Filtro fino é XPath na DCR.",ms:["dcr","cef"]},
+ {id:"l5",d:"d1",tp:["d1-6"],t:"Azure Activity, tabela custom e threat intelligence",min:40,req:"Custo baixo",goal:"Enviar o Activity log ao workspace, criar uma tabela _CL e ingerir um indicador.",
+  steps:["Crie uma diagnostic setting de assinatura enviando o log Administrative ao workspace (em escala, use a Azure Policy do conector).","Faça uma mudança qualquer (crie e apague um resource group) e consulte <code>AzureActivity</code>.","Crie a tabela custom <code>AppLogs_CL</code>.","No Sentinel, em <b>Threat intelligence</b>, adicione um indicador de teste manualmente (um IP de documentação).","Anote que a ingestão de dados no formato de upload API usa objetos STIX."],
+  code:"az monitor diagnostic-settings subscription create -n sc200-activity \\\n  --workspace $(az monitor log-analytics workspace show -g rg-sc200 -n law-sc200 --query id -o tsv) \\\n  --logs '[{\"category\":\"Administrative\",\"enabled\":true}]'\naz monitor log-analytics workspace table create -g rg-sc200 --workspace-name law-sc200 \\\n  -n AppLogs_CL --columns TimeGenerated=datetime Message=string\n\nAzureActivity | where TimeGenerated > ago(1h) | summarize count() by OperationNameValue",
+  check:["AzureActivity recebeu o evento de criação do resource group.","A tabela AppLogs_CL existe no workspace."],peg:"Tabela custom termina em _CL e recebe dados por DCR; Activity log usa diagnostic settings (Policy em escala).",ms:["azact","dcr"]},
+ {id:"l6",d:"d1",tp:["d1-7"],t:"Analytics rules: agendada, NRT e cobertura MITRE",min:45,req:"Custo baixo",goal:"Criar uma regra agendada e uma NRT e ver o efeito na cobertura MITRE.",
+  steps:["Crie uma <b>scheduled rule</b> com a consulta abaixo, frequência 5 minutos, lookback 1 hora e alert threshold maior que 5.","Mapeie a entidade Account e a tática <b>Credential Access</b>.","Crie uma regra <b>NRT</b> para criação de uma conta (evento 4720).","Gere os eventos e veja o incidente.","Abra <b>MITRE ATT&CK</b> e veja a cobertura mudar."],
+  code:"SecurityEvent\n| where EventID == 4625\n| summarize falhas = count() by TargetAccount, IpAddress, bin(TimeGenerated, 5m)\n| where falhas > 5\n| extend AccountCustomEntity = TargetAccount, IPCustomEntity = IpAddress",
+  check:["A regra agendada gerou alerta e incidente.","A tática Credential Access ficou coberta no mapa MITRE."],peg:"Frequência e lookback: 5 minutos a 14 dias. NRT roda a cada minuto; Fusion correlaciona sozinho.",ms:["scheduled","anomalies"]},
+ {id:"l7",d:"d1",tp:["d1-4"],t:"Automation rule e playbook do Sentinel",min:45,req:"Custo baixo (Logic Apps)",goal:"Atribuir e etiquetar incidentes automaticamente e comentar via playbook.",
+  steps:["Crie um playbook (Logic Apps) com gatilho <b>Microsoft Sentinel incident</b> e a ação <b>Add comment to incident</b>.","Dê ao Sentinel permissão no resource group do playbook (Owner executa a atribuição).","Crie uma <b>automation rule</b> no gatilho de criação de incidente com ações: atribuir dono, adicionar tag e executar o playbook.","Defina uma data de expiração para a regra.","Dispare o incidente do Lab 6 e confira dono, tag e comentário."],
+  code:"// Auditoria da automação\nSentinelHealth\n| where SentinelResourceType == 'Automation rule'\n| project TimeGenerated, SentinelResourceName, Status, Description\n| order by TimeGenerated desc",
+  check:["O incidente chegou com dono e tag definidos pela regra.","O playbook comentou no incidente."],peg:"Automation rule cobre ações simples; playbook (Logic Apps) cobre integrações; o playbook do incidente precisa do gatilho de incidente.",ms:["autorules","playbooks"]},
+ {id:"l8",d:"d1",tp:["d1-7"],t:"Custom detection rule no Defender XDR",min:35,req:"Trial de 30 dias (Microsoft 365 E5)",goal:"Transformar uma consulta de advanced hunting em detecção com ação automática.",
+  steps:["No advanced hunting, escreva a consulta abaixo e confirme que retorna <code>Timestamp</code>, <code>DeviceId</code> e <code>ReportId</code>.","Selecione <b>Create detection rule</b>, frequência <b>Continuous (NRT)</b> se a consulta for compatível.","Defina severidade, categoria MITRE e a ação <b>Isolate device</b> (use um alvo de teste).","Execute o comando na VM do Lab 2 e veja o alerta.","Desligue a regra e veja o histórico de execuções."],
+  code:"DeviceProcessEvents\n| where Timestamp > ago(1h)\n| where FileName =~ 'powershell.exe' and ProcessCommandLine has_any ('-enc', '-EncodedCommand')\n| project Timestamp, DeviceId, DeviceName, ReportId, ProcessCommandLine, AccountName",
+  check:["A regra gerou alerta com a entidade do dispositivo.","O histórico mostra as execuções e é possível desligar a regra."],peg:"Colunas obrigatórias para MDE: Timestamp, DeviceId e ReportId; no máximo 150 alertas por execução.",ms:["cdr"]},
+ {id:"l9",d:"d2",tp:["d2-5"],t:"Investigação no Defender for Endpoint: timeline, live response e pacote",min:50,req:"Custo baixo (VM do Lab 2)",goal:"Investigar um alerta de teste de ponta a ponta no dispositivo.",
+  steps:["Na VM, rode o script de teste de detecção oficial do Defender for Endpoint (documentado em <i>Run a detection test</i>) para gerar um alerta.","Abra o alerta e a página do dispositivo, aba <b>Timeline</b>, e filtre por eventos de processo.","Abra uma sessão de <b>live response</b>, rode <code>processes</code> e <code>connections</code> e, se habilitado, <code>getfile</code>.","Execute <b>Collect investigation package</b> e baixe o .zip.","Teste <b>Isolate device</b> e depois <b>Release from isolation</b>."],
+  code:"# PowerShell na VM de teste (script de teste de detecção do Microsoft Learn)\n# Documentação: defender-endpoint/run-detection-test\n\n# live response\nprocesses\nconnections\nfileinfo C:\\Windows\\System32\\notepad.exe\n\n// Hunting: o que o dispositivo fez\nDeviceNetworkEvents\n| where DeviceName =~ 'vm-sc200' and Timestamp > ago(1h)\n| summarize conexoes = count() by RemoteIP, RemotePort, InitiatingProcessFileName",
+  check:["Você viu o evento do alerta na timeline.","O pacote de investigação foi baixado e o dispositivo saiu do isolamento."],peg:"Comandos avançados (run, putfile) exigem permissão avançada; timeline até 6 meses; isolate difere de restrict app execution.",ms:["live","invpkg"]},
+ {id:"l10",d:"d2",tp:["d2-1","d2-2","d2-3","d2-4"],t:"Incidente ponta a ponta: e-mail, identidade e Sentinel",min:60,req:"Trial de 30 dias (Microsoft 365 E5)",goal:"Triar, investigar e fechar incidentes de várias cargas e acompanhar o risco de um usuário.",
+  steps:["Na fila de incidentes, filtre por severidade e service source e abra um incidente; leia a attack story e as abas de ativos e evidências.","Crie tarefas no incidente, atribua dono e feche com classificação e determinação.","Em Defender for Office 365, use o <b>Explorer</b> para localizar um e-mail de teste e simule a ação de mover para quarentena.","No Entra ID Protection, gere um risco de teste (por exemplo, entrada por rede anônima) e use <b>Dismiss user risk</b> ou <b>Confirm compromised</b>.","No Sentinel, abra um incidente, veja o grafo e as entidades, adicione um bookmark e um comentário e execute um playbook manualmente."],
+  code:"// Sentinel: risco de entrada e usuários arriscados (conector Entra ID Protection)\nSigninLogs\n| where TimeGenerated > ago(1d) and RiskLevelDuringSignIn in ('medium', 'high')\n| project TimeGenerated, UserPrincipalName, IPAddress, RiskLevelDuringSignIn, RiskEventTypes_V2\n\nAADRiskyUsers\n| where TimeGenerated > ago(7d)\n| summarize arg_max(TimeGenerated, *) by UserPrincipalName\n| project UserPrincipalName, RiskLevel, RiskState",
+  check:["Você fechou um incidente com classificação e determinação.","O risco do usuário foi dispensado ou confirmado e o bookmark está no incidente."],peg:"Dismiss limpa o risco; Confirm compromised coloca em alto. Security Operator opera riscos; Security Administrator configura políticas.",ms:["incmanage","mdoair","idpinv","mdi","sentinv","copilot","mdca"]},
+ {id:"l11",d:"d2",tp:["d2-6"],t:"Purview Audit, Content search e Graph activity logs",min:45,req:"Trial de 30 dias (Microsoft 365 E5)",goal:"Investigar atividades do Microsoft 365 em três fontes.",
+  steps:["No portal Purview, abra <b>Audit</b> e pesquise atividades do seu usuário nas últimas 24 horas.","Pesquise o evento <b>MailItemsAccessed</b> (Audit Standard, E3/E5) para uma caixa de correio de teste.","Repita a pesquisa no PowerShell com <code>Search-UnifiedAuditLog</code>.","Crie uma <b>Content search</b> por uma palavra de teste nas caixas e no SharePoint e veja a prévia (não use purge em dados reais).","Em Entra ID, crie uma diagnostic setting para a categoria MicrosoftGraphActivityLogs enviando ao workspace e consulte a tabela depois de alguns minutos."],
+  code:"Connect-ExchangeOnline\nSearch-UnifiedAuditLog -StartDate (Get-Date).AddDays(-1) -EndDate (Get-Date) -Operations MailItemsAccessed -ResultSize 100\n\nMicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1h)\n| summarize requisicoes = count() by AppId, RequestMethod, ResponseStatusCode\n| order by requisicoes desc",
+  check:["Você achou eventos de auditoria pelo portal e pelo PowerShell.","A tabela MicrosoftGraphActivityLogs recebeu requisições."],peg:"Audit Standard guarda 180 dias; MailItemsAccessed agora faz parte do Standard (não é mais exclusivo do Premium); Graph activity logs só chegam com diagnostic settings do Entra.",ms:["auditsearch","ediscontent","graphlogs"]},
+ {id:"l12",d:"d3",tp:["d3-1","d3-2"],t:"Advanced hunting, KQL e threat analytics",min:50,req:"Trial de 30 dias (Microsoft 365 E5)",goal:"Escolher a tabela certa, escrever consultas e ligar a caça a um relatório de threat analytics.",
+  steps:["Abra o schema no advanced hunting e identifique as tabelas de e-mail, dispositivo, identidade e alertas.","Rode as consultas abaixo e ajuste os filtros.","Use <code>FileProfile()</code> para enriquecer um hash.","Abra um relatório em <b>Threat analytics</b>, veja ativos impactados e mitigações e rode uma consulta sugerida.","Dos resultados, abra o <b>hunting graph</b> e explore o blast radius de uma conta."],
+  code:"// última atividade por dispositivo\nDeviceProcessEvents\n| where Timestamp > ago(7d)\n| summarize arg_max(Timestamp, *) by DeviceId\n| project Timestamp, DeviceName, FileName, ProcessCommandLine\n\n// e-mails com anexo e cliques em link\nEmailEvents\n| where Timestamp > ago(7d) and AttachmentCount > 0\n| join kind=inner (UrlClickEvents | project NetworkMessageId, Url, AccountUpn) on NetworkMessageId\n| project Timestamp, SenderFromAddress, RecipientEmailAddress, Url\n\n// enriquecer hash\nDeviceFileEvents | where Timestamp > ago(1d) | take 50\n| invoke FileProfile(SHA1, 100) | project FileName, GlobalPrevalence, Signer, IsCertificateValid",
+  check:["Você usou ao menos quatro tabelas diferentes.","O hunting graph abriu com as entidades da consulta."],peg:"30 dias de dados no advanced hunting; arg_max para o mais recente; leftanti para ausência; has é mais rápido que contains.",ms:["kqlhunt","ta","huntgraph"]},
+ {id:"l13",d:"d3",tp:["d3-3"],t:"Hunting no Sentinel, data lake, summary rules e KQL jobs",min:60,req:"Custo baixo a médio (ingestão e consultas no data lake)",goal:"Caçar no Sentinel, agregar dados com summary rules e consultar o data lake.",
+  steps:["No Sentinel, abra <b>Hunting</b>, rode consultas prontas, favorite uma e crie uma consulta própria; converta uma em analytics rule.","Crie um <b>hunt</b> com hipótese, adicione bookmarks e vincule a um incidente.","Crie uma <b>summary rule</b> diária com a consulta abaixo e veja a tabela <code>_CL</code> resultante.","Se tiver o data lake habilitado, rode uma consulta KQL no lake e crie um <b>KQL job</b> que grava o resultado em tabela.","Conheça os notebooks (VS Code) e o Sentinel MCP server lendo a documentação; não é obrigatório executar."],
+  code:"// consulta de hunting\nSecurityEvent\n| where EventID == 4625\n| summarize falhas = count() by IpAddress, bin(TimeGenerated, 1h)\n| where falhas > 20\n\n// consulta da summary rule (agregação por hora)\nSecurityEvent\n| where EventID == 4625\n| summarize Falhas = count() by bin(TimeGenerated, 1h), Computer, IpAddress",
+  check:["O hunt tem bookmarks e uma conclusão registrada.","A tabela da summary rule recebeu linhas agregadas."],peg:"Summary rule agrega em agenda e grava em tabela _CL; KQL job consulta o data lake; hunting vira regra com Create analytics rule.",ms:["hunts","summary","kqljobs","nb","mcp"]}
+];
+var VIEWS=["plano","d1","d2","d3","simulados","pegadinhas","marcadores","relatos","laboratorios"];
+
+function dayDone(day){return day.tasks.every(function(t){return S.tasks[t[0]];});}
+function renderPlan(){
+  var cur=-1;PLAN.forEach(function(d,i){if(cur<0&&!dayDone(d))cur=i;});
+  var html="";
+  PLAN.forEach(function(day,i){
+    var done=dayDone(day),isCur=i===cur;
+    var cls="day"+(isCur?" today":"")+(done?" past":"")+(day.exam?" exam":"");
+    var tag=done?"concluído":(isCur?"agora":"");
+    html+='<div class="'+cls+'"><div class="dl">'+day.label+(tag?"<small>"+tag+"</small>":"")+'</div><div class="dt">'+esc(day.title)+'</div>'+(day.desc?'<div class="dd">'+esc(day.desc)+'</div>':'')+'<ul class="tasks">';
+    day.tasks.forEach(function(tk){
+      var go="",g=tk[2];
+      if(g){
+        if(/^d\d+q$/.test(g)){go='<button class="go" data-goquiz="'+g.slice(1,-1)+'">Fazer</button>';}
+        else if(GO[g]){var ext=GO[g][0].indexOf("http")===0;go='<a class="go" href="'+GO[g][0]+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+GO[g][1]+'</a>';}
+        else if(/^d\d(-\d+)?$/.test(g)){go='<a class="go" href="#'+g+'">Ler</a>';}
+      }
+      html+='<li><label><input type="checkbox" id="task-'+tk[0]+'" data-task="'+tk[0]+'"'+(S.tasks[tk[0]]?" checked":"")+'><span>'+esc(tk[1])+'</span></label>'+go+'</li>';
+    });
+    html+="</ul></div>";
+  });
+  document.getElementById("days").innerHTML=html;
+  var c=document.getElementById("cd"),cs=document.getElementById("cdsub");
+  if(cur<0){c.textContent="Pronto";cs.textContent="plano concluído · boa prova";}
+  else if(PLAN[cur].exam){c.textContent="Prova";cs.textContent="todos os 10 dias concluídos";}
+  else{c.textContent=PLAN[cur].label;cs.textContent="de 10 · "+PLAN[cur].title;}
+}
+function renderMeters(){
+  var all=0,done=0;PLAN.forEach(function(d){d.tasks.forEach(function(t){all++;if(S.tasks[t[0]])done++;});});
+  document.getElementById("planbar").style.width=(all?done/all*100:0)+"%";
+  document.getElementById("plantxt").textContent=done+" de "+all+" tarefas do plano";
+  var best=S.history.reduce(function(m,h){return Math.max(m,h.pct);},-1);
+  document.getElementById("stBest").textContent=best<0?"—":best+"%";
+  document.getElementById("stRuns").textContent=S.history.length;
+  var w=S.wrong.filter(function(id){return QI[id];}).length;
+  document.getElementById("stWrong").textContent=w;
+  document.getElementById("navwrong").textContent=w?w+" a revisar":"";
+  document.getElementById("errinfo").textContent=w?w+" questões que você errou e ainda não acertou.":"Nenhum erro pendente. Faça um simulado primeiro.";
+  document.getElementById("errbtn").disabled=!w;
+  Object.keys(DN).forEach(function(d){
+    var el=document.querySelector('[data-done="'+d+'"]');if(el)el.textContent=S.studied[d]?" ✓":"";
+    var b=document.querySelector('button.study[data-d="'+d+'"]');if(b)b.textContent=S.studied[d]?"Estudado ✓ (desmarcar)":"Marcar como estudado";
+  });
+  renderHistory();
+}
+document.addEventListener("change",function(e){
+  var t=e.target;if(t.dataset&&t.dataset.task){S.tasks[t.dataset.task]=t.checked;save();renderPlan();renderMeters();}
+});
+var QI={};Q.forEach(function(q){QI[q.id]=q;});
+document.getElementById("bankinfo").textContent="Banco com "+Q.length+" questões · 3 simulados";
+Q.forEach(function(q){if(!q.r)q.r=RMAP[q.id]||DLINK[q.d];});
+/* três simulados fixos: cada domínio dividido em três partes iguais, sem repetição */
+var VERS=[[],[],[]];(function(){var cnt={};Q.forEach(function(q){var k=cnt[q.d]||0;q.v=k%3;cnt[q.d]=k+1;VERS[q.v].push(q);});})();
+var Z=null,tick=null;
+function pick(mode,dom,ver){
+  if(mode==="v"||mode==="vp")return shuffle(VERS[ver].slice());
+  if(mode==="aleatorio"){var out=[];Object.keys(WEIGHT).forEach(function(d){out=out.concat(shuffle(Q.filter(function(q){return q.d===d;})).slice(0,WEIGHT[d]));});return shuffle(out);}
+  if(mode==="dominio"){var ds=String(dom).split("");return shuffle(Q.filter(function(q){return ds.indexOf(q.d.slice(1))>=0;}));}
+  if(mode==="erros")return shuffle(Q.filter(function(q){return S.wrong.indexOf(q.id)>=0;}));
+  return shuffle(Q.slice());
+}
+function start(mode,dom,ver){
+  var list=pick(mode,dom,ver);if(!list.length)return;
+  Z={mode:mode,dom:dom,ver:ver,items:list.map(function(q){return {q:q,order:shuffle(q.o.map(function(_,i){return i;})),a:null,checked:false};}),i:0,exam:mode==="vp",endAt:null};
+  if(Z.exam&&!(window.MSLH&&MSLH.get("noTimer"))){Z.endAt=Date.now()+Math.round(list.length*100/60*(window.MSLH?MSLH.get("examTime"):1))*60000;}
+  document.getElementById("chooser").hidden=true;document.getElementById("quiz").hidden=false;
+  if(location.hash!=="#simulados")location.hash="#simulados";
+  clearInterval(tick);if(Z.endAt){tick=setInterval(updTimer,1000);}
+  renderQ();window.scrollTo(0,0);
+}
+function modeName(){
+  if(Z.mode==="v")return "Simulado "+(Z.ver+1)+" · treino";
+  if(Z.mode==="vp")return "Simulado "+(Z.ver+1)+" · prova";
+  if(Z.mode==="aleatorio")return "Aleatório";
+  if(Z.mode==="erros")return "Revisar erros";
+  var ds=String(Z.dom).split("");return ds.length>1?"Domínios "+ds.join(", ").replace(/, (\d)$/," e $1"):"Domínio "+ds[0]+" · "+DN["d"+ds[0]];
+}
+function updTimer(){
+  if(!Z||!Z.endAt)return;var ms=Z.endAt-Date.now(),el=document.getElementById("tmr");
+  if(ms<=0){finish();return;}
+  var m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);
+  if(el){el.textContent=m+":"+String(s).padStart(2,"0");el.classList.toggle("low",ms<5*60000);}
+}
+function learnMore(q){var l=LINK[q.r];return l?'<a href="'+l[1]+'" target="_blank" rel="noopener">Saiba mais: '+esc(l[0])+' ↗</a>':'';}
+function explain(it){
+  var q=it.q,ok=it.a===q.c,letter="ABCD".charAt(it.order.indexOf(q.c));
+  return '<div class="fb '+(ok?"ok":"no")+'" role="status"><b>'+(it.a===null?"Sem resposta.":(ok?"Correto.":"Incorreto."))+'</b>'+
+    '<div class="ans">Resposta correta: <b>'+letter+'</b> · '+fmt(q.o[q.c])+'</div>'+
+    '<div><b>Por quê:</b> '+fmt(q.e)+'</div>'+learnMore(q)+'</div>';
+}
+function renderQ(){
+  var it=Z.items[Z.i],q=it.q,n=Z.items.length,last=Z.i===n-1;
+  var h='<div class="qhead"><span class="chip">'+esc(modeName())+'</span><span>Questão '+(Z.i+1)+' de '+n+'</span><span>Domínio '+q.d.slice(1)+' · '+DN[q.d]+'</span><span class="spacer"></span>'+(Z.endAt?'<span class="timer" id="tmr" aria-live="off"></span>':'')+'</div>';
+  h+='<div class="meter"><i style="width:'+((Z.i)/n*100)+'%"></i></div>';
+  h+='<div class="qtext">'+fmt(q.p)+'</div><div class="opts">';
+  it.order.forEach(function(oi,pos){
+    var cls="opt";
+    if(it.checked){if(oi===q.c)cls+=" right";else if(it.a===oi)cls+=" wrong";}
+    else if(it.a===oi)cls+=" sel";
+    h+='<button class="'+cls+'" data-opt="'+oi+'"'+(it.checked?" disabled":"")+' aria-pressed="'+(it.a===oi)+'"><span class="k">'+"ABCD".charAt(pos)+'</span><span>'+fmt(q.o[oi])+'</span></button>';
+  });
+  h+='</div>';
+  if(it.checked)h+=explain(it);
+  h+='<div class="row"><button data-act="sair">Sair</button><span class="spacer"></span>';
+  h+='<button data-act="prev"'+(Z.i===0?" disabled":"")+'>Anterior</button>';
+  if(Z.exam){
+    h+=last?'<button class="primary" data-act="fim">Entregar</button>':'<button class="primary" data-act="next">Próxima</button>';
+    h+='</div><p class="muted" style="font-size:13px">'+Z.items.filter(function(x){return x.a!==null;}).length+' de '+n+' respondidas. Modo prova: as respostas aparecem só no fim, como no exame.</p>';
+  }else{
+    if(!it.checked)h+='<button class="primary" data-act="check"'+(it.a===null?" disabled":"")+'>Verificar resposta</button>';
+    h+=last?'<button class="'+(it.checked?"primary":"")+'" data-act="fim">Ver resultado</button>':'<button class="'+(it.checked?"primary":"")+'" data-act="next">'+(it.checked||it.a!==null?"Próxima":"Pular")+'</button>';
+    h+='</div>';
+  }
+  document.getElementById("quiz").innerHTML=h;updTimer();
+}
+function finish(){
+  clearInterval(tick);tick=null;
+  var by={},right=0,n=Z.items.length;
+  Z.items.forEach(function(it){
+    var d=it.q.d;by[d]=by[d]||{r:0,t:0};by[d].t++;
+    var ok=it.a===it.q.c;if(ok){right++;by[d].r++;}
+    var k=S.wrong.indexOf(it.q.id);
+    if(ok&&k>=0)S.wrong.splice(k,1);
+    if(!ok&&k<0)S.wrong.push(it.q.id);
+  });
+  var pct=Math.round(right/n*100);
+  if(Z.mode==="v"||Z.mode==="vp"){S.best=S.best||{};var key="s"+Z.ver;S.best[key]=Math.max(S.best[key]||0,pct);}
+  S.history.unshift({when:new Date().toISOString(),mode:modeName(),r:right,t:n,pct:pct});S.history=S.history.slice(0,30);save();
+  var h='<div class="eyebrow">'+esc(modeName())+'</div><h1>Resultado</h1>';
+  h+='<div class="score"><span class="big">'+pct+'%</span><div><div>'+right+' de '+n+' corretas</div><span class="pass '+(pct>=70?"y":"n")+'">'+(pct>=70?"acima da linha de 70%":"abaixo da linha de 70%")+'</span></div></div>';
+  h+='<div class="panel"><h3>Por domínio</h3>';
+  Object.keys(DN).forEach(function(k){if(!by[k])return;var p=Math.round(by[k].r/by[k].t*100);
+    h+='<div class="dbar"><span>'+k.slice(1)+' · '+DN[k]+'</span><span class="tr"><i style="width:'+p+'%;background:'+(p>=70?"var(--good)":"var(--bad)")+'"></i><span class="line70"></span></span><span>'+by[k].r+'/'+by[k].t+'</span></div>';});
+  h+='<p class="muted" style="font-size:12.5px">A marca vertical indica 70%, aproximação da nota de corte.</p></div>';
+  var rv=Z.items.filter(function(it){return Z.exam||it.a!==it.q.c;});
+  h+='<h2>'+(Z.exam?"Correção completa":"Questões para revisar")+'</h2><div class="review">';
+  if(!rv.length)h+='<p class="empty">Nenhum erro neste simulado.</p>';
+  rv.forEach(function(it){var ok=it.a===it.q.c;
+    h+='<div class="rv '+(ok?"good":"bad")+'"><div><b>'+fmt(it.q.p)+'</b></div>';
+    if(!ok)h+='<div>Sua resposta: '+(it.a===null?"<i>em branco</i>":fmt(it.q.o[it.a]))+'</div>';
+    h+='<div>Correta: <b>'+fmt(it.q.o[it.q.c])+'</b></div><div class="muted"><b>Por quê:</b> '+fmt(it.q.e)+'</div>'+learnMore(it.q)+'</div>';});
+  h+='</div><div class="row"><button class="primary" data-act="sair">Voltar aos simulados</button>'+(S.wrong.length?'<button data-start="erros">Revisar erros ('+S.wrong.length+')</button>':'')+'</div>';
+  document.getElementById("quiz").innerHTML=h;window.scrollTo(0,0);
+  Z=null;renderMeters();
+}
+function exitQuiz(){clearInterval(tick);tick=null;Z=null;document.getElementById("quiz").hidden=true;document.getElementById("chooser").hidden=false;renderMeters();}
+function renderHistory(){
+  var b=S.best||{};
+  [0,1,2].forEach(function(v){var el=document.getElementById("best"+v);if(el)el.innerHTML=b["s"+v]!==undefined?'Melhor nota: <b>'+b["s"+v]+'%</b>':'Ainda não feito';});
+  var el=document.getElementById("history");
+  if(!S.history.length){el.innerHTML='<p class="empty">Nenhum simulado feito ainda. Comece pelo Simulado 1 no modo treino.</p>';return;}
+  var h='<div class="tbl"><table><tr><th>Quando</th><th>Modo</th><th>Acertos</th><th>Nota</th></tr>';
+  S.history.slice(0,12).forEach(function(x){var d=new Date(x.when);
+    h+='<tr><td class="num">'+String(d.getDate()).padStart(2,"0")+'/'+String(d.getMonth()+1).padStart(2,"0")+' '+String(d.getHours()).padStart(2,"0")+':'+String(d.getMinutes()).padStart(2,"0")+'</td><td>'+esc(x.mode)+'</td><td class="num">'+x.r+'/'+x.t+'</td><td class="num"><b style="color:'+(x.pct>=70?"var(--good)":"var(--bad)")+'">'+x.pct+'%</b></td></tr>';});
+  el.innerHTML=h+'</table></div>';
+}
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.start){var m=b.dataset.start;start(m,m==="dominio"?document.getElementById("domsel").value:null,b.dataset.ver!==undefined?Number(b.dataset.ver):null);return;}
+  if(b.dataset.quiz){start("dominio",b.dataset.quiz.slice(1),null);return;}
+  if(b.dataset.goquiz){start("dominio",b.dataset.goquiz,null);return;}
+  if(b.classList.contains("study")){var d=b.dataset.d;S.studied[d]=!S.studied[d];save();renderMeters();return;}
+  if(b.dataset.opt!==undefined&&Z){var it=Z.items[Z.i];if(it.checked)return;it.a=Number(b.dataset.opt);renderQ();return;}
+  var a=b.dataset.act;if(!a)return;
+  if(a==="sair"){exitQuiz();return;}
+  if(!Z)return;
+  if(a==="check"){var c=Z.items[Z.i];if(c.a===null)return;c.checked=true;renderQ();var f=document.querySelector("#quiz .fb");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"});}
+  else if(a==="next"){Z.i++;renderQ();window.scrollTo(0,0);}
+  else if(a==="prev"){Z.i--;renderQ();window.scrollTo(0,0);}
+  else if(a==="fim"){finish();}
+});
+
+var NMOD=Object.keys(MSMOD).length;
+function modLink(k){var m=MSMOD[k];return '<a href="'+ML+m[1]+'" target="_blank" rel="noopener">'+esc(m[0])+' ↗</a>';}
+function topics(d){var out=[];document.querySelectorAll('section[data-view="'+d+'"] h2[id]').forEach(function(h){if(/-peg$/.test(h.id))return;var i=Number(h.id.split("-")[1])-1;out.push({id:h.id,label:h.textContent.replace(/^\d+\.\s*/,"").trim(),ms:(MAPMS[d]&&MAPMS[d][i])||[]});});return out;}
+function bmRows(d){return topics(d).map(function(t){var b=S.bm[t.id]||{};
+  var lk=labsFor(t.id).map(function(x){return '<a class="lablink" href="#lab-'+x.id+'">'+(S.labs[x.id]?"✓ ":"")+'Lab '+x.id.slice(1)+'</a>';}).join("");
+  return '<div class="bmrow"><div><a href="#'+t.id+'">'+esc(t.label)+'</a>'+lk+'<span class="ms">Microsoft Learn: '+t.ms.map(modLink).join(" · ")+'</span></div>'+
+  '<label><input type="checkbox" data-bm="'+t.id+'" data-k="h"'+(b.h?" checked":"")+'>Estudei aqui</label>'+
+  '<label><input type="checkbox" data-bm="'+t.id+'" data-k="m"'+(b.m?" checked":"")+'>Li no MS Learn</label></div>';}).join("");}
+function bmCount(d){var t=topics(d),h=0,m=0;t.forEach(function(x){var b=S.bm[x.id]||{};if(b.h)h++;if(b.m)m++;});return {n:t.length,h:h,m:m};}
+function renderBM(){
+  var TH=0,TM=0,TN=0,all="";
+  Object.keys(DN).forEach(function(d){var c=bmCount(d);TH+=c.h;TM+=c.m;TN+=c.n;
+    var head='<div class="bmh">Marcadores · Domínio '+d.slice(1)+' · '+DN[d]+'<span class="muted">'+c.h+'/'+c.n+' aqui · '+c.m+'/'+c.n+' no MS Learn</span></div>';
+    var box=document.querySelector('.bm[data-d="'+d+'"]');if(box)box.innerHTML=head+bmRows(d);
+    all+='<div class="bm">'+head+bmRows(d)+'</div>';});
+  document.getElementById("bmall").innerHTML=all;
+  var md=Object.keys(MSMOD).filter(function(k){return S.mod[k];}).length;
+  document.getElementById("bmHere").textContent=TH+"/"+TN;document.getElementById("bmMs").textContent=TM+"/"+TN;document.getElementById("bmMod").textContent=md+"/"+NMOD;
+  document.getElementById("navbm").textContent=TN?Math.round((TH+TM)/(2*TN)*100)+"%":"";
+  var h='<table><tr><th>Dom.</th><th>Página oficial</th><th>Domínios</th><th>Concluído</th></tr>';
+  Object.keys(MSMOD).sort(function(a,b){return MSMOD[a][2]-MSMOD[b][2];}).forEach(function(k){
+    h+='<tr><td class="num">'+MSMOD[k][2]+'</td><td>'+modLink(k)+'</td><td class="num">'+MODDOM[k]+'</td><td><input type="checkbox" data-mod="'+k+'"'+(S.mod[k]?" checked":"")+' aria-label="Concluído" class="ck"></td></tr>';});
+  document.getElementById("modlist").innerHTML=h+'</table>';
+}
+document.addEventListener("change",function(e){var t=e.target;
+  if(t.dataset&&t.dataset.bm){var b=S.bm[t.dataset.bm]||{};b[t.dataset.k]=t.checked;S.bm[t.dataset.bm]=b;save();renderBM();}
+  else if(t.dataset&&t.dataset.mod){S.mod[t.dataset.mod]=t.checked;save();renderBM();}
+});
+var LF="all";
+function labsFor(topic){return LABS.filter(function(x){return x.tp.indexOf(topic)>=0;});}
+function labHTML(x){
+  var n=x.id.slice(1),done=!!S.labs[x.id],dn=x.d==="d0"?"Preparação":"Domínio "+x.d.slice(1)+" · "+DN[x.d];
+  var ent=/hora/.test(x.req);
+  var h='<details class="lab'+(done?" done":"")+'" id="lab-'+x.id+'"><summary><span class="ln">LAB '+n+'</span><span class="lt">'+x.t+'</span>'+(done?'<span class="ok">✓ feito</span>':'<span></span>')+
+   '<span class="lm">'+dn+' · ~'+x.min+' min<span class="req'+(ent?" ent":"")+'">'+x.req+'</span></span></summary><div class="lb">';
+  h+='<p><b>Objetivo:</b> '+x.goal+'</p><ol>'+x.steps.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ol>';
+  if(x.code)h+='<pre><code>'+esc(x.code)+'</code></pre><div class="copyrow"><button data-copy="'+x.id+'">Copiar código</button></div>';
+  h+='<div class="chk"><b>Confira:</b><ul>'+x.check.map(function(c){return "<li>"+c+"</li>";}).join("")+'</ul></div>';
+  if(x.peg)h+='<div class="pg"><b>Pegadinha que este lab fixa:</b> '+x.peg+'</div>';
+  h+='<div class="links">'+x.tp.map(function(t){var el=document.getElementById(t);return '<a href="#'+t+'">Teoria: '+esc(el?el.textContent.replace(/^\d+\.\s*/,"").trim():t)+'</a>';}).join("")+
+    x.ms.map(function(k){return '<a href="'+ML+MSMOD[k][1]+'" target="_blank" rel="noopener">MS Learn: '+esc(MSMOD[k][0])+' ↗</a>';}).join("")+'</div>';
+  h+='<label><input type="checkbox" data-lab="'+x.id+'"'+(done?" checked":"")+'>Fiz este lab e conferi o resultado</label></div></details>';
+  return h;
+}
+function renderLabs(){
+  var list=LABS.filter(function(x){if(LF==="all")return true;if(LF==="pend")return !S.labs[x.id];return x.d===LF||(LF==="d1"&&x.d==="d0");});
+  var open={};document.querySelectorAll("details.lab[open]").forEach(function(d){open[d.id]=1;});
+  document.getElementById("lablist").innerHTML=list.map(labHTML).join("")||'<p class="empty">Nenhum lab pendente aqui.</p>';
+  Object.keys(open).forEach(function(id){var d=document.getElementById(id);if(d)d.open=true;});
+  var done=LABS.filter(function(x){return S.labs[x.id];}),rest=LABS.filter(function(x){return !S.labs[x.id];}).reduce(function(m,x){return m+x.min;},0);
+  document.getElementById("labDone").textContent=done.length+"/"+LABS.length;
+  document.getElementById("labMin").textContent=(Math.round(rest/6)/10).toString().replace(".",",")+" h";
+  document.getElementById("navlab").textContent=done.length+"/"+LABS.length;
+}
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.lab){S.labs[t.dataset.lab]=t.checked;save();renderLabs();renderBM();}});
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-lf]");if(b){LF=b.dataset.lf;document.querySelectorAll("[data-lf]").forEach(function(x){x.classList.toggle("on",x===b);});renderLabs();return;}
+  var c=e.target.closest("[data-copy]");if(c){var x=LABS.filter(function(l){return l.id===c.dataset.copy;})[0];
+    var fail=function(){c.textContent="Selecione e copie manualmente";var pre=c.parentNode.previousElementSibling;if(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}};
+    try{navigator.clipboard.writeText(x.code).then(function(){c.textContent="Copiado ✓";setTimeout(function(){c.textContent="Copiar código";},1500);},fail);}catch(err){fail();}}
+});
+/* ---------- Sincronização com a conta Claude ---------- */
+var SY={ref:null,busy:false,again:false,t:null};
+function syncMsg(t,ok){var el=document.getElementById("syncst");if(el){el.textContent=t;el.className="sync"+(ok?" ok":"");}}
+function scheduleRemote(){if(!SY.ref)return;clearTimeout(SY.t);SY.t=setTimeout(pushRemote,1200);}
+function pushRemote(){if(!SY.ref)return;if(SY.busy){SY.again=true;return;}SY.busy=true;
+  SY.ref.set({state:JSON.stringify(S),updatedAt:S.updatedAt||Date.now()}).then(function(){syncMsg("Progresso salvo na sua conta Claude ✓",true);},function(e){syncMsg(e&&e.code==="quota_exceeded"?"Sem espaço na conta; salvo só neste navegador":"Não consegui salvar na conta agora; salvo neste navegador");}).then(function(){SY.busy=false;if(SY.again){SY.again=false;pushRemote();}});}
+function localHasData(){return Object.keys(S.tasks).length||S.history.length||Object.keys(S.labs).length||Object.keys(S.bm).length||Object.keys(S.mod).length||Object.keys(S.studied).length;}
+function rerenderAll(){renderPlan();renderMeters();renderLabs();renderBM();}
+(async function(){
+  try{
+    if(!window.claude||typeof window.claude.use!=="function"){syncMsg("Salvo só neste navegador");return;}
+    var db=await window.claude.use("db"),user=await window.claude.use("user");
+    if(!db||!user){syncMsg("Salvo só neste navegador (abra logado no claude.ai para sincronizar)");return;}
+    var id=await user.id();if(!id){syncMsg("Salvo só neste navegador");return;}
+    var ref=db.collection("data/users/"+id).doc("sc200");
+    var timer=setTimeout(function(){syncMsg("A conta ainda não respondeu; salvando neste navegador");},10000);
+    var snap;
+    try{snap=await ref.get();}catch(e){clearTimeout(timer);syncMsg("Não consegui ler a conta; salvo neste navegador");return;}
+    clearTimeout(timer);SY.ref=ref;
+    var remote=null;
+    if(snap.exists){try{var d=snap.data();remote=JSON.parse(d.state);remote.updatedAt=d.updatedAt||remote.updatedAt||0;}catch(e){remote=null;}}
+    var localT=S.updatedAt||0;
+    if(remote&&(!localHasData()||remote.updatedAt>=localT)){applyState(remote);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}rerenderAll();syncMsg("Progresso carregado da sua conta Claude ✓",true);}
+    else if(localHasData()){if(!S.updatedAt)S.updatedAt=Date.now();pushRemote();}
+    else syncMsg("Sincronização ativa: o progresso fica salvo na sua conta Claude",true);
+  }catch(e){syncMsg("Salvo só neste navegador");}
+})();
+/* ---------- Rotas ---------- */
+var cur=null;
+function route(){
+  var h=location.hash.slice(1),sub=null,mm=h.match(/^(d\d)-([a-z0-9]+)$/);if(mm){sub=h;h=mm[1];}
+  var lm=h.match(/^lab-(l\d+)$/);if(lm){sub=h;h="laboratorios";if(LF!=="all"){LF="all";document.querySelectorAll("[data-lf]").forEach(function(x){x.classList.toggle("on",x.dataset.lf==="all");});renderLabs();}var dd=document.getElementById(sub);if(dd)dd.open=true;}
+  if(h==="hoje")h="plano";
+  if(VIEWS.indexOf(h)<0)h="plano";
+  document.querySelectorAll("[data-view]").forEach(function(s){s.hidden=s.dataset.view!==h;});
+  document.querySelectorAll("[data-nav]").forEach(function(a){if(a.dataset.nav===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  if(h==="simulados"&&!Z){document.getElementById("quiz").hidden=true;document.getElementById("chooser").hidden=false;}
+  if(sub){var se=document.getElementById(sub);if(se)setTimeout(function(){se.scrollIntoView({block:"start"});},0);}
+  else if(cur!==null&&cur!==h)window.scrollTo(0,0);
+  cur=h;
+}
+window.addEventListener("hashchange",route);
+
+[0,1,2].forEach(function(v){var card=document.querySelectorAll(".vers .mode")[v];if(!card)return;var n=VERS[v].length;
+  card.querySelector(".vn").textContent=n+" questões · peso da prova";card.querySelector(".vt").textContent="Prova · "+(window.MSLH&&MSLH.get("noTimer")?"sem cronômetro":Math.round(n*100/60*(window.MSLH?MSLH.get("examTime"):1))+" min");});
+renderPlan();renderMeters();renderLabs();renderBM();route();
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});}
+function focusPre(){document.querySelectorAll("pre:not([tabindex])").forEach(function(p){p.tabIndex=0;});}
+focusPre();window.addEventListener("hashchange",function(){setTimeout(focusPre,0);});
+})();
+</script>
+</body>
+</html>
