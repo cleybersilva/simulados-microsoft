@@ -1,0 +1,7 @@
+{
+ "code": "SC-900",
+ "title": "Security, Compliance, and Identity Fundamentals",
+ "exam": "Microsoft Security, Compliance, and Identity Fundamentals",
+ "description": "Conceitos de segurança, conformidade e identidade, e os recursos do Microsoft Entra, das soluções de segurança (Azure, Defender, Sentinel) e de conformidade (Purview, Service Trust Portal, auditoria e eDiscovery).",
+ "guideUpdated": "2026-10-21",
+  "published": true }
