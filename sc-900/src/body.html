@@ -1,0 +1,491 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">SC-900</span><span class="sub">Security, Compliance, and Identity Fundamentals · 4 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 7 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 7 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Conceitos de SCI<span class="done" data-done="d1"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:25%;width:12.5%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Microsoft Entra<span class="done" data-done="d2"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:62.5%;width:12.5%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Soluções de segurança<span class="done" data-done="d3"></span></span><span class="pct">35–40%</span><span class="wbar"><i style="left:87.5%;width:12.5%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Soluções de conformidade<span class="done" data-done="d4"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:50%;width:12.5%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–40% do exame. Conteúdo baseado no guia oficial do SC-900 (skills measured de 21/out/2026, página atualizada em 30/nov/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Security, Compliance, and Identity Fundamentals</div>
+  <h1>Plano de 7 dias</h1>
+  <p class="lead">Cerca de 1 a 2 horas por dia. O SC-900 é a porta de entrada da família Security, Compliance, and Identity (SCI): conceitos, Microsoft Entra, soluções de segurança (Azure, Defender, Sentinel) e de conformidade (Purview). A prova é conceitual: pede para identificar a solução certa para cada cenário, não para configurá-la. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>45 min</b><span>para responder, segundo a página da certificação</span></div>
+    <div class="fact"><b>4</b><span>domínios; soluções de segurança pesa mais (35–40%)</span></div>
+    <div class="fact"><b>Não expira</b><span>certificações Fundamentals não precisam de renovação</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>A prova está em português do Brasil, mas os nomes dos produtos aparecem em inglês. Aprenda a separar produtos parecidos: <b>Entra ID x Entra Domain Services x AD DS</b>, <b>Defender for Cloud x Defender XDR x Sentinel</b>, <b>rótulo de confidencialidade x rótulo de retenção</b>, <b>Audit Standard x Premium</b>. Veja <a href="#relatos" style="color:var(--accent)">o formato e o que mudou em outubro de 2026</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 10–15%</div>
+  <h1>Conceitos de segurança, conformidade e identidade</h1>
+  <p class="lead">O vocabulário que sustenta o resto da prova: responsabilidade compartilhada, defesa em profundidade, Zero Trust, criptografia, hash, GRC e os conceitos básicos de identidade.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Conceitos de segurança e conformidade</h2>
+  <ul>
+    <li><b>Responsabilidade compartilhada:</b> a divisão de tarefas entre provedor e cliente muda conforme o tipo de serviço. <b>Sempre do cliente:</b> informações e dados, dispositivos e contas e identidades. <b>Sempre do provedor:</b> datacenter físico, rede física e hosts físicos. <b>Varia:</b> sistema operacional, controles de rede, aplicações e infraestrutura de identidade.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Responsabilidade</th><th>On-premises</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr>
+    <tr><td>Dados, dispositivos, contas</td><td>Cliente</td><td>Cliente</td><td>Cliente</td><td>Cliente</td></tr>
+    <tr><td>Aplicações e controles de rede</td><td>Cliente</td><td>Cliente</td><td>Compartilhada</td><td>Provedor</td></tr>
+    <tr><td>Sistema operacional</td><td>Cliente</td><td>Cliente</td><td>Provedor</td><td>Provedor</td></tr>
+    <tr><td>Hosts, rede e datacenter físicos</td><td>Cliente</td><td>Provedor</td><td>Provedor</td><td>Provedor</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Defesa em profundidade:</b> camadas sucessivas que desaceleram o ataque: segurança física, identidade e acesso, perímetro, rede, computação, aplicação e, no centro, <b>dados</b>. Se uma camada falha, a seguinte ainda reduz o impacto.</li>
+    <li><b>Zero Trust:</b> três princípios: <b>verificar explicitamente</b> (usuário, dispositivo, local, risco), <b>usar acesso com menor privilégio</b> (just-in-time e just-enough-access) e <b>assumir violação</b> (segmentar, criptografar, monitorar). Substitui a confiança implícita na rede interna.</li>
+    <li><b>Criptografia:</b> protege a confidencialidade e é reversível por quem tem a chave. <b>Simétrica:</b> uma só chave para cifrar e decifrar (rápida, para volume). <b>Assimétrica:</b> par de chaves, pública e privada (cifrar com a pública do destinatário; só a privada dele decifra). Estados dos dados: <b>em repouso</b>, <b>em trânsito</b> (TLS) e em uso.</li>
+    <li><b>Hash:</b> função <b>unidirecional</b>: gera um valor de tamanho fixo a partir do dado e não pode ser revertida. Serve para <b>integridade</b> e para armazenar senhas (compara-se o hash). Hash não é criptografia, e Base64 é só codificação.</li>
+    <li><b>GRC:</b> <b>governança</b> (políticas, papéis e responsabilidades), <b>risco</b> (identificar, avaliar e tratar) e <b>conformidade</b> (cumprir leis, regulamentos e padrões). Privacidade e conformidade não são sinônimos de segurança, mas se apoiam nela.</li>
+  </ul>
+
+  <h2 id="d1-2">2. Conceitos de identidade</h2>
+  <ul>
+    <li><b>Identidade como perímetro:</b> com aplicativos SaaS, trabalho remoto e dispositivos pessoais, a rede deixou de ser a fronteira. O controle passa a ser <b>quem</b> acessa, com qual dispositivo e em qual contexto.</li>
+    <li><b>Autenticação:</b> prova <b>quem você é</b> (senha, MFA, biometria, chave). <b>Autorização:</b> define <b>o que você pode fazer</b>. A autenticação vem antes.</li>
+    <li><b>Provedor de identidade (IdP):</b> serviço que cria, mantém e autentica identidades e emite tokens (por exemplo, o Microsoft Entra ID).</li>
+    <li><b>Serviços de diretório e Active Directory:</b> um diretório armazena objetos de identidade (usuários, grupos, computadores). O <b>AD DS</b> é o diretório local do Windows Server, com Kerberos, LDAP e Group Policy. O <b>Entra ID</b> é o serviço de identidade na nuvem, baseado em protocolos web (OAuth 2.0, SAML, OpenID Connect).</li>
+    <li><b>Federação:</b> relação de confiança entre domínios em que um provedor emite os tokens e o outro confia neles, permitindo <b>single sign-on</b> entre organizações ou sistemas.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>O que é sempre do cliente em SaaS</td><td><b>Dados, dispositivos, contas e identidades</b></td></tr>
+    <tr><td>Camada no centro da defesa em profundidade</td><td><b>Dados</b></td></tr>
+    <tr><td>Princípios do Zero Trust</td><td>Verificar explicitamente, <b>menor privilégio</b>, assumir violação</td></tr>
+    <tr><td>Hash é reversível?</td><td><b>Não</b>; criptografia é reversível com a chave</td></tr>
+    <tr><td>Chave que decifra na assimétrica</td><td>A <b>privada</b> do destinatário</td></tr>
+    <tr><td>Autenticação x autorização</td><td>Quem é você x o que pode fazer</td></tr>
+    <tr><td>AD DS x Entra ID</td><td>Diretório local (Kerberos/LDAP) x identidade na nuvem (protocolos web)</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 25–30%</div>
+  <h1>Microsoft Entra</h1>
+  <p class="lead">A família Microsoft Entra: o Entra ID e seus tipos de identidade, os métodos de autenticação, o Conditional Access e as funções, e a proteção e governança de identidades (ID Governance, PIM, access reviews e ID Protection).</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Microsoft Entra ID, tipos de identidade e identidade híbrida</h2>
+  <ul>
+    <li><b>Microsoft Entra ID</b> (antigo Azure Active Directory) é o serviço de gerenciamento de identidade e acesso na nuvem da Microsoft: autenticação, SSO, gerenciamento de aplicações e dispositivos. É a base de identidade do Microsoft 365 e do Azure. <b>Não é</b> um AD DS hospedado: não usa unidades organizacionais nem Group Policy como base.</li>
+    <li><b>Microsoft Entra Domain Services:</b> domínio gerenciado (ingresso no domínio, Group Policy, LDAP, Kerberos/NTLM) sem manter controladores de domínio, para aplicativos legados.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Tipo de identidade</th><th>O que é</th></tr>
+    <tr><td><b>Usuário</b></td><td>Pessoa (funcionário, convidado). Convidados (B2B) entram com a própria identidade externa</td></tr>
+    <tr><td><b>Grupo</b></td><td>Coleção de usuários ou dispositivos para atribuir acesso e licenças de uma vez (atribuído ou dinâmico)</td></tr>
+    <tr><td><b>Dispositivo</b></td><td>Registrado, ingressado no Entra ou híbrido ingressado; usado em decisões de acesso</td></tr>
+    <tr><td><b>Workload identity</b></td><td>Identidade de software: <b>aplicativos</b> e <b>service principals</b> e <b>managed identities</b>, usadas para acessar recursos sem usuário presente</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Managed identity:</b> workload identity gerenciada pelo Azure, sem segredo para guardar ou rotacionar. <b>Atribuída pelo sistema</b> (ligada a um recurso, excluída com ele) ou <b>atribuída pelo usuário</b> (recurso independente, reutilizável).</li>
+    <li><b>Identidade híbrida:</b> usuário que existe no AD local e é sincronizado com o Entra ID (<b>Microsoft Entra Connect</b> ou Cloud Sync). Métodos de autenticação: <b>sincronização de hash de senha</b> (mais simples), <b>pass-through authentication</b> ou <b>federação</b> (AD FS, exige infraestrutura).</li>
+    <li><b>Identidades externas:</b> parceiros, fornecedores e clientes acessam com as próprias identidades, sem criar novas contas locais.</li>
+  </ul>
+
+  <h2 id="d2-2">2. Autenticação: métodos, MFA e senhas</h2>
+  <ul>
+    <li><b>Métodos:</b> senha (o mais fraco), perguntas de segurança (só para redefinição, nunca para entrar), SMS e voz, aplicativo <b>Microsoft Authenticator</b>, <b>passkeys</b> e chaves <b>FIDO2</b>, <b>Windows Hello for Business</b>, tokens de software e hardware, e o <b>Temporary Access Pass</b> (credencial temporária para integrar usuários e registrar métodos).</li>
+    <li><b>Resistentes a phishing:</b> passkeys FIDO2 e Windows Hello for Business, pois a credencial é vinculada ao site legítimo e ao dispositivo.</li>
+    <li><b>MFA:</b> combina pelo menos dois fatores de categorias diferentes: algo que você <b>sabe</b>, <b>tem</b> ou <b>é</b>. Duas senhas continuam sendo um fator só.</li>
+    <li><b>Sem senha (passwordless):</b> Windows Hello for Business, Microsoft Authenticator e chaves FIDO2.</li>
+    <li><b>Proteção de senha:</b> bloqueia senhas comuns com a <b>lista global de senhas banidas</b> e uma <b>lista personalizada</b> da organização, e pode ser estendida ao AD local com um agente.</li>
+    <li><b>SSPR (self-service password reset):</b> o usuário redefine ou desbloqueia a própria senha depois de comprovar a identidade, reduzindo chamados ao help desk.</li>
+    <li><b>SSO:</b> uma autenticação dá acesso a vários aplicativos integrados.</li>
+  </ul>
+
+  <h2 id="d2-3">3. Gerenciamento de acesso: Conditional Access e funções</h2>
+  <ul>
+    <li><b>Conditional Access</b> é o mecanismo de decisão (if-then) do Entra: combina <b>sinais</b> (usuário ou grupo, local, dispositivo, aplicativo, risco) e aplica <b>decisões</b>: bloquear, ou conceder com controles (exigir MFA, dispositivo em conformidade ou híbrido ingressado, termos de uso, troca de senha) e controles de sessão. A política é avaliada <b>depois</b> da autenticação primária. Exige licença <b>Entra ID P1</b> ou superior.</li>
+    <li><b>Modo somente relatório (report-only):</b> avalia e registra o resultado nos logs de entrada sem impor. Use antes de ativar.</li>
+    <li><b>Security defaults:</b> proteções básicas gratuitas e pré-configuradas (por exemplo, MFA para administradores). Não permitem personalização e não convivem com políticas de Conditional Access.</li>
+    <li><b>Funções do Entra:</b> controle de acesso baseado em função (RBAC) para o <b>diretório</b> e serviços do Microsoft 365 (usuários, grupos, aplicativos). Aplique o <b>menor privilégio</b>: por exemplo, <b>Helpdesk Administrator</b> em vez de <b>Global Administrator</b>.</li>
+    <li><b>Entra roles x Azure RBAC:</b> são dois sistemas. Funções do Entra gerenciam o diretório; o Azure RBAC gerencia recursos do Azure (VMs, contas de armazenamento) em escopos de management group, assinatura, resource group e recurso.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Proteção e governança de identidades</h2>
+  <div class="tbl"><table>
+    <tr><th>Recurso</th><th>O que faz</th></tr>
+    <tr><td><b>Entra ID Governance</b></td><td>Automatiza o ciclo de vida de identidades e acessos: <b>entitlement management</b> (pacotes de acesso com solicitação, aprovação e expiração), <b>lifecycle workflows</b> (entrada, mudança e saída de funcionários), <b>access reviews</b> e <b>PIM</b>. Exige licenciamento próprio (ID Governance ou Entra Suite)</td></tr>
+    <tr><td><b>Access reviews</b></td><td>Recertificação periódica de membros de grupos, acessos a aplicativos e funções, com revisores (proprietários, gerentes, revisores designados ou o próprio usuário). Quem é negado perde o acesso</td></tr>
+    <tr><td><b>Privileged Identity Management (PIM)</b></td><td>Acesso <b>just-in-time</b> a funções privilegiadas: atribuição <b>elegível</b> (exige ativação) x <b>ativa</b>, por tempo limitado, com MFA, justificativa, aprovação e trilha de auditoria</td></tr>
+    <tr><td><b>Entra ID Protection</b></td><td>Detecta <b>usuários arriscados</b> (conta possivelmente comprometida) e <b>entradas arriscadas</b> (tentativa suspeita), e aplica políticas automáticas baseadas em risco</td></tr>
+  </table></div>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Entra ID é um AD DS na nuvem?</td><td><b>Não</b>; use Entra Domain Services para Kerberos/LDAP/Group Policy</td></tr>
+    <tr><td>Aplicativo acessando API sem usuário</td><td><b>Workload identity</b> (service principal ou managed identity)</td></tr>
+    <tr><td>Resistente a phishing</td><td><b>Passkey FIDO2</b> e Windows Hello for Business; SMS não</td></tr>
+    <tr><td>Exigir MFA só fora do escritório</td><td><b>Conditional Access</b> (P1)</td></tr>
+    <tr><td>Política nova sem bloquear ninguém</td><td>Modo <b>report-only</b></td></tr>
+    <tr><td>Administrador só quando precisa, com aprovação</td><td><b>PIM</b> (elegível, just-in-time)</td></tr>
+    <tr><td>Convidados ainda precisam de acesso?</td><td><b>Access reviews</b></td></tr>
+    <tr><td>Login suspeito e credencial vazada</td><td><b>Entra ID Protection</b> (risco de entrada e de usuário)</td></tr>
+    <tr><td>Função do Entra x Azure RBAC</td><td>Diretório x recursos do Azure</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 35–40% · o mais pesado</div>
+  <h1>Soluções de segurança da Microsoft</h1>
+  <p class="lead">Serviços de segurança de infraestrutura do Azure, o gerenciamento de postura e proteção de cargas do Defender for Cloud, o SIEM e SOAR Microsoft Sentinel e a proteção contra ameaças do Microsoft Defender XDR.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Segurança de infraestrutura no Azure</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>O que faz</th></tr>
+    <tr><td><b>Azure DDoS Protection</b></td><td>Mitiga ataques volumétricos e de protocolo (camadas 3 e 4) em recursos com IP público. A <b>proteção de infraestrutura</b> é padrão e gratuita. Camadas pagas: <b>DDoS IP Protection</b> (por IP) e <b>DDoS Network Protection</b> (por pacote de 100 IPs; inclui resposta rápida, cost protection e desconto no WAF)</td></tr>
+    <tr><td><b>Azure Firewall</b></td><td>Firewall gerenciado, com estado, para redes virtuais: regras de rede e de aplicação com FQDN, filtragem por inteligência de ameaças. SKUs <b>Basic, Standard e Premium</b> (Premium: inspeção TLS, IDPS, filtragem de URL)</td></tr>
+    <tr><td><b>Azure Web Application Firewall (WAF)</b></td><td>Protege aplicações web (camada 7) contra SQL injection, XSS e outras vulnerabilidades comuns. Roda no <b>Application Gateway</b> e no <b>Azure Front Door</b> (entre outros). Modos: <b>detecção</b> (só registra) e <b>prevenção</b> (bloqueia)</td></tr>
+    <tr><td><b>Redes virtuais e sub-redes</b></td><td><b>Segmentação de rede</b>: dividir a VNet em sub-redes isola camadas (web, aplicação, dados) e reduz a superfície de ataque. VNets são isoladas por padrão</td></tr>
+    <tr><td><b>Network security group (NSG)</b></td><td>Regras de entrada e saída (origem, destino, porta, protocolo) que permitem ou negam tráfego em camadas 3 e 4. Associado a <b>sub-redes</b> e <b>interfaces de rede</b>. Processa por <b>prioridade</b>: o menor número vale primeiro. Sem custo adicional</td></tr>
+    <tr><td><b>Azure Bastion</b></td><td>RDP e SSH seguros (TLS) direto do portal, <b>sem IP público nas VMs</b> e sem abrir 3389 e 22 para a internet</td></tr>
+    <tr><td><b>Azure Key Vault</b></td><td>Armazena e gerencia <b>segredos, chaves e certificados</b> com controle de acesso (RBAC) e auditoria. Aplicações usam <b>managed identity</b> para ler sem credencial no código</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Firewall x NSG x WAF:</b> NSG filtra por regras simples nas camadas 3 e 4; Firewall é um serviço de rede centralizado (FQDN, ameaças); WAF protege o conteúdo HTTP na camada 7. <b>DDoS</b> não substitui o WAF e vice-versa.</li>
+  </ul>
+
+  <h2 id="d3-2">2. Gerenciamento de segurança: Microsoft Defender for Cloud</h2>
+  <ul>
+    <li><b>Microsoft Defender for Cloud</b> reúne <b>CSPM</b> (gerenciamento de postura: avaliar configurações e recomendar correções) e <b>CWPP</b> (proteção de cargas: detectar e responder a ameaças em servidores, contêineres, bancos e armazenamento). Cobre Azure, AWS, GCP e ambientes locais (via Azure Arc).</li>
+    <li><b>Secure score:</b> porcentagem de aderência às recomendações de segurança; quanto maior, menor o risco identificado.</li>
+    <li><b>Padrões e políticas:</b> o <b>Microsoft Cloud Security Benchmark (MCSB)</b> gera as recomendações; o painel de conformidade regulatória mostra a aderência a padrões do setor.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Plano de CSPM</th><th>Custo e conteúdo</th></tr>
+    <tr><td><b>Foundational CSPM</b></td><td>Gratuito: inventário, recomendações, secure score e MCSB</td></tr>
+    <tr><td><b>Defender CSPM</b></td><td>Pago: análise de caminhos de ataque, varredura sem agente, governança, risk hunting com security explorer, entre outros</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Proteção de cargas (CWPP):</b> planos como Defender for Servers, Containers, Storage e SQL ampliam a proteção com detecção de ameaças e recursos avançados, e são pagos por tipo de recurso.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Microsoft Sentinel</h2>
+  <ul>
+    <li><b>SIEM</b> (security information and event management): coleta e correlaciona logs de várias fontes para detectar ameaças. <b>SOAR</b> (security orchestration, automation and response): automatiza a resposta. O <b>Microsoft Sentinel</b> é a solução nativa de nuvem da Microsoft que faz as duas coisas, sobre um workspace Log Analytics.</li>
+    <li><b>Blocos do Sentinel:</b> <b>data connectors</b> (trazem dados), <b>analytics rules</b> (geram alertas e incidentes), <b>incidents</b> (investigação), <b>workbooks</b> (dashboards), <b>hunting</b> (busca proativa em KQL), <b>automation rules e playbooks</b> (baseados em Logic Apps) e <b>content hub</b> (soluções prontas).</li>
+    <li><b>Portal:</b> o Sentinel já está disponível no portal do Microsoft Defender, em experiência unificada de SIEM e XDR, e a documentação informa que <b>depois de 31 de março de 2027 não terá suporte no portal do Azure</b>.</li>
+  </ul>
+  <pre><code>AzureActivity
+| where TimeGenerated &gt; ago(1d)
+| summarize operacoes = count() by OperationNameValue</code></pre>
+
+  <h2 id="d3-4">4. Proteção contra ameaças com o Microsoft Defender XDR</h2>
+  <p>O <b>Defender XDR</b> coordena detecção, prevenção, investigação e resposta entre endpoints, identidades, e-mail e aplicativos, com fila única de incidentes, <b>interrupção automática de ataques</b> (automatic attack disruption), <b>autocorreção</b> (self-healing) e <b>advanced hunting</b> entre produtos (30 dias de dados brutos). O portal é o <b>portal do Microsoft Defender</b> (<code>security.microsoft.com</code>).</p>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Protege</th></tr>
+    <tr><td><b>Defender for Endpoint</b></td><td>Dispositivos: proteção preventiva, EDR, investigação e resposta automatizadas, redução da superfície de ataque</td></tr>
+    <tr><td><b>Defender for Office 365</b></td><td>E-mail e colaboração (Teams, SharePoint): Safe Links, Safe Attachments, anti-phishing. Plano 2 acrescenta Threat Explorer, investigação automatizada e simulação de ataque</td></tr>
+    <tr><td><b>Defender for Identity</b></td><td>Usa sinais do <b>AD local</b> para detectar identidades comprometidas, movimentação lateral e ameaças internas</td></tr>
+    <tr><td><b>Defender for Cloud Apps</b></td><td><b>CASB</b>: visibilidade de aplicativos SaaS e shadow IT, controles de dados e detecção de comportamento anômalo</td></tr>
+    <tr><td><b>Defender Vulnerability Management</b></td><td>Visibilidade contínua de ativos, avaliações baseadas em risco e ferramentas de correção</td></tr>
+    <tr><td><b>Microsoft Threat Intelligence</b></td><td>Inteligência de ameaças da Microsoft: atores, campanhas e vulnerabilidades, com <b>threat analytics</b> e mitigações no portal</td></tr>
+  </table></div>
+  <ul>
+    <li>O Defender XDR também usa sinais de produtos relacionados, como <b>Defender for Cloud</b> e <b>Entra ID Protection</b>. Ele correlaciona sinais dos produtos que você licenciou e provisionou.</li>
+    <li><b>Sentinel x Defender XDR:</b> Sentinel ingere dados de qualquer fonte (SIEM e SOAR); Defender XDR integra os produtos Defender em incidentes e respostas. No portal do Defender os dois se unem.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Ataque volumétrico a IPs públicos</td><td><b>DDoS Protection</b>; SQL injection é <b>WAF</b></td></tr>
+    <tr><td>Proteção DDoS padrão tem custo?</td><td>A de <b>infraestrutura</b> é gratuita e padrão</td></tr>
+    <tr><td>Regras do NSG com prioridades diferentes</td><td>Vale o <b>menor número</b></td></tr>
+    <tr><td>RDP sem expor a VM à internet</td><td><b>Azure Bastion</b></td></tr>
+    <tr><td>Segredos, chaves e certificados</td><td><b>Key Vault</b> (com managed identity)</td></tr>
+    <tr><td>CSPM x CWPP</td><td>Postura e recomendações x proteção de cargas</td></tr>
+    <tr><td>Attack path analysis</td><td><b>Defender CSPM</b> (pago), não o Foundational</td></tr>
+    <tr><td>SIEM x SOAR</td><td>Correlacionar logs x automatizar resposta (<b>Sentinel</b> faz os dois)</td></tr>
+    <tr><td>Sinais do AD local</td><td><b>Defender for Identity</b></td></tr>
+    <tr><td>Shadow IT em aplicativos SaaS</td><td><b>Defender for Cloud Apps</b> (CASB)</td></tr>
+    <tr><td>Phishing em e-mail e Teams</td><td><b>Defender for Office 365</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 20–25%</div>
+  <h1>Soluções de conformidade da Microsoft</h1>
+  <p class="lead">Service Trust Portal e princípios de privacidade, o portal do Microsoft Purview, Compliance Manager e compliance score, proteção de informações, ciclo de vida e governança de dados, e insider risk, eDiscovery e auditoria.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Service Trust Portal e princípios de privacidade</h2>
+  <ul>
+    <li><b>Service Trust Portal (STP):</b> site público da Microsoft com relatórios de auditoria de terceiros, certificações e whitepapers sobre como os serviços em nuvem protegem os dados. Parte do conteúdo exige entrar com a conta organizacional do Microsoft Entra.</li>
+    <li><b>Categorias do STP:</b> Certificações, regulamentos e padrões; Relatórios, whitepapers e artefatos; Recursos por setor e região; Recursos para sua organização (restritos ao tenant). <b>My Library</b> guarda documentos e envia notificações de atualização.</li>
+    <li><b>Privacidade:</b> o módulo oficial atual resume o compromisso da Microsoft em quatro áreas: <b>você controla seus dados</b>, <b>sabe onde eles estão</b>, <b>eles são protegidos em repouso e em trânsito</b> e a <b>Microsoft os defende</b> (pedidos governamentais são direcionados ao cliente e contestados quando possível). A Microsoft não usa dados de clientes para publicidade. Materiais antigos listavam seis princípios; reconheça os dois formatos.</li>
+  </ul>
+
+  <h2 id="d4-2">2. Portal do Purview, Compliance Manager e compliance score</h2>
+  <ul>
+    <li><b>Portal do Microsoft Purview</b> (<code>purview.microsoft.com</code>): reúne as soluções de conformidade e proteção de dados. O portal de conformidade clássico foi aposentado.</li>
+    <li><b>Compliance Manager:</b> avalia e gerencia a conformidade em ambientes multicloud, com <b>avaliações</b> pré-criadas (mais de 360 modelos regulatórios) ou personalizadas, <b>ações de melhoria</b> com orientação passo a passo e fluxo de trabalho.</li>
+    <li><b>Controles:</b> <b>gerenciados pela Microsoft</b>, <b>do cliente</b> e <b>compartilhados</b>. Uma <b>avaliação</b> agrupa os controles de um regulamento, padrão ou política.</li>
+    <li><b>Compliance score:</b> medida baseada em risco do progresso na conclusão das ações de melhoria. Começa a partir do baseline de proteção de dados do Microsoft 365. Ajuda a priorizar, mas <b>não é certificação</b> nem garante conformidade.</li>
+  </ul>
+
+  <h2 id="d4-3">3. Proteção de informações, ciclo de vida e governança de dados</h2>
+  <div class="tbl"><table>
+    <tr><th>Capacidade</th><th>O que faz</th></tr>
+    <tr><td><b>Classificação de dados</b></td><td>Identifica dados sensíveis por <b>tipos de informação confidencial</b> (padrões, como cartão), <b>classificadores treináveis</b> (aprendem por exemplos, como contratos) e exact data match</td></tr>
+    <tr><td><b>Content explorer</b></td><td>Lista itens classificados ou rotulados e permite <b>ver o conteúdo</b> (com permissão)</td></tr>
+    <tr><td><b>Activity explorer</b></td><td>Mostra o <b>histórico de atividades</b> sobre conteúdo rotulado (rótulo aplicado, alterado, removido)</td></tr>
+    <tr><td><b>Rótulos de confidencialidade</b></td><td>Classificam e protegem: criptografia, marcação (cabeçalho, rodapé, marca d'água), restrições. A proteção acompanha o arquivo. Disponibilizados aos usuários por <b>política de rótulos</b>; podem ser aplicados por <b>rotulagem automática</b></td></tr>
+    <tr><td><b>DLP</b></td><td>Evita o compartilhamento indevido de dados sensíveis (Exchange, SharePoint, OneDrive, Teams, endpoints): bloqueia, alerta ou mostra dica de política. Permite modo de simulação</td></tr>
+    <tr><td><b>Gerenciamento de registros</b></td><td>Declara itens como <b>registros</b> (restringe edição e exclusão) com rótulos de retenção, plano de arquivo e revisão de disposição</td></tr>
+    <tr><td><b>Política de retenção</b></td><td>Aplicada a <b>locais</b> (caixas de correio, sites): reter, excluir ou ambos por um período</td></tr>
+    <tr><td><b>Rótulo de retenção</b></td><td>Aplicado a <b>itens</b> individuais (manual ou automático), pode marcar registro. Publicado por <b>política de rótulos de retenção</b></td></tr>
+  </table></div>
+  <ul>
+    <li><b>Rótulo de confidencialidade x rótulo de retenção:</b> o primeiro classifica e protege; o segundo define por quanto tempo guardar. São independentes.</li>
+  </ul>
+
+  <h2 id="d4-4">4. Insider risk, eDiscovery e auditoria</h2>
+  <ul>
+    <li><b>Insider Risk Management:</b> detecta riscos internos (por exemplo, vazamento de dados por quem vai sair da empresa) com políticas baseadas em modelos e indicadores, com <b>pseudonimização</b> para proteger a privacidade. Os casos podem ser <b>escalados para um caso do eDiscovery</b>.</li>
+    <li><b>eDiscovery:</b> identifica, mantém (<b>hold</b>) e exporta conteúdo de Exchange, Teams, Microsoft 365 Groups, OneDrive, SharePoint e Viva Engage em <b>casos</b>. O <b>Premium</b> (licenças E5) acrescenta <b>review sets</b>, tags, análises (quase duplicados, threading de e-mail, temas), OCR, descriptografia e importação de dados externos.</li>
+    <li><b>Audit (Standard):</b> habilitado por padrão; registros retidos por <b>180 dias</b> (eram 90 antes de 17 de outubro de 2023). <b>Audit (Premium):</b> retenção de <b>1 ano</b> por padrão para Entra, Exchange, OneDrive e SharePoint, <b>políticas de retenção</b> personalizadas, até <b>10 anos</b> com licença adicional por usuário, insights inteligentes e mais largura de banda na Management Activity API.</li>
+  </ul>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Relatórios de auditoria de terceiros sobre os serviços Microsoft</td><td><b>Service Trust Portal</b></td></tr>
+    <tr><td>Compliance score garante conformidade?</td><td><b>Não</b>; mede progresso nas ações de melhoria</td></tr>
+    <tr><td>Controles gerenciados pela Microsoft</td><td>Implementados pela <b>Microsoft</b>; o cliente vê os resultados</td></tr>
+    <tr><td>Ver o conteúdo x ver as atividades</td><td><b>Content explorer</b> x <b>Activity explorer</b></td></tr>
+    <tr><td>Rótulo que criptografa e marca documentos</td><td><b>Confidencialidade</b>; retenção só define o prazo</td></tr>
+    <tr><td>Política de retenção x rótulo de retenção</td><td>Locais inteiros x itens individuais (e registro)</td></tr>
+    <tr><td>Retenção padrão do Audit (Standard)</td><td><b>180 dias</b></td></tr>
+    <tr><td>Review sets e análises</td><td><b>eDiscovery Premium</b></td></tr>
+    <tr><td>Funcionário de saída copiando arquivos</td><td><b>Insider Risk Management</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Conceitos de SCI</option><option value="2">2 · Microsoft Entra</option><option value="3" selected>3 · Soluções de segurança</option><option value="4">4 · Soluções de conformidade</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer num tenant de teste e numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">A prova é conceitual, mas ver os produtos funcionando fixa a diferença entre eles. Os labs usam o <b>trial do Microsoft 365 E5</b> (Entra, Defender e Purview) e uma <b>assinatura Azure</b> gratuita ou de estudo (NSG, Key Vault, Defender for Cloud, Sentinel). Quase tudo é gratuito ou de custo baixo.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>recursos Azure em <code>rg-sc900</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use um <b>tenant de teste exclusivo</b> e uma assinatura pessoal ou de estudo, nunca as da empresa, e nenhum dado real. Desative o que ligou nos labs de Entra (políticas de Conditional Access, atribuições do PIM). Ao terminar, rode <code>az group delete -n rg-sc900 --yes --no-wait</code> e deixe o trial expirar ou cancele-o.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Conceitos</button>
+    <button class="chipbtn" data-lf="d2">2 · Entra</button>
+    <button class="chipbtn" data-lf="d3">3 · Segurança</button>
+    <button class="chipbtn" data-lf="d4">4 · Conformidade</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">Os módulos são das quatro trilhas oficiais do Microsoft Learn para o SC-900: <b>Introduction to security, compliance, and identity concepts</b>, <b>Introduction to Microsoft Entra</b>, <b>Introduction to Microsoft security solutions</b> e <b>Introduction to Microsoft Purview and Microsoft's privacy principles</b>. Marque quando concluir cada um.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O SC-900 (Microsoft Security, Compliance, and Identity Fundamentals) leva à certificação <b>Microsoft Certified: Security, Compliance, and Identity Fundamentals</b>. Demonstra conhecimento fundamental de segurança, conformidade e identidade em serviços Microsoft baseados em nuvem, sem exigir prática de administração.</p>
+  <h2>O que as páginas oficiais dizem</h2>
+  <ul>
+    <li><b>Público:</b> partes interessadas do negócio, profissionais de TI novos ou experientes e estudantes. Pede familiaridade com Microsoft Azure e Microsoft 365 e interesse em como as soluções de segurança, conformidade e identidade (SCI) se combinam.</li>
+    <li><b>Duração:</b> a página da certificação informa <b>45 minutos</b> para responder. A prova é supervisionada (proctored) e pode ter componentes interativos.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idiomas:</b> inglês, japonês, chinês simplificado, coreano, francês, espanhol, <b>português (Brasil)</b>, russo, árabe (Arábia Saudita), indonésio, alemão, chinês tradicional e italiano. Se a prova não estiver no seu idioma, dá para pedir 30 minutos extras. Versões traduzidas são atualizadas cerca de oito semanas depois da versão em inglês.</li>
+    <li><b>Validade:</b> certificações Fundamentals <b>não expiram</b>; não há renovação.</li>
+    <li><b>Preço:</b> varia conforme o país ou região onde a prova é aplicada. Estudantes e educadores podem agendar pela Certiport.</li>
+    <li><b>Reprovação:</b> a primeira nova tentativa pode ser feita 24 horas depois; as seguintes seguem a política de retake.</li>
+    <li><b>Practice assessment:</b> nova experiência no AI Skills Navigator (<code>aka.ms/SC900-PA</code>), recomendada; a versão antiga no Microsoft Learn (<code>aka.ms/SC900-LearnPA</code>) não está mais sendo atualizada. Sandbox do exame: <code>aka.ms/examdemo</code>.</li>
+  </ul>
+  <h2>O que mudou em 21 de outubro de 2026</h2>
+  <div class="tbl"><table>
+    <tr><th>Grupo de habilidades</th><th>Mudança no guia</th></tr>
+    <tr><td>Describe function and identity types of Microsoft Entra ID</td><td>Pequena (minor)</td></tr>
+    <tr><td>Describe threat protection with Microsoft Defender XDR</td><td>Pequena (minor)</td></tr>
+    <tr><td>Demais grupos, pesos e perfil do público</td><td>Sem mudança</td></tr>
+  </table></div>
+  <div class="note"><b>Atenção:</b> o guia não detalha o que mudou dentro dos grupos marcados como minor. Estude pela lista atual de habilidades, que é a que vale: a de identidades cita explicitamente as <b>workload identities</b>, e a de Defender XDR lista Defender for Office 365, Endpoint, Cloud Apps, Identity, Vulnerability Management, Threat Intelligence e o portal do Defender. Nomes que costumam enganar em material antigo: Azure AD agora é <b>Microsoft Entra ID</b>; Microsoft 365 Defender é <b>Microsoft Defender XDR</b>; o Sentinel já roda no <b>portal do Defender</b>; o portal de conformidade clássico foi substituído pelo <b>portal do Purview</b>; a retenção padrão do Audit (Standard) é de <b>180 dias</b>, não 90.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano; o Domínio 3 é o mais pesado.</li>
+    <li>Faça o practice assessment oficial no dia 7 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e costumam trazer respostas desatualizadas, principalmente em produtos que foram renomeados. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900" target="_blank" rel="noopener">Guia oficial de estudo do SC-900 (Microsoft Learn, skills measured de 21/out/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/" target="_blank" rel="noopener">Página da certificação Microsoft Certified: Security, Compliance, and Identity Fundamentals</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification" target="_blank" rel="noopener">Renovação de certificações Microsoft</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/paths/describe-concepts-of-security-compliance-identity/" target="_blank" rel="noopener">Introduction to security, compliance, and identity concepts (trilha 1 de 4)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é uma confusão comum entre conceitos ou produtos parecidos.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>O que é sempre do cliente</td><td><b>Dados, dispositivos, contas e identidades</b></td></tr>
+    <tr><td>Camada no centro da defesa em profundidade</td><td><b>Dados</b></td></tr>
+    <tr><td>Zero Trust</td><td>Verificar explicitamente, menor privilégio, assumir violação</td></tr>
+    <tr><td>Hash x criptografia</td><td>Hash é unidirecional (integridade); criptografia é reversível com a chave</td></tr>
+    <tr><td>Autentica x autoriza</td><td><b>Autenticação</b> (quem é) x <b>autorização</b> (o que pode)</td></tr>
+    <tr><td>Kerberos, LDAP e Group Policy na nuvem sem DC</td><td><b>Entra Domain Services</b></td></tr>
+    <tr><td>Aplicativo ou serviço sem usuário</td><td><b>Workload identity</b> (managed identity sem segredo)</td></tr>
+    <tr><td>Método resistente a phishing</td><td><b>Passkey FIDO2</b>, Windows Hello for Business</td></tr>
+    <tr><td>Regra de acesso por condição</td><td><b>Conditional Access</b> (report-only para testar)</td></tr>
+    <tr><td>Função de administrador just-in-time</td><td><b>PIM</b> (elegível, ativação)</td></tr>
+    <tr><td>Recertificar acessos periodicamente</td><td><b>Access reviews</b></td></tr>
+    <tr><td>Risco de usuário x de entrada</td><td>Conta comprometida x tentativa suspeita (<b>ID Protection</b>)</td></tr>
+    <tr><td>Camadas 3 e 4 x camada 7</td><td><b>DDoS</b> e NSG x <b>WAF</b></td></tr>
+    <tr><td>RDP sem IP público na VM</td><td><b>Azure Bastion</b></td></tr>
+    <tr><td>Segredos, chaves e certificados</td><td><b>Key Vault</b></td></tr>
+    <tr><td>Postura e secure score</td><td><b>Defender for Cloud</b> (CSPM); proteção de cargas é CWPP</td></tr>
+    <tr><td>SIEM e SOAR nativos de nuvem</td><td><b>Microsoft Sentinel</b></td></tr>
+    <tr><td>Incidentes entre endpoint, identidade, e-mail e apps</td><td><b>Defender XDR</b> (portal do Defender)</td></tr>
+    <tr><td>AD local x aplicativos SaaS</td><td><b>Defender for Identity</b> x <b>Defender for Cloud Apps</b></td></tr>
+    <tr><td>Relatórios de auditoria dos serviços Microsoft</td><td><b>Service Trust Portal</b></td></tr>
+    <tr><td>Avaliar conformidade e pontuar ações</td><td><b>Compliance Manager</b> (compliance score)</td></tr>
+    <tr><td>Ver conteúdo x ver atividades</td><td><b>Content explorer</b> x <b>Activity explorer</b></td></tr>
+    <tr><td>Classificar e proteger x guardar por prazo</td><td>Rótulo de <b>confidencialidade</b> x rótulo de <b>retenção</b></td></tr>
+    <tr><td>Evitar vazamento por e-mail e arquivos</td><td><b>DLP</b></td></tr>
+    <tr><td>Risco interno e pseudonimização</td><td><b>Insider Risk Management</b></td></tr>
+    <tr><td>Review sets e análises</td><td><b>eDiscovery Premium</b></td></tr>
+    <tr><td>Retenção da auditoria</td><td>Standard <b>180 dias</b>; Premium <b>1 ano</b> (até 10 com licença)</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>modelo de responsabilidade compartilhada</td><td>shared responsibility model</td></tr>
+    <tr><td>defesa em profundidade, confiança zero</td><td>defense in depth, Zero Trust</td></tr>
+    <tr><td>governança, risco e conformidade</td><td>governance, risk, and compliance (GRC)</td></tr>
+    <tr><td>provedor de identidade, federação</td><td>identity provider, federation</td></tr>
+    <tr><td>acesso condicional</td><td>Conditional Access</td></tr>
+    <tr><td>gerenciamento de identidades com privilégios</td><td>Privileged Identity Management (PIM)</td></tr>
+    <tr><td>revisões de acesso</td><td>access reviews</td></tr>
+    <tr><td>grupo de segurança de rede</td><td>network security group (NSG)</td></tr>
+    <tr><td>firewall de aplicativo web</td><td>Web Application Firewall (WAF)</td></tr>
+    <tr><td>gerenciamento da postura de segurança na nuvem</td><td>Cloud Security Posture Management (CSPM)</td></tr>
+    <tr><td>pontuação de conformidade</td><td>compliance score</td></tr>
+    <tr><td>rótulos de confidencialidade</td><td>sensitivity labels</td></tr>
+    <tr><td>prevenção contra perda de dados</td><td>data loss prevention (DLP)</td></tr>
+    <tr><td>políticas e rótulos de retenção</td><td>retention policies and labels</td></tr>
+    <tr><td>gerenciamento de risco interno</td><td>Insider Risk Management</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>45 min</b></td><td>Tempo de prova informado na página da certificação</td></tr>
+    <tr><td class="num"><b>3 princípios</b></td><td>Zero Trust: verificar explicitamente, menor privilégio, assumir violação</td></tr>
+    <tr><td class="num"><b>2 camadas pagas</b></td><td>DDoS IP Protection e DDoS Network Protection (mais a proteção de infraestrutura gratuita)</td></tr>
+    <tr><td class="num"><b>3 SKUs</b></td><td>Azure Firewall: Basic, Standard e Premium</td></tr>
+    <tr><td class="num"><b>31/mar/2027</b></td><td>Fim do suporte ao Sentinel no portal do Azure (só no portal do Defender depois)</td></tr>
+    <tr><td class="num"><b>30 dias</b></td><td>Dados brutos no advanced hunting do Defender XDR</td></tr>
+    <tr><td class="num"><b>180 dias</b></td><td>Retenção do Audit (Standard); Premium: 1 ano (até 10 com licença)</td></tr>
+    <tr><td class="num"><b>360+</b></td><td>Modelos regulatórios do Compliance Manager</td></tr>
+    <tr><td class="num"><b>4 áreas</b></td><td>Privacidade: controle, localização, segurança e defesa dos dados</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Espera mínima para refazer a prova após a primeira reprovação</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: não trave em nenhuma questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>just-in-time</i> → PIM; <i>recertificar</i> → access reviews; <i>shadow IT</i> → Defender for Cloud Apps; <i>AD local</i> → Defender for Identity; <i>SIEM</i> → Sentinel; <i>postura</i> → Defender for Cloud; <i>relatórios de auditoria</i> → Service Trust Portal; <i>prazo de guarda</i> → retenção; <i>proteger o arquivo</i> → rótulo de confidencialidade.</li>
+    <li>Desconfie de alternativas absolutas como “sempre” e “nunca”, a não ser em regras que você decorou (dados são sempre do cliente; Fundamentals não expira).</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>

@@ -609,7 +609,107 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-900",
-   "status": "soon"
+   "status": "available",
+   "path": "sc-900/",
+   "storageKey": "sc900-estudo-v1",
+   "exam": "Microsoft Security, Compliance, and Identity Fundamentals",
+   "description": "Conceitos de segurança, conformidade e identidade, e os recursos do Microsoft Entra, das soluções de segurança (Azure, Defender, Sentinel) e de conformidade (Purview, Service Trust Portal, auditoria e eDiscovery).",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 9,
+    "simulados": 3,
+    "planDays": 7,
+    "planTasks": 38,
+    "labHours": 5,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Conceitos de SCI",
+      "questions": 16
+     },
+     {
+      "id": "d2",
+      "name": "Microsoft Entra",
+      "questions": 35
+     },
+     {
+      "id": "d3",
+      "name": "Soluções de segurança",
+      "questions": 48
+     },
+     {
+      "id": "d4",
+      "name": "Soluções de conformidade",
+      "questions": 29
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 25,
+      "domain": "d0",
+      "cost": "Grátis (assinatura Azure de estudo e trial do Microsoft 365 E5, quando disponível)"
+     },
+     {
+      "id": "l1",
+      "title": "Usuários, grupos e Conditional Access em modo somente relatório",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Trial do Microsoft 365 E5 (Conditional Access exige licença Entra ID P1 ou superior)"
+     },
+     {
+      "id": "l2",
+      "title": "PIM com atribuição elegível e access review",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Trial do Microsoft 365 E5 (PIM e access reviews exigem licença Entra ID P2 ou Entra ID Governance; confira o licenciamento do trial)"
+     },
+     {
+      "id": "l3",
+      "title": "NSG, VNet e Azure Key Vault",
+      "minutes": 30,
+      "domain": "d3",
+      "cost": "Custo baixo (NSG e VNet são gratuitos; Key Vault cobra por operações, centavos)"
+     },
+     {
+      "id": "l4",
+      "title": "Defender for Cloud: secure score e recomendações",
+      "minutes": 25,
+      "domain": "d3",
+      "cost": "Grátis (somente o CSPM básico; não habilite planos pagos)"
+     },
+     {
+      "id": "l5",
+      "title": "Microsoft Sentinel: conector, regra e KQL",
+      "minutes": 40,
+      "domain": "d3",
+      "cost": "Custo baixo (Sentinel e Log Analytics cobram por ingestão; consulte os preços e ingira pouco)"
+     },
+     {
+      "id": "l6",
+      "title": "Portal do Defender: incidentes e advanced hunting",
+      "minutes": 30,
+      "domain": "d3",
+      "cost": "Trial do Microsoft 365 E5 (os dados podem estar vazios em um tenant novo)"
+     },
+     {
+      "id": "l7",
+      "title": "Rótulo de confidencialidade e política de DLP",
+      "minutes": 40,
+      "domain": "d4",
+      "cost": "Trial do Microsoft 365 E5 (a propagação de rótulos e políticas não é instantânea)"
+     },
+     {
+      "id": "l8",
+      "title": "Retenção, auditoria, eDiscovery e Compliance Manager",
+      "minutes": 40,
+      "domain": "d4",
+      "cost": "Trial do Microsoft 365 E5 (eDiscovery Premium e Audit Premium dependem de licença)"
+     }
+    ]
+   }
   },
   {
    "code": "AZ-104",
