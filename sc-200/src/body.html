@@ -1,0 +1,489 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">SC-200</span><span class="sub">Security Operations Analyst · 3 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Ambiente de operações<span class="done" data-done="d1"></span></span><span class="pct">40–45%</span><span class="wbar"><i style="left:80%;width:10%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Resposta a incidentes<span class="done" data-done="d2"></span></span><span class="pct">35–40%</span><span class="wbar"><i style="left:70%;width:10%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Caça a ameaças<span class="done" data-done="d3"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:40%;width:10%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–50% do exame. Conteúdo baseado no guia oficial do SC-200 (habilidades medidas em 21/out/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Security Operations Analyst Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O SC-200 cobra o trabalho do analista de SOC: configurar o Defender XDR e o Sentinel, responder a incidentes em endpoint, e-mail, identidade e nuvem, e caçar ameaças com KQL. O Domínio 1 pesa até 45%, então ele ocupa os primeiros dias. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>3</b><span>domínios; configuração do ambiente pesa mais</span></div>
+    <div class="fact"><b>KQL</b><span>presente nos três domínios</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>O guia vigente trata o <b>Microsoft Defender XDR</b> e o <b>Microsoft Sentinel</b> como uma plataforma só (portal Defender), inclui <b>data lake</b>, <b>Sentinel graph</b>, <b>KQL jobs</b>, <b>summary rules</b>, <b>notebooks</b>, o <b>Sentinel MCP server</b> e <b>Security Copilot</b>. Veja <a href="#relatos" style="color:var(--accent)">Sobre a prova</a> para o que mudou.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 40–45% · o mais pesado</div>
+  <h1>Gerenciar o ambiente de operações de segurança</h1>
+  <p class="lead">Três blocos: configurar a automação do Defender XDR e do Sentinel, configurar a plataforma e a ingestão de dados do Sentinel, e configurar detecções.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Notificações, alert tuning e correlação no Defender XDR</h2>
+  <ul>
+    <li><b>E-mail:</b> em <i>Settings &gt; Microsoft Defender XDR &gt; Email notifications</i> há abas separadas para <b>Incidents</b>, <b>Actions</b> (ações manuais e automáticas) e <b>Threat analytics</b> (relatórios novos ou atualizados, por tipo ou tag). Incidentes podem ser filtrados por severidade e service source.</li>
+    <li><b>Alert tuning</b> (antes alert suppression): regra com condições sobre o alerta e a evidência e ação <b>Hide alert</b> ou <b>Resolve alert</b>. Ocultar evita incidente novo; o alerta segue em <code>AlertInfo</code> e <code>AlertEvidence</code>. As regras built-in não se aplicam a alertas de custom detection nem de Custom TI.</li>
+    <li><b>Correlação:</b> o Defender agrega alertas relacionados (e-mail, identidade, endpoint, apps) no mesmo incidente. Em Defender for Endpoint, a feature <b>Restrict correlation to within scoped device groups</b> impede correlação entre grupos de times diferentes.</li>
+    <li>Regras de notificação de alertas podem ser escopadas por <b>device groups</b>.</li>
+  </ul>
+
+  <h2 id="d1-2">2. Defender for Endpoint: advanced features, regras, coleta e ASR</h2>
+  <ul>
+    <li><b>Advanced features</b> (Settings &gt; Endpoints): live response (e a execução de scripts não assinados, que aumenta o risco), correlação restrita a device groups, bloqueio de arquivos e outras integrações.</li>
+    <li><b>Indicadores (IoC):</b> arquivo, IP, URL/domínio e certificado, com ação <b>Allow</b>, <b>Alert</b> ou <b>Block</b>. Bloqueio de domínio em outros navegadores exige network protection.</li>
+    <li><b>Custom data collection:</b> coleta eventos adicionais além da telemetria padrão para hunting. Exige um workspace do Sentinel conectado e usa <b>tags dinâmicas</b> (Asset rule management) para escolher os dispositivos.</li>
+    <li><b>Regras ASR</b> (attack surface reduction): modos <b>Audit</b>, <b>Warn</b>, <b>Block</b> e Disabled (nem toda regra aceita Warn). Rollout recomendado: audit, avaliar eventos e exclusões, depois warn ou block por grupos. Os eventos aparecem em <code>DeviceEvents</code> com <code>ActionType</code> iniciado em <code>Asr</code>.</li>
+  </ul>
+  <pre><code>DeviceEvents
+| where ActionType startswith "Asr"
+| summarize eventos = count() by ActionType, DeviceName</code></pre>
+
+  <h2 id="d1-3">3. AIR, automatic attack disruption, device groups e níveis de automação</h2>
+  <div class="tbl"><table>
+    <tr><th>Nível de automação</th><th>Comportamento</th></tr>
+    <tr><td><b>Full - remediate threats automatically</b></td><td>Recomendado e padrão em tenants novos; remedia sozinho</td></tr>
+    <tr><td>Semi - require approval for core folders</td><td>Aprovação só para pastas centrais</td></tr>
+    <tr><td>Semi - require approval for non-temp folders</td><td>Aprovação fora de pastas temporárias</td></tr>
+    <tr><td>Semi - require approval for all folders</td><td>Aprovação para toda remediação (Action Center)</td></tr>
+    <tr><td>No automated response</td><td>Nada automático (também usado para excluir um grupo)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Device groups:</b> definem escopo de acesso (grupos de usuários do Entra), nível de automação e regras de associação por nome, domínio, tag ou SO. São avaliados por <b>rank</b>.</li>
+    <li><b>Automatic attack disruption:</b> age no nível do incidente, com sinais correlacionados do XDR, em ataques de alta confiança (ransomware, BEC). Ações: contain device, contain IP, disable user, revoke session. Tudo pode ser desfeito no Action Center. É possível <b>excluir</b> usuários, dispositivos ou IPs.</li>
+    <li><b>Atenção:</b> a documentação avisa que, a partir de 1º/set/2026, o AIR deixa de rodar como experiência separada e de ser disparado manualmente; para investigação sob demanda, rode uma verificação completa do antivírus.</li>
+  </ul>
+
+  <h2 id="d1-4">4. Automation rules e playbooks do Sentinel</h2>
+  <ul>
+    <li><b>Automation rule:</b> ações simples sem código: atribuir dono, mudar status, severidade, adicionar tag ou tarefa, executar playbook. Gatilhos: criação ou atualização de incidente, e criação de alerta. Roda em <b>ordem</b> definida; as seguintes veem o estado deixado pelas anteriores. Aceita <b>data de expiração</b> (bom para pentest).</li>
+    <li><b>Playbook:</b> workflow do <b>Azure Logic Apps</b> (Consumption ou Standard), recurso separado e com custo próprio. Gatilhos: incidente, alerta ou entidade. Uma automation rule de incidente só executa playbook de gatilho de incidente.</li>
+    <li>Para uma automation rule executar um playbook em outro resource group, a conta de serviço do Sentinel precisa de permissão explícita ali (concedida por um Owner).</li>
+    <li>Executar manualmente exige <b>Microsoft Sentinel Playbook Operator</b>.</li>
+  </ul>
+
+  <h2 id="d1-5">5. Plataforma do Sentinel: roles, tiers, retenção, workbooks e SOC optimization</h2>
+  <div class="tbl"><table>
+    <tr><th>Role</th><th>Pode</th></tr>
+    <tr><td>Microsoft Sentinel Reader</td><td>Ver dados, incidentes e regras</td></tr>
+    <tr><td>Microsoft Sentinel Responder</td><td>Reader + gerenciar incidentes</td></tr>
+    <tr><td>Microsoft Sentinel Contributor</td><td>Responder + criar e editar regras, workbooks e conteúdo (Content hub no resource group)</td></tr>
+    <tr><td>Microsoft Sentinel Playbook Operator</td><td>Listar e executar playbooks manualmente</td></tr>
+    <tr><td>Microsoft Sentinel Automation Contributor</td><td>Para o Sentinel anexar playbooks a automation rules (não é para usuários)</td></tr>
+    <tr><td>Logic App Contributor</td><td>Criar e editar playbooks</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Tiers:</b> <b>analytics</b> (consulta rápida, detecções; retenção padrão 30 dias, até 2 anos) e <b>data lake</b> (armazenamento barato e frio, retenção total de até 12 anos, acessado por KQL jobs, notebooks e summary rules, sem analytics rules em tempo real). Dados de <b>XDR</b> ficam 30 dias no analytics tier; estender até 90 dias gera custo de ingestão.</li>
+    <li>No portal Defender, configurar tabelas exige <b>Data (manage)</b> em Data operations (Unified RBAC) ou permissão de escrita no workspace.</li>
+    <li><b>Workbooks:</b> painéis interativos sobre os dados do workspace (parâmetros, KQL, gráficos).</li>
+    <li><b>SOC optimization:</b> recomendações de <b>cobertura</b> (ameaças sem detecção, com tagging MITRE) e de <b>valor dos dados</b> (tabelas caras sem uso em detecção).</li>
+  </ul>
+
+  <h2 id="d1-6">6. Ingestão de dados no Sentinel</h2>
+  <div class="tbl"><table>
+    <tr><th>Fonte</th><th>Mecanismo</th><th>Tabela</th></tr>
+    <tr><td>Eventos de segurança do Windows</td><td><b>Windows Security Events via AMA</b> + DCR (conjuntos All, Common, Minimal ou XPath)</td><td><code>SecurityEvent</code></td></tr>
+    <tr><td>Estações já em WEF</td><td>Windows Forwarded Events (assinatura <b>push</b>/source initiated via GPO é a mais escalável)</td><td><code>WindowsEvent</code></td></tr>
+    <tr><td>Linux, auth e daemons</td><td><b>Syslog via AMA</b> (facilities e níveis na DCR)</td><td><code>Syslog</code></td></tr>
+    <tr><td>Firewalls e appliances CEF</td><td><b>CEF via AMA</b>: appliance envia a um forwarder Linux (rsyslog ou syslog-ng) com AMA; fora do Azure, Azure Arc</td><td><code>CommonSecurityLog</code></td></tr>
+    <tr><td>Azure Activity log</td><td>Diagnostic settings, em escala por <b>Azure Policy</b> com remediation task</td><td><code>AzureActivity</code></td></tr>
+    <tr><td>Recursos PaaS (Key Vault etc.)</td><td>Diagnostic settings do recurso</td><td>por recurso</td></tr>
+    <tr><td>Entra ID</td><td>Conector Entra ID (diagnostic settings do tenant)</td><td><code>SigninLogs</code>, <code>AuditLogs</code></td></tr>
+    <tr><td>Threat intelligence</td><td>Upload API (STIX), conector TAXII, conector Defender Threat Intelligence, TIP</td><td>tabelas de indicadores</td></tr>
+    <tr><td>Logs de aplicação</td><td>DCR + <b>tabela custom</b> (sufixo <code>_CL</code>)</td><td><code>Nome_CL</code></td></tr>
+  </table></div>
+  <ul>
+    <li>A <b>DCR</b> decide o que coletar e pode filtrar e transformar. Para tabelas custom o stream da DCR precisa casar com o nome da tabela.</li>
+    <li><b>Matching analytics</b> do Defender Threat Intelligence gera alertas só para os indicadores que batem com seus dados, sem ingerir o feed inteiro.</li>
+  </ul>
+  <pre><code>Security!*[System[(EventID=4625 or EventID=4740)]]    # XPath da DCR
+
+az monitor log-analytics workspace table create -g rg --workspace-name law \
+  -n AppLogs_CL --columns TimeGenerated=datetime Message=string</code></pre>
+
+  <h2 id="d1-7">7. Detecções: custom detections, analytics rules, MITRE e anomalias</h2>
+  <ul>
+    <li><b>Custom detection rule</b> (Defender XDR): nasce de uma consulta de advanced hunting. Retorne <code>Timestamp</code> (ou <code>TimeGenerated</code>) e, para tabelas do MDE, <code>DeviceId</code> e <code>ReportId</code>. Frequência agendada ou <b>Continuous (NRT)</b>; ações automáticas (isolar, colocar em quarentena). Máximo de <b>150 alertas por execução</b>. Dá para ver o histórico de execuções, editar, desligar e religar.</li>
+    <li><b>Analytics rules</b> do Sentinel: <b>scheduled</b> (frequência e lookback de 5 min a 14 dias; alert threshold; frequência menor que o lookback gera sobreposição), <b>NRT</b> (roda a cada minuto, até 50 regras, fontes com atraso de ingestão menor que 12 h), <b>threat intelligence</b> (compara indicadores com logs), <b>Fusion</b> e regras de <b>ML/anomalia</b>.</li>
+    <li><b>MITRE ATT&amp;CK:</b> página de cobertura mostra táticas e técnicas das regras ativas e dos modelos disponíveis.</li>
+    <li><b>Anomalias:</b> sinais ajustáveis por parâmetros, que enriquecem hunting e detecções sem criar incidente por si.</li>
+  </ul>
+  <pre><code>SecurityEvent
+| where EventID == 4625
+| summarize falhas = count() by TargetAccount, IpAddress, bin(TimeGenerated, 5m)
+| where falhas &gt; 5</code></pre>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Alert tuning notifica?</td><td><b>Não</b>; oculta ou resolve. Notificação é Email notifications</td></tr>
+    <tr><td>Custom data collection precisa de</td><td>Workspace do Sentinel conectado + <b>tags dinâmicas</b></td></tr>
+    <tr><td>Qual nível de automação é o recomendado</td><td><b>Full</b></td></tr>
+    <tr><td>Analista nível 1 gerencia incidentes</td><td><b>Responder</b> (Contributor também edita regras)</td></tr>
+    <tr><td>Executar playbook manualmente</td><td><b>Playbook Operator</b></td></tr>
+    <tr><td>Logs de 7 anos, baratos, sem detecção em tempo real</td><td><b>Data lake tier</b></td></tr>
+    <tr><td>Retenção padrão do analytics tier</td><td><b>30 dias</b>, até 2 anos</td></tr>
+    <tr><td>Firewall CEF</td><td>CEF via AMA em <b>forwarder Linux</b> (<code>CommonSecurityLog</code>)</td></tr>
+    <tr><td>Tabela custom</td><td>Sufixo <code>_CL</code> + <b>DCR</b></td></tr>
+    <tr><td>Custom detection: colunas do MDE</td><td>Timestamp, <b>DeviceId</b>, <b>ReportId</b>; máx. 150 alertas</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 35–40%</div>
+  <h1>Responder a incidentes de segurança</h1>
+  <p class="lead">Do triage ao fechamento: incidentes e alertas no Defender XDR, cargas de e-mail, Purview, nuvem e aplicativos, identidades, Sentinel e Copilot, endpoint e atividades do Microsoft 365.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Alertas e incidentes no Defender XDR</h2>
+  <ul>
+    <li>A <b>fila de incidentes</b> filtra e ordena por severidade, status, service source, tags e dono. Priorize por risco e ativos afetados.</li>
+    <li>Na página do incidente: <b>Attack story</b>, <b>Alerts</b>, <b>Assets</b>, <b>Investigations</b> e <b>Evidence and response</b>. Alertas de várias cargas (e-mail, identidade, endpoint, apps) são correlacionados no mesmo incidente.</li>
+    <li>Ações de gestão: atribuir, mudar status, <b>mesclar incidentes</b> (merge), <b>mover alertas</b> entre incidentes, criar incidente manual, comentar e usar <b>tarefas</b> para padronizar o fluxo.</li>
+    <li>Ao resolver, registre <b>classificação</b> (true positive, false positive, informational) e <b>determinação</b> (por exemplo, phishing). Isso alimenta métricas e correlação.</li>
+  </ul>
+
+  <h2 id="d2-2">2. Defender for Office 365, Purview, Defender for Cloud e Defender for Cloud Apps</h2>
+  <ul>
+    <li><b>Defender for Office 365:</b> <b>Threat Explorer</b> filtra mensagens entregues e remedia em lote (quarentena, soft delete, hard delete, mover para inbox ou junk), com ações no Action Center. <b>ZAP</b> remove retroativamente malware, phishing e spam já entregues. <b>AIR</b> (Plan 2) abre investigação para mensagem reportada, URL clicada etc. e gera ações <b>pendentes de aprovação</b>. A tabela <code>UrlClickEvents</code> mostra quem clicou.</li>
+    <li><b>Purview:</b> alertas de <b>DLP</b> e de <b>insider risk</b> aparecem no Defender XDR, entram na correlação e permitem pivô ao Purview. Insider risk mantém papéis e privacidade próprios.</li>
+    <li><b>Defender for Cloud:</b> alertas com severidade, tática MITRE e passos de remediação; <b>workflow automation</b> dispara Logic Apps; com Defender for Servers P2 o MDE dá telemetria e ações no dispositivo.</li>
+    <li><b>Defender for Cloud Apps:</b> políticas de <b>anomalia</b> (impossible travel, país incomum, mass download, regras de inbox suspeitas), investigação de <b>apps OAuth</b> com app governance (revogar ou banir), <b>Cloud Discovery</b> (marcar <i>unsanctioned</i> e bloquear nos endpoints via integração com MDE).</li>
+  </ul>
+
+  <h2 id="d2-3">3. Entra ID Protection e Defender for Identity</h2>
+  <ul>
+    <li><b>Entra ID Protection:</b> detecta riscos de usuário (credenciais vazadas) e de entrada (anonymous IP, atypical travel, password spray). Políticas baseadas em risco ficam no <b>Conditional Access</b>: <i>sign-in risk</i> exige MFA; <i>user risk</i> exige troca de senha.</li>
+    <li><b>Remediação:</b> autoatendimento (MFA + redefinir senha) ou admin reseta. <b>Dismiss user risk</b> limpa o risco; <b>Confirm user compromised</b> define como alto. Roles: <b>Security Reader</b> vê; <b>Security Operator</b> dispensa e confirma; <b>Security Administrator</b> configura políticas.</li>
+    <li><b>Defender for Identity:</b> sensor nos <b>domain controllers</b> (e AD FS, AD CS). Alertas por fase: reconhecimento, credenciais comprometidas (DCSync), movimento lateral (Pass-the-Ticket) e domain dominance. <b>Lateral movement paths</b> mostram o caminho até contas sensíveis.</li>
+    <li>Ações como <b>Disable user in AD</b> e <b>Force password reset</b> exigem uma <b>conta de ação gMSA</b> configurada.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Incidentes do Sentinel, ataques complexos, Security Copilot e case management</h2>
+  <ul>
+    <li><b>Sentinel:</b> grafo do incidente e páginas de entidade para expandir a investigação; <b>bookmarks</b> anexam resultados de hunting ao incidente; comentários, tarefas, classificação ao fechar; <b>UEBA</b> (<code>BehaviorAnalytics</code>, <code>IdentityInfo</code>) compara o comportamento com o padrão da entidade e dos pares; playbooks manuais exigem Playbook Operator.</li>
+    <li><b>Ataques complexos:</b> multi-stage, multi-domain e lateral movement são tratados pela correlação do XDR e pelas regras Fusion; leia a attack story em ordem cronológica.</li>
+    <li><b>Security Copilot embarcado</b> no Defender: resumo do incidente, <b>guided response</b>, relatório do incidente, análise de script e arquivo, geração de KQL. <b>Agentes</b> como o <b>Phishing Triage Agent</b> classificam e explicam o veredito de e-mails reportados. Valide sempre com evidências.</li>
+    <li><b>Case management:</b> agrupa incidentes relacionados em casos, com responsáveis, tarefas e prazos.</li>
+  </ul>
+
+  <h2 id="d2-5">5. Defender for Endpoint: timeline, live response, pacote e disruption</h2>
+  <div class="tbl"><table>
+    <tr><th>Ação no dispositivo</th><th>O que faz</th></tr>
+    <tr><td><b>Isolate device</b></td><td>Corta a conectividade (exceto ao serviço; isolamento seletivo permite apps)</td></tr>
+    <tr><td><b>Restrict app execution</b></td><td>Só binários assinados pela Microsoft; dispositivo segue conectado</td></tr>
+    <tr><td><b>Run antivirus scan</b></td><td>Verificação rápida ou completa</td></tr>
+    <tr><td><b>Collect investigation package</b></td><td>.zip forense (autoruns, conexões, processos, programas instalados...)</td></tr>
+    <tr><td><b>Live response</b></td><td>Shell remoto: básicos (<code>processes</code>, <code>connections</code>, <code>getfile</code>) e avançados (<code>run</code>, <code>putfile</code>, <code>library</code>, <code>remediate</code>)</td></tr>
+    <tr><td><b>Contain device</b></td><td>Bloqueia o dispositivo não gerenciado para os demais</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Timeline:</b> eventos de processo, rede, arquivo, registro e logon em ordem cronológica, com filtros e marcação; mostra até <b>6 meses</b>.</li>
+    <li><b>Evidência e entidades:</b> páginas de arquivo (prevalência, assinatura, <b>deep analysis</b> em sandbox, <b>stop and quarantine</b>), IP, URL e usuário; <b>indicadores</b> bloqueiam em todo o tenant.</li>
+    <li><b>Attack disruption:</b> incidentes tratados trazem a indicação; ações aparecem no <b>Action Center</b> (History) e podem ser <b>desfeitas</b>.</li>
+  </ul>
+
+  <h2 id="d2-6">6. Atividades do Microsoft 365: Audit, Content search e Graph activity logs</h2>
+  <ul>
+    <li><b>Purview Audit:</b> pesquisa no portal, com <code>Search-UnifiedAuditLog</code> (Exchange Online PowerShell) ou na API de Management Activity. Role <b>View-Only Audit Logs</b> ou <b>Audit Logs</b>. <b>Standard</b> retém <b>180 dias</b>; <b>Premium</b> retém 1 ano nas cargas principais (até 10 anos com licença adicional) e traz eventos como <code>MailItemsAccessed</code>.</li>
+    <li><b>Content search</b> (Purview eDiscovery): escolhe locais (mailboxes, sites, Teams), usa consulta KQL com condições, prévia e exportação. <b>Search and purge</b> apaga itens (soft ou hard delete) e exige a role <b>Search And Purge</b>.</li>
+    <li><b>Microsoft Graph activity logs:</b> registram requisições HTTP à API do Graph por app, usuário e IP. Habilite pela <b>diagnostic setting do Entra ID</b> (categoria MicrosoftGraphActivityLogs) para o workspace; tabela <code>MicrosoftGraphActivityLogs</code>. Use para achar abuso de app registrado.</li>
+  </ul>
+  <pre><code>Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-1) -EndDate (Get-Date) -Operations MailItemsAccessed
+
+MicrosoftGraphActivityLogs
+| where TimeGenerated &gt; ago(1d)
+| summarize requisicoes = count() by AppId, RequestUri</code></pre>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Remover e-mail já entregue em 40 caixas</td><td><b>Threat Explorer</b> + remediação (ZAP é automático)</td></tr>
+    <tr><td>Limpar risco de usuário legítimo</td><td><b>Dismiss user risk</b> (Confirm compromised põe em alto)</td></tr>
+    <tr><td>Operar riscos sem configurar políticas</td><td><b>Security Operator</b></td></tr>
+    <tr><td>Disable user no AD pelo Defender</td><td>Conta de ação <b>gMSA</b> do Defender for Identity</td></tr>
+    <tr><td>Execute comandos avançados em live response</td><td>Permissão <b>advanced</b> + feature habilitada</td></tr>
+    <tr><td>Só apps assinados pela Microsoft</td><td><b>Restrict app execution</b> (Isolate corta rede)</td></tr>
+    <tr><td>Retenção do Audit Standard</td><td><b>180 dias</b></td></tr>
+    <tr><td>MailItemsAccessed</td><td>Audit <b>Standard</b> (E3/E5, habilitado por padrão; antes era só Premium)</td></tr>
+    <tr><td>Logs de requisições ao Graph</td><td>Graph activity logs via diagnostic settings do Entra</td></tr>
+    <tr><td>Desfazer contenção da attack disruption</td><td>Action Center, <b>undo</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 20–25%</div>
+  <h1>Caça a ameaças</h1>
+  <p class="lead">Advanced hunting com KQL no Defender XDR, threat analytics, hunting graph e a caça na plataforma Sentinel: consultas, data lake, KQL jobs, summary rules, notebooks e o MCP server.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Tabelas e KQL do advanced hunting</h2>
+  <div class="tbl"><table>
+    <tr><th>Quero ver</th><th>Tabela</th></tr>
+    <tr><td>Processos e linha de comando</td><td><code>DeviceProcessEvents</code></td></tr>
+    <tr><td>Conexões de rede do dispositivo</td><td><code>DeviceNetworkEvents</code></td></tr>
+    <tr><td>Arquivos, registro, logons, DLLs</td><td><code>DeviceFileEvents</code>, <code>DeviceRegistryEvents</code>, <code>DeviceLogonEvents</code>, <code>DeviceImageLoadEvents</code></td></tr>
+    <tr><td>Inventário de dispositivos</td><td><code>DeviceInfo</code></td></tr>
+    <tr><td>E-mails, anexos, URLs, pós-entrega</td><td><code>EmailEvents</code>, <code>EmailAttachmentInfo</code>, <code>EmailUrlInfo</code>, <code>EmailPostDeliveryEvents</code></td></tr>
+    <tr><td>Quem clicou no link</td><td><code>UrlClickEvents</code></td></tr>
+    <tr><td>Logons de AD e nuvem, eventos de diretório</td><td><code>IdentityLogonEvents</code>, <code>IdentityDirectoryEvents</code>, <code>IdentityInfo</code></td></tr>
+    <tr><td>Atividade em apps de nuvem</td><td><code>CloudAppEvents</code></td></tr>
+    <tr><td>Alertas e suas evidências</td><td><code>AlertInfo</code>, <code>AlertEvidence</code></td></tr>
+  </table></div>
+  <ul>
+    <li>Advanced hunting consulta <b>30 dias</b> de dados brutos do Defender XDR. Com o Sentinel no portal, também consulta tabelas do workspace.</li>
+    <li>Operadores: <code>where</code>, <code>project</code>, <code>extend</code>, <code>summarize</code> (<code>count</code>, <code>dcount</code>, <code>arg_max</code>, <code>make_set</code>), <code>join</code> (<code>inner</code>, <code>leftouter</code>, <code>leftanti</code>), <code>bin</code>, <code>has</code> (termo inteiro, usa índice) versus <code>contains</code> (substring), <code>let</code>, <code>mv-expand</code>, <code>parse_json</code>.</li>
+    <li>Boas práticas: filtre por <b>tempo e colunas cedo</b>; prefira <code>has</code>; limite colunas com <code>project</code>.</li>
+    <li>Funções úteis: <code>FileProfile()</code> (prevalência, assinante, reputação), <code>DeviceFromIP()</code>, <code>AssignedIPAddresses()</code>. Consulta útil vira <b>custom detection rule</b>.</li>
+  </ul>
+  <pre><code>DeviceProcessEvents
+| where Timestamp &gt; ago(7d)
+| summarize arg_max(Timestamp, *) by DeviceId
+
+EmailEvents
+| where Timestamp &gt; ago(7d) and AttachmentCount &gt; 0
+| join kind=leftanti (AlertEvidence | project NetworkMessageId) on NetworkMessageId</code></pre>
+
+  <h2 id="d3-2">2. Threat analytics, hunting graph e Sentinel graph</h2>
+  <ul>
+    <li><b>Threat analytics:</b> relatórios sobre ameaças em evidência (analyst report), com <b>ativos impactados</b>, incidentes relacionados, <b>exposição e mitigações</b> e consultas sugeridas. Pode gerar e-mail quando há relatório novo ou atualizado.</li>
+    <li><b>Hunting graph:</b> a partir dos resultados do advanced hunting, exibe entidades e relações como grafo; a análise de <b>blast radius</b> mostra o que mais pode ser alcançado a partir de um ativo comprometido. Retorne colunas que identifiquem as entidades (boas práticas de mapeamento).</li>
+    <li><b>Sentinel graph:</b> modela relações entre usuários, dispositivos e recursos para ver caminhos de ataque; faz parte da plataforma com o <b>data lake</b> (onboarding pelo portal Defender), com grafos customizados e <b>identity attack graph</b>.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Hunting na plataforma Sentinel</h2>
+  <ul>
+    <li><b>Hunting queries:</b> consultas prontas e personalizadas, favoritos, resultados por tática MITRE, <b>bookmarks</b> e conversão em <b>analytics rule</b>. <b>Hunts</b> organizam hipótese, consultas, bookmarks e conclusões.</li>
+    <li><b>Data lake:</b> armazenamento de baixo custo em escala. <b>KQL jobs</b> executam consultas únicas ou agendadas sobre o lake e gravam o resultado em tabela. <b>Summary rules</b> agregam dados em agenda para tabela de resumo (<code>_CL</code>), reduzindo custo e volume. Há comparação oficial entre KQL jobs, summary rules e search jobs.</li>
+    <li><b>Notebooks:</b> Jupyter e Spark no VS Code com a extensão do Sentinel, para análise avançada e ML sobre o lake; podem rodar como jobs.</li>
+    <li><b>Sentinel MCP server:</b> expõe ferramentas (exploração de dados, triagem, criação de agentes) a agentes de IA pelo Model Context Protocol, com autenticação Entra e as permissões do usuário; usado em Security Copilot, Copilot Studio, VS Code e outros.</li>
+  </ul>
+  <pre><code>SecurityEvent
+| where EventID == 4625
+| summarize Falhas = count() by bin(TimeGenerated, 1h), Computer, IpAddress    // consulta de uma summary rule</code></pre>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Quem clicou no link do e-mail</td><td><code>UrlClickEvents</code> (EmailUrlInfo só lista a URL)</td></tr>
+    <tr><td>Evento mais recente por dispositivo</td><td><code>summarize arg_max(Timestamp, *) by DeviceId</code></td></tr>
+    <tr><td>Linhas sem correspondência</td><td><code>join kind=leftanti</code></td></tr>
+    <tr><td>Busca rápida por termo</td><td><code>has</code>, não <code>contains</code></td></tr>
+    <tr><td>Retenção do advanced hunting</td><td><b>30 dias</b></td></tr>
+    <tr><td>Alcance do dano a partir de uma conta</td><td><b>Hunting graph</b> com blast radius</td></tr>
+    <tr><td>Agregar logs gigantes em tabela barata</td><td><b>Summary rule</b></td></tr>
+    <tr><td>Consultar anos de logs frios e gravar resultado</td><td><b>KQL job</b> no data lake</td></tr>
+    <tr><td>Hunting virar alerta recorrente</td><td>Analytics rule (Sentinel) ou custom detection (Defender)</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1" selected>1 · Ambiente de operações</option><option value="2">2 · Resposta a incidentes</option><option value="3">3 · Caça a ameaças</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer num tenant de estudo e numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema da prova, com portal Defender, Azure CLI, PowerShell e KQL. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-sc200</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use um tenant de estudo com o <b>trial de 30 dias do Microsoft 365 E5</b> e uma assinatura Azure pessoal, nunca os da empresa, e nenhum dado real. O Sentinel cobra por ingestão e armazenamento, e a VM do Lab 2 cobra por hora: ao fim, rode <code>az group delete -n rg-sc200 --yes --no-wait</code> e cancele o trial se não for usá-lo.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Ambiente</button>
+    <button class="chipbtn" data-lf="d2">2 · Incidentes</button>
+    <button class="chipbtn" data-lf="d3">3 · Caça</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">A leitura de referência é a documentação de cada produto citado nas habilidades medidas (Defender XDR, Defender for Endpoint, Sentinel, Entra, Purview). Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e o que mudou</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O SC-200 (Microsoft Security Operations Analyst) leva à certificação <b>Microsoft Certified: Security Operations Analyst Associate</b>. O candidato faz triage, responde a incidentes, caça ameaças e constrói detecções com Defender XDR, Sentinel, Entra ID, Purview e Defender for Cloud.</p>
+  <h2>O que o guia e a página da certificação dizem</h2>
+  <ul>
+    <li><b>Habilidades medidas:</b> versão de 21/out/2026. Pesos: Gerenciar o ambiente de operações de segurança <b>40–45%</b>, Responder a incidentes <b>35–40%</b>, Caça a ameaças <b>20–25%</b>.</li>
+    <li><b>Duração:</b> 100 minutos para a avaliação, com supervisão (proctored). Podem existir componentes interativos.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idiomas:</b> inglês, japonês, chinês (simplificado e tradicional), coreano, francês, alemão, espanhol, <b>português (Brasil)</b> e italiano.</li>
+    <li><b>Refazer:</b> 24 horas depois da primeira tentativa; as demais seguem a política de retake.</li>
+    <li><b>Prática:</b> practice assessment oficial (<code>aka.ms/SC200-PA</code>), avaliação legada em <code>aka.ms/SC200-LearnPA</code>, sandbox da interface (<code>aka.ms/examdemo</code>) e vídeo de preparação (<code>aka.ms/SC200-ExamPrep</code>).</li>
+    <li><b>Renovação:</b> associate expira em 12 meses; renova com avaliação online gratuita no Microsoft Learn.</li>
+  </ul>
+  <h2>O que mudou nesta versão</h2>
+  <div class="tbl"><table>
+    <tr><th>Tema</th><th>Como aparece agora</th></tr>
+    <tr><td>Plataforma</td><td>Defender XDR e Sentinel como uma só plataforma no portal Defender, com <b>data lake</b> e tiers (analytics, data lake, XDR)</td></tr>
+    <tr><td>Ingestão</td><td>Windows Security Events via AMA, WEF, Syslog e CEF via AMA, Azure Activity por Policy, threat indicators e tabelas custom</td></tr>
+    <tr><td>IA</td><td>Investigação com <b>agentic AI</b> e Security Copilot embarcado; hunting com <b>notebooks</b> e <b>Sentinel MCP server</b></td></tr>
+    <tr><td>Hunting</td><td><b>Hunting graph</b> (blast radius), <b>Sentinel graph</b>, <b>KQL jobs</b> e <b>summary rules</b></td></tr>
+    <tr><td>Resposta</td><td>Case management, attack disruption, Purview Audit, Content search e <b>Microsoft Graph activity logs</b></td></tr>
+  </table></div>
+  <div class="note"><b>Atenção:</b> o guia mudou de forma que conteúdo antigo de Microsoft 365 Defender e de Sentinel no portal Azure pode estar defasado. Confira o guia e a documentação atual antes de agendar.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra portais, KQL e configurações.</li>
+    <li>Faça o practice assessment oficial no dia 9 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200" target="_blank" rel="noopener">Guia oficial de estudo do SC-200 (Microsoft Learn)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/" target="_blank" rel="noopener">Página da certificação (Microsoft Learn)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem estuda por material antigo de Microsoft 365 Defender e Sentinel no portal Azure.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>E-mail de incidente, de ação e de threat analytics</td><td>Abas de <b>Email notifications</b> do Defender XDR</td></tr>
+    <tr><td>Parar de gerar incidente de um alerta benigno</td><td><b>Alert tuning</b> com Hide alert</td></tr>
+    <tr><td>Bloquear domínio em todos os dispositivos MDE</td><td><b>Indicador</b> de URL/domínio com Block</td></tr>
+    <tr><td>Modo seguro de lançar regra ASR</td><td>Audit, análise, depois Warn ou Block</td></tr>
+    <tr><td>Nível de automação recomendado</td><td><b>Full</b></td></tr>
+    <tr><td>Contenção automática de um servidor crítico</td><td><b>Exclusão</b> da disruption ou No automated response</td></tr>
+    <tr><td>Automation rule executa playbook de</td><td>O <b>mesmo gatilho</b> (incidente com incidente)</td></tr>
+    <tr><td>Analista que gerencia incidentes</td><td><b>Sentinel Responder</b></td></tr>
+    <tr><td>Retenção barata de 7 anos</td><td><b>Data lake tier</b></td></tr>
+    <tr><td>Firewall CEF</td><td><b>CEF via AMA</b> em forwarder Linux</td></tr>
+    <tr><td>Eventos 4625 e 4740 apenas</td><td><b>DCR</b> com XPath</td></tr>
+    <tr><td>Azure Activity em 40 assinaturas</td><td><b>Azure Policy</b> + remediation</td></tr>
+    <tr><td>Custom detection: colunas do MDE</td><td>Timestamp, <b>DeviceId</b>, <b>ReportId</b></td></tr>
+    <tr><td>Remover phishing entregue</td><td>Threat Explorer + remediação</td></tr>
+    <tr><td>Limpar risco de usuário legítimo</td><td><b>Dismiss user risk</b></td></tr>
+    <tr><td>Desabilitar usuário do AD pelo Defender</td><td>Conta de ação <b>gMSA</b> do MDI</td></tr>
+    <tr><td>Só apps Microsoft rodam</td><td><b>Restrict app execution</b></td></tr>
+    <tr><td>Evidências forenses do dispositivo</td><td><b>Collect investigation package</b></td></tr>
+    <tr><td>Quem clicou no link</td><td><code>UrlClickEvents</code></td></tr>
+    <tr><td>Evento mais recente por dispositivo</td><td><code>arg_max(Timestamp, *) by DeviceId</code></td></tr>
+    <tr><td>Agregar logs gigantes</td><td><b>Summary rule</b></td></tr>
+    <tr><td>Consultar o data lake e gravar resultado</td><td><b>KQL job</b></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>ajuste de alertas, supressão</td><td>alert tuning, suppression</td></tr>
+    <tr><td>redução da superfície de ataque</td><td>attack surface reduction (ASR)</td></tr>
+    <tr><td>interrupção automática de ataque</td><td>automatic attack disruption</td></tr>
+    <tr><td>regras de automação, playbooks (manuais de resposta)</td><td>automation rules, playbooks</td></tr>
+    <tr><td>regra de coleta de dados</td><td>data collection rule (DCR)</td></tr>
+    <tr><td>caça avançada</td><td>advanced hunting</td></tr>
+    <tr><td>análise de ameaças</td><td>threat analytics</td></tr>
+    <tr><td>raio de explosão</td><td>blast radius</td></tr>
+    <tr><td>resposta ao vivo</td><td>live response</td></tr>
+    <tr><td>pacote de investigação</td><td>investigation package</td></tr>
+    <tr><td>lago de dados</td><td>data lake</td></tr>
+    <tr><td>regras de resumo</td><td>summary rules</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>100 min</b></td><td>Duração da avaliação</td></tr>
+    <tr><td class="num"><b>5 min a 14 dias</b></td><td>Frequência e lookback de analytics rule agendada</td></tr>
+    <tr><td class="num"><b>1 min · 50</b></td><td>Execução da regra NRT e limite de regras NRT</td></tr>
+    <tr><td class="num"><b>150</b></td><td>Alertas por execução de custom detection</td></tr>
+    <tr><td class="num"><b>30 dias · 2 anos</b></td><td>Retenção padrão do analytics tier e máximo</td></tr>
+    <tr><td class="num"><b>até 12 anos</b></td><td>Retenção total no data lake tier</td></tr>
+    <tr><td class="num"><b>30 dias</b></td><td>Dados brutos no advanced hunting</td></tr>
+    <tr><td class="num"><b>6 meses</b></td><td>Timeline do dispositivo no MDE</td></tr>
+    <tr><td class="num"><b>180 dias</b></td><td>Retenção do Audit (Standard)</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Espera para refazer a prova após a primeira tentativa</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: cerca de 1 minuto por questão (100 minutos); marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>menor privilégio</i> → role mais baixa que faz o trabalho; <i>sem código</i> → automation rule; <i>barato e raramente consultado</i> → data lake; <i>escopo por filial</i> → device groups; <i>ver relações e alcance</i> → graph.</li>
+    <li>Em KQL, confira a tabela primeiro (Device, Email, Identity, CloudApp) e o operador (<code>has</code>, <code>arg_max</code>, <code>leftanti</code>).</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
