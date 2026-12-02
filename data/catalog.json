@@ -1988,7 +1988,122 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-900",
-   "status": "soon"
+   "status": "available",
+   "path": "gh-900/",
+   "storageKey": "gh900-estudo-v1",
+   "exam": "GitHub Foundations",
+   "description": "Fundamentos de Git e GitHub: repositórios, issues, pull requests e GitHub Flow, automação com Actions, GitHub Copilot e Codespaces, Projects, segurança e administração de contas e organizações, e a comunidade open source.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 9,
+    "simulados": 3,
+    "planDays": 7,
+    "planTasks": 40,
+    "labHours": 5,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Git e GitHub: fundamentos",
+      "questions": 39
+     },
+     {
+      "id": "d2",
+      "name": "Repositórios",
+      "questions": 20
+     },
+     {
+      "id": "d3",
+      "name": "Colaboração",
+      "questions": 19
+     },
+     {
+      "id": "d4",
+      "name": "Práticas modernas",
+      "questions": 20
+     },
+     {
+      "id": "d5",
+      "name": "Projetos",
+      "questions": 8
+     },
+     {
+      "id": "d6",
+      "name": "Segurança e administração",
+      "questions": 17
+     },
+     {
+      "id": "d7",
+      "name": "Comunidade",
+      "questions": 5
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 25,
+      "domain": "d0",
+      "cost": "Grátis (GitHub Free)"
+     },
+     {
+      "id": "l1",
+      "title": "Repositório com os arquivos-chave",
+      "minutes": 30,
+      "domain": "d2",
+      "cost": "Grátis (GitHub Free)"
+     },
+     {
+      "id": "l2",
+      "title": "GitHub Flow completo: issue, branch, PR e merge",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Grátis (GitHub Free)"
+     },
+     {
+      "id": "l3",
+      "title": "Templates, labels, milestones e filtros",
+      "minutes": 30,
+      "domain": "d3",
+      "cost": "Grátis (GitHub Free)"
+     },
+     {
+      "id": "l4",
+      "title": "GitHub Actions: primeiro workflow",
+      "minutes": 30,
+      "domain": "d4",
+      "cost": "Grátis (repositório público, runner padrão hospedado pelo GitHub)"
+     },
+     {
+      "id": "l5",
+      "title": "Codespaces e dev container, dentro da cota gratuita",
+      "minutes": 35,
+      "domain": "d4",
+      "cost": "Grátis dentro da cota mensal do GitHub Free (120 horas-núcleo e 15 GB-mês); sem forma de pagamento, o uso é bloqueado ao esgotar a cota"
+     },
+     {
+      "id": "l6",
+      "title": "GitHub Projects: board, campos e workflow",
+      "minutes": 35,
+      "domain": "d5",
+      "cost": "Grátis (GitHub Free)"
+     },
+     {
+      "id": "l7",
+      "title": "GitHub Pages, Gist e Wiki",
+      "minutes": 30,
+      "domain": "d3",
+      "cost": "Grátis (repositório público)"
+     },
+     {
+      "id": "l8",
+      "title": "Segurança da conta e ruleset na main",
+      "minutes": 30,
+      "domain": "d6",
+      "cost": "Grátis (ruleset em repositório público com GitHub Free)"
+     }
+    ]
+   }
   },
   {
    "code": "GH-100",
