@@ -1,0 +1,591 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">PL-300</span><span class="sub">Power BI Data Analyst Associate · 4 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Preparar os dados<span class="done" data-done="d1"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:83.3%;width:16.7%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Modelar os dados<span class="done" data-done="d2"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:83.3%;width:16.7%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Visualizar e analisar<span class="done" data-done="d3"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:83.3%;width:16.7%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Gerenciar e proteger<span class="done" data-done="d4"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:50%;width:16.7%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do PL-300 (habilidades medidas em 20/abr/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Power BI Data Analyst Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O PL-300 cobra o ciclo completo do analista: preparar dados no Power Query, modelar com relacionamentos e DAX, construir relatórios que contam uma história (agora com Copilot e visual calculations) e administrar workspaces, apps, refresh e segurança. Os três primeiros domínios pesam 25–30% cada, então o plano divide o tempo quase por igual. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>4</b><span>domínios; três pesam 25–30% cada</span></div>
+    <div class="fact"><b>100 min</b><span>de prova, com supervisão (proctored)</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>O Power BI Desktop é gratuito e cobre os labs 1 a 10. Os labs 11 e 12 usam o serviço e pedem uma conta de trabalho ou escola com trial. O guia mudou em 20/abr/2026 (ajustes menores em obtenção de dados, em usabilidade e storytelling e em workspaces). Veja <a href="#relatos" style="color:var(--accent)">o que mudou</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 25–30%</div>
+  <h1>Preparar os dados</h1>
+  <p class="lead">Do primeiro Get data até o modelo carregado: escolher fonte e modo de armazenamento, cuidar de credenciais e parâmetros, perfilar e limpar, transformar e montar fatos e dimensões com chaves boas.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Conectar a dados e escolher o modo de armazenamento</h2>
+  <ul>
+    <li><b>Fontes:</b> arquivos (Excel, CSV, JSON), bancos (SQL Server, Azure SQL), serviços online e <b>semantic models</b> já publicados (<i>Get data, Power BI semantic models</i>). Para criar relatório sobre um modelo compartilhado é preciso a permissão <b>Build</b>.</li>
+    <li><b>Import:</b> copia e comprime os dados na memória do modelo. É o mais rápido e sem restrições de Power Query e DAX. Os dados só mudam no refresh.</li>
+    <li><b>DirectQuery:</b> não importa; cada visual consulta a fonte. Dados sempre atuais e volumes que não cabem em memória, ao custo de desempenho e de limitações de transformação e de DAX.</li>
+    <li><b>Direct Lake:</b> lê tabelas Delta do OneLake (Fabric) com o motor do Import, sem copiar tudo a cada refresh. Exige capacidade Fabric.</li>
+    <li><b>Dual:</b> a tabela age como Import ou DirectQuery conforme a consulta. É o modo certo para dimensões compartilhadas em <b>composite models</b>.</li>
+    <li><b>Live connection</b> a um semantic model ou ao Analysis Services: o relatório não tem modelo próprio.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Modo</th><th>Quando escolher</th><th>Cuidado</th></tr>
+    <tr><td>Import</td><td>Volume que cabe em memória; melhor desempenho</td><td>Dados atualizados só no refresh</td></tr>
+    <tr><td>DirectQuery</td><td>Dados em tempo quase real ou volume enorme</td><td>Lento, DAX e M limitados, carga na fonte</td></tr>
+    <tr><td>Direct Lake</td><td>Delta no lakehouse do Fabric, desempenho tipo Import</td><td>Exige Fabric; consulta pode cair para DirectQuery</td></tr>
+    <tr><td>Dual</td><td>Dimensão que se relaciona com fatos Import e DirectQuery</td><td>Só faz sentido em composite model</td></tr>
+  </table></div>
+
+  <h2 id="d1-2">2. Credenciais, privacy levels e parâmetros</h2>
+  <ul>
+    <li><b>Data source settings</b> (<i>File, Options and settings</i>) guarda credenciais e privacy level por fonte. Senha nunca vai no código M.</li>
+    <li><b>Privacy levels:</b> <i>Private</i>, <i>Organizational</i> e <i>Public</i> controlam o que pode ser enviado de uma fonte a outra. Combinar fontes com níveis incompatíveis gera o erro de firewall de fórmula (<code>Formula.Firewall</code>).</li>
+    <li><b>Parâmetros</b> (<i>Manage parameters</i>): valores nomeados usados em consultas, por exemplo servidor, banco ou pasta. Trocar o valor muda todas as consultas que o usam, útil para alternar dev e produção.</li>
+    <li><b>Dynamic M query parameters</b> (DirectQuery): ligam um campo do modelo a um parâmetro M, para que a seleção do usuário entre na consulta enviada à fonte.</li>
+    <li>No serviço, as credenciais ficam nas configurações do semantic model (ver Domínio 4).</li>
+  </ul>
+  <pre><code>let
+  Fonte = Csv.Document(File.Contents(PastaDados &amp; "\vendas.csv"), [Delimiter = ",", Encoding = 65001]),
+  Cab = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true])
+in
+  Cab</code></pre>
+
+  <h2 id="d1-3">3. Perfilar e limpar os dados</h2>
+  <ul>
+    <li><b>Column quality</b> mostra % de válidos, erros e vazios; <b>Column distribution</b> mostra <i>distinct</i> (valores diferentes) e <i>unique</i> (valores que aparecem uma só vez); <b>Column profile</b> traz estatísticas e a distribuição.</li>
+    <li>Por padrão o perfil usa as <b>1.000 primeiras linhas</b>. Na barra de status, mude para <i>entire data set</i>.</li>
+    <li><b>Nulos:</b> <i>Replace values</i> (null por 0), <i>Fill down/up</i>, ou remover linhas vazias com cuidado para não perder fatos.</li>
+    <li><b>Texto inconsistente:</b> <i>Trim</i>, <i>Clean</i> e caixa padronizada (<i>Format</i>). <i>Remove duplicates</i> apaga linhas de fato: use só em chaves de dimensão.</li>
+    <li><b>Erros de conversão:</b> <i>Keep errors</i> isola as linhas para investigação; <i>Remove errors</i> descarta; <i>Replace errors</i> substitui. Substituir marcadores como “N/D” por <code>null</code> <i>antes</i> de mudar o tipo evita o erro.</li>
+    <li><b>Erros de importação:</b> coluna renomeada ou removida na fonte quebra a etapa que a cita (<code>The column 'X' of the table wasn't found</code>); ajuste o nome na etapa. Datas em outro formato pedem <i>Change type, Using locale</i>.</li>
+  </ul>
+
+  <h2 id="d1-4">4. Tipos, colunas, agrupar, pivot, unpivot e JSON</h2>
+  <ul>
+    <li><b>Tipos:</b> <i>Whole number</i>, <i>Decimal number</i> (ponto flutuante), <i>Fixed decimal number</i> (precisão fixa de 4 casas, ideal para moeda), <i>Date</i>, <i>Date/Time</i>, <i>Text</i>. Prefira <i>Date</i> a <i>Date/Time</i> quando a hora não importa: menos valores distintos e relação direta com a tabela de datas.</li>
+    <li><b>Colunas:</b> <i>Split column by delimiter</i>, <i>Merge columns</i>, <i>Column from examples</i>, <i>Conditional column</i>, <i>Custom column</i> (M) e <i>Index column</i>.</li>
+    <li><b>Group by:</b> no modo <i>Advanced</i>, vários campos de agrupamento e várias agregações (soma, contagem, contagem distinta) numa etapa.</li>
+    <li><b>Unpivot other columns</b> converte colunas de mês em linhas e incorpora colunas novas; <b>Pivot</b> faz o caminho inverso (texto exige <i>Don't aggregate</i>); <b>Transpose</b> troca linhas por colunas e depois se promove a primeira linha a cabeçalho.</li>
+    <li><b>Semiestruturados:</b> JSON e XML viram tabela convertendo a lista (<i>To table</i>) e usando o botão de <b>expandir</b> para registros e listas aninhados.</li>
+  </ul>
+  <pre><code>let
+  Json = Json.Document(File.Contents("C:\pl300\pedidos.json")),
+  Tabela = Table.FromList(Json, Splitter.SplitByNothing(), {"Registro"}),
+  Campos = Table.ExpandRecordColumn(Tabela, "Registro", {"pedido", "cliente"}, {"pedido", "cliente"})
+in
+  Campos</code></pre>
+
+  <h2 id="d1-5">5. Fatos, dimensões, Reference, merge, append e chaves</h2>
+  <ul>
+    <li><b>Esquema estrela:</b> tabelas de <b>fatos</b> (eventos numéricos, muitas linhas) cercadas por <b>dimensões</b> (atributos descritivos, valores únicos). Dividir uma tabela larga em fato e dimensões reduz o modelo e simplifica o DAX.</li>
+    <li><b>Reference</b> cria uma consulta que parte do resultado de outra: mudanças na original se propagam. <b>Duplicate</b> copia as etapas e fica independente. Consultas só de apoio devem ficar com <b>Enable load</b> desligado.</li>
+    <li><b>Merge</b> combina colunas por chave (como um join): <i>Left outer</i> mantém todas as linhas da primeira, <i>Inner</i> só as que casam, <i>Left anti</i> só as sem correspondência. <b>Fuzzy matching</b> casa textos parecidos por limite de similaridade.</li>
+    <li><b>Append</b> empilha linhas de consultas com a mesma estrutura (como um UNION).</li>
+    <li><b>Chaves:</b> o lado “um” do relacionamento precisa de valores únicos e sem brancos. Sem chave única, crie uma <b>chave substituta</b> (por exemplo <i>Index column</i>) e leve-a à fato por merge.</li>
+    <li><b>Carga:</b> <i>Enable load</i> decide se a consulta vira tabela do modelo; <i>Include in report refresh</i> decide se ela é recarregada no refresh (tabela estática pode ficar de fora). Remova colunas e linhas desnecessárias antes de carregar.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Dados do Delta no Fabric com desempenho tipo Import</td><td><b>Direct Lake</b></td></tr>
+    <tr><td>Dimensão compartilhada por fatos Import e DirectQuery</td><td>Modo <b>Dual</b></td></tr>
+    <tr><td>Combinar duas fontes e dar erro de firewall</td><td>Ajustar os <b>privacy levels</b></td></tr>
+    <tr><td>Trocar servidor de dev para produção</td><td><b>Parâmetro</b> na etapa Source</td></tr>
+    <tr><td>Perfil de coluna enganoso</td><td>Por padrão só <b>1.000 linhas</b>; mude para o conjunto inteiro</td></tr>
+    <tr><td>Moeda sem erro de arredondamento</td><td><b>Fixed decimal number</b></td></tr>
+    <tr><td>Meses em colunas viram linhas, e meses novos entram sozinhos</td><td><b>Unpivot other columns</b></td></tr>
+    <tr><td>Pedidos sem cadastro na dimensão</td><td>Merge <b>Left anti</b></td></tr>
+    <tr><td>Reference ou Duplicate</td><td>Reference <b>depende</b> da original; Duplicate é independente</td></tr>
+    <tr><td>Relacionamento só oferece muitos-para-muitos</td><td>Chave do lado um tem <b>duplicatas ou brancos</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 25–30%</div>
+  <h1>Modelar os dados</h1>
+  <p class="lead">Propriedades, relacionamentos e tabela de datas; medidas com CALCULATE, time intelligence, semi-aditivas e estatísticas; calculation groups; e como deixar o modelo leve e rápido.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Propriedades, relacionamentos e role-playing dimensions</h2>
+  <ul>
+    <li><b>Colunas:</b> ocultar (<i>Is hidden</i>) tira o campo da lista do relatório sem sair do modelo; <i>Summarize by</i> (<i>Don't summarize</i> para anos e códigos); <i>Data category</i> (City, Country/Region, Image URL...) orienta mapas e links; <i>Format</i> e <i>Sort by column</i> (nome do mês pelo número do mês).</li>
+    <li><b>Cardinalidade:</b> <i>um-para-muitos</i> (padrão do estrela, dimensão no lado um), <i>um-para-um</i> e <i>muitos-para-muitos</i> (menos recomendado; prefira uma dimensão compartilhada de valores únicos).</li>
+    <li><b>Direção do filtro cruzado:</b> <i>Single</i> (da dimensão para a fato) é o padrão. <i>Both</i> cria ambiguidade e custa desempenho: use só quando necessário ou ative dentro de uma medida com <code>CROSSFILTER</code>.</li>
+    <li><b>Ativo x inativo:</b> só um relacionamento ativo entre duas tabelas. Os demais ficam tracejados e são ativados numa medida com <code>USERELATIONSHIP</code>.</li>
+    <li><b>Role-playing dimension:</b> a mesma dimensão (Calendário) com papéis diferentes (data do pedido, data de envio). Duas formas: relacionamento inativo mais <code>USERELATIONSHIP</code>, ou duplicar a tabela, cada cópia com um relacionamento ativo.</li>
+  </ul>
+  <pre><code>Vendas por Envio =
+CALCULATE(
+    SUM(Pedidos[Valor]),
+    USERELATIONSHIP(Pedidos[DataEnvio], Calendario[Data])
+)</code></pre>
+
+  <h2 id="d2-2">2. Tabela de datas, colunas calculadas e tabelas calculadas</h2>
+  <ul>
+    <li><b>Tabela de datas comum:</b> <code>CALENDAR(início, fim)</code> ou <code>CALENDARAUTO()</code> (anos completos cobrindo as datas do modelo). Adicione ano, mês, número do mês e outros atributos.</li>
+    <li><b>Marcar como tabela de datas</b> (<i>Mark as date table</i>): a coluna de data precisa ter valores únicos, sem nulos e contíguos. A marcação é obrigatória para as funções clássicas de time intelligence e quando o relacionamento usa uma coluna que não é de data (chave inteira yyyymmdd).</li>
+    <li>O <b>auto date/time</b> cria tabelas ocultas por coluna de data: conveniente, mas pesa. Com tabela própria, desative-o.</li>
+    <li><b>Coluna calculada:</b> avaliada por linha no refresh e armazenada. Use para eixo, legenda, slicer e filtro, ou para trazer atributos com <code>RELATED</code>. Aumenta o modelo.</li>
+    <li><b>Tabela calculada:</b> tabela criada por DAX (datas, tabela de parâmetros desconectada com <code>GENERATESERIES</code>, cópia de dimensão). Também ocupa memória.</li>
+    <li><b>Medida</b> x <b>coluna:</b> medida é avaliada no contexto do visual, não ocupa espaço e não serve de eixo.</li>
+  </ul>
+  <pre><code>Calendario =
+ADDCOLUMNS(
+    CALENDARAUTO(),
+    "Ano", YEAR([Date]),
+    "MesNum", MONTH([Date]),
+    "Mes", FORMAT([Date], "MMM")
+)
+Faixa = SWITCH(TRUE(), Pedidos[Valor] &lt; 100, "Pequeno", Pedidos[Valor] &lt; 1000, "Médio", "Grande")   -- coluna calculada
+Desconto = GENERATESERIES(5, 20, 5)                                                                    -- tabela calculada</code></pre>
+
+  <h2 id="d2-3">3. Medidas e CALCULATE</h2>
+  <ul>
+    <li><b>Agregações:</b> <code>SUM</code>, <code>AVERAGE</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>, <code>COUNTROWS</code>, <code>DISTINCTCOUNT</code>. Referencie colunas só dentro de agregadores ou iteradores.</li>
+    <li><b>Iteradores</b> (<code>SUMX</code>, <code>AVERAGEX</code>...) avaliam uma expressão linha a linha: <code>SUMX(Vendas, Vendas[Qtd] * Vendas[Preco])</code>.</li>
+    <li><b>DIVIDE</b> trata divisão por zero e devolve BLANK ou um valor alternativo; prefira ao operador <code>/</code>.</li>
+    <li><b>CALCULATE(expressão, filtros)</b> muda o contexto de filtro. Um filtro booleano numa coluna <i>substitui</i> o filtro existente nessa coluna; <code>KEEPFILTERS</code> combina com ele.</li>
+    <li><b>ALL</b> e <code>REMOVEFILTERS</code> removem filtros (denominador do % do total); <code>ALLSELECTED</code> respeita a seleção externa; <code>VALUES</code> devolve o que está visível.</li>
+    <li>Boa prática: filtro booleano sobre uma coluna em vez de <code>FILTER(tabela, ...)</code> como argumento de filtro.</li>
+    <li><b>Funções de estatística:</b> <code>MEDIAN</code>, <code>STDEV.S</code> (amostra), <code>STDEV.P</code> (população), <code>VAR.S</code>, <code>PERCENTILE.INC</code>, <code>RANKX</code>.</li>
+  </ul>
+  <pre><code>Margem = DIVIDE(SUM(Vendas[Lucro]), SUM(Vendas[Receita]))
+Vendas Brasil = CALCULATE(SUM(Vendas[Valor]), Cliente[Pais] = "Brasil")
+% da Categoria =
+DIVIDE(SUM(Vendas[Valor]), CALCULATE(SUM(Vendas[Valor]), ALL(Produto[Categoria])))</code></pre>
+
+  <h2 id="d2-4">4. Time intelligence, semi-aditivas e quick measures</h2>
+  <ul>
+    <li><b>Acumulados:</b> <code>TOTALYTD</code>, <code>TOTALMTD</code>, <code>TOTALQTD</code> ou <code>CALCULATE(..., DATESYTD(...))</code>.</li>
+    <li><b>Comparação:</b> <code>SAMEPERIODLASTYEAR</code> (mesmo período do ano anterior), <code>DATEADD</code> (desloca por intervalo), <code>PREVIOUSYEAR</code> (o ano anterior inteiro), <code>PARALLELPERIOD</code> (período inteiro deslocado).</li>
+    <li><b>Janelas móveis:</b> <code>DATESINPERIOD(datas, data_ref, n, intervalo)</code> e <code>DATESBETWEEN</code>.</li>
+    <li>Exigem tabela de datas com dias contíguos (sem lacunas) e relacionada à fato; use a coluna de data da tabela de datas, não a da fato.</li>
+    <li><b>Semi-aditivas</b> (saldo, estoque): somam entre produtos mas não ao longo do tempo. Use <code>LASTDATE</code> ou <code>CLOSINGBALANCEMONTH</code>; se o último dia pode não ter registro, <code>LASTNONBLANK</code>.</li>
+    <li><b>Quick measures</b> geram uma medida DAX comum (visível e editável) a partir de um assistente: total acumulado, variação, média móvel e outros.</li>
+    <li>O guia mostra também a <b>calendar-based time intelligence</b> mais nova, que dispensa marcar a tabela como date table; a prova cobre os conceitos acima.</li>
+  </ul>
+  <pre><code>Vendas YTD = TOTALYTD(SUM(Vendas[Valor]), Calendario[Date])
+Vendas AA = CALCULATE(SUM(Vendas[Valor]), SAMEPERIODLASTYEAR(Calendario[Date]))
+Vendas 3M = CALCULATE(SUM(Vendas[Valor]), DATESINPERIOD(Calendario[Date], MAX(Calendario[Date]), -3, MONTH))
+Saldo Final = CALCULATE(SUM(Estoque[Saldo]), LASTDATE(Calendario[Date]))
+Saldo Seguro = CALCULATE(SUM(Estoque[Saldo]), LASTNONBLANK(Calendario[Date], CALCULATE(COUNTROWS(Estoque))))</code></pre>
+
+  <h2 id="d2-5">5. Calculation groups</h2>
+  <ul>
+    <li>Aplicam a mesma lógica a várias medidas sem duplicá-las: YTD, ano anterior e variação para qualquer medida base.</li>
+    <li>No Desktop, <i>Model view, Calculation group</i>. O primeiro grupo exige ativar <b>discourage implicit measures</b> (somar uma coluna arrastada deixa de criar medida automática).</li>
+    <li>Cada <b>calculation item</b> usa <code>SELECTEDMEASURE()</code> como marcador da medida à qual se aplica. Há <i>dynamic format string</i> por item e <i>precedence</i> quando há mais de um grupo.</li>
+    <li>Atenção: o Copilot não cria páginas de relatório em modelos com implicit measures desativadas.</li>
+  </ul>
+  <pre><code>-- calculation item YTD
+CALCULATE(SELECTEDMEASURE(), DATESYTD(Calendario[Date]))
+-- calculation item Var %
+VAR atual = SELECTEDMEASURE()
+VAR anterior = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(Calendario[Date]))
+RETURN DIVIDE(atual - anterior, anterior)</code></pre>
+
+  <h2 id="d2-6">6. Desempenho do modelo</h2>
+  <ul>
+    <li><b>Reduzir:</b> remova colunas não usadas, filtre linhas antigas antes de carregar, evite colunas de alta cardinalidade (separe data e hora) e desative o auto date/time quando houver tabela de datas.</li>
+    <li><b>Reduzir granularidade:</b> agregue a fato ao grão necessário (por exemplo dia e produto) com Group by ou na fonte; mantenha detalhe só se preciso (DirectQuery, <i>user-defined aggregations</i> ou drillthrough).</li>
+    <li><b>Performance Analyzer</b> (<i>View</i>): grava, por visual, <i>DAX query</i>, <i>Visual display</i> e <i>Other</i>, e permite <i>Copy query</i>.</li>
+    <li><b>DAX query view:</b> escreve e executa consultas <code>EVALUATE</code>, mostra a tabela de resultado e permite atualizar o modelo com as medidas definidas.</li>
+    <li>Relacionamentos: prefira um-para-muitos Single, evite muitos-para-muitos e Both sem necessidade; <i>incremental refresh</i> reduz o custo de atualizar tabelas grandes.</li>
+  </ul>
+  <pre><code>EVALUATE
+SUMMARIZECOLUMNS(Calendario[Ano], "Vendas", [Total Vendas])
+ORDER BY Calendario[Ano]</code></pre>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Esconder chaves sem quebrar relacionamentos</td><td><b>Is hidden</b>, não excluir</td></tr>
+    <tr><td>Meses em ordem alfabética</td><td><b>Sort by column</b> pelo número do mês</td></tr>
+    <tr><td>Segunda data da fato (envio) com um só calendário</td><td>Relacionamento <b>inativo</b> + <code>USERELATIONSHIP</code> em <code>CALCULATE</code></td></tr>
+    <tr><td>Tabela de datas rejeitada ao marcar</td><td>Datas devem ser <b>únicas, sem nulos e contíguas</b></td></tr>
+    <tr><td>Classificação para usar em eixo ou slicer</td><td><b>Coluna</b> calculada, não medida</td></tr>
+    <tr><td>Filtro booleano em CALCULATE com slicer na mesma coluna</td><td>O filtro do <code>CALCULATE</code> <b>substitui</b> o do slicer</td></tr>
+    <tr><td>% do total geral</td><td>Denominador com <code>ALL</code> (ou <code>REMOVEFILTERS</code>)</td></tr>
+    <tr><td>Mesmo período do ano anterior</td><td><code>SAMEPERIODLASTYEAR</code> (não <code>PREVIOUSYEAR</code>)</td></tr>
+    <tr><td>Saldo final no total do mês</td><td><code>LASTDATE</code>; sem registro no último dia, <code>LASTNONBLANK</code></td></tr>
+    <tr><td>Primeiro calculation group</td><td>Ativar <b>discourage implicit measures</b></td></tr>
+    <tr><td>Ver tempo de DAX versus renderização</td><td><b>Performance Analyzer</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 25–30%</div>
+  <h1>Visualizar e analisar os dados</h1>
+  <p class="lead">Escolher e formatar visuais, filtrar e fatiar, contar a história com bookmarks e navegação, preparar relatórios para consumo e descobrir insights com recursos analíticos e de IA.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Visuais, tema, formatação condicional e visual calculations</h2>
+  <ul>
+    <li><b>Escolha do visual:</b> barras e colunas para comparar categorias; linhas e áreas para tendência no tempo; dispersão e bolhas para correlação; cartão e cartão de várias linhas para KPI; matriz para hierarquia e totais; mapa e mapa de preenchimento para geografia; cascata (<i>waterfall</i>) para contribuições; funil para etapas; treemap para parte do todo; gauge para meta; medidor KPI para realizado x meta.</li>
+    <li><b>Tema:</b> <i>View, Themes</i> aplica um tema; <i>Customize current theme</i> ajusta cores, texto e visuais; o tema pode ser exportado e importado como JSON para padronizar relatórios.</li>
+    <li><b>Formatação condicional</b> em tabelas e matrizes (cor de fundo, cor da fonte, barras de dados, ícones, URL da web) por <i>Gradient</i>, <i>Rules</i>, <i>Field value</i>. O <i>Field value</i> usa uma medida DAX que devolve a cor (por exemplo um código hexadecimal).</li>
+    <li><b>Visual calculations:</b> cálculos DAX escritos direto no visual, sobre os campos já nele, sem tocar o modelo. Funções como <code>RUNNINGSUM</code>, <code>MOVINGAVERAGE</code>, <code>PREVIOUS</code>, <code>NEXT</code>, <code>FIRST</code>, <code>LAST</code>, <code>RANK</code>. Ficam no visual e podem ser ocultas.</li>
+    <li><b>Diferença para medida:</b> a medida vive no modelo e pode ser reusada; a visual calculation vive só no visual e depende dos campos presentes nele.</li>
+    <li>Reduza o excesso de visuais por página; cores com significado (vermelho ruim, verde bom) e contraste; não use pizza com muitas fatias.</li>
+  </ul>
+  <pre><code>-- visual calculation: total acumulado e média móvel
+Acumulado = RUNNINGSUM([Total Vendas])
+Media 3 = MOVINGAVERAGE([Total Vendas], 3)
+-- medida que devolve cor para Field value
+Cor Margem = IF([Margem] &lt; 0.1, "#C0392B", "#2E7D32")</code></pre>
+
+  <h2 id="d3-2">2. Fatiar, filtrar, páginas, relatórios paginados e tooltips</h2>
+  <ul>
+    <li><b>Slicers:</b> lista, dropdown, intervalo (<i>between</i>), data relativa, hierárquico. Edite as interações para escolher quais visuais o slicer afeta.</li>
+    <li><b>Níveis de filtro</b> no painel <i>Filters</i>: <i>visual</i>, <i>página</i> e <i>todas as páginas</i> (relatório), além de <i>drillthrough</i>. Tipos: básico, avançado, <i>Top N</i> e data relativa.</li>
+    <li><b>Visual de nível de visual x slicer:</b> o filtro do painel não aparece para o leitor como slicer; pode ficar travado ou oculto.</li>
+    <li><b>Tooltips:</b> o padrão mostra os valores do visual; <i>tooltip de página de relatório</i> é uma página pequena (tipo Tooltip) exibida ao passar o mouse, útil para mostrar um mini gráfico ou mais contexto.</li>
+    <li><b>Relatório paginado:</b> criado no <i>Power BI Report Builder</i> (arquivos <code>.rdl</code>), pixel perfect, feito para impressão, PDF, faturas e listas longas, com parâmetros. Publicado no serviço em workspace com capacidade Premium, Fabric ou licença que o permita. O Power BI Desktop não cria paginado.</li>
+    <li><b>Quando usar paginado:</b> documentos formatados que paginam e saem para impressão ou exportação com muitas linhas (relatório operacional). Para exploração interativa use o relatório do Power BI.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Copilot</h2>
+  <ul>
+    <li>O guia inclui <b>identificar padrões e tendências</b> e <b>criar visuais e páginas</b> com Copilot (resumo narrativo, pergunta sobre o modelo, geração de páginas, sugestão de medidas).</li>
+    <li><b>Pré-requisitos</b> (resumo): capacidade Fabric paga (F2 ou superior) ou Premium (P1 ou superior), o Copilot habilitado no tenant pelo administrador, e o workspace atribuído a essa capacidade. O <b>trial do Fabric não inclui o Copilot</b>.</li>
+    <li><b>Boa prática de preparação:</b> nomes claros, descrições de tabelas, colunas e medidas, relacionamentos corretos, formatos de dados e linguagem de negócio; as respostas dependem da qualidade do modelo semântico.</li>
+    <li>O Copilot ajuda, não substitui a revisão: confira números e escolha de visual antes de publicar. Em modelos com <i>implicit measures</i> desativadas ele não cria páginas.</li>
+  </ul>
+
+  <h2 id="d3-4">4. Bookmarks, interações, navegação, ordenação e drillthrough</h2>
+  <ul>
+    <li><b>Bookmarks:</b> capturam estado (filtros, slicers, ordenação, visibilidade de visuais, foco). Ao criar, escolha o que o bookmark guarda (<i>Data</i>, <i>Display</i>, <i>Current page</i>) e quais visuais ele afeta. Combinados com o <i>Selection pane</i> e botões, alternam visuais (trocar gráfico por tabela) ou mostram e ocultam painéis.</li>
+    <li><b>Selection pane</b> mostra, oculta e ordena objetos da página e define nomes e <i>alt text</i>.</li>
+    <li><b>Botões e navegação:</b> botão com ação (<i>Back</i>, <i>Bookmark</i>, <i>Page navigation</i>, <i>Drillthrough</i>, <i>Q&amp;A</i>, <i>Web URL</i>). O <i>page navigator</i> cria os botões das páginas automaticamente. Páginas ocultas continuam acessíveis por botão ou drillthrough.</li>
+    <li><b>Editar interações</b> (<i>Format, Edit interactions</i>): por visual, escolha filtrar, destacar ou nenhuma.</li>
+    <li><b>Drillthrough:</b> página de detalhe alvo; o campo é lançado em <i>Drill through</i>; o leitor clica com o botão direito num ponto e escolhe <i>Drill through</i>. Há botão <i>Back</i> automático. <b>Drill down/up</b> navega pela hierarquia no mesmo visual.</li>
+    <li><b>Ordenação de visual:</b> <i>Sort axis</i> e <i>Sort by</i>; a ordem de uma coluna vem do <i>Sort by column</i> do modelo.</li>
+    <li><b>Sincronizar slicers</b> (<i>View, Sync slicers</i>): o slicer vale para várias páginas e pode ficar visível só em algumas.</li>
+    <li><b>Hierarquias:</b> crie em modelo (por exemplo Ano, Trimestre, Mês) para drill.</li>
+  </ul>
+
+  <h2 id="d3-5">5. Exportar, dispositivo móvel, personalização, acessibilidade e atualização de página</h2>
+  <ul>
+    <li><b>Exportar dados:</b> <i>Summarized data</i> (o que o visual mostra) ou <i>Underlying data</i> (linhas detalhadas); permissões do administrador e do <i>Report settings</i> limitam o que o leitor pode exportar. Exporte o relatório em PDF ou PowerPoint a partir do serviço.</li>
+    <li><b>Layout móvel</b> (<i>View, Mobile layout</i>): reorganiza visuais da página para a tela vertical do telefone; só os visuais colocados aparecem. A visualização dedicada tem seus próprios visuais fixados.</li>
+    <li><b>Personalizar visuais</b> (<i>personalize visuals</i>): o leitor troca o tipo de visual e os campos sem editar o original, com opção de salvar a própria visão.</li>
+    <li><b>Acessibilidade:</b> <i>alt text</i> em cada visual, <i>tab order</i> coerente, cores com contraste e sem depender só da cor, títulos claros, tema de alto contraste, leitura por leitor de tela, uso do teclado.</li>
+    <li><b>Atualização automática de página</b> (<i>page refresh</i>): intervalo fixo ou <i>change detection</i> por medida, <b>só com DirectQuery</b>. Para conteúdo em tempo quase real, painel com streaming ou Real-Time Intelligence.</li>
+    <li><b>Publicar na Web (público):</b> risco de expor dados; evite para dados sensíveis.</li>
+  </ul>
+
+  <h2 id="d3-6">6. Analisar, agrupar, IA e recursos analíticos</h2>
+  <ul>
+    <li><b>Analyze</b> (clique direito num ponto, <i>Analyze, Explain the increase/decrease</i>): gera visuais com os fatores que explicam a variação entre dois pontos.</li>
+    <li><b>Agrupamento e binning:</b> <i>Group</i> reúne valores de texto (ou binning numérico e de data) em uma coluna de grupos; <i>Bins</i> cria intervalos de tamanho fixo. <i>Automatically find clusters</i> no dispersão agrupa por similaridade.</li>
+    <li><b>Visuais de IA:</b> <i>Key influencers</i> (o que afeta uma métrica), <i>Decomposition tree</i> (quebra dinâmica por dimensão), <i>Q&amp;A</i> (pergunta em linguagem natural), <i>Smart narrative</i> (texto automático) e <i>Anomaly detection</i> (série temporal).</li>
+    <li><b>Analytics pane</b> (painel Analytics): linhas de constante, mínimo, máximo, média, mediana, percentil, <i>trend line</i>, <i>forecast</i> (previsão em séries de tempo) e <i>symmetry shading</i>.</li>
+    <li><b>Detecção de anomalias:</b> destaca pontos fora do padrão e, ao clicar, sugere explicações; vive no gráfico de linhas com eixo de tempo.</li>
+    <li><b>Top N</b>, <b>medidas estatísticas</b> e <b>tendência</b> ajudam a ler distribuição e outliers.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Cor vinda de uma regra DAX</td><td>Formatação condicional por <b>Field value</b> com medida</td></tr>
+    <tr><td>Acumulado só no visual, sem mexer no modelo</td><td><b>Visual calculation</b> (<code>RUNNINGSUM</code>)</td></tr>
+    <tr><td>Documento paginado para impressão</td><td><b>Power BI Report Builder</b> (.rdl), não o Desktop</td></tr>
+    <tr><td>Mostrar mais contexto ao passar o mouse</td><td><b>Tooltip de página</b></td></tr>
+    <tr><td>Slicer sem afetar um visual</td><td><b>Edit interactions</b></td></tr>
+    <tr><td>Slicer em várias páginas</td><td><b>Sync slicers</b></td></tr>
+    <tr><td>Detalhe de um item em outra página</td><td><b>Drillthrough</b> (campo no bucket)</td></tr>
+    <tr><td>Alternar entre gráfico e tabela</td><td><b>Bookmarks</b> + botões + selection pane</td></tr>
+    <tr><td>Atualizar a página sozinha</td><td><b>Page refresh</b>, apenas com DirectQuery</td></tr>
+    <tr><td>Telefone</td><td><b>Mobile layout</b></td></tr>
+    <tr><td>Copilot no trial do Fabric</td><td><b>Não</b> incluído; exige capacidade paga</td></tr>
+    <tr><td>Por que a métrica subiu</td><td><b>Analyze</b>, <b>Key influencers</b> ou <b>Decomposition tree</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 15–20%</div>
+  <h1>Gerenciar e proteger ativos do Power BI</h1>
+  <p class="lead">Workspaces e apps, dashboards, distribuição, assinaturas e alertas, endosso, gateways e atualização, funções e permissões, row-level security e rótulos de confidencialidade.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Workspaces, apps e publicação</h2>
+  <ul>
+    <li><b>Workspace:</b> contêiner colaborativo de modelos semânticos, relatórios, dashboards e outros itens. O <i>Meu workspace</i> é pessoal e não serve para colaboração.</li>
+    <li><b>Funções do workspace</b> (da maior para a menor): <i>Admin</i>, <i>Member</i>, <i>Contributor</i>, <i>Viewer</i>. Contributor cria e edita conteúdo; Viewer só consome (e RLS se aplica a ele); Admin gerencia acesso e exclui o workspace.</li>
+    <li><b>Publicar do Desktop:</b> <i>Home, Publish</i> escolhe o workspace de destino. Publicar de novo com o mesmo nome sobrescreve o modelo e o relatório.</li>
+    <li><b>App:</b> pacote de conteúdo selecionado do workspace, com navegação própria, para distribuir a muitos consumidores (audiências diferentes veem conteúdo diferente). Atualizar o app é ação explícita: mudar o workspace não muda o app até republicar.</li>
+    <li><b>Compartilhar:</b> link direto para um relatório ou dashboard (precisa de permissão de leitura; <i>Build</i> permite criar a partir do modelo). Para muitos usuários, prefira app ou acesso ao workspace a compartilhar item por item.</li>
+    <li><b>Pipelines de implantação</b> (<i>deployment pipelines</i>): Dev, Test e Prod com regras de parâmetros; exigem capacidade.</li>
+    <li><b>Licenças:</b> Pro (publicar e consumir em workspace compartilhado); Premium por usuário (PPU); capacidade Premium ou Fabric permite consumir com licença gratuita. Para publicar e compartilhar com licença Pro, quem consome também precisa de Pro, salvo conteúdo em capacidade.</li>
+  </ul>
+
+  <h2 id="d4-2">2. Dashboards, distribuição, assinaturas, alertas e endosso</h2>
+  <ul>
+    <li><b>Dashboard:</b> página única criada <i>no serviço</i>, com blocos (<i>tiles</i>) fixados (<i>pin</i>) de visuais de vários relatórios, de modelos diferentes. Não existe no Desktop. Tem <i>Q&amp;A</i>, alertas e tiles de dados em tempo real.</li>
+    <li><b>Alertas de dados:</b> criados nos tiles de dashboard dos tipos cartão, medidor e KPI (valores numéricos), disparam notificação quando o valor cruza um limite. O leitor define. Não valem para relatório.</li>
+    <li><b>Assinaturas</b> (<i>subscriptions</i>): e-mail periódico com captura de página de relatório ou dashboard, com link para o conteúdo. Agenda diária, semanal ou após atualização de dados.</li>
+    <li><b>Endosso:</b> <i>Promoted</i> (qualquer um com permissão de escrita no item) e <i>Certified</i> (só quem o administrador autorizou; indica confiabilidade). Em modelos semânticos, relatórios, apps e outros. Ajuda a descobrir conteúdo confiável pelo <i>OneLake data hub</i>.</li>
+    <li><b>Conjuntos de dados compartilhados:</b> publique um modelo semântico central e crie relatórios sobre ele (conexão ao modelo semântico do Power BI) para ter uma fonte única de medidas.</li>
+    <li><b>Permissão de build</b> em um modelo permite a outros criar relatórios e consultas sobre ele.</li>
+  </ul>
+
+  <h2 id="d4-3">3. Gateway e atualização de dados</h2>
+  <ul>
+    <li><b>Atualização agendada</b> (<i>scheduled refresh</i>) no serviço: Pro até 8 vezes por dia; Premium ou Fabric até 48. Fontes de nuvem entram direto; fontes locais (SQL Server local, arquivos em rede) exigem <b>gateway</b>.</li>
+    <li><b>Gateway de dados local (modo padrão):</b> serviço instalado numa máquina sempre ligada, com a mesma conta da empresa; cada fonte ligada ao gateway tem credenciais; mapeie o modelo à fonte do gateway. <b>Modo pessoal</b> é para uso individual, sem compartilhamento e não suporta DirectQuery.</li>
+    <li><b>Gateway de rede virtual</b> (<i>VNet</i>) para fontes em redes virtuais do Azure sem máquina própria.</li>
+    <li><b>Credenciais e nível de privacidade:</b> defina credenciais da fonte no serviço; os níveis de privacidade (<i>Private</i>, <i>Organizational</i>, <i>Public</i>) impedem vazar dado ao combinar fontes.</li>
+    <li><b>Atualização incremental:</b> atualiza só as partições recentes, usa os parâmetros <code>RangeStart</code> e <code>RangeEnd</code> (tipo data/hora) e exige que a fonte suporte <i>query folding</i> para ser eficaz.</li>
+    <li><b>Parâmetros no serviço:</b> troque servidor e banco sem republicar, em <i>Settings, Parameters</i> do modelo.</li>
+    <li><b>Diagnóstico:</b> o histórico de atualização mostra falhas; com gateway, verifique serviço ativo, credenciais expiradas e fonte inacessível. Falha repetida pode desativar o agendamento depois de um período.</li>
+    <li><b>Modos de armazenamento:</b> <i>Import</i> (copia dados, mais rápido, agenda), <i>DirectQuery</i> (consulta a fonte, sem agendar, mais lento), <i>Live connection</i> (a um modelo semântico ou SSAS) e <i>Composite</i> (mistura).</li>
+  </ul>
+
+  <h2 id="d4-4">4. Funções, permissões, RLS e rótulos de confidencialidade</h2>
+  <ul>
+    <li><b>RLS estática:</b> uma função com filtro fixo na tabela (por exemplo <code>[Regiao] = "Sul"</code>); adicione os usuários à função no serviço.</li>
+    <li><b>RLS dinâmica:</b> uma função com <code>USERPRINCIPALNAME()</code> comparada a uma tabela de usuários e escopos, para uma função só atender muitos usuários. O filtro propaga pelo relacionamento na direção do filtro (dimensão para fato).</li>
+    <li><b>Criar:</b> no Desktop, <i>Modeling, Manage roles</i>; testar com <i>View as</i> (função e, se quiser, outro usuário). No serviço, <i>Security</i> do modelo semântico para adicionar membros e <i>Test as role</i>.</li>
+    <li><b>Quem sofre RLS:</b> consumidores com acesso de leitura (Viewer, usuário de app, compartilhamento). <b>Admin, Member e Contributor do workspace ignoram a RLS</b> (têm permissão de edição); não use essas funções para conceder acesso restrito.</li>
+    <li><b>Object-level security</b> (OLS) restringe tabelas e colunas; configura-se com ferramentas externas (Tabular Editor).</li>
+    <li><b>Rótulos de confidencialidade</b> (<i>sensitivity labels</i>) do Microsoft Purview: classificam e protegem, com marcação que acompanha o conteúdo exportado para Excel, PowerPoint e PDF. Podem ser aplicados no Desktop, no serviço ou por política padrão; exigem licença e política de rótulos no tenant.</li>
+    <li><b>Permissões por item:</b> <i>Read</i>, <i>Reshare</i>, <i>Build</i>, <i>Write</i>; combine com RLS para dar o menor privilégio. O link compartilhado herda as restrições do rótulo.</li>
+    <li><b>Princípios:</b> menor privilégio; evite dar a função Member para consumo; prefira grupos de segurança do Microsoft Entra a usuários individuais; teste a função antes de publicar.</li>
+  </ul>
+  <pre><code>-- RLS dinâmica: tabela Gerentes[Email], Gerentes[Regiao]
+[Email] = USERPRINCIPALNAME()
+-- filtro na tabela Regiao via relacionamento, usando LOOKUPVALUE se preciso
+[Regiao] = LOOKUPVALUE(Gerentes[Regiao], Gerentes[Email], USERPRINCIPALNAME())</code></pre>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Distribuir a muitas pessoas com navegação</td><td><b>App</b> do workspace</td></tr>
+    <tr><td>Pessoa que só consome</td><td>Função <b>Viewer</b> (e RLS vale para ela)</td></tr>
+    <tr><td>Contributor e RLS</td><td><b>Ignora</b> a RLS (tem permissão de edição)</td></tr>
+    <tr><td>Dashboard no Desktop</td><td>Só no <b>serviço</b></td></tr>
+    <tr><td>Alerta de dados</td><td>Em <b>tiles</b> de dashboard (cartão, medidor, KPI), não em relatório</td></tr>
+    <tr><td>Fonte local agendada</td><td>Precisa de <b>gateway</b> (padrão para compartilhado)</td></tr>
+    <tr><td>Gateway pessoal</td><td>Sem compartilhamento e <b>sem DirectQuery</b></td></tr>
+    <tr><td>Atualização incremental</td><td><code>RangeStart</code> e <code>RangeEnd</code> (data/hora) + query folding</td></tr>
+    <tr><td>Uma função para muitos gerentes</td><td><b>RLS dinâmica</b> com <code>USERPRINCIPALNAME</code></td></tr>
+    <tr><td>Selo de confiança</td><td>Endosso <b>Certified</b> (só autorizados)</td></tr>
+    <tr><td>Rótulo que acompanha o arquivo exportado</td><td><b>Sensitivity label</b> (Purview)</td></tr>
+    <tr><td>Atualizar o app após mudar o workspace</td><td>É preciso <b>republicar o app</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Preparar os dados</option><option value="2" selected>2 · Modelar os dados</option><option value="3">3 · Visualizar e analisar</option><option value="4">4 · Gerenciar e proteger</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Power BI Desktop gratuito, serviço em trial</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada bloco da prova, com Power BI Desktop (Power Query, DAX e relatórios) e, nos últimos labs, o serviço do Power BI. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>pasta C:\pl300</b><span>dados de exemplo gerados pelo Lab 0; apague ao fim</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 (instala o Power BI Desktop, gratuito, e gera os arquivos de exemplo). Use só dados fictícios, nunca dados reais da empresa. O <b>serviço do Power BI</b> (labs de workspace, app, dashboard, atualização e RLS) exige uma conta <b>escolar ou de trabalho</b>, não e-mail pessoal: use uma licença Pro de avaliação ou o <b>trial do Microsoft Fabric</b> (60 dias). O trial do Fabric <b>não inclui o Copilot</b>.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Preparar</button>
+    <button class="chipbtn" data-lf="d2">2 · Modelar</button>
+    <button class="chipbtn" data-lf="d3">3 · Visualizar</button>
+    <button class="chipbtn" data-lf="d4">4 · Gerenciar</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">O guia do PL-300 aponta o caminho de aprendizagem oficial (<code>aka.ms/PL300-PA</code> é o practice assessment). A leitura de referência aqui é a documentação de cada recurso do Power BI citado nas habilidades medidas. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e mudanças de abril de 2026</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O PL-300 (Microsoft Power BI Data Analyst) leva à certificação <b>Microsoft Certified: Power BI Data Analyst Associate</b>. Você prepara, modela, visualiza e analisa dados e gerencia ativos do Power BI, do Power Query ao serviço.</p>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Público:</b> analistas que entregam valor de negócio com visualizações de dados fáceis de entender; limpam e transformam dados, modelam, visualizam e colaboram com as partes interessadas.</li>
+    <li><b>Proficiência esperada:</b> Power Query e M, DAX, modelagem em estrela, relatórios do Power BI e administração no serviço.</li>
+    <li><b>Nota:</b> 700 ou mais, em escala de 1 a 1000. Tempo de prova de cerca de <b>100 minutos</b>, com monitoramento (<i>proctoring</i>) em centro de testes ou online.</li>
+    <li><b>Nova tentativa:</b> depois de reprovar, é possível refazer após 24 horas; a política de tentativas seguintes está na página de políticas de exames.</li>
+    <li><b>Idiomas:</b> a prova é oferecida em vários idiomas, incluindo o português do Brasil; se a sua língua não estiver disponível, dá para pedir tempo extra.</li>
+    <li><b>Practice assessment</b> oficial no Microsoft Learn (<code>aka.ms/PL300-PA</code>), o antigo em <code>aka.ms/PL300-LearnPA</code> e o vídeo de preparação em <code>aka.ms/PL300-ExamPrep</code>. Teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li><b>Renovação:</b> associate expira em 1 ano; renova com avaliação online gratuita no Microsoft Learn.</li>
+  </ul>
+  <h2>O que mudou em 20 de abril de 2026</h2>
+  <div class="tbl"><table>
+    <tr><th>Área</th><th>Mudança no guia</th></tr>
+    <tr><td>Preparar os dados</td><td>Pequenas mudanças na <b>obtenção de dados</b> das fontes</td></tr>
+    <tr><td>Visualizar e analisar</td><td>Ajustes em <b>usabilidade e storytelling</b> (narrativa dos dados)</td></tr>
+    <tr><td>Gerenciar e proteger</td><td>Ajustes em <b>workspaces</b></td></tr>
+  </table></div>
+  <div class="note"><b>Confira o guia antes de agendar:</b> os pesos (25–30%, 25–30%, 25–30% e 15–20%) e a lista de habilidades podem mudar. Este material foi conferido contra o guia de 20/abr/2026 em dez/2026.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra DAX, M e o uso das telas do Power BI.</li>
+    <li>Faça o practice assessment oficial perto do fim e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame, vêm desatualizados e erram respostas. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300" target="_blank" rel="noopener">Guia oficial de estudo do PL-300 (Microsoft Learn, habilidades medidas em 20/abr/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/" target="_blank" rel="noopener">Certificação Power BI Data Analyst Associate (Microsoft Learn)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem estudou só a interface ou só o DAX.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Combinar pelas linhas de duas tabelas com as mesmas colunas</td><td><b>Append</b> (Merge junta colunas)</td></tr>
+    <tr><td>Linhas da A sem correspondência na B</td><td>Merge <b>Left Anti</b></td></tr>
+    <tr><td>Colunas de meses viram linhas</td><td><b>Unpivot</b> (Pivot faz o inverso)</td></tr>
+    <tr><td>Tabela derivada sem reconsultar a fonte</td><td><b>Reference</b> (Duplicate copia as etapas)</td></tr>
+    <tr><td>Fonte lenta que aceita filtro</td><td><b>Query folding</b>: filtre cedo, sem etapas que o quebrem</td></tr>
+    <tr><td>Trocar servidor sem editar consultas</td><td><b>Parâmetro</b> do Power Query</td></tr>
+    <tr><td>Segunda data na fato</td><td>Relacionamento inativo + <code>USERELATIONSHIP</code></td></tr>
+    <tr><td>Meses fora de ordem</td><td><b>Sort by column</b></td></tr>
+    <tr><td>Tabela de datas aceita como válida</td><td>Únicas, sem nulos e <b>contíguas</b></td></tr>
+    <tr><td>Mesmo período do ano passado</td><td><code>SAMEPERIODLASTYEAR</code></td></tr>
+    <tr><td>Saldo no último dia do mês</td><td><code>LASTDATE</code> (ou <code>LASTNONBLANK</code>)</td></tr>
+    <tr><td>Filtro do <code>CALCULATE</code> numa coluna já filtrada</td><td><b>Substitui</b> o filtro existente; <code>KEEPFILTERS</code> mantém</td></tr>
+    <tr><td>Mesma lógica em várias medidas</td><td><b>Calculation group</b> + <code>SELECTEDMEASURE()</code></td></tr>
+    <tr><td>Medir DAX x renderização</td><td><b>Performance Analyzer</b></td></tr>
+    <tr><td>Cálculo só no visual</td><td><b>Visual calculation</b></td></tr>
+    <tr><td>Documento paginado</td><td><b>Report Builder</b> (.rdl)</td></tr>
+    <tr><td>Slicer em várias páginas</td><td><b>Sync slicers</b></td></tr>
+    <tr><td>Atualização automática de página</td><td>Só com <b>DirectQuery</b></td></tr>
+    <tr><td>Copilot no trial do Fabric</td><td><b>Não</b>: exige capacidade paga</td></tr>
+    <tr><td>Dashboard</td><td>Só no <b>serviço</b>; alerta apenas em tile de cartão, medidor ou KPI</td></tr>
+    <tr><td>Fonte local com atualização agendada</td><td><b>Gateway</b> de dados local (modo padrão)</td></tr>
+    <tr><td>Atualização incremental</td><td><code>RangeStart</code> e <code>RangeEnd</code> + query folding</td></tr>
+    <tr><td>Quem ignora a RLS</td><td>Admin, Member e Contributor do workspace</td></tr>
+    <tr><td>Uma função de RLS para muitos usuários</td><td><b>RLS dinâmica</b> com <code>USERPRINCIPALNAME()</code></td></tr>
+    <tr><td>Selo de conteúdo confiável</td><td>Endosso <b>Certified</b></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>modelo semântico</td><td>semantic model (antigo dataset)</td></tr>
+    <tr><td>anexar consultas, mesclar consultas</td><td>append queries, merge queries</td></tr>
+    <tr><td>transformar colunas em linhas</td><td>unpivot columns</td></tr>
+    <tr><td>dobragem de consulta</td><td>query folding</td></tr>
+    <tr><td>esquema em estrela, dimensão, fato</td><td>star schema, dimension, fact</td></tr>
+    <tr><td>segurança em nível de linha</td><td>row-level security (RLS)</td></tr>
+    <tr><td>atualização agendada, gateway de dados</td><td>scheduled refresh, data gateway</td></tr>
+    <tr><td>área de trabalho, aplicativo</td><td>workspace, app</td></tr>
+    <tr><td>painel, bloco</td><td>dashboard, tile</td></tr>
+    <tr><td>indicadores</td><td>bookmarks</td></tr>
+    <tr><td>detalhamento</td><td>drillthrough</td></tr>
+    <tr><td>influenciadores principais</td><td>key influencers</td></tr>
+    <tr><td>rótulo de confidencialidade</td><td>sensitivity label</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>100 min</b></td><td>Tempo de prova aproximado</td></tr>
+    <tr><td class="num"><b>8 · 48</b></td><td>Atualizações agendadas por dia: capacidade compartilhada (Pro) · Premium ou Fabric</td></tr>
+    <tr><td class="num"><b>60 dias</b></td><td>Duração do trial do Microsoft Fabric (sem Copilot)</td></tr>
+    <tr><td class="num"><b>25–30 · 15–20</b></td><td>Pesos: domínios 1 a 3 · domínio 4</td></tr>
+    <tr><td class="num"><b>4</b></td><td>Funções de workspace: Admin, Member, Contributor, Viewer</td></tr>
+    <tr><td class="num"><b>3</b></td><td>Níveis de filtro: visual, página e relatório</td></tr>
+    <tr><td class="num"><b>1 ano</b></td><td>Validade da certificação associate</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: no máximo 90 segundos por questão; marque e volte nas difíceis. Estudos de caso exigem ler o cenário com calma.</li>
+    <li>Procure a palavra decisiva: <i>duas datas</i> → <code>USERELATIONSHIP</code>; <i>mesma lógica para várias medidas</i> → calculation group; <i>muitos usuários, uma função</i> → RLS dinâmica; <i>fonte local</i> → gateway; <i>imprimir</i> → paginado; <i>só no visual</i> → visual calculation.</li>
+    <li>Em DAX e M, confira maiúsculas e parênteses: M diferencia maiúsculas de minúsculas, DAX não.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>

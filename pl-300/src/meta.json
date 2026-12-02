@@ -1,0 +1,4 @@
+{ "code": "PL-300", "title": "Power BI Data Analyst Associate", "exam": "Microsoft Power BI Data Analyst",
+  "description": "Preparar dados com Power Query, modelar com DAX, criar relatórios e análises no Power BI (incluindo Copilot e visual calculations) e gerenciar e proteger workspaces, apps, refresh, RLS e sensitivity labels.",
+  "guideUpdated": "2026-04-20",
+  "published": true }
