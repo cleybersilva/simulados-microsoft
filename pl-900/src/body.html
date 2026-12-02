@@ -1,0 +1,622 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">PL-900</span><span class="sub">Power Platform Fundamentals · 5 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 7 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 7 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d2" data-nav="d2"><span>2 · Dataverse e administração<span class="done" data-done="d2"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.667%;width:16.667%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Power Apps<span class="done" data-done="d3"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.667%;width:16.667%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Power Automate<span class="done" data-done="d4"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.667%;width:16.667%"></i></span></a>
+    <a href="#d5" data-nav="d5"><span>5 · Agentes no Copilot Studio<span class="done" data-done="d5"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.667%;width:16.667%"></i></span></a>
+    <a href="#d1" data-nav="d1"><span>1 · Valor de negócio<span class="done" data-done="d1"></span></span><span class="pct">5–10%</span><span class="wbar"><i style="left:16.667%;width:16.667%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do PL-900 (skills measured de 24/jul/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Power Platform Fundamentals</div>
+  <h1>Plano de 7 dias</h1>
+  <p class="lead">Cerca de 1 a 2 horas por dia. O PL-900 é a porta de entrada da Power Platform: valor de negócio, Dataverse e administração de ambientes, Power Apps, Power Automate e agentes no Copilot Studio. A prova é conceitual: pede para escolher o recurso certo para cada cenário, não para escrever código. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>45 min</b><span>para responder, segundo a página da certificação</span></div>
+    <div class="fact"><b>5</b><span>domínios; quatro deles pesam 20–25% cada</span></div>
+    <div class="fact"><b>Não expira</b><span>certificações Fundamentals não precisam de renovação</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>Os nomes dos serviços aparecem em inglês mesmo na prova em português. Aprenda a diferença entre itens parecidos: <b>canvas x model-driven x Plans x code apps</b>, <b>fluxo de nuvem x fluxo de desktop</b>, <b>função de segurança x política de DLP</b>, <b>topic x conhecimento x tool</b>. O guia foi atualizado em 24/jul/2026 e a página da certificação avisa de uma nova atualização da versão em inglês em 18/dez/2026: veja <a href="#relatos" style="color:var(--accent)">o formato e o que mudou</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 5–10%</div>
+  <h1>Valor de negócio da Power Platform</h1>
+  <p class="lead">O que cada serviço da plataforma entrega ao negócio: Power Apps, Power Automate, Dataverse, conectores, Power Pages, IA generativa e Copilot Studio. É o domínio mais leve da prova, mas o vocabulário daqui sustenta todos os outros.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Serviços da Power Platform e o valor de Apps, Automate, Dataverse e conectores</h2>
+  <ul>
+    <li><b>Microsoft Power Platform</b> é um conjunto de serviços low-code para criar apps, automações, sites e agentes sobre dados compartilhados. O público típico é o <b>maker</b> (citizen developer), com apoio da TI para governança.</li>
+    <li><b>Power Apps:</b> cria aplicativos de negócio low-code (canvas, model-driven, Plans, code apps) e leva processos manuais para telas e formulários.</li>
+    <li><b>Power Automate:</b> automatiza processos com fluxos de nuvem (por API e conectores) e fluxos de desktop (RPA). Reduz tarefas repetitivas e integra serviços.</li>
+    <li><b>Dataverse:</b> armazena e gerencia dados em tabelas, com segurança, relacionamentos e lógica de negócio. É a base compartilhada por apps, fluxos, sites e agentes.</li>
+    <li><b>Conectores:</b> wrappers de API que dão acesso a serviços e dados (Microsoft 365, SQL Server, SharePoint e centenas de outros), usados por apps, fluxos e agentes sem código de integração. Também é possível criar um conector personalizado sobre uma API REST.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Valor de negócio</th><th>Exemplo</th></tr>
+    <tr><td><b>Power Apps</b></td><td>Substitui planilhas e papel por apps feitos pela própria área de negócio</td><td>App de inspeção de campo</td></tr>
+    <tr><td><b>Power Automate</b></td><td>Elimina trabalho manual e conecta sistemas</td><td>Aprovar despesa e avisar no Teams</td></tr>
+    <tr><td><b>Dataverse</b></td><td>Dados seguros, relacionados e reutilizáveis</td><td>Tabelas de clientes e pedidos</td></tr>
+    <tr><td><b>Conectores</b></td><td>Integração rápida com serviços e dados existentes</td><td>Ler SQL Server e postar no Teams</td></tr>
+  </table></div>
+
+  <h2 id="d1-2">2. Power Pages e IA generativa na plataforma</h2>
+  <ul>
+    <li><b>Power Pages:</b> cria sites externos, seguros e low-code, voltados a pessoas de fora da organização (clientes, parceiros, candidatos). Usa o Dataverse como base de dados. Aparece no guia como valor de negócio, não como domínio de construção.</li>
+    <li><b>IA generativa (Copilot):</b> permite descrever em linguagem natural o que se quer, para criar e editar apps, fluxos e tabelas. Acelera o começo da construção, mas o maker revisa e testa o resultado.</li>
+    <li>Recursos de IA generativa dependem de configuração do administrador, e alguns estão em preview; preview não é para produção.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Valor do Copilot Studio para criar agentes</h2>
+  <ul>
+    <li><b>Copilot Studio</b> é o estúdio low-code para criar e gerenciar <b>agentes</b>: assistentes de IA que conversam, consultam conhecimento da empresa e executam ações com ferramentas.</li>
+    <li>Valor: autoatendimento de clientes e funcionários, respostas a perguntas frequentes e automação de tarefas por conversa, com publicação em Teams, sites e outros canais.</li>
+    <li>Agentes podem usar o que a plataforma já oferece: Dataverse, conectores e fluxos como ferramentas.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Criar a interface de um app de negócio</td><td><b>Power Apps</b></td></tr>
+    <tr><td>Automatizar um processo entre serviços</td><td><b>Power Automate</b></td></tr>
+    <tr><td>Portal para pessoas de fora da organização</td><td><b>Power Pages</b></td></tr>
+    <tr><td>Repositório de dados compartilhado e seguro</td><td><b>Dataverse</b></td></tr>
+    <tr><td>Chat com respostas baseadas em documentos da empresa</td><td><b>Copilot Studio</b></td></tr>
+    <tr><td>IA gera o app inteiro sem revisão?</td><td>Não: é ponto de partida, o <b>maker</b> revisa</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 20–25%</div>
+  <h1>Dataverse e administração da Power Platform</h1>
+  <p class="lead">Como o Dataverse organiza os dados (tabelas, colunas, relacionamentos, forms, views e lógica) e como a plataforma é administrada: ambientes, segurança, DLP, privacidade, acessibilidade, monitoramento e ALM com soluções e pipelines.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Dataverse x banco de dados tradicional</h2>
+  <ul>
+    <li><b>Dataverse</b> é um armazenamento de dados gerenciado, na nuvem, integrado a Power Apps, Power Automate, Power Pages, Copilot Studio e Dynamics 365.</li>
+    <li>Dados ficam em <b>tabelas</b> (linhas e colunas), com <b>relacionamentos</b>, segurança por funções, auditoria e lógica de negócio.</li>
+    <li>O Dataverse armazena também arquivos e imagens e oferece busca. Tabelas virtuais exibem dados externos sem copiá-los.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Aspecto</th><th>Banco de dados tradicional</th><th>Dataverse</th></tr>
+    <tr><td>Infraestrutura</td><td>Servidor, patches e backup sob sua responsabilidade</td><td>Serviço gerenciado pela Microsoft</td></tr>
+    <tr><td>Segurança</td><td>Montada por você (logins, permissões)</td><td>Integrada: Entra ID, funções de segurança, linha e coluna</td></tr>
+    <tr><td>Lógica de negócio</td><td>Código (procedimentos, aplicações)</td><td>Regras de negócio, colunas de fórmula, fluxos e, se preciso, código</td></tr>
+    <tr><td>Uso com apps e fluxos</td><td>Via conector e configuração</td><td>Nativo na Power Platform</td></tr>
+    <tr><td>Quem constrói</td><td>Especialista em banco de dados</td><td>Makers, com apoio da TI</td></tr>
+  </table></div>
+
+  <h2 id="d2-2">2. Tabelas, colunas e relacionamentos</h2>
+  <ul>
+    <li><b>Tipos de tabela:</b> padrão (dados no Dataverse), <b>atividade</b> (e-mail, compromisso, tarefa), <b>virtual</b> (dados externos em tempo real) e <b>elástica</b> (grande volume e escala horizontal).</li>
+    <li><b>Colunas:</b> texto, número, data e hora, <b>choice</b> (opções fixas), sim/não, moeda, arquivo, imagem, <b>lookup</b> (referência a outra tabela), <b>autonumber</b> e colunas de <b>fórmula</b>.</li>
+    <li><b>Relacionamentos:</b> <b>um-para-muitos (1:N)</b>, <b>muitos-para-um (N:1)</b>, ambos criados por uma coluna lookup, e <b>muitos-para-muitos (N:N)</b>.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Relacionamento</th><th>Exemplo</th></tr>
+    <tr><td><b>1:N</b> (a partir do lado "um")</td><td>Uma conta tem vários contatos</td></tr>
+    <tr><td><b>N:1</b> (a partir do lado "muitos")</td><td>Cada contato pertence a uma conta (lookup)</td></tr>
+    <tr><td><b>N:N</b></td><td>Alunos e cursos: cada aluno em vários cursos e cada curso com vários alunos</td></tr>
+  </table></div>
+
+  <h2 id="d2-3">3. Forms, views e lógica de negócio (Power Fx)</h2>
+  <ul>
+    <li><b>Form:</b> layout dos campos de <b>uma linha</b> (principal, criação rápida, visualização rápida, card). <b>View:</b> consulta salva que define colunas, filtro e ordenação de uma <b>lista</b> de linhas.</li>
+    <li><b>Lógica de negócio</b> no Dataverse, do low-code ao código: <b>regras de negócio</b> (obrigatório, valor padrão, mostrar ou ocultar, validar), <b>colunas de fórmula</b> com <b>Power Fx</b>, <b>fluxos</b> do Power Automate e, para cenários complexos, código (plug-ins).</li>
+    <li><b>Power Fx</b> é a linguagem de fórmulas low-code, inspirada no Excel, usada em canvas apps, em colunas de fórmula do Dataverse e em outros pontos da plataforma.</li>
+  </ul>
+  <pre><code>// Coluna de fórmula (Power Fx): calcula a partir de outras colunas da linha
+Horas * 'Valor hora'</code></pre>
+
+  <h2 id="d2-4">4. IA para criar e editar tabelas, colunas e relacionamentos</h2>
+  <ul>
+    <li>O <b>Copilot</b> permite descrever em linguagem natural a tabela, as colunas e os relacionamentos desejados e gera um ponto de partida que o maker revisa e edita.</li>
+    <li>A IA acelera o desenho do modelo de dados, mas não substitui a revisão: tipo de coluna, relacionamento e nomes continuam sob responsabilidade do maker.</li>
+  </ul>
+
+  <h2 id="d2-5">5. Ambientes</h2>
+  <ul>
+    <li><b>Ambiente (environment):</b> espaço que separa e protege apps, fluxos, agentes e dados. Cada ambiente pode ter no máximo um banco Dataverse, e fica em uma região.</li>
+    <li>Ambientes permitem separar <b>desenvolvimento, teste e produção</b>, e aplicar segurança e políticas por ambiente.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Tipo</th><th>Uso</th></tr>
+    <tr><td><b>Production</b></td><td>Cargas de trabalho reais</td></tr>
+    <tr><td><b>Sandbox</b></td><td>Desenvolvimento e teste, com cópia e redefinição</td></tr>
+    <tr><td><b>Developer</b></td><td>Uso individual de construção e teste (por exemplo, pelo Power Apps Developer Plan), não para produção</td></tr>
+    <tr><td><b>Default</b></td><td>Um por tenant, não pode ser excluído, todos os usuários podem criar nele; evite soluções críticas</td></tr>
+    <tr><td><b>Trial</b></td><td>Avaliação por tempo limitado</td></tr>
+    <tr><td><b>Teams</b></td><td>Criado para apps e agentes dentro do Microsoft Teams</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Managed Environments:</b> recursos premium de governança, como limites de compartilhamento, aplicação do solution checker e insights de uso para administradores. Pipelines da Power Platform dependem de ambientes gerenciados nos destinos.</li>
+  </ul>
+
+  <h2 id="d2-6">6. Modelo de segurança e DLP</h2>
+  <ul>
+    <li><b>Autenticação:</b> Microsoft Entra ID. <b>Autorização:</b> no ambiente, quem pode entrar e criar (funções do ambiente); nos dados do Dataverse, <b>funções de segurança</b> (security roles) atribuídas a usuários e equipes.</li>
+    <li>Funções de segurança agrupam <b>privilégios</b> (criar, ler, gravar, excluir, anexar, compartilhar) e níveis de acesso. Há também segurança por unidade de negócio, por equipe, por linha e por coluna.</li>
+    <li>Princípio do <b>privilégio mínimo</b>: conceder só o necessário.</li>
+    <li><b>Políticas de DLP (data policies):</b> classificam conectores em grupos (negócio, não negócio e bloqueados) e impedem que apps e fluxos combinem conectores de grupos diferentes ou usem os bloqueados. Podem ser aplicadas ao tenant ou a ambientes.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Quero</th><th>Use</th></tr>
+    <tr><td>Controlar quem lê e altera dados do Dataverse</td><td><b>Security roles</b></td></tr>
+    <tr><td>Impedir mistura de conectores corporativos e pessoais</td><td><b>Política de DLP</b></td></tr>
+    <tr><td>Autenticar usuários</td><td><b>Microsoft Entra ID</b></td></tr>
+    <tr><td>Limitar compartilhamento e ver uso semanal</td><td><b>Managed Environments</b></td></tr>
+  </table></div>
+
+  <h2 id="d2-7">7. Privacidade, acessibilidade, monitoramento e análise</h2>
+  <ul>
+    <li><b>Privacidade:</b> a região do ambiente, a segurança por funções e as políticas de dados ajudam a atender requisitos de privacidade e de residência de dados.</li>
+    <li><b>Acessibilidade:</b> no Power Apps Studio, o verificador de aplicativo (App checker) tem uma guia de acessibilidade que aponta problemas como falta de rótulo acessível e de texto alternativo. Boas práticas: contraste, navegação por teclado e rótulos para leitores de tela.</li>
+    <li><b>Monitoramento e análise:</b> o <b>Power Platform admin center</b> é o portal central: ambientes, capacidade, políticas, análises de uso de apps e fluxos e suporte.</li>
+  </ul>
+
+  <h2 id="d2-8">8. ALM: soluções e pipelines</h2>
+  <ul>
+    <li><b>ALM (application lifecycle management):</b> gerenciar criação, teste, implantação e manutenção das soluções.</li>
+    <li><b>Solução:</b> contêiner que empacota tabelas, apps, fluxos e outros componentes para mover entre ambientes. <b>Não gerenciada</b> (unmanaged) é a de desenvolvimento, editável; <b>gerenciada</b> (managed) é a de implantação, com componentes bloqueados e que pode ser removida por inteiro.</li>
+    <li><b>Pipelines da Power Platform:</b> automatizam a implantação de soluções entre ambientes (por exemplo, desenvolvimento, teste e produção) em uma experiência guiada, com um ambiente host que guarda a configuração. Os ambientes de destino precisam ser gerenciados.</li>
+    <li>O <b>solution checker</b> analisa a solução em busca de problemas de qualidade.</li>
+  </ul>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Muitos alunos em muitos cursos</td><td><b>N:N</b></td></tr>
+    <tr><td>Lookup cria qual relacionamento?</td><td><b>Muitos-para-um</b> (a partir da tabela com a coluna)</td></tr>
+    <tr><td>Dados externos sem copiar</td><td>Tabela <b>virtual</b></td></tr>
+    <tr><td>Campo obrigatório sob condição, sem código</td><td><b>Regra de negócio</b></td></tr>
+    <tr><td>Valor calculado a partir de outras colunas</td><td>Coluna de <b>fórmula</b> (Power Fx)</td></tr>
+    <tr><td>Form x view</td><td>Form = uma linha; view = lista de linhas</td></tr>
+    <tr><td>Ambiente de teste com copiar e redefinir</td><td><b>Sandbox</b></td></tr>
+    <tr><td>Ambiente default</td><td>Um por tenant; <b>não</b> pode ser excluído</td></tr>
+    <tr><td>Quem pode usar um conector</td><td>Decidido pela <b>DLP</b>; funções de segurança controlam dados</td></tr>
+    <tr><td>Mover solução entre ambientes de forma guiada</td><td><b>Pipelines</b></td></tr>
+    <tr><td>Solução de produção</td><td><b>Gerenciada</b>; a de desenvolvimento é não gerenciada</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 20–25%</div>
+  <h1>Power Apps</h1>
+  <p class="lead">Os tipos de app, quando usar cada um e como construir um app básico: canvas apps, model-driven apps, Plans, code apps e a criação assistida por IA, inclusive a experiência vibe.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Capacidades e casos de uso do Power Apps</h2>
+  <ul>
+    <li><b>Power Apps</b> é o conjunto de serviços e ferramentas para criar apps de negócio low-code, com acesso a dados do Dataverse e de centenas de conectores.</li>
+    <li>Apps rodam no navegador, no celular e no Teams, e podem ser incorporados em outros apps.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Opção</th><th>Ideia central</th><th>Quando escolher</th></tr>
+    <tr><td><b>Canvas app</b></td><td>Você desenha a interface e escreve fórmulas Power Fx</td><td>Tarefa específica, interface sob medida, várias fontes de dados</td></tr>
+    <tr><td><b>Model-driven app</b></td><td>Interface gerada a partir do modelo de dados do Dataverse</td><td>Processos e dados complexos e relacionais</td></tr>
+    <tr><td><b>Plans (Plan designer)</b></td><td>Descreve o caso de uso e a IA gera uma solução inteira</td><td>Ponto de partida de uma solução completa</td></tr>
+    <tr><td><b>Code apps</b></td><td>App web em código (React, Vue) rodando na plataforma gerenciada</td><td>Desenvolvedores que querem controle total da interface em código</td></tr>
+  </table></div>
+
+  <h2 id="d3-2">2. Canvas apps</h2>
+  <ul>
+    <li>Começam de uma tela em branco, de um modelo ou de dados. O maker arrasta <b>controles</b> (galeria, formulário, botão, caixa de texto) e controla o layout.</li>
+    <li>O comportamento vem de <b>fórmulas Power Fx</b> nas propriedades dos controles (por exemplo, <code>OnSelect</code> de um botão e <code>Items</code> de uma galeria).</li>
+    <li>Conectam-se a Dataverse, SharePoint, SQL Server, Excel e muitas outras fontes por conectores.</li>
+    <li>Casos de uso: app de inspeção, checklist, registro de ocorrências, catálogos, apps móveis com câmera e localização.</li>
+  </ul>
+  <pre><code>Filter(Tarefas, StartsWith(Nome, TextInput1.Text))        // Items da galeria
+Patch(Tarefas, Defaults(Tarefas), {Nome: TextInput1.Text}) // cria um registro
+Navigate(TelaDetalhe)                                        // OnSelect: troca de tela</code></pre>
+
+  <h2 id="d3-3">3. Model-driven apps</h2>
+  <ul>
+    <li>Baseados no <b>Dataverse</b>: o app é montado a partir de <b>tabelas, forms, views, gráficos e dashboards</b>, com navegação (site map) e interface responsiva.</li>
+    <li>Incluem recursos de processo, como <b>business process flows</b>, que guiam o usuário por etapas.</li>
+    <li>Casos de uso: gestão de relacionamento com clientes, atendimento, processos de vendas e outros apps centrados em dados relacionais.</li>
+    <li><b>Canvas x model-driven:</b> no canvas você desenha; no model-driven você configura componentes e a interface é gerada.</li>
+  </ul>
+
+  <h2 id="d3-4">4. Plans (Plan designer)</h2>
+  <ul>
+    <li>Ferramenta <b>copilot-first</b>: descreva o caso de uso em linguagem natural, anexe imagens (fluxos de processo, capturas de apps legados) e a IA gera uma solução com <b>tabelas do Dataverse, canvas apps, model-driven apps, sites do Power Pages, fluxos e agentes</b>.</li>
+    <li>Exige um ambiente com <b>Dataverse</b>. A documentação oficial chama o recurso de <i>plans in Power Apps</i>; o guia de estudo usa o nome Plan designer.</li>
+    <li>O resultado é um ponto de partida: o maker revisa, ajusta e testa.</li>
+  </ul>
+
+  <h2 id="d3-5">5. Code apps</h2>
+  <ul>
+    <li>Permitem que desenvolvedores criem apps web em um IDE <b>code-first</b> (como o Visual Studio Code), com frameworks como React e Vue, e os executem na Power Platform.</li>
+    <li>Recursos: autenticação e autorização com <b>Microsoft Entra</b>, acesso a fontes de dados e a mais de 1.500 conectores chamados do JavaScript, hospedagem na plataforma e <b>respeito às políticas</b> do ambiente (limites de compartilhamento, acesso condicional, DLP).</li>
+    <li>Pré-requisitos: IDE, <b>Node.js</b>, npm, Git e a <b>Power Apps CLI</b>. Um administrador precisa <b>habilitar code apps</b> no ambiente. Usuários finais precisam de licença Power Apps Premium (ou equivalente descrito na página oficial).</li>
+  </ul>
+
+  <h2 id="d3-6">6. Construir apps básicos com o Power Apps</h2>
+  <ul>
+    <li><b>Caminhos para começar:</b> a partir de dados (por exemplo, uma tabela do Dataverse ou uma lista do SharePoint), de um modelo, de uma tela em branco ou descrevendo o app ao Copilot.</li>
+    <li><b>Fluxo básico no canvas:</b> criar o app, conectar a fonte de dados, ajustar telas e controles, escrever fórmulas, testar em modo de execução, <b>salvar</b>, <b>publicar</b> e <b>compartilhar</b>. Salvar não publica, e quem recebe o app também precisa de acesso aos dados.</li>
+    <li><b>Fluxo básico no model-driven:</b> escolher as tabelas, montar a navegação, selecionar forms e views, salvar e publicar.</li>
+  </ul>
+
+  <h2 id="d3-7">7. IA para criar apps e a experiência vibe</h2>
+  <ul>
+    <li><b>Copilot no Power Apps:</b> o maker descreve o app de que precisa e recebe um app e um modelo de dados como ponto de partida, tanto para canvas quanto para model-driven. Recursos de IA generativa estáveis ficam ativos por padrão; alguns estão em preview.</li>
+    <li><b>Experiência vibe:</b> reúne plano, dados e app em um espaço único, gerando tudo a partir de uma descrição e mantendo as partes sincronizadas. A página oficial a descreve como preview, indisponível em ambiente default, e traz o aviso de que o <b>Power Apps Vibe está sendo aposentado</b>, com orientação de migração. O guia de estudo ainda a lista, então conheça o conceito.</li>
+    <li>Em qualquer caso, a IA gera um ponto de partida: revise, teste e proteja o app.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Interface desenhada controle a controle</td><td><b>Canvas app</b></td></tr>
+    <tr><td>Interface gerada do modelo de dados</td><td><b>Model-driven app</b> (exige Dataverse)</td></tr>
+    <tr><td>Descrever o processo e receber uma solução completa</td><td><b>Plans</b></td></tr>
+    <tr><td>App em React no VS Code rodando na plataforma</td><td><b>Code apps</b></td></tr>
+    <tr><td>Quem habilita code apps</td><td>O <b>administrador</b>, no ambiente</td></tr>
+    <tr><td>Salvar x publicar</td><td>Só <b>publicar</b> entrega a nova versão aos usuários</td></tr>
+    <tr><td>Linguagem de fórmulas do canvas</td><td><b>Power Fx</b></td></tr>
+    <tr><td>Vibe</td><td>Preview, e a documentação anuncia a <b>aposentadoria</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 20–25%</div>
+  <h1>Power Automate</h1>
+  <p class="lead">Fluxos de nuvem e de desktop, cenários com aprovações, Teams, Outlook, SharePoint, Forms e documentos, a anatomia de um fluxo (conectores, gatilhos e ações) e o uso de IA para criar e alterar fluxos.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Casos de uso e capacidades do Power Automate</h2>
+  <ul>
+    <li><b>Power Automate</b> automatiza processos repetitivos e conecta serviços, com pouco ou nenhum código, usando um designer visual e muitos conectores.</li>
+    <li>Tipos de fluxo: <b>fluxos de nuvem</b> (disparados automaticamente, manualmente ou por agenda), <b>fluxos de desktop</b> (automação de tarefas em web e desktop) e, em preview, ações generativas.</li>
+    <li>Casos de uso: notificações, cópia de arquivos, aprovações, integração entre sistemas, entrada de dados em sistemas legados.</li>
+  </ul>
+
+  <h2 id="d4-2">2. Fluxos de nuvem x fluxos de desktop</h2>
+  <div class="tbl"><table>
+    <tr><th>Tipo</th><th>Como inicia</th><th>Quando usar</th></tr>
+    <tr><td><b>Nuvem automatizado</b></td><td>Evento (chega um e-mail, item é criado)</td><td>Reagir a eventos em serviços com conector</td></tr>
+    <tr><td><b>Nuvem instantâneo</b></td><td>Manual: botão, app ou Teams</td><td>Ação sob demanda do usuário</td></tr>
+    <tr><td><b>Nuvem agendado</b></td><td>Horário ou recorrência (Recurrence)</td><td>Relatórios e rotinas periódicas</td></tr>
+    <tr><td><b>Desktop (RPA)</b></td><td>Executado no Windows, por pessoa ou por um fluxo de nuvem</td><td>Apps legados sem API, interface web ou desktop, cliques e digitação</td></tr>
+  </table></div>
+  <ul>
+    <li>Fluxos de desktop são criados no <b>Power Automate para desktop</b>, com ações de arrastar e soltar ou gravação. Um fluxo de nuvem pode acionar um de desktop.</li>
+    <li>Regra prática: tem conector ou API, use <b>nuvem</b>; só existe interface, use <b>desktop</b>.</li>
+  </ul>
+
+  <h2 id="d4-3">3. Aprovações, Teams, Outlook, SharePoint, Forms e documentos</h2>
+  <ul>
+    <li><b>Aprovações:</b> a ação <code>Start and wait for an approval</code> envia a solicitação, notifica os aprovadores e pausa o fluxo até a resposta. Há quatro tipos: <b>Approve/Reject: Everyone must approve</b>, <b>Approve/Reject: First to respond</b> e duas variações de <b>Custom Responses</b> (esperar todas as respostas ou uma).</li>
+    <li><b>Teams:</b> postar mensagens e cartões em canais e chats, e usar o Teams como ponto de aprovação.</li>
+    <li><b>Outlook:</b> gatilhos como <code>When a new email arrives</code> e ações como <code>Send an email</code>.</li>
+    <li><b>SharePoint:</b> reagir a itens e arquivos novos ou alterados, por exemplo para iniciar uma aprovação de documento.</li>
+    <li><b>Forms:</b> gatilho <code>When a new response is submitted</code>, seguido da obtenção dos detalhes da resposta.</li>
+    <li><b>Automação de documentos:</b> modelos de IA, como os do AI Builder, extraem campos de faturas e formulários, e o fluxo usa os dados nas etapas seguintes.</li>
+  </ul>
+
+  <h2 id="d4-4">4. Conectores, gatilhos e ações</h2>
+  <ul>
+    <li><b>Conector:</b> wrapper de API que expõe os recursos de um serviço. Pode ser padrão, premium ou personalizado (sobre uma API REST).</li>
+    <li><b>Gatilho (trigger):</b> o evento que inicia o fluxo. <b>Ação:</b> o que o fluxo faz depois. Um fluxo de nuvem tem um gatilho e uma ou mais ações.</li>
+    <li>Cada conector usa uma <b>conexão</b> autenticada. Controles de fluxo: <b>Condition</b> (ramos sim e não), <b>Apply to each</b> (laço), variáveis e expressões.</li>
+    <li>Políticas de DLP determinam quais conectores podem ser usados juntos.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Exemplo</th><th>Gatilho</th><th>Ações</th></tr>
+    <tr><td>Anexo de e-mail para o SharePoint</td><td>When a new email arrives</td><td>Create file, Post message in Teams</td></tr>
+    <tr><td>Pedido de aprovação</td><td>When an item is created (SharePoint)</td><td>Start and wait for an approval, Condition, Send an email</td></tr>
+    <tr><td>Relatório semanal</td><td>Recurrence</td><td>Get rows, Send an email</td></tr>
+  </table></div>
+
+  <h2 id="d4-5">5. IA para criar e modificar fluxos de nuvem e de desktop</h2>
+  <ul>
+    <li><b>Copilot em fluxos de nuvem:</b> descreva o que o fluxo deve fazer (<code>Create with Copilot</code>) e ele gera gatilho e ações, configura conexões e parâmetros, responde a pedidos de alteração (atualizar ou substituir ações) e responde a perguntas sobre o fluxo. Está disponível no novo designer. Confira as conexões e teste antes de ativar.</li>
+    <li><b>Copilot em fluxos de desktop:</b> criar fluxos por linguagem natural, gravar com Copilot, reparar erros de automação, analisar a atividade e responder a perguntas. Vários desses recursos estão em preview.</li>
+    <li>O Copilot é otimizado para inglês e pode ser desligado pelo administrador conforme as regras da região.</li>
+  </ul>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Reage a um evento sozinho</td><td>Fluxo de nuvem <b>automatizado</b></td></tr>
+    <tr><td>Botão que o usuário toca</td><td>Fluxo de nuvem <b>instantâneo</b></td></tr>
+    <tr><td>Todo dia às 8h</td><td>Fluxo <b>agendado</b></td></tr>
+    <tr><td>Sistema legado sem API</td><td>Fluxo de <b>desktop</b> (RPA)</td></tr>
+    <tr><td>Todos precisam aprovar</td><td><b>Everyone must approve</b></td></tr>
+    <tr><td>A primeira resposta decide</td><td><b>First to respond</b></td></tr>
+    <tr><td>Gatilho x ação</td><td>Gatilho <b>inicia</b>; ação <b>executa</b></td></tr>
+    <tr><td>Extrair campos de uma fatura</td><td>IA de documentos (<b>AI Builder</b>)</td></tr>
+    <tr><td>Fluxo gerado por Copilot</td><td>Revisar conexões e testar antes de usar</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D5 ============ -->
+<section data-view="d5" class="col" hidden>
+  <div class="eyebrow">Domínio 5 · 20–25%</div>
+  <h1>Agentes no Copilot Studio</h1>
+  <p class="lead">Como construir, orientar, ampliar, publicar, gerenciar, monitorar e avaliar agentes: instruções, topics, fontes de conhecimento, tools (inclusive MCP e agent flows), canais, Microsoft Agent 365, análises e avaliações. Este é um grupo novo no guia de julho de 2026.</p>
+  <div class="bm" data-d="d5"></div>
+
+  <h2 id="d5-1">1. Construir agentes e casos de uso</h2>
+  <ul>
+    <li><b>Copilot Studio</b> é um estúdio gráfico low-code para criar e gerenciar agentes e fluxos de trabalho e publicá-los onde os usuários já trabalham.</li>
+    <li><b>Agente:</b> assistente de IA que segue <b>instruções</b>, usa <b>conhecimento</b> e <b>tools</b> para agir, e decide o melhor próximo passo conforme o contexto. Pode ser criado descrevendo-o em linguagem natural e testado antes de publicar.</li>
+    <li><b>Conversacional x autônomo:</b> o conversacional responde a mensagens; o autônomo age a partir de eventos e gatilhos.</li>
+    <li><b>Harnesses:</b> a documentação descreve motores de execução (Microsoft Copilot, Customer Conversation e o padrão, para agentes baseados em regras e conversas estruturadas). Os conceitos de topics e orquestração abaixo se referem ao harness padrão.</li>
+    <li>Casos de uso: atendimento ao cliente, autoatendimento de RH e TI, ajuda em vendas, perguntas frequentes e automação de tarefas por conversa.</li>
+  </ul>
+
+  <h2 id="d5-2">2. Caminhos de conversa com topics</h2>
+  <ul>
+    <li><b>Topic:</b> parte da conversa que define como o agente responde a um assunto. É composto por <b>nós</b> em uma tela de criação.</li>
+    <li><b>Nós comuns:</b> mensagem, pergunta (guarda a resposta em variável), cartão adaptável, condição, gerenciamento de variável, redirecionamento a outro topic, chamada de tool e resposta generativa.</li>
+    <li><b>Orquestração generativa:</b> o agente escolhe a melhor combinação de topics, tools e conhecimento com base nas <b>descrições</b>. <b>Orquestração clássica:</b> cada topic tem <b>frases de gatilho</b> (trigger phrases), e o agente usa NLU para escolher; a frase do usuário não precisa ser idêntica.</li>
+    <li><b>Topics de sistema</b> cobrem comportamentos essenciais, como escalar para uma pessoa e encerrar a conversa; todo agente novo já vem com um conjunto de topics.</li>
+  </ul>
+
+  <h2 id="d5-3">3. Fontes de conhecimento</h2>
+  <ul>
+    <li><b>Knowledge</b> fundamenta (grounding) as respostas do agente em dados da organização.</li>
+    <li>Fontes: <b>sites públicos</b>, <b>documentos</b> enviados (Dataverse), <b>SharePoint</b>, <b>Dataverse</b> e dados corporativos por <b>conectores</b>. Podem ser configuradas no nível do agente ou em um nó de resposta generativa dentro de um topic.</li>
+    <li>Nas fontes internas, o agente usa a <b>autenticação do usuário</b> (Entra ID): cada pessoa só vê o conteúdo a que já tem acesso.</li>
+  </ul>
+
+  <h2 id="d5-4">4. Tools, MCP e agent flows</h2>
+  <ul>
+    <li><b>Tools</b> são blocos que permitem ao agente interagir com sistemas externos e agir: ações de <b>conectores</b> (enviar e-mail, ler e gravar no Dataverse, postar no Teams), <b>agent flows</b>, prompts e servidores <b>MCP</b>. O agente decide quando usá-las, conforme a orquestração.</li>
+    <li><b>MCP (Model Context Protocol):</b> protocolo para conectar o agente a servidores que publicam <b>ferramentas, recursos</b> e prompts. As ferramentas aparecem automaticamente no agente e acompanham mudanças do servidor. Exige <b>orquestração generativa</b>. Conecte-se só a servidores <b>confiáveis</b>.</li>
+    <li><b>Agent flows:</b> fluxos criados no Copilot Studio, com experiência parecida com a do Power Automate. São <b>determinísticos</b> (mesma entrada, mesma saída) e podem rodar sozinhos ou ser anexados a um agente como tool, inclusive com passos de IA e de revisão humana.</li>
+  </ul>
+
+  <h2 id="d5-5">5. Publicar com canais</h2>
+  <ul>
+    <li><b>Canais:</b> locais onde o agente conversa com usuários, como Microsoft Teams, Microsoft Copilot, sites, aplicativos móveis e plataformas de mensagem.</li>
+    <li>É preciso <b>publicar</b> para o agente ficar disponível e <b>publicar de novo</b> a cada alteração; a publicação atualiza todos os canais conectados. O novo conteúdo aparece em uma nova sessão.</li>
+    <li><b>Autenticação:</b> por padrão, <b>Authenticate with Microsoft</b> (Entra ID em Teams, Power Apps e Microsoft Copilot). <b>No authentication</b> deixa qualquer pessoa com o link conversar, e o agente não poderá usar tools com credenciais do usuário. <b>Authenticate manually</b> serve a outros canais.</li>
+  </ul>
+
+  <h2 id="d5-6">6. Gerenciar agentes e Microsoft Agent 365</h2>
+  <ul>
+    <li><b>Compartilhar:</b> é possível dar permissão apenas de conversa a usuários, grupos de segurança ou à organização, ou convidar colaboradores com permissão de edição. Quem recebe precisa da licença exigida pelo Copilot Studio.</li>
+    <li><b>Governança:</b> ambientes, soluções, políticas de dados (DLP) e Managed Environments também valem para agentes.</li>
+    <li><b>Microsoft Agent 365:</b> plataforma de observabilidade de agentes, com uma visão única de agentes da Microsoft, de parceiros e de outras plataformas. Quatro pilares: <b>gestão</b> (agent registry e Agent Map no centro de administração do Microsoft 365), <b>governança</b>, <b>segurança</b> (Entra, Purview e Defender) e <b>valor de negócio</b> (uso e custo em Copilot Credits).</li>
+  </ul>
+
+  <h2 id="d5-7">7. Monitorar uso e adoção, e avaliar agentes</h2>
+  <ul>
+    <li><b>Monitor (análises):</b> resume métricas e uso dos componentes do agente. Os dados ficam por até 360 dias e as transcrições de sessões, por 28 dias. A atividade do painel de teste não aparece. O papel <b>Analytics Viewer</b> concede acesso só à página de análises.</li>
+    <li><b>Avaliação de agentes (agent evaluation):</b> gera conjuntos de testes que simulam cenários reais e mede <b>precisão, relevância e qualidade</b> das respostas. É repetível e cobre mais conversas que o teste manual no chat. Inclui avaliadores de segurança (conteúdo ofensivo, sexual, violência e autolesão), que apoiam, mas não garantem, a segurança do agente.</li>
+  </ul>
+
+  <h2 id="d5-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Orquestração generativa x clássica</td><td>Generativa usa <b>descrições</b>; clássica usa <b>frases de gatilho</b></td></tr>
+    <tr><td>Respostas baseadas em documentos da empresa</td><td><b>Knowledge</b> (fonte de conhecimento)</td></tr>
+    <tr><td>Executar ações em sistemas externos</td><td><b>Tools</b> (conectores, flows, MCP)</td></tr>
+    <tr><td>Requisito para usar MCP</td><td><b>Orquestração generativa</b></td></tr>
+    <tr><td>Passos fixos e previsíveis</td><td><b>Agent flow</b></td></tr>
+    <tr><td>Alterei o agente, e agora?</td><td><b>Publicar</b> de novo</td></tr>
+    <tr><td>Autenticação padrão</td><td><b>Authenticate with Microsoft</b></td></tr>
+    <tr><td>Agent 365 x Copilot Studio</td><td>Agent 365 <b>observa e governa</b>; Copilot Studio <b>cria</b></td></tr>
+    <tr><td>Medir qualidade de forma repetível</td><td><b>Agent evaluation</b></td></tr>
+    <tr><td>Atividade do painel de teste</td><td><b>Não</b> aparece no Monitor</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d5"></button><span class="spacer"></span><button data-quiz="d5">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Valor de negócio</option><option value="2" selected>2 · Dataverse e administração</option><option value="3">3 · Power Apps</option><option value="4">4 · Power Automate</option><option value="5">5 · Agentes no Copilot Studio</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer num ambiente de desenvolvimento da Power Platform</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">A prova é conceitual, mas construir uma tabela, um app, um fluxo e um agente fixa a diferença entre os recursos. Os labs usam o <b>Power Apps Developer Plan</b>, que oferece um ambiente de desenvolvimento gratuito com Dataverse, e usam só dados fictícios.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 ambiente Developer</b><span>exige conta escolar ou corporativa (Entra ID); apague os recursos no fim</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0. Use um ambiente de estudo, nunca o de produção da empresa, e nenhum dado real. O Lab 8 usa o Copilot Studio, que pode exigir trial ou licença: confira antes. Ao terminar, apague tabelas, apps, fluxos, políticas e agentes criados, ou o ambiente de teste.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d2">2 · Dataverse</button>
+    <button class="chipbtn" data-lf="d3">3 · Apps</button>
+    <button class="chipbtn" data-lf="d4">4 · Automate</button>
+    <button class="chipbtn" data-lf="d5">5 · Agentes</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">Os módulos são do caminho oficial <b>Explore the fundamentals of Microsoft Power Platform</b> (PL-900), mais páginas da documentação para os temas novos do guia (Plans, code apps, Copilot Studio e Agent 365). Marque quando concluir cada um.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O PL-900 (Microsoft Power Platform Fundamentals) leva à certificação <b>Microsoft Certified: Power Platform Fundamentals</b>, de nível iniciante e voltada ao papel de criador de apps (App Maker). Serve de ponto de partida para quem vai construir soluções com a Power Platform e pode preparar para certificações por função, mas não é pré-requisito para elas.</p>
+  <h2>O que as páginas oficiais dizem</h2>
+  <ul>
+    <li><b>Público:</b> quem quer entender como a Power Platform pode criar soluções de negócio sob medida, otimizar o uso de dados com Dataverse e conectores, acelerar resultados com apps com IA no Power Apps, automatizar processos com o Power Automate e criar agentes no Copilot Studio.</li>
+    <li><b>Duração:</b> a página da certificação informa <b>45 minutos</b> para responder. A prova é supervisionada (proctored) e pode ter componentes interativos.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idiomas:</b> inglês, espanhol, alemão, chinês simplificado, francês, coreano, japonês, <b>português (Brasil)</b>, russo, árabe (Arábia Saudita), chinês tradicional e italiano.</li>
+    <li><b>Validade:</b> certificações Fundamentals <b>não expiram</b>, segundo a página oficial de renovação.</li>
+    <li><b>Preço:</b> varia conforme o país ou região onde a prova é aplicada. Estudantes e educadores podem agendar pela Certiport.</li>
+    <li><b>Reprovação:</b> a primeira nova tentativa pode ser feita 24 horas depois; as seguintes seguem a política de retake.</li>
+    <li><b>Practice assessment:</b> nova experiência no AI Skills Navigator (<code>aka.ms/PL900-PA</code>), que se aproxima mais da experiência da prova; a versão antiga (<code>aka.ms/PL900-LearnPA</code>) continua disponível, mas não é mais atualizada. Sandbox do exame: <code>aka.ms/examdemo</code>.</li>
+    <li><b>Avaliação prática:</b> a página oficial oferece o sandbox do exame para ver os tipos de questão e os componentes interativos que a prova pode ter.</li>
+  </ul>
+  <h2>O que mudou em 24 de julho de 2026</h2>
+  <div class="tbl"><table>
+    <tr><th>Grupo de habilidades</th><th>Mudança no guia</th></tr>
+    <tr><td>Describe the business value of Microsoft Power Platform</td><td>Peso diminuiu; item sobre estender soluções de negócio foi removido</td></tr>
+    <tr><td>Manage the Microsoft Power Platform environment</td><td>Peso aumentou; Dataverse e administração e governança com mudança moderada</td></tr>
+    <tr><td>Demonstrate the capabilities of Power Apps</td><td>Peso diminuiu; construir canvas e model-driven saiu e entrou "como construir apps básicos" (novo)</td></tr>
+    <tr><td>Demonstrate the capabilities of Power Automate</td><td>Peso aumentou; componentes e construção de fluxos com mudança moderada</td></tr>
+    <tr><td>Power Pages (capacidades e criação de site)</td><td>Removido como grupo de habilidades</td></tr>
+    <tr><td>Describe features and capabilities of agents in Microsoft Copilot Studio</td><td>Grupo novo (construir, gerenciar e avaliar agentes)</td></tr>
+  </table></div>
+  <div class="note"><b>Atenção:</b> a página da certificação avisa que a versão em inglês será atualizada em <b>18 de dezembro de 2026</b> e manda consultar o guia de estudo para ver as mudanças. Estude pela lista atual de habilidades, confira o guia antes de agendar e desconfie de material anterior a julho de 2026, que ainda cobra Power Pages como grupo próprio.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano; os domínios 2 a 5 pesam 20–25% cada.</li>
+    <li>Faça o practice assessment oficial no dia 7 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e costumam trazer respostas desatualizadas. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900" target="_blank" rel="noopener">Guia oficial de estudo do PL-900 (Microsoft Learn, skills measured de 24/jul/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/" target="_blank" rel="noopener">Página da certificação Microsoft Certified: Power Platform Fundamentals</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification" target="_blank" rel="noopener">Renovação de certificações Microsoft</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/paths/pl-900-power-platform-fundamentals/" target="_blank" rel="noopener">Explore the fundamentals of Microsoft Power Platform (caminho de aprendizagem)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é uma confusão comum entre conceitos ou recursos parecidos.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Interface desenhada à mão x gerada do modelo</td><td><b>Canvas</b> x <b>model-driven</b> (exige Dataverse)</td></tr>
+    <tr><td>Descrever o processo e receber uma solução completa</td><td><b>Plans</b> (Plan designer)</td></tr>
+    <tr><td>App em React/VS Code na plataforma gerenciada</td><td><b>Code apps</b> (admin habilita no ambiente)</td></tr>
+    <tr><td>Fluxo por evento, botão ou agenda</td><td>Fluxo de <b>nuvem</b> (automatizado, instantâneo, agendado)</td></tr>
+    <tr><td>Sistema legado sem API</td><td>Fluxo de <b>desktop</b> (RPA)</td></tr>
+    <tr><td>Todos aprovam x a primeira resposta decide</td><td><b>Everyone must approve</b> x <b>First to respond</b></td></tr>
+    <tr><td>Lookup cria qual relacionamento?</td><td><b>Muitos-para-um</b></td></tr>
+    <tr><td>Alunos e cursos</td><td><b>Muitos-para-muitos</b></td></tr>
+    <tr><td>Dados externos sem copiar</td><td>Tabela <b>virtual</b></td></tr>
+    <tr><td>Campo obrigatório sob condição, sem código</td><td><b>Regra de negócio</b></td></tr>
+    <tr><td>Cálculo entre colunas no Dataverse</td><td>Coluna de <b>fórmula</b> (Power Fx)</td></tr>
+    <tr><td>Form x view</td><td>Form = uma linha; view = lista de linhas</td></tr>
+    <tr><td>Ambiente de teste com copiar e redefinir</td><td><b>Sandbox</b></td></tr>
+    <tr><td>Ambiente default</td><td>Um por tenant; <b>não</b> pode ser excluído</td></tr>
+    <tr><td>Quem lê e altera dados x quem usa qual conector</td><td><b>Security roles</b> x <b>DLP</b></td></tr>
+    <tr><td>Governança premium de ambientes</td><td><b>Managed Environments</b></td></tr>
+    <tr><td>Mover solução entre ambientes</td><td><b>Pipelines</b>; produção usa solução <b>gerenciada</b></td></tr>
+    <tr><td>Respostas do agente baseadas em documentos</td><td><b>Knowledge</b></td></tr>
+    <tr><td>Agente age em sistemas externos</td><td><b>Tools</b>: conectores, agent flows, MCP</td></tr>
+    <tr><td>Topic: orquestração clássica x generativa</td><td>Frases de gatilho x descrições</td></tr>
+    <tr><td>MCP exige</td><td><b>Orquestração generativa</b></td></tr>
+    <tr><td>Observar e governar todos os agentes</td><td><b>Microsoft Agent 365</b></td></tr>
+    <tr><td>Medir a qualidade das respostas de forma repetível</td><td><b>Agent evaluation</b></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>aplicativo de tela, aplicativo controlado por modelo</td><td>canvas app, model-driven app</td></tr>
+    <tr><td>fluxo de nuvem, fluxo de desktop</td><td>cloud flow, desktop flow</td></tr>
+    <tr><td>automação robótica de processos</td><td>robotic process automation (RPA)</td></tr>
+    <tr><td>gatilho, ação, conector</td><td>trigger, action, connector</td></tr>
+    <tr><td>função de segurança</td><td>security role</td></tr>
+    <tr><td>política de prevenção contra perda de dados</td><td>data loss prevention (DLP) policy</td></tr>
+    <tr><td>ambiente gerenciado</td><td>Managed Environment</td></tr>
+    <tr><td>solução gerenciada, não gerenciada</td><td>managed solution, unmanaged solution</td></tr>
+    <tr><td>gerenciamento do ciclo de vida do aplicativo</td><td>application lifecycle management (ALM)</td></tr>
+    <tr><td>tópicos, fontes de conhecimento</td><td>topics, knowledge sources</td></tr>
+    <tr><td>canais</td><td>channels</td></tr>
+    <tr><td>agente</td><td>agent</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>45 min</b></td><td>Tempo de prova informado na página da certificação</td></tr>
+    <tr><td class="num"><b>5–10%</b></td><td>Peso do domínio de valor de negócio</td></tr>
+    <tr><td class="num"><b>20–25%</b></td><td>Peso de cada um dos outros quatro domínios</td></tr>
+    <tr><td class="num"><b>4 tipos</b></td><td>Aprovações: Everyone must approve, First to respond e duas de Custom Responses</td></tr>
+    <tr><td class="num"><b>1 banco</b></td><td>Cada ambiente tem no máximo um banco Dataverse</td></tr>
+    <tr><td class="num"><b>4 pilares</b></td><td>Agent 365: gestão, governança, segurança e valor de negócio</td></tr>
+    <tr><td class="num"><b>360 / 28 dias</b></td><td>Retenção do Monitor do Copilot Studio: métricas / transcrições</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Espera mínima para refazer a prova após a primeira reprovação</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: não trave em nenhuma questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>sem API</i> → desktop flow; <i>interface sob medida</i> → canvas; <i>dados do Dataverse e processos</i> → model-driven; <i>impedir mistura de conectores</i> → DLP; <i>quem acessa dados</i> → security role; <i>base de conhecimento</i> → knowledge; <i>agir em outro sistema</i> → tool.</li>
+    <li>Desconfie de alternativas absolutas como “sempre” e “nunca”, a não ser em regras que você decorou (ambiente default não pode ser excluído; Fundamentals não expira).</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>

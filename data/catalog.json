@@ -486,7 +486,112 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/pl-900",
-   "status": "soon"
+   "status": "available",
+   "path": "pl-900/",
+   "storageKey": "pl900-estudo-v1",
+   "exam": "Microsoft Power Platform Fundamentals",
+   "description": "Valor de negócio da Power Platform, Dataverse, administração e governança de ambientes, Power Apps (canvas, model-driven, Plans e code apps), Power Automate (fluxos de nuvem e desktop) e agentes no Copilot Studio.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 9,
+    "simulados": 3,
+    "planDays": 7,
+    "planTasks": 45,
+    "labHours": 6,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Valor de negócio",
+      "questions": 10
+     },
+     {
+      "id": "d2",
+      "name": "Dataverse e administração",
+      "questions": 30
+     },
+     {
+      "id": "d3",
+      "name": "Power Apps",
+      "questions": 30
+     },
+     {
+      "id": "d4",
+      "name": "Power Automate",
+      "questions": 29
+     },
+     {
+      "id": "d5",
+      "name": "Agentes no Copilot Studio",
+      "questions": 29
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 25,
+      "domain": "d0",
+      "cost": "Power Platform developer plan (grátis, exige conta escolar ou corporativa do Microsoft Entra ID)"
+     },
+     {
+      "id": "l1",
+      "title": "Dataverse: tabelas, colunas e relacionamentos",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Grátis (ambiente Developer)"
+     },
+     {
+      "id": "l2",
+      "title": "Dataverse: forms, views, coluna de fórmula e regra de negócio",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Grátis (ambiente Developer)"
+     },
+     {
+      "id": "l3",
+      "title": "Ambientes, funções de segurança e política de DLP",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Grátis (ambiente Developer; funções de administrador do ambiente)"
+     },
+     {
+      "id": "l4",
+      "title": "Soluções, exportação e pipelines",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Grátis para solução; pipelines exigem ambientes gerenciados (licença premium)"
+     },
+     {
+      "id": "l5",
+      "title": "Canvas app sobre o Dataverse",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Grátis (ambiente Developer)"
+     },
+     {
+      "id": "l6",
+      "title": "Model-driven app e Plans",
+      "minutes": 40,
+      "domain": "d3",
+      "cost": "Grátis (ambiente Developer com Dataverse)"
+     },
+     {
+      "id": "l7",
+      "title": "Cloud flow com Dataverse, aprovação e condição",
+      "minutes": 45,
+      "domain": "d4",
+      "cost": "Grátis no ambiente Developer (conectores premium incluídos); e-mail do Outlook exige conta com caixa de correio"
+     },
+     {
+      "id": "l8",
+      "title": "Copilot Studio: agente com topic, conhecimento e teste",
+      "minutes": 50,
+      "domain": "d5",
+      "cost": "Trial ou licença do Copilot Studio (o uso é medido em créditos, confira os limites na página de licenciamento)"
+     }
+    ]
+   }
   },
   {
    "code": "SC-900",

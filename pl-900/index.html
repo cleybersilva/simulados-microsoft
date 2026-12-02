@@ -1,0 +1,1587 @@
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8>
+<script src="../assets/prefs.js"></script>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icons/icon.svg" type="image/svg+xml"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>PL-900 em 7 dias · Simulado e plano de estudo · Microsoft Certification Learning Hub</title>
+<meta name="description" content="Simulado gratuito para o exame PL-900 (Power Platform Fundamentals): plano de 7 dias, 128 questões comentadas em modo treino e prova, 9 laboratórios e pegadinhas. Material independente, em português.">
+<link rel="canonical" href="https://cleybersilva.github.io/simulados-microsoft/pl-900/">
+<meta property="og:title" content="Simulado PL-900 · Microsoft Certification Learning Hub">
+<meta property="og:description" content="Plano de 7 dias, 128 questões, 9 labs. Gratuito e em português.">
+<meta property="og:image" content="https://cleybersilva.github.io/simulados-microsoft/icons/og.png">
+<meta property="og:url" content="https://cleybersilva.github.io/simulados-microsoft/pl-900/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<style>
+/* Layout: study console — fixed blueprint sidebar (domains with weight bars) beside a single reading column; on phones the sidebar folds into a scrolling tab strip. */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#14202E; --muted:#576577; --line:#D7DEE7;
+  --accent:#0E6A87; --accent-soft:#DFEFF5; --warn:#A85107; --warn-soft:#FBEBD6;
+  --good:#1D7748; --good-soft:#DFF2E7; --bad:#B0233B; --bad-soft:#F8E1E6;
+  --code-bg:#E9EEF4;
+  --purple:#6B3FBF; --purple-soft:#EEE7FA; --accent-ink:#0E6A87; --surface2:#F7F9FB;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D131A; --surface:#141D27; --ink:#E4EAF1; --muted:#95A3B4; --line:#253140;
+  --accent:#55B6D4; --accent-soft:#11303B; --warn:#EFA650; --warn-soft:#382813;
+  --good:#52C38D; --good-soft:#11311F; --bad:#F27689; --bad-soft:#3A1720; --code-bg:#1C2733; --purple:#B794F6; --purple-soft:#2A2140; --accent-ink:#7FD0E8; --surface2:#18222E; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0D131A; --surface:#141D27; --ink:#E4EAF1; --muted:#95A3B4; --line:#253140;
+  --accent:#55B6D4; --accent-soft:#11303B; --warn:#EFA650; --warn-soft:#382813;
+  --good:#52C38D; --good-soft:#11311F; --bad:#F27689; --bad-soft:#3A1720; --code-bg:#1C2733; --purple:#B794F6; --purple-soft:#2A2140; --accent-ink:#7FD0E8; --surface2:#18222E; color-scheme:dark;}
+
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:15px/1.6 var(--f-body);margin:0}
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+aside{border-right:1px solid var(--line);padding-block:28px;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:20px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
+main{padding-block:32px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));min-width:0}
+.col{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+
+.brand{display:flex;flex-direction:column;gap:4px}
+.brand .code{font:700 34px/1 var(--f-display);letter-spacing:-.02em}
+.brand .sub{color:var(--muted);font-size:13px}
+.count{background:var(--accent-soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.count b{font:700 26px/1 var(--f-display);color:var(--accent)}
+.count span{font-size:12.5px;color:var(--muted)}
+.meter{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+
+nav{display:flex;flex-direction:column;gap:2px}
+.navlabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px;font-weight:600}
+nav a{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:14px}
+nav a:hover{background:var(--code-bg)}
+nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav a .pct{font:500 11.5px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+nav a .wbar{grid-column:1/-1;height:4px;background:var(--line);border-radius:99px;position:relative}
+nav a .wbar i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:99px;opacity:.75}
+nav a .done{color:var(--good);font-size:12px;margin-left:4px}
+.side-foot{margin-top:auto;font-size:12px;color:var(--muted)}
+.side-foot a{color:var(--accent)}
+
+h1{font:700 clamp(28px,4vw,38px)/1.1 var(--f-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font:700 21px/1.25 var(--f-display);margin:8px 0 0;text-wrap:balance}
+h3{font:600 15px/1.3 var(--f-body);margin:4px 0 0}
+p{margin:0;max-width:68ch}
+.lead{font-size:16.5px;color:var(--ink)}
+.eyebrow{font:500 12px var(--f-mono);color:var(--accent);letter-spacing:.04em}
+.muted{color:var(--muted)}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:68ch}
+code{font:500 .88em var(--f-mono);background:var(--code-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{font:13px/1.55 var(--f-mono);background:var(--code-bg);padding:14px 16px;border-radius:8px;margin:0;overflow-x:auto}
+pre code{background:none;padding:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px}
+.note b{color:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+
+button{font:600 14px var(--f-body);cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button.primary:hover{filter:brightness(1.08)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spacer{flex:1}
+
+/* day plan */
+.days{display:flex;flex-direction:column;gap:10px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 14px}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.day.past{opacity:.82}
+.day .dl{font:700 15px/1.2 var(--f-display);grid-row:span 3}
+.day .dl small{display:block;font:500 11px var(--f-mono);color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.day.today .dl small{color:var(--accent)}
+.day.exam{border-style:dashed}
+.day .dt{font-weight:600}
+.tasks{list-style:none;padding:0;gap:4px;margin-top:4px}
+.tasks label{display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-size:14px}
+.tasks input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.tasks input:checked+span{color:var(--muted);text-decoration:line-through}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font:700 24px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* steps (suggestion lifecycle) */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:s;max-width:none}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.steps li::before{content:counter(s);font:700 13px var(--f-mono);color:var(--muted);display:block}
+.steps li b{display:block}
+.steps li.filter{border-color:var(--accent);background:var(--accent-soft)}
+.steps li.filter::before{color:var(--accent)}
+
+/* quiz */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.mode h3{font:700 17px var(--f-display);margin:0}
+.mode p{font-size:13.5px;color:var(--muted)}
+.mode .row{margin-top:auto}
+select{font:14px var(--f-body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.qhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted)}
+.chip{font:500 11.5px var(--f-mono);padding:3px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.timer{font:600 15px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.timer.low{color:var(--bad)}
+.qtext{font:600 17px/1.45 var(--f-body)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;font-weight:400;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:11px 14px;line-height:1.45}
+.opt .k{font:600 13px var(--f-mono);color:var(--muted);padding-top:1px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{opacity:1;cursor:default}
+.fb{border-radius:10px;padding:12px 14px;font-size:14.5px}
+.fb.ok{background:var(--good-soft)} .fb.ok b{color:var(--good)}
+.fb.no{background:var(--bad-soft)} .fb.no b{color:var(--bad)}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.score .big{font:700 52px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.pass{font:600 13px var(--f-mono);padding:4px 10px;border-radius:99px}
+.pass.y{background:var(--good-soft);color:var(--good)} .pass.n{background:var(--bad-soft);color:var(--bad)}
+.dbar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:13.5px}
+.dbar .tr{height:8px;background:var(--line);border-radius:99px;position:relative;overflow:hidden}
+.dbar .tr i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:99px}
+.dbar .tr .line70{position:absolute;top:-2px;bottom:-2px;left:70%;width:2px;background:var(--ink);opacity:.5}
+.dbar span:last-child{font:500 12.5px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.review{display:flex;flex-direction:column;gap:10px}
+.rv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface);font-size:14px;display:flex;flex-direction:column;gap:6px}
+.rv.bad{border-left:3px solid var(--bad)} .rv.good{border-left:3px solid var(--good)}
+.history{font-size:13.5px}
+.empty{color:var(--muted);font-size:14px}
+
+.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mode .best{font:500 12.5px var(--f-mono);color:var(--muted)}
+.mode .best b{color:var(--ink)}
+.fb{display:flex;flex-direction:column;gap:8px;line-height:1.5}
+.fb .ans{font-size:15px}
+.fb a,.rv a{color:var(--accent);font-weight:600;text-decoration:none;font-size:14px}
+.fb a:hover,.rv a:hover{text-decoration:underline}
+/* recursos trazidos do GH-900 */
+.col>*{min-width:0}
+main .col>section.col,#chooser,#quiz{width:100%}
+.bm,.bmrow>div{min-width:0;overflow-wrap:anywhere}
+.count .sync{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+.count .sync.ok{color:var(--good)}
+.day.past .dl small{color:var(--good)}
+.day .dd{font-size:13px;color:var(--muted)}
+.tasks li{display:flex;align-items:flex-start;gap:4px;flex-wrap:wrap}
+.tasks li label{flex:1;min-width:0}
+.tasks .go{font-size:12.5px;color:var(--accent-ink);text-decoration:none;margin-left:6px;white-space:nowrap;padding-top:1px}
+.tasks button.go{border:0;background:none;padding:1px 0 0 6px;font:500 12.5px var(--f-body);cursor:pointer}
+.tasks .go:hover{text-decoration:underline}
+.exam-tip{border-left:3px solid var(--purple);background:var(--purple-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:14.5px;display:flex;flex-direction:column;gap:6px}
+.exam-tip b.t{color:var(--purple);font:600 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fact b{display:block;font:700 19px/1.15 var(--f-display);font-variant-numeric:tabular-nums}
+.fact span{font-size:12.5px;color:var(--muted)}
+.peg td:first-child{width:38%;font-weight:600}
+.bm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.bm .bmh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:600;font-size:14px}
+.bm .bmh span.muted{font-weight:400;font-size:12.5px}
+.bmrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;font-size:13.5px;padding:6px 0;border-top:1px solid var(--line)}
+.bmrow:first-of-type{border-top:0}
+.bmrow a{color:var(--ink);text-decoration:none}
+.bmrow a:hover{color:var(--accent-ink);text-decoration:underline}
+.bmrow label{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:12.5px;color:var(--muted);cursor:pointer}
+.bmrow label input,.ck{accent-color:var(--accent);width:15px;height:15px}
+.bmrow .ms{display:block;font-size:12px;color:var(--muted)}
+.bmrow .ms a{color:var(--accent-ink)}
+.bmrow .lablink{font-size:12px;color:var(--purple);font-weight:600;margin-left:6px}
+.chipbtn{font:500 13px var(--f-body);padding:6px 12px;border-radius:99px}
+.chipbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+details.lab{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0}
+details.lab[open]{border-color:var(--accent)}
+details.lab.done{opacity:.78}
+details.lab summary{cursor:pointer;list-style:none;padding:14px 16px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+details.lab summary::-webkit-details-marker{display:none}
+details.lab summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+details.lab summary .ln{font:700 13px var(--f-mono);color:var(--purple)}
+details.lab summary .lt{font:600 15.5px/1.3 var(--f-body)}
+details.lab summary .lm{font-size:12.5px;color:var(--muted);grid-column:2}
+details.lab summary .ok{font:600 12px var(--f-mono);color:var(--good)}
+details.lab .lb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)}
+details.lab ol{font-size:14.5px}
+details.lab .req{font:500 11.5px var(--f-mono);padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);margin-left:6px;display:inline-block;max-width:100%}
+details.lab .req.ent{background:var(--warn-soft);color:var(--warn)}
+details.lab .chk{background:var(--good-soft);border-radius:8px;padding:10px 12px;font-size:14px}
+details.lab .chk b{color:var(--good)}
+details.lab .pg{background:var(--purple-soft);border-radius:8px;padding:10px 12px;font-size:14px}
+details.lab .pg b{color:var(--purple)}
+details.lab .links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px}
+details.lab .links a{color:var(--accent-ink);text-decoration:none;font-weight:600}
+details.lab .links a:hover{text-decoration:underline}
+details.lab label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;font-weight:600}
+details.lab label input{accent-color:var(--good);width:17px;height:17px}
+.copyrow{display:flex;justify-content:flex-end}
+.copyrow button{font-size:12.5px;padding:5px 10px}
+@media (max-width:600px){.bmrow{grid-template-columns:minmax(0,1fr)}.bmrow label{white-space:normal}details.lab summary{grid-template-columns:44px minmax(0,1fr)}details.lab summary .ok{grid-column:2}}
+@media (max-width:700px){.vers{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding-block:18px 10px;padding-right:max(16px, env(safe-area-inset-right, 0px));padding-left:max(16px, env(safe-area-inset-left, 0px));gap:14px}
+  .brandrow{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+  nav{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:6px}
+  nav .navlabel{display:none}
+  nav a{white-space:nowrap;grid-template-columns:auto auto}
+  nav a .wbar{display:none}
+  .side-foot{display:none}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .modes,.stats{grid-template-columns:minmax(0,1fr)}
+  .dbar{grid-template-columns:110px minmax(0,1fr) 48px}
+  .day{grid-template-columns:minmax(0,1fr)}
+  .day .dl{grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Tema AI-200 · "cobalto": painel de controle escuro (sidebar fixa em tinta) ao lado de uma folha clara com
+   cantos retos, títulos marcados por régua lateral e blocos de código sempre escuros, como num terminal. */
+:root{
+  --bg:#F4F5FA; --surface:#FFFFFF; --surface2:#ECEEF7; --ink:#171A2B; --muted:#5A5F78; --line:#D9DCEA;
+  --accent:#3B3DCF; --accent-soft:#E5E6FB; --accent-ink:#3133B4;
+  --warn:#965800; --warn-soft:#FAEDD4; --good:#1C774A; --good-soft:#DCF0E4; --bad:#B0283A; --bad-soft:#F8DFE3;
+  --code-bg:#EAECF6; --purple:#0B7584; --purple-soft:#DAEFF1;
+  --side-bg:#14173A; --side-ink:#E8E9F8; --side-muted:#A4A8CC; --side-line:#2B2F5C; --side-hover:#1E2250; --side-accent:#A3A5FF; --side-good:#7EDDAA;
+  --pre-bg:#151832; --pre-ink:#E2E4FF; --pre-line:#2A2E55;
+  --f-display:"Sora", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
+  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF;
+  --warn:#EFAE55; --warn-soft:#38290F; --good:#58C991; --good-soft:#113121; --bad:#F27B8B; --bad-soft:#3A1620;
+  --code-bg:#1D2140; --purple:#5BC6D2; --purple-soft:#113139;
+  --side-bg:#090A17; --side-line:#1F2240; --side-hover:#161935;
+  --pre-bg:#0A0C1A; --pre-line:#22264A; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0D0F1F; --surface:#151830; --surface2:#1A1D39; --ink:#E5E7F5; --muted:#9B9FBE; --line:#292D4C;
+  --accent:#9496FF; --accent-soft:#24275A; --accent-ink:#B6B8FF;
+  --warn:#EFAE55; --warn-soft:#38290F; --good:#58C991; --good-soft:#113121; --bad:#F27B8B; --bad-soft:#3A1620;
+  --code-bg:#1D2140; --purple:#5BC6D2; --purple-soft:#113139;
+  --side-bg:#090A17; --side-line:#1F2240; --side-hover:#161935;
+  --pre-bg:#0A0C1A; --pre-line:#22264A; color-scheme:dark;}
+
+body{font:16px/1.6 var(--f-body)}
+h1{font-weight:700;letter-spacing:-.025em}
+h2{font:700 20px/1.3 var(--f-display);border-left:4px solid var(--accent);padding-left:12px;margin-top:14px}
+h3{font-family:var(--f-display);font-weight:600}
+.eyebrow{align-self:flex-start;background:var(--accent-soft);color:var(--accent-ink);padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.08em;font:600 11px var(--f-mono)}
+code{color:var(--accent-ink);background:var(--code-bg)}
+pre{background:var(--pre-bg);color:var(--pre-ink);border:1px solid var(--pre-line);border-radius:var(--r)}
+pre code{color:inherit}
+code,pre,.chip,.eyebrow{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0} /* <=> e <-> precisam aparecer literais */
+.tbl,.panel,.mode,.day,.stat,.fact,details.lab,.rv,.opt,.fb,.note,.exam-tip,button,select,.bm,.count{border-radius:var(--r)}
+th{background:var(--surface2);font-family:var(--f-mono);font-size:11px}
+.note,.exam-tip{border-left-width:4px}
+
+/* sidebar escura nos dois temas */
+aside{background:var(--side-bg);color:var(--side-ink);border-right:0}
+aside .brand .code{color:var(--side-ink);font-family:var(--f-mono);font-weight:500;letter-spacing:-.04em}
+aside .brand .code::before{content:"exam ";font:500 12px var(--f-mono);color:var(--side-accent);letter-spacing:.08em;vertical-align:super}
+aside .brand .sub,aside .navlabel,aside .side-foot{color:var(--side-muted)}
+aside .side-foot a{color:var(--side-accent)}
+aside .count{background:var(--side-hover);border:1px solid var(--side-line)}
+aside .count b{color:var(--side-accent)}
+aside .count span,aside .sync{color:var(--side-muted)}
+aside .sync{border-top-color:var(--side-line)}
+aside .sync.ok{color:var(--side-good)}
+aside .meter{background:var(--side-line)}
+aside .meter i{background:var(--side-accent)}
+nav a{color:var(--side-ink);border-radius:var(--r)}
+nav a:hover{background:var(--side-hover)}
+nav a[aria-current="page"]{background:var(--side-accent);color:var(--side-bg)}
+nav a .pct{color:var(--side-muted)}
+nav a[aria-current="page"] .pct{color:var(--side-bg)}
+nav a .wbar{background:var(--side-line)}
+nav a .wbar i{background:var(--side-accent);opacity:1}
+nav a .done{color:var(--side-good)}
+nav a[aria-current="page"] .done{color:var(--side-bg)}
+nav a:focus-visible{outline-color:var(--side-accent)}
+
+/* plano e cartões */
+.day{border-left:4px solid var(--line)}
+.day.today{border-color:var(--accent);border-left-color:var(--accent);box-shadow:none}
+.day.past{border-left-color:var(--good)}
+.day .dl{font-family:var(--f-mono);font-weight:500}
+.fact b,.stat b{color:var(--accent-ink);font-family:var(--f-display)}
+.mode h3{color:var(--accent-ink)}
+.chip{font-family:var(--f-mono);border-radius:4px}
+.qtext{font:600 18px/1.45 var(--f-body)}
+.opt .k{background:var(--surface2);border-radius:4px;text-align:center;padding:1px 0}
+.score .big{color:var(--accent-ink)}
+details.lab summary .ln{color:var(--accent-ink)}
+
+/* Central de acessibilidade do hub aplicada ao simulado (classes definidas por ../assets/prefs.js) */
+html.a11y-font body{zoom:var(--a11y-scale,1)}
+html.a11y-spacing body{line-height:1.9;letter-spacing:.03em;word-spacing:.12em}
+html.a11y-spacing p,html.a11y-spacing li{margin-bottom:.8em}
+html.a11y-reading-font{--f-body:"Atkinson Hyperlegible","Lexend",Verdana,Tahoma,sans-serif;--f-display:"Atkinson Hyperlegible","Lexend",Verdana,Tahoma,sans-serif}
+html.a11y-reading-font body,html.a11y-reading-font .qtext{font-family:var(--f-body)}
+html.a11y-contrast{--ink:#000;--muted:#1a1a1a;--line:#000;--bg:#fff;--surface:#fff;--surface2:#fff;--accent:#002f87;--accent-ink:#002f87;--side-bg:#000;--side-ink:#fff;--side-muted:#f0f0f0;--side-accent:#9fd8ff;--side-line:#fff}
+html.a11y-contrast[data-theme="dark"]{--ink:#fff;--muted:#f0f0f0;--line:#fff;--bg:#000;--surface:#000;--surface2:#000;--accent:#9fd8ff;--accent-ink:#9fd8ff}
+@media (prefers-color-scheme:dark){html.a11y-contrast:not([data-theme="light"]){--ink:#fff;--muted:#f0f0f0;--line:#fff;--bg:#000;--surface:#000;--surface2:#000;--accent:#9fd8ff;--accent-ink:#9fd8ff}}
+html.a11y-contrast .opt,html.a11y-contrast .panel,html.a11y-contrast .mode,html.a11y-contrast .day{border-width:2px}
+html.a11y-reduce-motion *,html.a11y-reduce-motion *::before,html.a11y-reduce-motion *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+html.a11y-focus aside .side-foot,html.a11y-focus aside .count{display:none}
+/* WCAG 2.2: contraste do status de sincronização e alvo mínimo de 24px nos links soltos */
+aside #syncst{color:var(--side-muted)}
+aside .side-foot a,.bmrow a,.lablink{display:inline-block;min-height:24px;line-height:24px;padding-block:2px}
+
+</style>
+
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">PL-900</span><span class="sub">Power Platform Fundamentals · 5 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 7 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 7 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d2" data-nav="d2"><span>2 · Dataverse e administração<span class="done" data-done="d2"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.667%;width:16.667%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Power Apps<span class="done" data-done="d3"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.667%;width:16.667%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Power Automate<span class="done" data-done="d4"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.667%;width:16.667%"></i></span></a>
+    <a href="#d5" data-nav="d5"><span>5 · Agentes no Copilot Studio<span class="done" data-done="d5"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.667%;width:16.667%"></i></span></a>
+    <a href="#d1" data-nav="d1"><span>1 · Valor de negócio<span class="done" data-done="d1"></span></span><span class="pct">5–10%</span><span class="wbar"><i style="left:16.667%;width:16.667%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do PL-900 (skills measured de 24/jul/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Power Platform Fundamentals</div>
+  <h1>Plano de 7 dias</h1>
+  <p class="lead">Cerca de 1 a 2 horas por dia. O PL-900 é a porta de entrada da Power Platform: valor de negócio, Dataverse e administração de ambientes, Power Apps, Power Automate e agentes no Copilot Studio. A prova é conceitual: pede para escolher o recurso certo para cada cenário, não para escrever código. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>45 min</b><span>para responder, segundo a página da certificação</span></div>
+    <div class="fact"><b>5</b><span>domínios; quatro deles pesam 20–25% cada</span></div>
+    <div class="fact"><b>Não expira</b><span>certificações Fundamentals não precisam de renovação</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>Os nomes dos serviços aparecem em inglês mesmo na prova em português. Aprenda a diferença entre itens parecidos: <b>canvas x model-driven x Plans x code apps</b>, <b>fluxo de nuvem x fluxo de desktop</b>, <b>função de segurança x política de DLP</b>, <b>topic x conhecimento x tool</b>. O guia foi atualizado em 24/jul/2026 e a página da certificação avisa de uma nova atualização da versão em inglês em 18/dez/2026: veja <a href="#relatos" style="color:var(--accent)">o formato e o que mudou</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 5–10%</div>
+  <h1>Valor de negócio da Power Platform</h1>
+  <p class="lead">O que cada serviço da plataforma entrega ao negócio: Power Apps, Power Automate, Dataverse, conectores, Power Pages, IA generativa e Copilot Studio. É o domínio mais leve da prova, mas o vocabulário daqui sustenta todos os outros.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Serviços da Power Platform e o valor de Apps, Automate, Dataverse e conectores</h2>
+  <ul>
+    <li><b>Microsoft Power Platform</b> é um conjunto de serviços low-code para criar apps, automações, sites e agentes sobre dados compartilhados. O público típico é o <b>maker</b> (citizen developer), com apoio da TI para governança.</li>
+    <li><b>Power Apps:</b> cria aplicativos de negócio low-code (canvas, model-driven, Plans, code apps) e leva processos manuais para telas e formulários.</li>
+    <li><b>Power Automate:</b> automatiza processos com fluxos de nuvem (por API e conectores) e fluxos de desktop (RPA). Reduz tarefas repetitivas e integra serviços.</li>
+    <li><b>Dataverse:</b> armazena e gerencia dados em tabelas, com segurança, relacionamentos e lógica de negócio. É a base compartilhada por apps, fluxos, sites e agentes.</li>
+    <li><b>Conectores:</b> wrappers de API que dão acesso a serviços e dados (Microsoft 365, SQL Server, SharePoint e centenas de outros), usados por apps, fluxos e agentes sem código de integração. Também é possível criar um conector personalizado sobre uma API REST.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Valor de negócio</th><th>Exemplo</th></tr>
+    <tr><td><b>Power Apps</b></td><td>Substitui planilhas e papel por apps feitos pela própria área de negócio</td><td>App de inspeção de campo</td></tr>
+    <tr><td><b>Power Automate</b></td><td>Elimina trabalho manual e conecta sistemas</td><td>Aprovar despesa e avisar no Teams</td></tr>
+    <tr><td><b>Dataverse</b></td><td>Dados seguros, relacionados e reutilizáveis</td><td>Tabelas de clientes e pedidos</td></tr>
+    <tr><td><b>Conectores</b></td><td>Integração rápida com serviços e dados existentes</td><td>Ler SQL Server e postar no Teams</td></tr>
+  </table></div>
+
+  <h2 id="d1-2">2. Power Pages e IA generativa na plataforma</h2>
+  <ul>
+    <li><b>Power Pages:</b> cria sites externos, seguros e low-code, voltados a pessoas de fora da organização (clientes, parceiros, candidatos). Usa o Dataverse como base de dados. Aparece no guia como valor de negócio, não como domínio de construção.</li>
+    <li><b>IA generativa (Copilot):</b> permite descrever em linguagem natural o que se quer, para criar e editar apps, fluxos e tabelas. Acelera o começo da construção, mas o maker revisa e testa o resultado.</li>
+    <li>Recursos de IA generativa dependem de configuração do administrador, e alguns estão em preview; preview não é para produção.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Valor do Copilot Studio para criar agentes</h2>
+  <ul>
+    <li><b>Copilot Studio</b> é o estúdio low-code para criar e gerenciar <b>agentes</b>: assistentes de IA que conversam, consultam conhecimento da empresa e executam ações com ferramentas.</li>
+    <li>Valor: autoatendimento de clientes e funcionários, respostas a perguntas frequentes e automação de tarefas por conversa, com publicação em Teams, sites e outros canais.</li>
+    <li>Agentes podem usar o que a plataforma já oferece: Dataverse, conectores e fluxos como ferramentas.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Criar a interface de um app de negócio</td><td><b>Power Apps</b></td></tr>
+    <tr><td>Automatizar um processo entre serviços</td><td><b>Power Automate</b></td></tr>
+    <tr><td>Portal para pessoas de fora da organização</td><td><b>Power Pages</b></td></tr>
+    <tr><td>Repositório de dados compartilhado e seguro</td><td><b>Dataverse</b></td></tr>
+    <tr><td>Chat com respostas baseadas em documentos da empresa</td><td><b>Copilot Studio</b></td></tr>
+    <tr><td>IA gera o app inteiro sem revisão?</td><td>Não: é ponto de partida, o <b>maker</b> revisa</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 20–25%</div>
+  <h1>Dataverse e administração da Power Platform</h1>
+  <p class="lead">Como o Dataverse organiza os dados (tabelas, colunas, relacionamentos, forms, views e lógica) e como a plataforma é administrada: ambientes, segurança, DLP, privacidade, acessibilidade, monitoramento e ALM com soluções e pipelines.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Dataverse x banco de dados tradicional</h2>
+  <ul>
+    <li><b>Dataverse</b> é um armazenamento de dados gerenciado, na nuvem, integrado a Power Apps, Power Automate, Power Pages, Copilot Studio e Dynamics 365.</li>
+    <li>Dados ficam em <b>tabelas</b> (linhas e colunas), com <b>relacionamentos</b>, segurança por funções, auditoria e lógica de negócio.</li>
+    <li>O Dataverse armazena também arquivos e imagens e oferece busca. Tabelas virtuais exibem dados externos sem copiá-los.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Aspecto</th><th>Banco de dados tradicional</th><th>Dataverse</th></tr>
+    <tr><td>Infraestrutura</td><td>Servidor, patches e backup sob sua responsabilidade</td><td>Serviço gerenciado pela Microsoft</td></tr>
+    <tr><td>Segurança</td><td>Montada por você (logins, permissões)</td><td>Integrada: Entra ID, funções de segurança, linha e coluna</td></tr>
+    <tr><td>Lógica de negócio</td><td>Código (procedimentos, aplicações)</td><td>Regras de negócio, colunas de fórmula, fluxos e, se preciso, código</td></tr>
+    <tr><td>Uso com apps e fluxos</td><td>Via conector e configuração</td><td>Nativo na Power Platform</td></tr>
+    <tr><td>Quem constrói</td><td>Especialista em banco de dados</td><td>Makers, com apoio da TI</td></tr>
+  </table></div>
+
+  <h2 id="d2-2">2. Tabelas, colunas e relacionamentos</h2>
+  <ul>
+    <li><b>Tipos de tabela:</b> padrão (dados no Dataverse), <b>atividade</b> (e-mail, compromisso, tarefa), <b>virtual</b> (dados externos em tempo real) e <b>elástica</b> (grande volume e escala horizontal).</li>
+    <li><b>Colunas:</b> texto, número, data e hora, <b>choice</b> (opções fixas), sim/não, moeda, arquivo, imagem, <b>lookup</b> (referência a outra tabela), <b>autonumber</b> e colunas de <b>fórmula</b>.</li>
+    <li><b>Relacionamentos:</b> <b>um-para-muitos (1:N)</b>, <b>muitos-para-um (N:1)</b>, ambos criados por uma coluna lookup, e <b>muitos-para-muitos (N:N)</b>.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Relacionamento</th><th>Exemplo</th></tr>
+    <tr><td><b>1:N</b> (a partir do lado "um")</td><td>Uma conta tem vários contatos</td></tr>
+    <tr><td><b>N:1</b> (a partir do lado "muitos")</td><td>Cada contato pertence a uma conta (lookup)</td></tr>
+    <tr><td><b>N:N</b></td><td>Alunos e cursos: cada aluno em vários cursos e cada curso com vários alunos</td></tr>
+  </table></div>
+
+  <h2 id="d2-3">3. Forms, views e lógica de negócio (Power Fx)</h2>
+  <ul>
+    <li><b>Form:</b> layout dos campos de <b>uma linha</b> (principal, criação rápida, visualização rápida, card). <b>View:</b> consulta salva que define colunas, filtro e ordenação de uma <b>lista</b> de linhas.</li>
+    <li><b>Lógica de negócio</b> no Dataverse, do low-code ao código: <b>regras de negócio</b> (obrigatório, valor padrão, mostrar ou ocultar, validar), <b>colunas de fórmula</b> com <b>Power Fx</b>, <b>fluxos</b> do Power Automate e, para cenários complexos, código (plug-ins).</li>
+    <li><b>Power Fx</b> é a linguagem de fórmulas low-code, inspirada no Excel, usada em canvas apps, em colunas de fórmula do Dataverse e em outros pontos da plataforma.</li>
+  </ul>
+  <pre><code>// Coluna de fórmula (Power Fx): calcula a partir de outras colunas da linha
+Horas * 'Valor hora'</code></pre>
+
+  <h2 id="d2-4">4. IA para criar e editar tabelas, colunas e relacionamentos</h2>
+  <ul>
+    <li>O <b>Copilot</b> permite descrever em linguagem natural a tabela, as colunas e os relacionamentos desejados e gera um ponto de partida que o maker revisa e edita.</li>
+    <li>A IA acelera o desenho do modelo de dados, mas não substitui a revisão: tipo de coluna, relacionamento e nomes continuam sob responsabilidade do maker.</li>
+  </ul>
+
+  <h2 id="d2-5">5. Ambientes</h2>
+  <ul>
+    <li><b>Ambiente (environment):</b> espaço que separa e protege apps, fluxos, agentes e dados. Cada ambiente pode ter no máximo um banco Dataverse, e fica em uma região.</li>
+    <li>Ambientes permitem separar <b>desenvolvimento, teste e produção</b>, e aplicar segurança e políticas por ambiente.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Tipo</th><th>Uso</th></tr>
+    <tr><td><b>Production</b></td><td>Cargas de trabalho reais</td></tr>
+    <tr><td><b>Sandbox</b></td><td>Desenvolvimento e teste, com cópia e redefinição</td></tr>
+    <tr><td><b>Developer</b></td><td>Uso individual de construção e teste (por exemplo, pelo Power Apps Developer Plan), não para produção</td></tr>
+    <tr><td><b>Default</b></td><td>Um por tenant, não pode ser excluído, todos os usuários podem criar nele; evite soluções críticas</td></tr>
+    <tr><td><b>Trial</b></td><td>Avaliação por tempo limitado</td></tr>
+    <tr><td><b>Teams</b></td><td>Criado para apps e agentes dentro do Microsoft Teams</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Managed Environments:</b> recursos premium de governança, como limites de compartilhamento, aplicação do solution checker e insights de uso para administradores. Pipelines da Power Platform dependem de ambientes gerenciados nos destinos.</li>
+  </ul>
+
+  <h2 id="d2-6">6. Modelo de segurança e DLP</h2>
+  <ul>
+    <li><b>Autenticação:</b> Microsoft Entra ID. <b>Autorização:</b> no ambiente, quem pode entrar e criar (funções do ambiente); nos dados do Dataverse, <b>funções de segurança</b> (security roles) atribuídas a usuários e equipes.</li>
+    <li>Funções de segurança agrupam <b>privilégios</b> (criar, ler, gravar, excluir, anexar, compartilhar) e níveis de acesso. Há também segurança por unidade de negócio, por equipe, por linha e por coluna.</li>
+    <li>Princípio do <b>privilégio mínimo</b>: conceder só o necessário.</li>
+    <li><b>Políticas de DLP (data policies):</b> classificam conectores em grupos (negócio, não negócio e bloqueados) e impedem que apps e fluxos combinem conectores de grupos diferentes ou usem os bloqueados. Podem ser aplicadas ao tenant ou a ambientes.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Quero</th><th>Use</th></tr>
+    <tr><td>Controlar quem lê e altera dados do Dataverse</td><td><b>Security roles</b></td></tr>
+    <tr><td>Impedir mistura de conectores corporativos e pessoais</td><td><b>Política de DLP</b></td></tr>
+    <tr><td>Autenticar usuários</td><td><b>Microsoft Entra ID</b></td></tr>
+    <tr><td>Limitar compartilhamento e ver uso semanal</td><td><b>Managed Environments</b></td></tr>
+  </table></div>
+
+  <h2 id="d2-7">7. Privacidade, acessibilidade, monitoramento e análise</h2>
+  <ul>
+    <li><b>Privacidade:</b> a região do ambiente, a segurança por funções e as políticas de dados ajudam a atender requisitos de privacidade e de residência de dados.</li>
+    <li><b>Acessibilidade:</b> no Power Apps Studio, o verificador de aplicativo (App checker) tem uma guia de acessibilidade que aponta problemas como falta de rótulo acessível e de texto alternativo. Boas práticas: contraste, navegação por teclado e rótulos para leitores de tela.</li>
+    <li><b>Monitoramento e análise:</b> o <b>Power Platform admin center</b> é o portal central: ambientes, capacidade, políticas, análises de uso de apps e fluxos e suporte.</li>
+  </ul>
+
+  <h2 id="d2-8">8. ALM: soluções e pipelines</h2>
+  <ul>
+    <li><b>ALM (application lifecycle management):</b> gerenciar criação, teste, implantação e manutenção das soluções.</li>
+    <li><b>Solução:</b> contêiner que empacota tabelas, apps, fluxos e outros componentes para mover entre ambientes. <b>Não gerenciada</b> (unmanaged) é a de desenvolvimento, editável; <b>gerenciada</b> (managed) é a de implantação, com componentes bloqueados e que pode ser removida por inteiro.</li>
+    <li><b>Pipelines da Power Platform:</b> automatizam a implantação de soluções entre ambientes (por exemplo, desenvolvimento, teste e produção) em uma experiência guiada, com um ambiente host que guarda a configuração. Os ambientes de destino precisam ser gerenciados.</li>
+    <li>O <b>solution checker</b> analisa a solução em busca de problemas de qualidade.</li>
+  </ul>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Muitos alunos em muitos cursos</td><td><b>N:N</b></td></tr>
+    <tr><td>Lookup cria qual relacionamento?</td><td><b>Muitos-para-um</b> (a partir da tabela com a coluna)</td></tr>
+    <tr><td>Dados externos sem copiar</td><td>Tabela <b>virtual</b></td></tr>
+    <tr><td>Campo obrigatório sob condição, sem código</td><td><b>Regra de negócio</b></td></tr>
+    <tr><td>Valor calculado a partir de outras colunas</td><td>Coluna de <b>fórmula</b> (Power Fx)</td></tr>
+    <tr><td>Form x view</td><td>Form = uma linha; view = lista de linhas</td></tr>
+    <tr><td>Ambiente de teste com copiar e redefinir</td><td><b>Sandbox</b></td></tr>
+    <tr><td>Ambiente default</td><td>Um por tenant; <b>não</b> pode ser excluído</td></tr>
+    <tr><td>Quem pode usar um conector</td><td>Decidido pela <b>DLP</b>; funções de segurança controlam dados</td></tr>
+    <tr><td>Mover solução entre ambientes de forma guiada</td><td><b>Pipelines</b></td></tr>
+    <tr><td>Solução de produção</td><td><b>Gerenciada</b>; a de desenvolvimento é não gerenciada</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 20–25%</div>
+  <h1>Power Apps</h1>
+  <p class="lead">Os tipos de app, quando usar cada um e como construir um app básico: canvas apps, model-driven apps, Plans, code apps e a criação assistida por IA, inclusive a experiência vibe.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Capacidades e casos de uso do Power Apps</h2>
+  <ul>
+    <li><b>Power Apps</b> é o conjunto de serviços e ferramentas para criar apps de negócio low-code, com acesso a dados do Dataverse e de centenas de conectores.</li>
+    <li>Apps rodam no navegador, no celular e no Teams, e podem ser incorporados em outros apps.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Opção</th><th>Ideia central</th><th>Quando escolher</th></tr>
+    <tr><td><b>Canvas app</b></td><td>Você desenha a interface e escreve fórmulas Power Fx</td><td>Tarefa específica, interface sob medida, várias fontes de dados</td></tr>
+    <tr><td><b>Model-driven app</b></td><td>Interface gerada a partir do modelo de dados do Dataverse</td><td>Processos e dados complexos e relacionais</td></tr>
+    <tr><td><b>Plans (Plan designer)</b></td><td>Descreve o caso de uso e a IA gera uma solução inteira</td><td>Ponto de partida de uma solução completa</td></tr>
+    <tr><td><b>Code apps</b></td><td>App web em código (React, Vue) rodando na plataforma gerenciada</td><td>Desenvolvedores que querem controle total da interface em código</td></tr>
+  </table></div>
+
+  <h2 id="d3-2">2. Canvas apps</h2>
+  <ul>
+    <li>Começam de uma tela em branco, de um modelo ou de dados. O maker arrasta <b>controles</b> (galeria, formulário, botão, caixa de texto) e controla o layout.</li>
+    <li>O comportamento vem de <b>fórmulas Power Fx</b> nas propriedades dos controles (por exemplo, <code>OnSelect</code> de um botão e <code>Items</code> de uma galeria).</li>
+    <li>Conectam-se a Dataverse, SharePoint, SQL Server, Excel e muitas outras fontes por conectores.</li>
+    <li>Casos de uso: app de inspeção, checklist, registro de ocorrências, catálogos, apps móveis com câmera e localização.</li>
+  </ul>
+  <pre><code>Filter(Tarefas, StartsWith(Nome, TextInput1.Text))        // Items da galeria
+Patch(Tarefas, Defaults(Tarefas), {Nome: TextInput1.Text}) // cria um registro
+Navigate(TelaDetalhe)                                        // OnSelect: troca de tela</code></pre>
+
+  <h2 id="d3-3">3. Model-driven apps</h2>
+  <ul>
+    <li>Baseados no <b>Dataverse</b>: o app é montado a partir de <b>tabelas, forms, views, gráficos e dashboards</b>, com navegação (site map) e interface responsiva.</li>
+    <li>Incluem recursos de processo, como <b>business process flows</b>, que guiam o usuário por etapas.</li>
+    <li>Casos de uso: gestão de relacionamento com clientes, atendimento, processos de vendas e outros apps centrados em dados relacionais.</li>
+    <li><b>Canvas x model-driven:</b> no canvas você desenha; no model-driven você configura componentes e a interface é gerada.</li>
+  </ul>
+
+  <h2 id="d3-4">4. Plans (Plan designer)</h2>
+  <ul>
+    <li>Ferramenta <b>copilot-first</b>: descreva o caso de uso em linguagem natural, anexe imagens (fluxos de processo, capturas de apps legados) e a IA gera uma solução com <b>tabelas do Dataverse, canvas apps, model-driven apps, sites do Power Pages, fluxos e agentes</b>.</li>
+    <li>Exige um ambiente com <b>Dataverse</b>. A documentação oficial chama o recurso de <i>plans in Power Apps</i>; o guia de estudo usa o nome Plan designer.</li>
+    <li>O resultado é um ponto de partida: o maker revisa, ajusta e testa.</li>
+  </ul>
+
+  <h2 id="d3-5">5. Code apps</h2>
+  <ul>
+    <li>Permitem que desenvolvedores criem apps web em um IDE <b>code-first</b> (como o Visual Studio Code), com frameworks como React e Vue, e os executem na Power Platform.</li>
+    <li>Recursos: autenticação e autorização com <b>Microsoft Entra</b>, acesso a fontes de dados e a mais de 1.500 conectores chamados do JavaScript, hospedagem na plataforma e <b>respeito às políticas</b> do ambiente (limites de compartilhamento, acesso condicional, DLP).</li>
+    <li>Pré-requisitos: IDE, <b>Node.js</b>, npm, Git e a <b>Power Apps CLI</b>. Um administrador precisa <b>habilitar code apps</b> no ambiente. Usuários finais precisam de licença Power Apps Premium (ou equivalente descrito na página oficial).</li>
+  </ul>
+
+  <h2 id="d3-6">6. Construir apps básicos com o Power Apps</h2>
+  <ul>
+    <li><b>Caminhos para começar:</b> a partir de dados (por exemplo, uma tabela do Dataverse ou uma lista do SharePoint), de um modelo, de uma tela em branco ou descrevendo o app ao Copilot.</li>
+    <li><b>Fluxo básico no canvas:</b> criar o app, conectar a fonte de dados, ajustar telas e controles, escrever fórmulas, testar em modo de execução, <b>salvar</b>, <b>publicar</b> e <b>compartilhar</b>. Salvar não publica, e quem recebe o app também precisa de acesso aos dados.</li>
+    <li><b>Fluxo básico no model-driven:</b> escolher as tabelas, montar a navegação, selecionar forms e views, salvar e publicar.</li>
+  </ul>
+
+  <h2 id="d3-7">7. IA para criar apps e a experiência vibe</h2>
+  <ul>
+    <li><b>Copilot no Power Apps:</b> o maker descreve o app de que precisa e recebe um app e um modelo de dados como ponto de partida, tanto para canvas quanto para model-driven. Recursos de IA generativa estáveis ficam ativos por padrão; alguns estão em preview.</li>
+    <li><b>Experiência vibe:</b> reúne plano, dados e app em um espaço único, gerando tudo a partir de uma descrição e mantendo as partes sincronizadas. A página oficial a descreve como preview, indisponível em ambiente default, e traz o aviso de que o <b>Power Apps Vibe está sendo aposentado</b>, com orientação de migração. O guia de estudo ainda a lista, então conheça o conceito.</li>
+    <li>Em qualquer caso, a IA gera um ponto de partida: revise, teste e proteja o app.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Interface desenhada controle a controle</td><td><b>Canvas app</b></td></tr>
+    <tr><td>Interface gerada do modelo de dados</td><td><b>Model-driven app</b> (exige Dataverse)</td></tr>
+    <tr><td>Descrever o processo e receber uma solução completa</td><td><b>Plans</b></td></tr>
+    <tr><td>App em React no VS Code rodando na plataforma</td><td><b>Code apps</b></td></tr>
+    <tr><td>Quem habilita code apps</td><td>O <b>administrador</b>, no ambiente</td></tr>
+    <tr><td>Salvar x publicar</td><td>Só <b>publicar</b> entrega a nova versão aos usuários</td></tr>
+    <tr><td>Linguagem de fórmulas do canvas</td><td><b>Power Fx</b></td></tr>
+    <tr><td>Vibe</td><td>Preview, e a documentação anuncia a <b>aposentadoria</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 20–25%</div>
+  <h1>Power Automate</h1>
+  <p class="lead">Fluxos de nuvem e de desktop, cenários com aprovações, Teams, Outlook, SharePoint, Forms e documentos, a anatomia de um fluxo (conectores, gatilhos e ações) e o uso de IA para criar e alterar fluxos.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Casos de uso e capacidades do Power Automate</h2>
+  <ul>
+    <li><b>Power Automate</b> automatiza processos repetitivos e conecta serviços, com pouco ou nenhum código, usando um designer visual e muitos conectores.</li>
+    <li>Tipos de fluxo: <b>fluxos de nuvem</b> (disparados automaticamente, manualmente ou por agenda), <b>fluxos de desktop</b> (automação de tarefas em web e desktop) e, em preview, ações generativas.</li>
+    <li>Casos de uso: notificações, cópia de arquivos, aprovações, integração entre sistemas, entrada de dados em sistemas legados.</li>
+  </ul>
+
+  <h2 id="d4-2">2. Fluxos de nuvem x fluxos de desktop</h2>
+  <div class="tbl"><table>
+    <tr><th>Tipo</th><th>Como inicia</th><th>Quando usar</th></tr>
+    <tr><td><b>Nuvem automatizado</b></td><td>Evento (chega um e-mail, item é criado)</td><td>Reagir a eventos em serviços com conector</td></tr>
+    <tr><td><b>Nuvem instantâneo</b></td><td>Manual: botão, app ou Teams</td><td>Ação sob demanda do usuário</td></tr>
+    <tr><td><b>Nuvem agendado</b></td><td>Horário ou recorrência (Recurrence)</td><td>Relatórios e rotinas periódicas</td></tr>
+    <tr><td><b>Desktop (RPA)</b></td><td>Executado no Windows, por pessoa ou por um fluxo de nuvem</td><td>Apps legados sem API, interface web ou desktop, cliques e digitação</td></tr>
+  </table></div>
+  <ul>
+    <li>Fluxos de desktop são criados no <b>Power Automate para desktop</b>, com ações de arrastar e soltar ou gravação. Um fluxo de nuvem pode acionar um de desktop.</li>
+    <li>Regra prática: tem conector ou API, use <b>nuvem</b>; só existe interface, use <b>desktop</b>.</li>
+  </ul>
+
+  <h2 id="d4-3">3. Aprovações, Teams, Outlook, SharePoint, Forms e documentos</h2>
+  <ul>
+    <li><b>Aprovações:</b> a ação <code>Start and wait for an approval</code> envia a solicitação, notifica os aprovadores e pausa o fluxo até a resposta. Há quatro tipos: <b>Approve/Reject: Everyone must approve</b>, <b>Approve/Reject: First to respond</b> e duas variações de <b>Custom Responses</b> (esperar todas as respostas ou uma).</li>
+    <li><b>Teams:</b> postar mensagens e cartões em canais e chats, e usar o Teams como ponto de aprovação.</li>
+    <li><b>Outlook:</b> gatilhos como <code>When a new email arrives</code> e ações como <code>Send an email</code>.</li>
+    <li><b>SharePoint:</b> reagir a itens e arquivos novos ou alterados, por exemplo para iniciar uma aprovação de documento.</li>
+    <li><b>Forms:</b> gatilho <code>When a new response is submitted</code>, seguido da obtenção dos detalhes da resposta.</li>
+    <li><b>Automação de documentos:</b> modelos de IA, como os do AI Builder, extraem campos de faturas e formulários, e o fluxo usa os dados nas etapas seguintes.</li>
+  </ul>
+
+  <h2 id="d4-4">4. Conectores, gatilhos e ações</h2>
+  <ul>
+    <li><b>Conector:</b> wrapper de API que expõe os recursos de um serviço. Pode ser padrão, premium ou personalizado (sobre uma API REST).</li>
+    <li><b>Gatilho (trigger):</b> o evento que inicia o fluxo. <b>Ação:</b> o que o fluxo faz depois. Um fluxo de nuvem tem um gatilho e uma ou mais ações.</li>
+    <li>Cada conector usa uma <b>conexão</b> autenticada. Controles de fluxo: <b>Condition</b> (ramos sim e não), <b>Apply to each</b> (laço), variáveis e expressões.</li>
+    <li>Políticas de DLP determinam quais conectores podem ser usados juntos.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Exemplo</th><th>Gatilho</th><th>Ações</th></tr>
+    <tr><td>Anexo de e-mail para o SharePoint</td><td>When a new email arrives</td><td>Create file, Post message in Teams</td></tr>
+    <tr><td>Pedido de aprovação</td><td>When an item is created (SharePoint)</td><td>Start and wait for an approval, Condition, Send an email</td></tr>
+    <tr><td>Relatório semanal</td><td>Recurrence</td><td>Get rows, Send an email</td></tr>
+  </table></div>
+
+  <h2 id="d4-5">5. IA para criar e modificar fluxos de nuvem e de desktop</h2>
+  <ul>
+    <li><b>Copilot em fluxos de nuvem:</b> descreva o que o fluxo deve fazer (<code>Create with Copilot</code>) e ele gera gatilho e ações, configura conexões e parâmetros, responde a pedidos de alteração (atualizar ou substituir ações) e responde a perguntas sobre o fluxo. Está disponível no novo designer. Confira as conexões e teste antes de ativar.</li>
+    <li><b>Copilot em fluxos de desktop:</b> criar fluxos por linguagem natural, gravar com Copilot, reparar erros de automação, analisar a atividade e responder a perguntas. Vários desses recursos estão em preview.</li>
+    <li>O Copilot é otimizado para inglês e pode ser desligado pelo administrador conforme as regras da região.</li>
+  </ul>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Reage a um evento sozinho</td><td>Fluxo de nuvem <b>automatizado</b></td></tr>
+    <tr><td>Botão que o usuário toca</td><td>Fluxo de nuvem <b>instantâneo</b></td></tr>
+    <tr><td>Todo dia às 8h</td><td>Fluxo <b>agendado</b></td></tr>
+    <tr><td>Sistema legado sem API</td><td>Fluxo de <b>desktop</b> (RPA)</td></tr>
+    <tr><td>Todos precisam aprovar</td><td><b>Everyone must approve</b></td></tr>
+    <tr><td>A primeira resposta decide</td><td><b>First to respond</b></td></tr>
+    <tr><td>Gatilho x ação</td><td>Gatilho <b>inicia</b>; ação <b>executa</b></td></tr>
+    <tr><td>Extrair campos de uma fatura</td><td>IA de documentos (<b>AI Builder</b>)</td></tr>
+    <tr><td>Fluxo gerado por Copilot</td><td>Revisar conexões e testar antes de usar</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D5 ============ -->
+<section data-view="d5" class="col" hidden>
+  <div class="eyebrow">Domínio 5 · 20–25%</div>
+  <h1>Agentes no Copilot Studio</h1>
+  <p class="lead">Como construir, orientar, ampliar, publicar, gerenciar, monitorar e avaliar agentes: instruções, topics, fontes de conhecimento, tools (inclusive MCP e agent flows), canais, Microsoft Agent 365, análises e avaliações. Este é um grupo novo no guia de julho de 2026.</p>
+  <div class="bm" data-d="d5"></div>
+
+  <h2 id="d5-1">1. Construir agentes e casos de uso</h2>
+  <ul>
+    <li><b>Copilot Studio</b> é um estúdio gráfico low-code para criar e gerenciar agentes e fluxos de trabalho e publicá-los onde os usuários já trabalham.</li>
+    <li><b>Agente:</b> assistente de IA que segue <b>instruções</b>, usa <b>conhecimento</b> e <b>tools</b> para agir, e decide o melhor próximo passo conforme o contexto. Pode ser criado descrevendo-o em linguagem natural e testado antes de publicar.</li>
+    <li><b>Conversacional x autônomo:</b> o conversacional responde a mensagens; o autônomo age a partir de eventos e gatilhos.</li>
+    <li><b>Harnesses:</b> a documentação descreve motores de execução (Microsoft Copilot, Customer Conversation e o padrão, para agentes baseados em regras e conversas estruturadas). Os conceitos de topics e orquestração abaixo se referem ao harness padrão.</li>
+    <li>Casos de uso: atendimento ao cliente, autoatendimento de RH e TI, ajuda em vendas, perguntas frequentes e automação de tarefas por conversa.</li>
+  </ul>
+
+  <h2 id="d5-2">2. Caminhos de conversa com topics</h2>
+  <ul>
+    <li><b>Topic:</b> parte da conversa que define como o agente responde a um assunto. É composto por <b>nós</b> em uma tela de criação.</li>
+    <li><b>Nós comuns:</b> mensagem, pergunta (guarda a resposta em variável), cartão adaptável, condição, gerenciamento de variável, redirecionamento a outro topic, chamada de tool e resposta generativa.</li>
+    <li><b>Orquestração generativa:</b> o agente escolhe a melhor combinação de topics, tools e conhecimento com base nas <b>descrições</b>. <b>Orquestração clássica:</b> cada topic tem <b>frases de gatilho</b> (trigger phrases), e o agente usa NLU para escolher; a frase do usuário não precisa ser idêntica.</li>
+    <li><b>Topics de sistema</b> cobrem comportamentos essenciais, como escalar para uma pessoa e encerrar a conversa; todo agente novo já vem com um conjunto de topics.</li>
+  </ul>
+
+  <h2 id="d5-3">3. Fontes de conhecimento</h2>
+  <ul>
+    <li><b>Knowledge</b> fundamenta (grounding) as respostas do agente em dados da organização.</li>
+    <li>Fontes: <b>sites públicos</b>, <b>documentos</b> enviados (Dataverse), <b>SharePoint</b>, <b>Dataverse</b> e dados corporativos por <b>conectores</b>. Podem ser configuradas no nível do agente ou em um nó de resposta generativa dentro de um topic.</li>
+    <li>Nas fontes internas, o agente usa a <b>autenticação do usuário</b> (Entra ID): cada pessoa só vê o conteúdo a que já tem acesso.</li>
+  </ul>
+
+  <h2 id="d5-4">4. Tools, MCP e agent flows</h2>
+  <ul>
+    <li><b>Tools</b> são blocos que permitem ao agente interagir com sistemas externos e agir: ações de <b>conectores</b> (enviar e-mail, ler e gravar no Dataverse, postar no Teams), <b>agent flows</b>, prompts e servidores <b>MCP</b>. O agente decide quando usá-las, conforme a orquestração.</li>
+    <li><b>MCP (Model Context Protocol):</b> protocolo para conectar o agente a servidores que publicam <b>ferramentas, recursos</b> e prompts. As ferramentas aparecem automaticamente no agente e acompanham mudanças do servidor. Exige <b>orquestração generativa</b>. Conecte-se só a servidores <b>confiáveis</b>.</li>
+    <li><b>Agent flows:</b> fluxos criados no Copilot Studio, com experiência parecida com a do Power Automate. São <b>determinísticos</b> (mesma entrada, mesma saída) e podem rodar sozinhos ou ser anexados a um agente como tool, inclusive com passos de IA e de revisão humana.</li>
+  </ul>
+
+  <h2 id="d5-5">5. Publicar com canais</h2>
+  <ul>
+    <li><b>Canais:</b> locais onde o agente conversa com usuários, como Microsoft Teams, Microsoft Copilot, sites, aplicativos móveis e plataformas de mensagem.</li>
+    <li>É preciso <b>publicar</b> para o agente ficar disponível e <b>publicar de novo</b> a cada alteração; a publicação atualiza todos os canais conectados. O novo conteúdo aparece em uma nova sessão.</li>
+    <li><b>Autenticação:</b> por padrão, <b>Authenticate with Microsoft</b> (Entra ID em Teams, Power Apps e Microsoft Copilot). <b>No authentication</b> deixa qualquer pessoa com o link conversar, e o agente não poderá usar tools com credenciais do usuário. <b>Authenticate manually</b> serve a outros canais.</li>
+  </ul>
+
+  <h2 id="d5-6">6. Gerenciar agentes e Microsoft Agent 365</h2>
+  <ul>
+    <li><b>Compartilhar:</b> é possível dar permissão apenas de conversa a usuários, grupos de segurança ou à organização, ou convidar colaboradores com permissão de edição. Quem recebe precisa da licença exigida pelo Copilot Studio.</li>
+    <li><b>Governança:</b> ambientes, soluções, políticas de dados (DLP) e Managed Environments também valem para agentes.</li>
+    <li><b>Microsoft Agent 365:</b> plataforma de observabilidade de agentes, com uma visão única de agentes da Microsoft, de parceiros e de outras plataformas. Quatro pilares: <b>gestão</b> (agent registry e Agent Map no centro de administração do Microsoft 365), <b>governança</b>, <b>segurança</b> (Entra, Purview e Defender) e <b>valor de negócio</b> (uso e custo em Copilot Credits).</li>
+  </ul>
+
+  <h2 id="d5-7">7. Monitorar uso e adoção, e avaliar agentes</h2>
+  <ul>
+    <li><b>Monitor (análises):</b> resume métricas e uso dos componentes do agente. Os dados ficam por até 360 dias e as transcrições de sessões, por 28 dias. A atividade do painel de teste não aparece. O papel <b>Analytics Viewer</b> concede acesso só à página de análises.</li>
+    <li><b>Avaliação de agentes (agent evaluation):</b> gera conjuntos de testes que simulam cenários reais e mede <b>precisão, relevância e qualidade</b> das respostas. É repetível e cobre mais conversas que o teste manual no chat. Inclui avaliadores de segurança (conteúdo ofensivo, sexual, violência e autolesão), que apoiam, mas não garantem, a segurança do agente.</li>
+  </ul>
+
+  <h2 id="d5-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Orquestração generativa x clássica</td><td>Generativa usa <b>descrições</b>; clássica usa <b>frases de gatilho</b></td></tr>
+    <tr><td>Respostas baseadas em documentos da empresa</td><td><b>Knowledge</b> (fonte de conhecimento)</td></tr>
+    <tr><td>Executar ações em sistemas externos</td><td><b>Tools</b> (conectores, flows, MCP)</td></tr>
+    <tr><td>Requisito para usar MCP</td><td><b>Orquestração generativa</b></td></tr>
+    <tr><td>Passos fixos e previsíveis</td><td><b>Agent flow</b></td></tr>
+    <tr><td>Alterei o agente, e agora?</td><td><b>Publicar</b> de novo</td></tr>
+    <tr><td>Autenticação padrão</td><td><b>Authenticate with Microsoft</b></td></tr>
+    <tr><td>Agent 365 x Copilot Studio</td><td>Agent 365 <b>observa e governa</b>; Copilot Studio <b>cria</b></td></tr>
+    <tr><td>Medir qualidade de forma repetível</td><td><b>Agent evaluation</b></td></tr>
+    <tr><td>Atividade do painel de teste</td><td><b>Não</b> aparece no Monitor</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d5"></button><span class="spacer"></span><button data-quiz="d5">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Valor de negócio</option><option value="2" selected>2 · Dataverse e administração</option><option value="3">3 · Power Apps</option><option value="4">4 · Power Automate</option><option value="5">5 · Agentes no Copilot Studio</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer num ambiente de desenvolvimento da Power Platform</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">A prova é conceitual, mas construir uma tabela, um app, um fluxo e um agente fixa a diferença entre os recursos. Os labs usam o <b>Power Apps Developer Plan</b>, que oferece um ambiente de desenvolvimento gratuito com Dataverse, e usam só dados fictícios.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 ambiente Developer</b><span>exige conta escolar ou corporativa (Entra ID); apague os recursos no fim</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0. Use um ambiente de estudo, nunca o de produção da empresa, e nenhum dado real. O Lab 8 usa o Copilot Studio, que pode exigir trial ou licença: confira antes. Ao terminar, apague tabelas, apps, fluxos, políticas e agentes criados, ou o ambiente de teste.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d2">2 · Dataverse</button>
+    <button class="chipbtn" data-lf="d3">3 · Apps</button>
+    <button class="chipbtn" data-lf="d4">4 · Automate</button>
+    <button class="chipbtn" data-lf="d5">5 · Agentes</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">Os módulos são do caminho oficial <b>Explore the fundamentals of Microsoft Power Platform</b> (PL-900), mais páginas da documentação para os temas novos do guia (Plans, code apps, Copilot Studio e Agent 365). Marque quando concluir cada um.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O PL-900 (Microsoft Power Platform Fundamentals) leva à certificação <b>Microsoft Certified: Power Platform Fundamentals</b>, de nível iniciante e voltada ao papel de criador de apps (App Maker). Serve de ponto de partida para quem vai construir soluções com a Power Platform e pode preparar para certificações por função, mas não é pré-requisito para elas.</p>
+  <h2>O que as páginas oficiais dizem</h2>
+  <ul>
+    <li><b>Público:</b> quem quer entender como a Power Platform pode criar soluções de negócio sob medida, otimizar o uso de dados com Dataverse e conectores, acelerar resultados com apps com IA no Power Apps, automatizar processos com o Power Automate e criar agentes no Copilot Studio.</li>
+    <li><b>Duração:</b> a página da certificação informa <b>45 minutos</b> para responder. A prova é supervisionada (proctored) e pode ter componentes interativos.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idiomas:</b> inglês, espanhol, alemão, chinês simplificado, francês, coreano, japonês, <b>português (Brasil)</b>, russo, árabe (Arábia Saudita), chinês tradicional e italiano.</li>
+    <li><b>Validade:</b> certificações Fundamentals <b>não expiram</b>, segundo a página oficial de renovação.</li>
+    <li><b>Preço:</b> varia conforme o país ou região onde a prova é aplicada. Estudantes e educadores podem agendar pela Certiport.</li>
+    <li><b>Reprovação:</b> a primeira nova tentativa pode ser feita 24 horas depois; as seguintes seguem a política de retake.</li>
+    <li><b>Practice assessment:</b> nova experiência no AI Skills Navigator (<code>aka.ms/PL900-PA</code>), que se aproxima mais da experiência da prova; a versão antiga (<code>aka.ms/PL900-LearnPA</code>) continua disponível, mas não é mais atualizada. Sandbox do exame: <code>aka.ms/examdemo</code>.</li>
+    <li><b>Avaliação prática:</b> a página oficial oferece o sandbox do exame para ver os tipos de questão e os componentes interativos que a prova pode ter.</li>
+  </ul>
+  <h2>O que mudou em 24 de julho de 2026</h2>
+  <div class="tbl"><table>
+    <tr><th>Grupo de habilidades</th><th>Mudança no guia</th></tr>
+    <tr><td>Describe the business value of Microsoft Power Platform</td><td>Peso diminuiu; item sobre estender soluções de negócio foi removido</td></tr>
+    <tr><td>Manage the Microsoft Power Platform environment</td><td>Peso aumentou; Dataverse e administração e governança com mudança moderada</td></tr>
+    <tr><td>Demonstrate the capabilities of Power Apps</td><td>Peso diminuiu; construir canvas e model-driven saiu e entrou "como construir apps básicos" (novo)</td></tr>
+    <tr><td>Demonstrate the capabilities of Power Automate</td><td>Peso aumentou; componentes e construção de fluxos com mudança moderada</td></tr>
+    <tr><td>Power Pages (capacidades e criação de site)</td><td>Removido como grupo de habilidades</td></tr>
+    <tr><td>Describe features and capabilities of agents in Microsoft Copilot Studio</td><td>Grupo novo (construir, gerenciar e avaliar agentes)</td></tr>
+  </table></div>
+  <div class="note"><b>Atenção:</b> a página da certificação avisa que a versão em inglês será atualizada em <b>18 de dezembro de 2026</b> e manda consultar o guia de estudo para ver as mudanças. Estude pela lista atual de habilidades, confira o guia antes de agendar e desconfie de material anterior a julho de 2026, que ainda cobra Power Pages como grupo próprio.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano; os domínios 2 a 5 pesam 20–25% cada.</li>
+    <li>Faça o practice assessment oficial no dia 7 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e costumam trazer respostas desatualizadas. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900" target="_blank" rel="noopener">Guia oficial de estudo do PL-900 (Microsoft Learn, skills measured de 24/jul/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/" target="_blank" rel="noopener">Página da certificação Microsoft Certified: Power Platform Fundamentals</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification" target="_blank" rel="noopener">Renovação de certificações Microsoft</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/paths/pl-900-power-platform-fundamentals/" target="_blank" rel="noopener">Explore the fundamentals of Microsoft Power Platform (caminho de aprendizagem)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é uma confusão comum entre conceitos ou recursos parecidos.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Interface desenhada à mão x gerada do modelo</td><td><b>Canvas</b> x <b>model-driven</b> (exige Dataverse)</td></tr>
+    <tr><td>Descrever o processo e receber uma solução completa</td><td><b>Plans</b> (Plan designer)</td></tr>
+    <tr><td>App em React/VS Code na plataforma gerenciada</td><td><b>Code apps</b> (admin habilita no ambiente)</td></tr>
+    <tr><td>Fluxo por evento, botão ou agenda</td><td>Fluxo de <b>nuvem</b> (automatizado, instantâneo, agendado)</td></tr>
+    <tr><td>Sistema legado sem API</td><td>Fluxo de <b>desktop</b> (RPA)</td></tr>
+    <tr><td>Todos aprovam x a primeira resposta decide</td><td><b>Everyone must approve</b> x <b>First to respond</b></td></tr>
+    <tr><td>Lookup cria qual relacionamento?</td><td><b>Muitos-para-um</b></td></tr>
+    <tr><td>Alunos e cursos</td><td><b>Muitos-para-muitos</b></td></tr>
+    <tr><td>Dados externos sem copiar</td><td>Tabela <b>virtual</b></td></tr>
+    <tr><td>Campo obrigatório sob condição, sem código</td><td><b>Regra de negócio</b></td></tr>
+    <tr><td>Cálculo entre colunas no Dataverse</td><td>Coluna de <b>fórmula</b> (Power Fx)</td></tr>
+    <tr><td>Form x view</td><td>Form = uma linha; view = lista de linhas</td></tr>
+    <tr><td>Ambiente de teste com copiar e redefinir</td><td><b>Sandbox</b></td></tr>
+    <tr><td>Ambiente default</td><td>Um por tenant; <b>não</b> pode ser excluído</td></tr>
+    <tr><td>Quem lê e altera dados x quem usa qual conector</td><td><b>Security roles</b> x <b>DLP</b></td></tr>
+    <tr><td>Governança premium de ambientes</td><td><b>Managed Environments</b></td></tr>
+    <tr><td>Mover solução entre ambientes</td><td><b>Pipelines</b>; produção usa solução <b>gerenciada</b></td></tr>
+    <tr><td>Respostas do agente baseadas em documentos</td><td><b>Knowledge</b></td></tr>
+    <tr><td>Agente age em sistemas externos</td><td><b>Tools</b>: conectores, agent flows, MCP</td></tr>
+    <tr><td>Topic: orquestração clássica x generativa</td><td>Frases de gatilho x descrições</td></tr>
+    <tr><td>MCP exige</td><td><b>Orquestração generativa</b></td></tr>
+    <tr><td>Observar e governar todos os agentes</td><td><b>Microsoft Agent 365</b></td></tr>
+    <tr><td>Medir a qualidade das respostas de forma repetível</td><td><b>Agent evaluation</b></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>aplicativo de tela, aplicativo controlado por modelo</td><td>canvas app, model-driven app</td></tr>
+    <tr><td>fluxo de nuvem, fluxo de desktop</td><td>cloud flow, desktop flow</td></tr>
+    <tr><td>automação robótica de processos</td><td>robotic process automation (RPA)</td></tr>
+    <tr><td>gatilho, ação, conector</td><td>trigger, action, connector</td></tr>
+    <tr><td>função de segurança</td><td>security role</td></tr>
+    <tr><td>política de prevenção contra perda de dados</td><td>data loss prevention (DLP) policy</td></tr>
+    <tr><td>ambiente gerenciado</td><td>Managed Environment</td></tr>
+    <tr><td>solução gerenciada, não gerenciada</td><td>managed solution, unmanaged solution</td></tr>
+    <tr><td>gerenciamento do ciclo de vida do aplicativo</td><td>application lifecycle management (ALM)</td></tr>
+    <tr><td>tópicos, fontes de conhecimento</td><td>topics, knowledge sources</td></tr>
+    <tr><td>canais</td><td>channels</td></tr>
+    <tr><td>agente</td><td>agent</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>45 min</b></td><td>Tempo de prova informado na página da certificação</td></tr>
+    <tr><td class="num"><b>5–10%</b></td><td>Peso do domínio de valor de negócio</td></tr>
+    <tr><td class="num"><b>20–25%</b></td><td>Peso de cada um dos outros quatro domínios</td></tr>
+    <tr><td class="num"><b>4 tipos</b></td><td>Aprovações: Everyone must approve, First to respond e duas de Custom Responses</td></tr>
+    <tr><td class="num"><b>1 banco</b></td><td>Cada ambiente tem no máximo um banco Dataverse</td></tr>
+    <tr><td class="num"><b>4 pilares</b></td><td>Agent 365: gestão, governança, segurança e valor de negócio</td></tr>
+    <tr><td class="num"><b>360 / 28 dias</b></td><td>Retenção do Monitor do Copilot Studio: métricas / transcrições</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Espera mínima para refazer a prova após a primeira reprovação</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: não trave em nenhuma questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>sem API</i> → desktop flow; <i>interface sob medida</i> → canvas; <i>dados do Dataverse e processos</i> → model-driven; <i>impedir mistura de conectores</i> → DLP; <i>quem acessa dados</i> → security role; <i>base de conhecimento</i> → knowledge; <i>agir em outro sistema</i> → tool.</li>
+    <li>Desconfie de alternativas absolutas como “sempre” e “nunca”, a não ser em regras que você decorou (ambiente default não pode ser excluído; Fundamentals não expira).</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY="pl900-estudo-v1";
+var S={tasks:{},studied:{},wrong:[],history:[],best:{},bm:{},mod:{},labs:{},updatedAt:0};
+function applyState(p){S.tasks=p.tasks||{};S.studied=p.studied||{};S.wrong=Array.isArray(p.wrong)?p.wrong:[];S.history=Array.isArray(p.history)?p.history:[];S.best=p.best||{};S.bm=p.bm||{};S.mod=p.mod||{};S.labs=p.labs||{};S.updatedAt=p.updatedAt||0;}
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")applyState(p);}}catch(e){}
+function save(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}scheduleRemote();}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function fmt(s){return esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var DN={d1:"Valor de negócio",d2:"Dataverse e administração",d3:"Power Apps",d4:"Power Automate",d5:"Agentes no Copilot Studio"};
+
+/* ---------- Plano (sem datas) ---------- */
+var PLAN=[
+ {label:"Dia 1",title:"Diagnóstico e valor de negócio",desc:"Simulado 1 + Lab 0 + Domínio 1",tasks:[
+   ["n1","Fazer o Simulado 1 no modo treino como diagnóstico","simulados"],
+   ["n2","Ler Sobre a prova (formato, duração e o que mudou em julho de 2026)","relatos"],
+   ["n3","Estudar os serviços da Power Platform e o valor de Apps, Automate, Dataverse e conectores","d1-1"],
+   ["n4","Estudar Power Pages e IA generativa na plataforma","d1-2"],
+   ["n5","Estudar o valor do Copilot Studio para criar agentes","d1-3"],
+   ["k0","Lab 0: Power Platform developer plan e ambiente de estudo","laboratorios"],
+   ["n6","Simulado do Domínio 1","d1q"]]},
+ {label:"Dia 2",title:"Dataverse",desc:"Domínio 2, partes 1 a 4",tasks:[
+   ["n7","Estudar Dataverse x banco de dados tradicional","d2-1"],
+   ["n8","Estudar tabelas, colunas e relacionamentos","d2-2"],
+   ["n9","Estudar forms, views, lógica de negócio e Power Fx","d2-3"],
+   ["n10","Estudar IA para criar e editar tabelas","d2-4"],
+   ["m1","Documentação: Dataverse, tabelas, colunas e colunas de fórmula","marcadores"],
+   ["k1","Labs 1 e 2 (tabela e relacionamento, form, view e coluna de fórmula)","laboratorios"]]},
+ {label:"Dia 3",title:"Ambientes, segurança e ALM",desc:"Domínio 2, partes 5 a 8",tasks:[
+   ["n11","Estudar ambientes e seus tipos","d2-5"],
+   ["n12","Estudar o modelo de segurança e as políticas de DLP","d2-6"],
+   ["n13","Estudar privacidade, acessibilidade, monitoramento e análise","d2-7"],
+   ["n14","Estudar soluções, ALM e pipelines","d2-8"],
+   ["k2","Labs 3 e 4 (ambientes e segurança, solução e pipeline)","laboratorios"],
+   ["n15","Simulado do Domínio 2","d2q"]]},
+ {label:"Dia 4",title:"Power Apps",desc:"Domínio 3",tasks:[
+   ["n16","Estudar os tipos de app e os casos de uso","d3-1"],
+   ["n17","Estudar canvas apps e model-driven apps","d3-2"],
+   ["n18","Estudar Plan designer e code apps","d3-4"],
+   ["n19","Estudar como construir apps básicos e usar IA e vibe","d3-6"],
+   ["m2","Documentação: canvas, model-driven, Plan designer e code apps","marcadores"],
+   ["k3","Labs 5 e 6 (canvas app, model-driven app)","laboratorios"],
+   ["n20","Simulado do Domínio 3","d3q"]]},
+ {label:"Dia 5",title:"Power Automate",desc:"Domínio 4",tasks:[
+   ["n21","Estudar tipos de fluxo e casos de uso","d4-1"],
+   ["n22","Estudar cenários: aprovações, Teams, Outlook, SharePoint, Forms e documentos","d4-3"],
+   ["n23","Estudar conectores, triggers e ações","d4-4"],
+   ["n24","Estudar IA para criar e modificar fluxos","d4-5"],
+   ["k4","Lab 7 (cloud flow com trigger, ação e aprovação)","laboratorios"],
+   ["n25","Simulado do Domínio 4","d4q"]]},
+ {label:"Dia 6",title:"Agentes no Copilot Studio",desc:"Domínio 5",tasks:[
+   ["n26","Estudar como construir agentes e casos de uso","d5-1"],
+   ["n27","Estudar topics e fontes de conhecimento","d5-2"],
+   ["n28","Estudar tools, MCP e agent flows","d5-4"],
+   ["n29","Estudar canais, gerenciamento, Agent 365, monitoramento e avaliações","d5-5"],
+   ["k5","Lab 8 (agente com topic, conhecimento e teste)","laboratorios"],
+   ["n30","Simulado do Domínio 5","d5q"]]},
+ {label:"Dia 7",title:"Simulados completos e practice oficial",desc:"Fechamento",tasks:[
+   ["n31","Simulado 2 no modo prova","simulados"],
+   ["n32","Fazer o practice assessment oficial (AI Skills Navigator)","ms"],
+   ["n33","Simulado 3 no modo prova (meta: 85%)","simulados"],
+   ["n34","Revisar erros e ler Pegadinhas e cola","pegadinhas"],
+   ["n35","Testar a interface no sandbox do exame","sandbox"]]},
+ {label:"Prova",title:"Dia da prova",exam:true,desc:"",tasks:[
+   ["n36","Ler só a tabela Pegadinhas e cola","pegadinhas"],
+   ["n37","Fazer a prova: marcar e voltar nas difíceis",""]]}
+];
+var GO={simulados:["#simulados","Simulados"],pegadinhas:["#pegadinhas","Abrir"],marcadores:["#marcadores","Marcadores"],laboratorios:["#laboratorios","Labs"],relatos:["#relatos","Abrir"],
+ ms:["https://aka.ms/PL900-PA","Abrir ↗"],sandbox:["https://aka.ms/examdemo","Abrir ↗"]};
+
+/* ---------- Banco de questões ---------- */
+var Q=[
+ // D1 · Valor de negócio
+ {id:"a1",d:"d1",r:"pp",p:"Uma rede de clínicas quer que a equipe administrativa crie aplicativos, automatize tarefas repetitivas e analise dados sem depender de um time grande de desenvolvedores. Qual proposta de valor da Microsoft Power Platform atende melhor a esse objetivo?",o:["Uma ferramenta exclusiva para desenvolvedores que escrevem todo o código manualmente","Um serviço de hospedagem de máquinas virtuais para sistemas legados","Uma plataforma low-code que permite a profissionais de negócio criar apps, automações e agentes sobre dados compartilhados","Um servidor de banco de dados relacional que precisa ser instalado e mantido pela TI"],c:2,e:"A Power Platform é low-code: cria apps (Power Apps), automações (Power Automate), sites (Power Pages) e agentes (Copilot Studio) sobre dados em Dataverse e conectores. Não exige instalar servidor nem escrever tudo em código."},
+ {id:"a2",d:"d1",r:"apps",p:"Uma equipe de campo precisa de um aplicativo móvel para registrar inspeções, com formulário, câmera e acesso aos dados da empresa, e o time de TI não tem desenvolvedores disponíveis. Qual serviço entrega o maior valor com o menor esforço?",o:["Power Apps","AI Builder","Power Automate","Dataverse"],c:0,e:"Power Apps é o serviço para criar aplicativos de negócio low-code, inclusive móveis. Power Automate automatiza processos e Dataverse guarda dados; nenhum deles cria a interface do app."},
+ {id:"a3",d:"d1",r:"auto",p:"O financeiro copia todo dia anexos de e-mails para uma biblioteca do SharePoint e depois avisa o gestor no Teams. Qual serviço da Power Platform elimina esse trabalho manual?",o:["Power Apps","Power Pages","Dataverse","Power Automate"],c:3,e:"Power Automate automatiza processos conectando serviços por meio de fluxos (trigger e ações). Power Apps cria interface e Power Pages cria sites externos."},
+ {id:"a4",d:"d1",r:"dv",p:"Uma empresa tem dados de clientes espalhados em planilhas e quer um repositório único, seguro e com regras de negócio, reutilizável por apps, fluxos e agentes. O que oferece esse valor?",o:["Um arquivo CSV exportado toda semana","Microsoft Dataverse","Um aplicativo canvas sem fonte de dados","Uma pasta compartilhada no OneDrive"],c:1,e:"Dataverse armazena e gerencia dados de forma segura em tabelas, com segurança, relacionamentos e lógica de negócio, e é compartilhado por apps, fluxos, sites e agentes."},
+ {id:"a5",d:"d1",r:"conn",p:"Um app precisa ler pedidos do SQL Server local e publicar notificações no Teams, sem que o time escreva integrações do zero. Qual recurso da Power Platform dá esse valor?",o:["Políticas de contraste","Conectores","Temas de formulário","Tabelas virtuais de planilha"],c:1,e:"Conectores são wrappers de API que permitem a apps e fluxos se conectar a serviços e dados (como SQL Server e Teams) sem código de integração."},
+ {id:"a6",d:"d1",r:"pages",p:"Uma universidade quer um portal para candidatos externos, que não têm conta na organização, se cadastrarem e acompanharem a inscrição, usando os mesmos dados do Dataverse. Qual serviço atende?",o:["Power Automate Desktop","Um modelo model-driven interno","Um fluxo agendado","Power Pages"],c:3,e:"Power Pages cria sites externos, seguros e low-code, voltados a usuários de fora da organização, e usa o Dataverse como base de dados."},
+ {id:"a7",d:"d1",r:"genai",p:"Um gerente de projetos quer descrever em linguagem natural um aplicativo de controle de tarefas e receber um ponto de partida pronto, para depois ajustar. Qual valor da IA generativa na plataforma ele aproveita?",o:["Criar e editar soluções a partir de descrições em linguagem natural, acelerando a construção","Eliminar as políticas de segurança do ambiente","Converter automaticamente todo app em um site público","Substituir a necessidade de qualquer fonte de dados"],c:0,e:"Os recursos de IA generativa (Copilot) permitem descrever o que se quer em linguagem natural para criar e editar apps, fluxos e tabelas. Segurança e dados continuam necessários."},
+ {id:"a8",d:"d1",r:"cs",p:"Uma operadora de telecom quer que clientes tirem dúvidas e abram chamados em um chat, com respostas baseadas nos documentos da empresa, sem programar um bot do zero. Qual serviço usar?",o:["Power BI Desktop","Power Pages apenas","Copilot Studio","Dataverse apenas"],c:2,e:"Copilot Studio é a ferramenta low-code para criar agentes conversacionais que respondem com base em conhecimento e executam ações."},
+ {id:"a9",d:"d1",r:"pp",p:"Qual afirmação descreve corretamente como os componentes da Power Platform se relacionam?",o:["Cada componente exige seu próprio banco de dados isolado","Só é possível usar um componente por organização","Apps, fluxos, sites e agentes compartilham dados (Dataverse e conectores) e podem trabalhar juntos na mesma solução","Os componentes só funcionam com dados em planilhas"],c:2,e:"O valor da plataforma está na integração: Power Apps, Power Automate, Power Pages e Copilot Studio usam Dataverse e conectores comuns."},
+ {id:"a10",d:"d1",r:"pp",p:"Uma empresa quer reduzir o custo de desenvolvimento de aplicações internas simples e dar autonomia às áreas de negócio, mantendo governança da TI. Qual abordagem alinha-se ao valor da Power Platform?",o:["Citizen developers criando soluções low-code, com a TI governando ambientes e políticas","Distribuir contas de administrador a todos os usuários","Migrar tudo para planilhas locais","Proibir qualquer app que não seja escrito em código pela TI"],c:0,e:"A plataforma combina autonomia (low-code para citizen developers) com governança (ambientes, segurança e políticas de DLP administradas pela TI)."},
+ // D2 · Dataverse e administração
+ {id:"b1",d:"d2",r:"dv",p:"Uma empresa avalia guardar os dados de um novo app em um servidor SQL próprio ou no Dataverse. Qual vantagem do Dataverse sobre um banco de dados tradicional é relevante para quem faz low-code?",o:["Não permite relacionamentos entre tabelas","Exige que a TI instale e aplique patches no servidor","Só aceita dados em arquivos de texto","É um serviço gerenciado com segurança, relacionamentos e lógica de negócio integrados à Power Platform, sem servidor para administrar"],c:3,e:"Dataverse é um armazenamento de dados gerenciado e integrado: modelo de segurança, auditoria, relacionamentos e lógica de negócio prontos, e conexão nativa com apps, fluxos e agentes. Num banco tradicional a infraestrutura e a segurança são montadas e mantidas por você."},
+ {id:"b2",d:"d2",r:"dv",p:"Em Dataverse, qual termo corresponde ao que um banco de dados tradicional chama de tabela com linhas e colunas?",o:["Pasta, com arquivos","Tabela, com linhas e colunas","Conector, com ações","Solução, com componentes"],c:1,e:"Dataverse organiza os dados em tabelas, compostas por linhas (registros) e colunas (campos). Solução é um contêiner de componentes para ALM, não de dados."},
+ {id:"b3",d:"d2",r:"dvtab",p:"Que tipo de tabela do Dataverse é usada para registrar atividades como e-mails, compromissos e ligações, e pode ser exibida em uma linha do tempo?",o:["Tabela elástica","Tabela de atividade","Tabela de conector personalizado","Tabela virtual"],c:1,e:"Tabelas de atividade (activity) guardam ações como e-mail, compromisso e tarefa. Tabelas virtuais exibem dados externos; elásticas escalam grandes volumes."},
+ {id:"b4",d:"d2",r:"dvtab",p:"Uma aplicação precisa exibir dados que ficam em um sistema externo como se fossem uma tabela do Dataverse, sem copiá-los para o banco. Qual tipo de tabela atende?",o:["Tabela de lista de preços","Tabela padrão","Tabela de atividade","Tabela virtual"],c:3,e:"Tabelas virtuais trazem dados de uma fonte externa em tempo real, sem replicá-los no Dataverse. Tabelas padrão armazenam os dados no próprio Dataverse."},
+ {id:"b5",d:"d2",r:"dvcol",p:"O cadastro de pedidos precisa de uma coluna em que o usuário escolha entre Novo, Em análise e Concluído, valores fixos e sempre os mesmos. Qual tipo de coluna é o mais adequado?",o:["Choice (escolha)","Texto de linha única","Data e hora","Lookup"],c:0,e:"Colunas Choice oferecem um conjunto fixo de opções, garantindo padronização. Texto livre aceita qualquer valor; lookup aponta para uma linha de outra tabela."},
+ {id:"b6",d:"d2",r:"dvcol",p:"Cada oportunidade de venda deve indicar a conta (cliente) a que pertence. Qual tipo de coluna cria essa associação a uma linha de outra tabela?",o:["Yes/No","Autonumber","Lookup","Choice"],c:2,e:"Uma coluna lookup referencia uma linha de outra tabela e cria o relacionamento muitos-para-um entre as duas."},
+ {id:"b7",d:"d2",r:"dvrel",p:"Um aluno pode se matricular em vários cursos, e cada curso tem vários alunos. Qual tipo de relacionamento entre as tabelas Aluno e Curso representa essa regra?",o:["Um-para-um","Um-para-muitos","Muitos-para-muitos","Muitos-para-um"],c:2,e:"Quando as linhas dos dois lados podem se associar a várias linhas do outro lado, o relacionamento é muitos-para-muitos (N:N)."},
+ {id:"b8",d:"d2",r:"dvrel",p:"Uma conta (cliente) tem vários contatos, mas cada contato pertence a uma única conta. Como esse relacionamento é descrito a partir da tabela Conta?",o:["Um-para-muitos (1:N)","Muitos-para-muitos (N:N)","Um-para-um","Sem relacionamento"],c:0,e:"Uma conta se relaciona com muitos contatos: um-para-muitos a partir da conta e muitos-para-um a partir do contato (por meio de uma coluna lookup)."},
+ {id:"b9",d:"d2",r:"dvcalc",p:"Uma coluna Valor total deve ser calculada automaticamente como Quantidade vezes Preço unitário, usando uma expressão simples no estilo do Excel. Qual recurso do Dataverse usar?",o:["Tabela virtual","Política de DLP","Coluna de texto preenchida manualmente","Coluna de fórmula (Power Fx)"],c:3,e:"Colunas de fórmula usam Power Fx para calcular valores a partir de outras colunas, sem código. Texto manual não recalcula nada."},
+ {id:"b10",d:"d2",r:"dvcalc",p:"O que é Power Fx?",o:["Um protocolo de autenticação","Uma linguagem de fórmulas low-code, inspirada no Excel, usada em apps, colunas de fórmula e outros pontos da plataforma","Uma linguagem de consulta exclusiva de banco de dados relacional","Um tipo de conector premium"],c:1,e:"Power Fx é a linguagem de fórmulas low-code da Power Platform, usada por exemplo em canvas apps e em colunas de fórmula do Dataverse."},
+ {id:"b11",d:"d2",r:"dvbr",p:"O time quer que o campo Motivo da recusa fique obrigatório quando o Status for Recusado, sem escrever código. Qual recurso do Dataverse atende?",o:["Pacote de recursos de segurança","Regra de negócio (business rule)","Política de DLP","Plug-in escrito em C# apenas"],c:1,e:"Regras de negócio aplicam lógica sem código, como tornar um campo obrigatório, definir valor padrão, mostrar ou ocultar e validar dados."},
+ {id:"b12",d:"d2",r:"dvbr",p:"Qual opção descreve quando usar lógica de negócio em código mais avançado, em vez de regras de negócio e fórmulas?",o:["Nunca: o Dataverse não aceita código","Somente para mudar o tema do app","Sempre, para qualquer campo obrigatório","Quando a necessidade vai além do que os recursos low-code cobrem"],c:3,e:"O Dataverse oferece opções de lógica de negócio de low-code a pro-code: regras de negócio, colunas de fórmula, fluxos e, para cenários mais complexos, código."},
+ {id:"b13",d:"d2",r:"dvform",p:"Qual componente de um app orientado a modelo define o layout dos campos que o usuário vê ao abrir ou editar uma linha de uma tabela?",o:["Form (formulário)","Connector","View (exibição)","Environment"],c:0,e:"Forms definem como os dados de uma linha são apresentados e editados. Views definem a lista de linhas e as colunas exibidas."},
+ {id:"b14",d:"d2",r:"dvform",p:"Um gerente quer abrir a lista de contas ativas filtrada e ordenada por região. Qual componente do Dataverse define as colunas, o filtro e a ordenação dessa lista?",o:["Form principal","Business rule","View (exibição)","Security role"],c:2,e:"Uma view é uma consulta salva que define colunas, filtros e ordenação da lista de linhas de uma tabela."},
+ {id:"b15",d:"d2",r:"dvcopilot",p:"Uma analista quer criar uma tabela de Eventos descrevendo em linguagem natural os campos de que precisa, e ajustar depois. Qual recurso apoia isso?",o:["Política de DLP","Gateway de dados local","Copilot para criar e editar tabelas, colunas e relacionamentos","Solution checker"],c:2,e:"O Copilot permite descrever em linguagem natural a tabela, as colunas e os relacionamentos desejados, gerando um ponto de partida que o maker revisa e edita."},
+ {id:"b16",d:"d2",r:"envs",p:"O que é um ambiente (environment) da Power Platform?",o:["Um espaço para armazenar, gerenciar e compartilhar dados, apps, fluxos e agentes da organização, com segurança própria","Uma linguagem de fórmulas","Uma licença de usuário","Um tipo de conector premium"],c:0,e:"Ambientes são contêineres que separam recursos, dados e segurança, permitindo, por exemplo, isolar desenvolvimento, teste e produção."},
+ {id:"b17",d:"d2",r:"envs",p:"Uma empresa quer criar um ambiente para o time de desenvolvimento construir e testar mudanças sem afetar os usuários, com possibilidade de copiar e restaurar. Qual tipo de ambiente é o mais indicado?",o:["Produção","Default","Teams","Sandbox"],c:3,e:"Sandbox é um ambiente não produtivo, adequado a desenvolvimento e teste, com operações como copiar e redefinir. Produção serve às cargas de trabalho reais."},
+ {id:"b18",d:"d2",r:"envs",p:"Qual afirmação sobre o ambiente padrão (default) é correta?",o:["Só administradores o enxergam","Todo tenant tem um, e todos os usuários licenciados podem criar nele","É usado exclusivamente para testes de 30 dias","Pode ser excluído quando não for mais necessário"],c:1,e:"O ambiente default é criado com o tenant, não pode ser excluído, e os usuários da organização podem criar nele. Por isso não é indicado para soluções críticas."},
+ {id:"b19",d:"d2",r:"devplan",p:"Qual tipo de ambiente permite que uma pessoa experimente e construa soluções individualmente, sem custo adicional, por meio do Power Platform developer plan?",o:["Teams","Developer","Production","Default"],c:1,e:"O developer plan oferece um ambiente do tipo Developer, para uso individual de construção e teste, não para produção."},
+ {id:"b20",d:"d2",r:"mgdenv",p:"Qual recurso adiciona controles premium de governança a ambientes, como limites de compartilhamento e relatórios de uso semanais para administradores?",o:["Ambiente Trial","Conectores personalizados","Tabelas elásticas","Managed Environments"],c:3,e:"Managed Environments é um conjunto de recursos de administração e governança, como limites de compartilhamento, solution checker e insights de uso."},
+ {id:"b21",d:"d2",r:"sec",p:"Qual é a base do controle de acesso a dados no Dataverse?",o:["Security roles (funções de segurança), atribuídas a usuários e equipes","Nome do app","Tema do formulário","Senha compartilhada por ambiente"],c:0,e:"No Dataverse, os privilégios (criar, ler, gravar, excluir etc.) são agrupados em security roles, atribuídos a usuários e equipes dentro do ambiente."},
+ {id:"b22",d:"d2",r:"sec",p:"Uma pessoa precisa só visualizar e criar dados no app, sem alterar a configuração do ambiente. Qual princípio de segurança orienta a atribuição de funções?",o:["Remover todas as funções","Acesso total por padrão","Privilégio mínimo","Compartilhar a conta de administrador"],c:2,e:"Conceder apenas os privilégios necessários à tarefa (privilégio mínimo) reduz o risco. Administrador é exceção, não regra."},
+ {id:"b23",d:"d2",r:"sec",p:"Qual serviço a Power Platform usa para autenticar os usuários da organização?",o:["Contas locais de cada app","Arquivos de configuração","Microsoft Entra ID","O nome da tabela"],c:2,e:"A autenticação usa Microsoft Entra ID; a autorização de dados no Dataverse usa security roles, e grupos de segurança do Entra podem restringir o acesso aos ambientes."},
+ {id:"b24",d:"d2",r:"dlp",p:"Um administrador quer impedir que dados de um conector corporativo passem, por meio de fluxos, para um conector de rede social. Qual recurso usar?",o:["Políticas de prevenção de perda de dados (DLP)","Solution checker","Tabelas virtuais","Regras de negócio do Dataverse"],c:0,e:"As políticas de DLP agrupam conectores (negócio, não negócio e bloqueados) e impedem que apps e fluxos combinem conectores de grupos incompatíveis."},
+ {id:"b25",d:"d2",r:"dlp",p:"Em uma política de DLP, o que acontece com um conector classificado como Blocked?",o:["Passa a ser gratuito","Pode ser combinado livremente com qualquer outro","É removido do catálogo para sempre","Não pode ser usado em apps e fluxos sob a política"],c:3,e:"Conectores bloqueados não podem ser usados em apps e fluxos abrangidos pela política. Conectores do mesmo grupo podem ser combinados entre si."},
+ {id:"b26",d:"d2",r:"privacy",p:"Qual prática apoia a conformidade com a privacidade de dados em uma organização que usa a Power Platform?",o:["Armazenar dados pessoais em planilhas compartilhadas sem controle","Escolher a região do ambiente e aplicar controles de acesso e políticas de dados conforme a regulamentação","Dar função de administrador a todos","Desativar a auditoria"],c:1,e:"A região do ambiente, a segurança baseada em funções e as políticas de dados ajudam a atender requisitos de privacidade e residência de dados."},
+ {id:"b27",d:"d2",r:"a11y",p:"Qual ferramenta do Power Apps Studio ajuda a identificar problemas de acessibilidade, como falta de rótulo acessível, em um canvas app?",o:["Monitor de capacidade do tenant","Verificador de aplicativo (App checker) com a guia de acessibilidade","Centro de conformidade do Teams","Solution checker apenas"],c:1,e:"O verificador de aplicativo do Power Apps Studio traz uma guia de acessibilidade que aponta problemas como falta de texto alternativo e de rótulo acessível."},
+ {id:"b28",d:"d2",r:"monitor",p:"Um administrador quer ver análises de uso e de capacidade do tenant, como consumo de armazenamento do Dataverse, em um portal central. Onde ele encontra isso?",o:["Painel do Microsoft Forms","Power Apps Studio","Editor de fórmulas","Power Platform admin center"],c:3,e:"O Power Platform admin center é o portal central de administração, com análises, capacidade, ambientes, políticas e suporte."},
+ {id:"b29",d:"d2",r:"alm",p:"No ciclo de vida de aplicações (ALM) da Power Platform, qual é o contêiner usado para empacotar apps, fluxos, tabelas e outros componentes e movê-los entre ambientes?",o:["Solução (solution)","Conector","Variável de sessão","Security role"],c:0,e:"Soluções são o mecanismo de empacotamento e transporte de componentes entre ambientes. Podem ser gerenciadas (managed) ou não gerenciadas (unmanaged)."},
+ {id:"b30",d:"d2",r:"pipes",p:"Uma equipe quer levar uma solução do ambiente de desenvolvimento para teste e depois para produção, com um fluxo guiado e automatizado, sem montar ferramentas de DevOps. O que usar?",o:["Um conector personalizado","Políticas de DLP","Pipelines da Power Platform","Importação manual de arquivos em cada ambiente, sem controle"],c:2,e:"Os pipelines da Power Platform automatizam a implantação de soluções entre ambientes (por exemplo, desenvolvimento, teste e produção) em uma experiência guiada para makers e administradores."},
+ // D3 · Power Apps
+ {id:"c1",d:"d3",r:"apps",p:"Qual afirmação descreve melhor o Power Apps?",o:["Uma ferramenta de pintura de imagens","Um serviço exclusivo para armazenar arquivos em nuvem","Um conjunto de serviços e ferramentas para criar apps de negócio low-code que se conectam a dados e serviços","Um sistema de e-mail corporativo"],c:2,e:"Power Apps é a plataforma para construir aplicativos de negócio de baixo código, com acesso a dados do Dataverse e de centenas de conectores."},
+ {id:"c2",d:"d3",r:"canvas",p:"Uma equipe quer total liberdade para desenhar a interface de um app de inspeção, posicionando controles e telas como em uma apresentação, e escrevendo fórmulas no estilo Excel. Qual tipo de app escolher?",o:["Canvas app","Model-driven app","Site do Power Pages","Agente do Copilot Studio"],c:0,e:"Canvas apps começam em uma tela em branco ou em dados: o maker arrasta controles, controla o layout e usa fórmulas Power Fx. Model-driven apps geram a interface a partir do modelo de dados."},
+ {id:"c3",d:"d3",r:"mda",p:"Um app de gestão de relacionamento com clientes precisa de navegação, listas, formulários e dashboards gerados a partir das tabelas do Dataverse, com o mínimo de desenho de interface. Qual tipo de app atende?",o:["Fluxo de nuvem","Conector personalizado","Canvas app em branco","Model-driven app"],c:3,e:"Model-driven apps são construídos sobre o modelo de dados do Dataverse: forms, views, dashboards e navegação são componentes configurados, não desenhados controle a controle."},
+ {id:"c4",d:"d3",r:"mda",p:"Qual é um requisito para criar um model-driven app?",o:["Programar em JavaScript","Os dados estarem no Dataverse","Ter uma planilha do Excel aberta","Usar apenas controles de galeria"],c:1,e:"Model-driven apps usam o Dataverse como fonte de dados e se baseiam em tabelas, forms e views."},
+ {id:"c5",d:"d3",r:"canvas",p:"Qual fonte de dados um canvas app pode usar?",o:["Somente o Dataverse","Dataverse e centenas de outros serviços por meio de conectores","Somente planilhas locais","Nenhuma fonte de dados"],c:1,e:"Canvas apps se conectam a muitas fontes, como Dataverse, SharePoint, SQL Server e Excel, usando conectores."},
+ {id:"c6",d:"d3",r:"canvas",p:"Em um canvas app, qual é a função de uma galeria (gallery)?",o:["Criar relacionamentos no Dataverse","Publicar o app no Teams automaticamente","Definir políticas de DLP","Exibir uma lista de itens de uma fonte de dados em um layout repetido"],c:3,e:"A galeria mostra registros de uma fonte de dados repetindo um modelo de layout para cada item."},
+ {id:"c7",d:"d3",r:"canvas",p:"No Power Apps Studio, onde o maker escreve a lógica que define o comportamento de um botão, como navegar para outra tela ao clicar?",o:["Na propriedade OnSelect, com uma fórmula Power Fx","Em um conector personalizado","No admin center","Em uma solução gerenciada"],c:0,e:"Controles têm propriedades, e o comportamento é definido por fórmulas Power Fx, por exemplo `Navigate(Tela2)` na propriedade OnSelect de um botão."},
+ {id:"c8",d:"d3",r:"canvas",p:"Qual é a diferença básica entre um canvas app e um model-driven app quanto ao desenho da interface?",o:["Os dois exigem a mesma configuração","O canvas só funciona offline","No canvas o maker desenha a interface; no model-driven ela é gerada a partir dos componentes do modelo de dados","O model-driven só roda em sites públicos"],c:2,e:"Canvas dá controle de layout pixel a pixel e é orientado a tarefas; model-driven é orientado a dados e a processos, com interface de componentes."},
+ {id:"c9",d:"d3",r:"mda",p:"Qual componente de um model-driven app organiza a navegação entre as áreas e tabelas do app?",o:["Política de DLP","Variável global","Mapa do site (site map) ou navegação do app","Galeria"],c:2,e:"A navegação do app (site map) organiza áreas, grupos e subáreas que levam o usuário às tabelas, views e dashboards."},
+ {id:"c10",d:"d3",r:"plan",p:"Uma analista quer descrever em linguagem natural um processo de negócio, anexar uma imagem do fluxo atual e receber uma solução completa com tabelas, apps e fluxos como ponto de partida. Qual recurso do Power Apps atende?",o:["Plans (Plan designer)","Monitor do Copilot Studio","Verificador de acessibilidade","Solution checker"],c:0,e:"Plans em Power Apps geram, a partir de uma descrição e imagens, uma solução com tabelas do Dataverse, apps, fluxos, sites e agentes."},
+ {id:"c11",d:"d3",r:"plan",p:"Qual é um pré-requisito para usar Plans em um ambiente?",o:["Possuir um servidor SQL local","Instalar o Visual Studio Code","Usar apenas o ambiente default","O ambiente ter um banco de dados Dataverse"],c:3,e:"Plans requer um ambiente com Dataverse, porque a solução gerada inclui tabelas e outros componentes baseados nele."},
+ {id:"c12",d:"d3",r:"plan",p:"O que Plans pode gerar a partir da descrição do caso de uso?",o:["Somente um e-mail de confirmação","Uma solução com tabelas do Dataverse, canvas e model-driven apps, sites do Power Pages, fluxos e agentes","Somente um relatório do Power BI","Somente um arquivo de texto"],c:1,e:"O recurso é voltado a criar uma solução completa da Power Platform, não apenas um componente isolado."},
+ {id:"c13",d:"d3",r:"codeapps",p:"Uma equipe de desenvolvedores profissionais quer construir um app web com React no Visual Studio Code e executá-lo na Power Platform, reaproveitando conectores e a governança do ambiente. Qual opção atende?",o:["Agente de tópico único","Code apps","Canvas app em branco","Model-driven app"],c:1,e:"Code apps permitem criar apps em um IDE code-first e rodá-los na plataforma gerenciada, com autenticação Entra, conectores e políticas como DLP."},
+ {id:"c14",d:"d3",r:"codeapps",p:"Qual ferramenta é necessária para trabalhar com code apps localmente, além de um IDE e do Node.js?",o:["Excel","Power BI Desktop","Teams Toolkit apenas","Power Apps CLI"],c:3,e:"Code apps exigem IDE, Node.js, npm, Git e a Power Apps CLI."},
+ {id:"c15",d:"d3",r:"codeapps",p:"Como um administrador permite o uso de code apps em um ambiente?",o:["Ativando a opção Enable code apps nas configurações de recursos do ambiente","Criando uma tabela chamada CodeApps","Bloqueando todos os conectores","Instalando um servidor próprio"],c:0,e:"O administrador habilita o recurso no ambiente, em Configurações e Recursos do Power Platform admin center."},
+ {id:"c16",d:"d3",r:"codeapps",p:"Qual característica de code apps se alinha à governança da organização?",o:["Só rodam fora da Power Platform","Ignoram as políticas de DLP","Respeitam as políticas da plataforma gerenciada, como limites de compartilhamento, acesso condicional e DLP","Dispensam autenticação"],c:2,e:"Code apps rodam na plataforma gerenciada e seguem as políticas do ambiente, o que dá governança a apps escritos em código."},
+ {id:"c17",d:"d3",r:"apps",p:"Um maker quer criar rapidamente um app a partir de uma lista existente do SharePoint, sem desenhar telas do zero. O que ele pode fazer no Power Apps?",o:["Exportar a lista para um fluxo","Criar um agente sem dados","Criar um app a partir dos dados, que gera telas básicas de navegação, detalhe e edição","Pedir a um administrador para escrever o código"],c:2,e:"O Power Apps pode gerar um app a partir dos dados (por exemplo, uma lista do SharePoint ou uma tabela), que o maker depois personaliza."},
+ {id:"c18",d:"d3",r:"canvas",p:"Qual é a diferença entre salvar e publicar um canvas app?",o:["Salvar guarda a versão de edição; publicar disponibiliza a versão aos usuários com quem o app foi compartilhado","Publicar apaga o app","Salvar compartilha com toda a empresa","São a mesma coisa"],c:0,e:"Alterações salvas ficam na versão de edição; só depois de publicar os usuários passam a ver a nova versão."},
+ {id:"c19",d:"d3",r:"canvas",p:"Para que um colega use um canvas app, o que o maker precisa fazer além de publicar?",o:["Nada: todo app é público","Enviar a senha da conta do maker","Exportar o app como imagem","Compartilhar o app com a pessoa ou grupo e garantir acesso às fontes de dados"],c:3,e:"O app precisa ser compartilhado, e os usuários precisam de permissão nas fontes de dados que o app usa."},
+ {id:"c20",d:"d3",r:"canvas",p:"Qual uso é típico de um canvas app?",o:["Catálogo de conectores do tenant","App de inspeção de campo com câmera, GPS e formulário feito sob medida","Painel do administrador de ambientes","Política de retenção de dados"],c:1,e:"Canvas apps são ideais para tarefas específicas com interface personalizada, inclusive em dispositivos móveis, usando câmera, localização e outros recursos."},
+ {id:"c21",d:"d3",r:"mda",p:"Qual recurso de model-driven apps ajuda a guiar o usuário por etapas de um processo, como qualificar uma oportunidade?",o:["Variável de contexto","Business process flow","Verificador de acessibilidade","Galeria"],c:1,e:"Business process flows apresentam estágios e passos que orientam o usuário em um processo dentro de um app orientado a modelo."},
+ {id:"c22",d:"d3",r:"appsai",p:"O que o recurso de Copilot do Power Apps permite ao maker?",o:["Converter qualquer app em Excel","Eliminar a necessidade de qualquer revisão","Remover licenças","Descrever em linguagem natural o app de que precisa e receber um app e um modelo de dados como ponto de partida"],c:3,e:"O Copilot gera um app e um modelo de dados a partir de uma descrição, que o maker revisa e ajusta."},
+ {id:"c23",d:"d3",r:"appsai",p:"Uma pessoa quer criar um canvas app descrevendo o que precisa e iterando por conversa, em vez de montar telas manualmente. Que abordagem usar?",o:["Criar o app com IA (Copilot) a partir de uma descrição","Criar um conector personalizado","Escrever uma política de DLP","Exportar um relatório de uso"],c:0,e:"Os recursos de IA do Power Apps criam um canvas app a partir de linguagem natural, e o maker refina o resultado."},
+ {id:"c24",d:"d3",r:"appsai",p:"Qual atenção o maker deve ter com apps gerados por IA?",o:["Desligar as políticas de segurança","Compartilhar com todos antes de abrir","Revisar e testar o resultado, pois a IA oferece um ponto de partida que pode conter erros","Publicar sem testar"],c:2,e:"O conteúdo gerado por IA pode estar incorreto. O maker continua responsável por revisar, testar e proteger o app."},
+ {id:"c25",d:"d3",r:"appsai",p:"Uma equipe quer criar um model-driven app descrevendo a necessidade de negócio em linguagem natural. Qual premissa se aplica?",o:["Substitui a necessidade de segurança","Não precisa de nenhum dado","O app se baseia em tabelas do Dataverse, e a IA ajuda a montá-lo a partir da descrição","Só funciona com planilhas"],c:2,e:"Model-driven apps dependem do Dataverse; o Copilot ajuda a gerar e editar o app e seus componentes a partir de uma descrição."},
+ {id:"c26",d:"d3",r:"vibe",p:"A experiência vibe do Power Apps reúne em um espaço único o planejamento, o modelo de dados e o app, a partir de uma descrição em linguagem natural. Qual cuidado a documentação oficial registra sobre ela?",o:["É um recurso em preview, e a página oficial informa que o Power Apps Vibe está sendo aposentado, com migração para outras experiências","Substitui o Dataverse por completo","É a única forma de criar apps","Funciona só em ambientes default"],c:0,e:"A visão geral da experiência vibe a descreve como preview e traz o aviso de aposentadoria, com orientação de migração. Ela não é permitida em ambiente default, segundo a mesma página."},
+ {id:"c27",d:"d3",r:"vibe",p:"Qual benefício a experiência vibe destaca para quem constrói apps?",o:["Dispensar o uso de ambientes","Gerar apenas relatórios impressos","Eliminar todos os conectores","Ir de uma ideia a um app funcional descrevendo a necessidade, com plano, dados e interface atualizados em conjunto"],c:3,e:"A proposta é prototipar rapidamente: a IA gera modelo de dados, lógica e interface, e as mudanças em plano, dados ou app se refletem nos demais."},
+ {id:"c28",d:"d3",r:"canvas",p:"Qual fórmula Power Fx cria um novo registro em uma fonte de dados de um canvas app?",o:["`Reset(Pedidos)`","`Patch(Pedidos, Defaults(Pedidos), {Cliente: \"Ana\"})`","`Navigate(Pedidos)`","`Back()`"],c:1,e:"`Patch` cria ou modifica registros; `Defaults` fornece um registro novo. `Navigate` troca de tela e `Back` volta à anterior."},
+ {id:"c29",d:"d3",r:"canvas",p:"Um gerente quer que a lista de um app mostre só os pedidos com Status igual a Aberto. Qual função Power Fx usar na propriedade Items da galeria?",o:["`Navigate(Pedidos)`","`Filter(Pedidos, Status = \"Aberto\")`","`Notify(\"Aberto\")`","`Launch(\"Aberto\")`"],c:1,e:"`Filter` devolve apenas os registros que satisfazem a condição, e a galeria exibe esse resultado."},
+ {id:"c30",d:"d3",r:"apps",p:"Uma empresa quer escolher entre canvas e model-driven. A necessidade é um app interno de processos de vendas sobre dados relacionais no Dataverse, com muitos formulários e listas, e pouca necessidade de layout personalizado. Qual escolha tende a ser mais rápida?",o:["Site público do Power Pages","Agente sem conhecimento","Canvas app com layout totalmente manual","Model-driven app"],c:3,e:"Model-driven apps ganham tempo quando o app é centrado em dados e processos do Dataverse. Canvas é melhor para interface sob medida ou fontes variadas."},
+ // D4 · Power Automate
+ {id:"e1",d:"d4",r:"auto",p:"Uma empresa quer que, a cada novo e-mail com anexo na caixa de suporte, o arquivo seja salvo no SharePoint e o time seja avisado no Teams, sem intervenção humana. Que tipo de fluxo atende?",o:["Fluxo de nuvem automatizado","Model-driven app","Fluxo de nuvem instantâneo","Fluxo de desktop com o botão manual"],c:0,e:"Um fluxo de nuvem automatizado é disparado por um evento (a chegada do e-mail) e executa as ações em seguida. O instantâneo exige que alguém acione manualmente."},
+ {id:"e2",d:"d4",r:"flowtypes",p:"Um colaborador quer um botão no celular que, ao ser tocado, envia um lembrete ao time. Qual tipo de fluxo de nuvem usar?",o:["Automatizado por evento de e-mail","Agendado","Instantâneo","Desktop atendido"],c:2,e:"Fluxos instantâneos são acionados manualmente pelo usuário, por exemplo por um botão. Agendados rodam em horário definido; automatizados rodam por evento."},
+ {id:"e3",d:"d4",r:"flowtypes",p:"Um relatório de vendas deve ser enviado por e-mail toda segunda-feira às 8h. Qual tipo de fluxo de nuvem usar?",o:["Automatizado por criação de item","Fluxo de processo de negócio apenas","Agendado","Instantâneo"],c:2,e:"O gatilho Recurrence dos fluxos agendados executa a automação em intervalos definidos, como toda segunda às 8h."},
+ {id:"e4",d:"d4",r:"flowtypes",p:"Qual é o gatilho (trigger) em um fluxo de nuvem?",o:["O evento que inicia o fluxo","O ambiente onde o fluxo roda","A última ação do fluxo","A licença do usuário"],c:0,e:"O trigger é o evento que dispara o fluxo, como a chegada de um e-mail ou a criação de um item. As ações são o que o fluxo executa depois."},
+ {id:"e5",d:"d4",r:"desktop",p:"A empresa tem um sistema legado sem API, em que um funcionário digita dados manualmente toda semana, e quer automatizar a digitação simulando cliques e teclas na interface. Que tipo de fluxo usar?",o:["Fluxo de nuvem agendado, sem conectores","Canvas app","Tabela virtual","Fluxo de desktop (RPA)"],c:3,e:"Fluxos de desktop automatizam tarefas em aplicativos de desktop e web, inclusive legados, interagindo com elementos da interface (RPA)."},
+ {id:"e6",d:"d4",r:"desktop",p:"O que caracteriza a automação de processo robótico (RPA) nos fluxos de desktop?",o:["Criar sites externos","Imitar as ações de uma pessoa na interface de aplicativos, inclusive quando não há API","Publicar agentes em canais","Armazenar dados em tabelas"],c:1,e:"RPA reproduz ações do usuário na interface (cliques, digitação, leitura de tela), útil quando o sistema não expõe API ou conector."},
+ {id:"e7",d:"d4",r:"desktop",p:"Qual aplicativo é usado para criar fluxos de desktop?",o:["Power Platform admin center","Power Automate para desktop","Power Apps Studio","Copilot Studio"],c:1,e:"Fluxos de desktop são criados no Power Automate para desktop, um aplicativo do Windows com designer de arrastar e soltar e gravador."},
+ {id:"e8",d:"d4",r:"desktop",p:"Um fluxo de nuvem precisa disparar uma tarefa em um computador Windows que executa um fluxo de desktop. Qual combinação é usada?",o:["Uma tabela do Dataverse","Uma política de DLP","Um site do Power Pages","Um fluxo de nuvem que chama o fluxo de desktop"],c:3,e:"Cloud flows podem orquestrar e acionar desktop flows, combinando automação por API na nuvem com automação de interface local."},
+ {id:"e9",d:"d4",r:"approvals",p:"O departamento pessoal quer automatizar pedidos de férias: o gestor recebe a solicitação, aprova ou rejeita, e o solicitante é avisado. Qual recurso do Power Automate suporta esse cenário?",o:["Aprovações (approvals)","Pipelines de ALM","Verificador de acessibilidade","Tabelas elásticas"],c:0,e:"O recurso de aprovações automatiza solicitações de aprovação, notifica os aprovadores e aguarda a resposta antes de continuar o fluxo."},
+ {id:"e10",d:"d4",r:"approvals",p:"Qual ação inicia uma aprovação e faz o fluxo esperar pela resposta antes de continuar?",o:["Recurrence","Send an email","Start and wait for an approval","When an item is created"],c:2,e:"A ação Start and wait for an approval cria a solicitação, notifica os aprovadores e pausa o fluxo até receber as respostas."},
+ {id:"e11",d:"d4",r:"approvals",p:"Um documento só pode ser liberado se todos os revisores indicados o aprovarem. Qual tipo de aprovação configurar?",o:["Approve/Reject: First to respond","Custom Responses: Wait for one response","Approve/Reject: Everyone must approve","Nenhuma: o Power Automate não suporta"],c:2,e:"Em Everyone must approve, cada aprovador precisa responder, e uma única rejeição já encerra a espera. Em First to respond, a primeira resposta decide."},
+ {id:"e12",d:"d4",r:"approvals",p:"Quando basta a resposta de uma única pessoa entre vários aprovadores para decidir, qual tipo de aprovação usar?",o:["Approve/Reject: First to respond","Custom Responses: Wait for all responses","Fluxo agendado","Approve/Reject: Everyone must approve"],c:0,e:"No tipo First to respond, a primeira aprovação ou rejeição determina o resultado."},
+ {id:"e13",d:"d4",r:"fnteams",p:"Uma equipe quer que, quando um item for adicionado a uma lista do SharePoint, uma mensagem seja postada em um canal do Teams. Que elementos o fluxo usa?",o:["Somente um conector de desktop","Gatilho do Teams e ação do Dataverse apenas","Somente um canvas app","Gatilho do SharePoint e ação do Teams"],c:3,e:"O gatilho When an item is created (SharePoint) inicia o fluxo e a ação Post message in a chat or channel (Teams) envia o aviso. Cada serviço é acessado por um conector."},
+ {id:"e14",d:"d4",r:"fnteams",p:"Qual serviço do Microsoft 365 um fluxo pode usar para enviar e-mails em nome do usuário ou da caixa compartilhada, por meio de um conector?",o:["Power BI Desktop","Outlook","Azure Policy","Windows Update"],c:1,e:"O conector do Office 365 Outlook oferece gatilhos e ações para e-mail e calendário, como When a new email arrives e Send an email."},
+ {id:"e15",d:"d4",r:"fnteams",p:"Uma escola quer que cada resposta enviada a um formulário do Microsoft Forms seja registrada em uma lista do SharePoint. Qual é o ponto de partida do fluxo?",o:["Um fluxo de desktop","Gatilho When a new response is submitted, do Forms","Uma regra de negócio do Dataverse","Gatilho Recurrence apenas"],c:1,e:"O gatilho do Forms inicia o fluxo a cada nova resposta; em seguida, uma ação obtém os detalhes da resposta e outra grava o item no SharePoint."},
+ {id:"e16",d:"d4",r:"fnteams",p:"Qual uso do Power Automate é típico com o SharePoint?",o:["Gerar um agente de voz","Criar tabelas elásticas","Definir funções de segurança do Dataverse","Disparar aprovação quando um documento é carregado em uma biblioteca"],c:3,e:"Fluxos de SharePoint comuns incluem aprovações de documentos, cópias de arquivos, notificações e atualizações de listas."},
+ {id:"e17",d:"d4",r:"docauto",p:"Uma empresa recebe faturas em PDF por e-mail e quer extrair automaticamente fornecedor, data e valor para lançar em um sistema. Que recurso complementa o Power Automate nesse cenário?",o:["Processamento de documentos com IA, como o AI Builder","Um gráfico do Power BI","Um site do Power Pages","Uma tabela virtual"],c:0,e:"A automação de documentos usa modelos de IA, como os do AI Builder, para extrair campos de faturas e formulários, e o fluxo usa os dados extraídos nas etapas seguintes."},
+ {id:"e18",d:"d4",r:"docauto",p:"Qual benefício a automação de documentos traz?",o:["Substituir o Dataverse","Impedir a criação de fluxos","Reduzir a digitação manual ao extrair dados de documentos automaticamente","Eliminar a necessidade de conectores"],c:2,e:"A extração automática de dados de documentos reduz o trabalho manual e os erros de digitação."},
+ {id:"e19",d:"d4",r:"conn",p:"O que é um conector no Power Automate?",o:["Um modelo de aprovação","Um tipo de licença de usuário","Um proxy ou wrapper de API que permite ao fluxo se comunicar com um serviço ou aplicativo","Um ambiente de teste"],c:2,e:"Conectores expõem os recursos de um serviço, como gatilhos e ações, para uso em fluxos, apps e agentes, sem que o maker escreva integrações."},
+ {id:"e20",d:"d4",r:"conn",p:"Qual é a diferença entre um gatilho e uma ação em um conector?",o:["O gatilho inicia o fluxo; a ação executa uma operação depois que o fluxo foi iniciado","São iguais","A ação inicia o fluxo e o gatilho o finaliza","Gatilhos só existem em apps"],c:0,e:"Gatilhos (por exemplo, When a new email arrives) iniciam o fluxo; ações (por exemplo, Send an email) realizam tarefas na sequência."},
+ {id:"e21",d:"d4",r:"conn",p:"Um conector que a organização precisa usar não existe no catálogo, mas o serviço tem uma API REST. O que o maker pode criar?",o:["Uma tabela de atividade","Um novo ambiente de produção","Uma política de DLP","Um conector personalizado"],c:3,e:"Conectores personalizados envolvem uma API REST para que ela possa ser usada em fluxos, apps e agentes."},
+ {id:"e22",d:"d4",r:"conn",p:"Como as conexões costumam ser tratadas em um fluxo de nuvem?",o:["O fluxo só usa a conta do administrador global","O fluxo usa uma conexão autenticada com cada serviço, e o maker garante que elas estejam válidas","O fluxo dispensa autenticação","As conexões são sempre anônimas"],c:1,e:"Cada conector usado precisa de uma conexão com credenciais válidas; ao criar o fluxo, a conexão é configurada e validada."},
+ {id:"e23",d:"d4",r:"conn",p:"Em um fluxo, o que faz uma ação de Condição (Condition)?",o:["Cria um conector","Executa ramos diferentes conforme uma expressão seja verdadeira ou falsa","Troca o ambiente","Exclui o fluxo"],c:1,e:"A ação Condition avalia uma expressão e executa o ramo Sim ou Não, permitindo decisões dentro do fluxo."},
+ {id:"e24",d:"d4",r:"copilotflow",p:"Uma analista de RH quer criar um fluxo descrevendo em linguagem natural o que deseja, e ajustar por conversa. Qual recurso usar?",o:["Pipelines","Tabelas virtuais","Verificador de soluções","Copilot em fluxos de nuvem (Create with Copilot)"],c:3,e:"Create with Copilot gera um fluxo com gatilho e ações a partir da descrição, e o maker pode refinar a sugestão antes de continuar."},
+ {id:"e25",d:"d4",r:"copilotflow",p:"Depois que o Copilot gera um fluxo de nuvem, o que o maker deve fazer?",o:["Verificar as conexões e os parâmetros, testar e só então ativar","Compartilhar a conta pessoal","Publicar sem verificar","Remover todos os conectores"],c:0,e:"O Copilot cria um ponto de partida. O maker confirma que as conexões estão corretas e testa o fluxo antes de usá-lo."},
+ {id:"e26",d:"d4",r:"copilotflow",p:"Qual capacidade o Copilot em fluxos de nuvem oferece além de criar um fluxo?",o:["Aumentar a quota de armazenamento","Criar licenças","Responder a perguntas sobre o fluxo e fazer alterações pedidas por conversa","Trocar o idioma do Windows"],c:2,e:"O Copilot atende pedidos de alteração, como atualizar ou substituir ações, e responde perguntas sobre o que o fluxo faz."},
+ {id:"e27",d:"d4",r:"copilotdesk",p:"Qual recurso de IA ajuda a criar fluxos de desktop a partir de uma descrição em linguagem natural?",o:["Azure Policy","Power BI Service","Copilot no Power Automate para desktop","Microsoft Purview"],c:2,e:"O Copilot em fluxos de desktop oferece, por exemplo, criar fluxos com linguagem natural, gravar com Copilot, reparar erros e analisar a atividade de fluxos."},
+ {id:"e28",d:"d4",r:"copilotdesk",p:"Um fluxo de desktop quebrou porque um elemento da interface mudou. Que recurso de IA do Power Automate para desktop pode ajudar a corrigir o erro?",o:["Reparo de erros de automação com Copilot","Colunas de fórmula","Modelos de aprovação","Políticas de DLP"],c:0,e:"Entre os recursos do Copilot em fluxos de desktop está o reparo de erros de automação, que sugere correções para ações com falha."},
+ {id:"e29",d:"d4",r:"flowtypes",p:"Que fluxo é indicado para sincronizar dados entre aplicativos modernos que têm API e conectores, rodando por eventos, sem precisar de uma máquina Windows?",o:["Fluxo de desktop atendido","Fluxo de desktop com gravador","Fluxo de processo de negócio","Fluxo de nuvem"],c:3,e:"Fluxos de nuvem acessam serviços por conectores e API, rodam no serviço e não dependem de uma máquina local."},
+ // D5 · Agentes no Copilot Studio
+ {id:"f1",d:"d5",r:"cs",p:"O que é um agente no Copilot Studio?",o:["Uma política de DLP","Um assistente de IA que conversa e executa tarefas seguindo instruções, usando conhecimento e ferramentas","Um servidor de e-mail","Um tipo de banco de dados"],c:1,e:"Um agente segue as instruções do maker, usa fontes de conhecimento conectadas e ferramentas para agir, e conversa com usuários em vários canais."},
+ {id:"f2",d:"d5",r:"cs",p:"Qual característica define o Copilot Studio?",o:["É um editor de planilhas","É um estúdio gráfico low-code para criar e gerenciar agentes e fluxos de trabalho","Exige escrever todo o agente em C++","Só cria sites estáticos"],c:1,e:"Copilot Studio é um ambiente gráfico de baixo código para construir agentes, conectá-los a dados e sistemas e publicá-los nos canais dos usuários."},
+ {id:"f4",d:"d5",r:"cs",p:"Qual é um caso de uso típico de agente?",o:["Pintar imagens","Administrar o hardware de servidores","Criar relacionamentos entre tabelas","Autoatendimento de RH e TI para funcionários, respondendo dúvidas e abrindo chamados"],c:3,e:"Agentes atendem perguntas frequentes, guiam processos e executam ações, em cenários como atendimento ao cliente e autoatendimento interno."},
+ {id:"f5",d:"d5",r:"cs",p:"Qual diferença descreve um agente conversacional e um agente autônomo?",o:["O conversacional responde a mensagens de usuários; o autônomo pode agir a partir de eventos e gatilhos, sem uma conversa","O autônomo exige conversa o tempo todo","O conversacional não aceita conhecimento","São idênticos"],c:0,e:"Agentes autônomos reagem a gatilhos e eventos para executar tarefas por conta própria. Os conversacionais interagem por mensagens."},
+ {id:"f6",d:"d5",r:"cstopics",p:"No Copilot Studio, o que é um topic?",o:["Um ambiente de produção","Uma coluna do Dataverse","Uma parte da conversa que define como o agente responde a um assunto, composta por nós","Uma licença"],c:2,e:"Topics definem caminhos de conversa. Cada topic tem nós que enviam mensagens, fazem perguntas, avaliam condições e chamam ações."},
+ {id:"f7",d:"d5",r:"cstopics",p:"Na orquestração clássica, o que o agente usa para decidir qual topic acionar?",o:["Apenas o nome do ambiente","O tamanho do arquivo de conhecimento","Frases de gatilho (trigger phrases) e compreensão de linguagem natural","A cor do tema"],c:2,e:"Na orquestração clássica, as frases de gatilho do topic são usadas com NLU para escolher o topic. As frases não precisam coincidir exatamente."},
+ {id:"f8",d:"d5",r:"cstopics",p:"Com orquestração generativa, como o agente escolhe entre topics, ferramentas e conhecimento?",o:["Usa as descrições para selecionar a melhor combinação de topics, ferramentas e conhecimento","Sempre usa o primeiro topic","Ignora as descrições","Sorteia aleatoriamente"],c:0,e:"Na orquestração generativa, cada topic tem uma descrição que informa ao agente o propósito, e ele combina topics, ferramentas e conhecimento conforme a solicitação."},
+ {id:"f9",d:"d5",r:"cstopics",p:"Qual tipo de nó de um topic faz uma pergunta ao usuário e guarda a resposta em uma variável?",o:["Nó de DLP","Nó de mensagem (Message)","Nó de fim da conversa","Nó de pergunta (Question)"],c:3,e:"O nó Question pede uma informação ao cliente e salva a resposta em uma variável. O nó Message apenas envia texto."},
+ {id:"f10",d:"d5",r:"cstopics",p:"Qual nó permite mostrar ao usuário um cartão interativo com botões ou campos de entrada?",o:["Condition","Adaptive Card","Variable management","Redirect"],c:1,e:"O nó Adaptive Card exibe um cartão interativo com botões e campos de entrada na conversa."},
+ {id:"f11",d:"d5",r:"cstopics",p:"Para que serve um nó de Condição em um topic?",o:["Criar uma tabela","Ramificar a conversa conforme o valor de uma variável ou uma regra","Converter o agente em fluxo","Publicar o agente"],c:1,e:"Condições dividem a conversa em ramos conforme variáveis e regras, permitindo respostas diferentes para cada caso."},
+ {id:"f12",d:"d5",r:"cstopics",p:"Quais topics já vêm em um agente novo para comportamentos essenciais, como escalar para uma pessoa ou encerrar a conversa?",o:["Topics elásticos","Topics de licença","Topics virtuais","Topics de sistema"],c:3,e:"Topics de sistema dão suporte a comportamentos essenciais e já vêm com o agente; o maker pode ajustar seus nós."},
+ {id:"f13",d:"d5",r:"csknow",p:"Uma empresa quer que o agente responda a perguntas com base no conteúdo de um site SharePoint de políticas internas. O que configurar?",o:["Uma fonte de conhecimento (SharePoint)","Um conector de e-mail","Uma tabela de atividade","Um pipeline"],c:0,e:"Fontes de conhecimento fundamentam as respostas em dados da empresa, como SharePoint, Dataverse, sites públicos e documentos enviados."},
+ {id:"f14",d:"d5",r:"csknow",p:"Qual benefício as fontes de conhecimento trazem ao agente?",o:["Dispensam a autenticação","Substituem os canais","Respostas fundamentadas em dados da organização, em vez de depender só do conhecimento do modelo","Eliminam a necessidade de instruções"],c:2,e:"O conhecimento ancora as respostas (grounding) em dados relevantes, melhorando a precisão e a relevância."},
+ {id:"f15",d:"d5",r:"csknow",p:"Qual tipo de fonte de conhecimento permite que o agente consulte um site público?",o:["Gateway local","Tabela virtual","Site público (website)","Role de segurança"],c:2,e:"O Copilot Studio aceita sites públicos como fonte, além de SharePoint, Dataverse, documentos e dados corporativos por conectores."},
+ {id:"f16",d:"d5",r:"csknow",p:"Quando o agente usa SharePoint como conhecimento e autentica o usuário, que conteúdo ele pode mostrar a essa pessoa?",o:["Apenas o conteúdo ao qual a própria pessoa tem acesso","Qualquer conteúdo do tenant","Somente conteúdo público","Nada"],c:0,e:"Com autenticação do usuário do agente (Entra ID), o agente só exibe o que o usuário específico pode acessar."},
+ {id:"f17",d:"d5",r:"cstools",p:"O que são ferramentas (tools) em um agente do Copilot Studio?",o:["Licenças","Ambientes","Temas de cor","Blocos que permitem ao agente interagir com sistemas externos e executar ações, como conectores, fluxos e MCP"],c:3,e:"Tools ampliam o que o agente faz: enviar e-mails, ler e gravar dados no Dataverse, postar no Teams, executar fluxos e chamar servidores MCP."},
+ {id:"f18",d:"d5",r:"csmcp",p:"O que é o Model Context Protocol (MCP) no contexto do Copilot Studio?",o:["Um tema visual","Um protocolo para conectar o agente a servidores que expõem ferramentas, recursos e dados","Um tipo de licença","Um formato de e-mail"],c:1,e:"MCP permite conectar o agente a servidores existentes de conhecimento e dados. As ferramentas e recursos publicados ficam disponíveis ao agente."},
+ {id:"f19",d:"d5",r:"csmcp",p:"Qual cuidado se aplica ao conectar um servidor MCP externo?",o:["Conectar a qualquer servidor público","Conectar apenas a servidores confiáveis e revisar as ferramentas expostas","Desativar a autenticação","Nunca revisar as atualizações"],c:1,e:"As descrições e saídas publicadas pelo servidor influenciam o comportamento do agente; por isso, use apenas servidores confiáveis e revise as ferramentas."},
+ {id:"f20",d:"d5",r:"csmcp",p:"Qual configuração é necessária para usar MCP em um agente do Copilot Studio (harness padrão)?",o:["Desligar os canais","Usar um ambiente Trial","Usar somente topics com frases de gatilho","Ativar a orquestração generativa"],c:3,e:"A documentação informa que é preciso ativar a orquestração generativa para usar MCP."},
+ {id:"f21",d:"d5",r:"csflows",p:"O que é um agent flow no Copilot Studio?",o:["Um fluxo determinístico, criado no Copilot Studio, que pode rodar sozinho ou ser anexado a um agente como ferramenta","Um tipo de conta","Um canal de publicação","Uma coluna do Dataverse"],c:0,e:"Agent flows seguem um caminho baseado em regras (a mesma entrada produz a mesma saída) e podem ser usados como ferramenta de um agente."},
+ {id:"f22",d:"d5",r:"csflows",p:"Um agente precisa executar, de forma previsível, uma sequência fixa de passos: criar um registro, pedir aprovação e notificar o time. Que ferramenta é adequada?",o:["Apenas o conhecimento do site público","Apenas um canal","Um agent flow como ferramenta","Nenhuma ferramenta é possível"],c:2,e:"Fluxos são determinísticos e adequados a processos com passos fixos, inclusive com aprovações (human in the loop)."},
+ {id:"f23",d:"d5",r:"cschan",p:"O que é um canal (channel) no Copilot Studio?",o:["Uma tabela","Uma licença","O local ou plataforma onde o agente é publicado e conversa com os usuários, como Teams, sites e aplicativos móveis","Um conector de dados"],c:2,e:"Canais são os pontos de contato: o agente pode ser publicado para Teams, Microsoft Copilot, sites, aplicativos móveis e plataformas de mensagem."},
+ {id:"f24",d:"d5",r:"cschan",p:"Depois de alterar um agente, o que fazer para que os usuários vejam a mudança nos canais?",o:["Publicar o agente novamente","Excluir o canal","Nada: tudo é atualizado sozinho","Recriar o ambiente"],c:0,e:"As alterações só chegam aos usuários depois de uma nova publicação, que atualiza todos os canais conectados."},
+ {id:"f25",d:"d5",r:"cschan",p:"Qual é a opção de autenticação padrão de um agente, que usa o Microsoft Entra ID para Teams, Power Apps e Microsoft Copilot sem configuração manual?",o:["No authentication","Chave de API compartilhada","Senha única do agente","Authenticate with Microsoft"],c:3,e:"Por padrão, a opção Authenticate with Microsoft usa o Entra ID nesses canais. No authentication permite que qualquer pessoa com o link converse."},
+ {id:"f26",d:"d5",r:"csmanage",p:"Para que o time compartilhe um agente com colegas para que conversem com ele, sem poder editá-lo, o que o maker pode fazer?",o:["Exportar o agente como imagem","Compartilhar o agente com usuários ou grupos de segurança para chat","Publicar sem autenticação, sempre","Entregar a senha da conta"],c:1,e:"É possível dar permissão apenas de conversa a usuários, grupos de segurança ou à organização, sem conceder permissão de edição."},
+ {id:"f27",d:"d5",r:"a365",p:"Qual é o objetivo do Microsoft Agent 365?",o:["Gravar vídeos","Dar uma visão única e controle de gestão, governança e segurança dos agentes da organização","Criar tabelas no Dataverse","Substituir o Power Apps"],c:1,e:"Agent 365 é a plataforma de observabilidade de agentes, com pilares de gestão, governança, segurança e valor de negócio, vista por TI, segurança e áreas de negócio."},
+ {id:"f28",d:"d5",r:"a365",p:"Qual recurso do Agent 365 lista os agentes da organização, com responsável, uso e riscos?",o:["Verificador de acessibilidade","Pipelines de solução","Galeria do canvas","Agent registry (registro de agentes)"],c:3,e:"O registro de agentes, no centro de administração do Microsoft 365, lista os agentes da organização, inclusive de parceiros, e mostra dono, uso e sinais de risco."},
+ {id:"f29",d:"d5",r:"csmonitor",p:"Onde o maker acompanha métricas de desempenho e uso de um agente no Copilot Studio?",o:["Na página Monitor (análise) do agente","No editor de fórmulas do Excel","No Solution checker","No Power Apps Studio"],c:0,e:"A página Monitor resume métricas-chave e análises de uso do agente. A atividade do painel de teste não aparece nela."},
+ {id:"f30",d:"d5",r:"cseval",p:"O que a avaliação de agentes (agent evaluation) permite fazer?",o:["Trocar a licença do usuário","Aumentar o limite de ambientes","Gerar conjuntos de testes que simulam cenários reais e medir precisão, relevância e qualidade das respostas","Publicar em novos países"],c:2,e:"A avaliação automatizada executa casos de teste sobre o agente, para medir a qualidade das respostas e orientar melhorias, de forma repetível."}
+];
+
+/* ---------- Links de "Saiba mais" ---------- */
+var LA="https://learn.microsoft.com/";
+var LINK={
+ pp:["Documentação da Microsoft Power Platform",LA+"power-platform/"],
+ apps:["O que é o Power Apps",LA+"power-apps/powerapps-overview"],
+ auto:["Power Automate: página inicial",LA+"power-automate/getting-started"],
+ dv:["O que é o Microsoft Dataverse",LA+"power-apps/maker/data-platform/data-platform-intro"],
+ conn:["Conectores da Power Platform",LA+"connectors/connectors"],
+ pages:["Introdução ao Power Pages",LA+"power-pages/introduction"],
+ genai:["Copilot na Power Platform",LA+"power-platform/copilot"],
+ cs:["O que é o Copilot Studio",LA+"microsoft-copilot-studio/fundamentals-what-is-copilot-studio"],
+ dvtab:["Tabelas do Dataverse",LA+"power-apps/maker/data-platform/entity-overview"],
+ dvcol:["Tipos de colunas do Dataverse",LA+"power-apps/maker/data-platform/types-of-fields"],
+ dvrel:["Relacionamentos entre tabelas",LA+"power-apps/maker/data-platform/relationships-overview"],
+ dvcalc:["Colunas de fórmula (Power Fx)",LA+"power-apps/maker/data-platform/formula-columns"],
+ dvbr:["Regras de negócio",LA+"power-apps/maker/data-platform/data-platform-create-business-rule"],
+ dvform:["Criar e editar forms em apps orientados a modelo",LA+"power-apps/maker/model-driven-apps/create-and-edit-forms"],
+ dvcopilot:["Copilot para criar tabelas no Dataverse",LA+"power-apps/maker/data-platform/data-platform-copilot"],
+ envs:["Visão geral dos ambientes",LA+"power-platform/admin/environments-overview"],
+ devplan:["Power Apps Developer Plan",LA+"power-platform/developer/plan"],
+ mgdenv:["Managed Environments",LA+"power-platform/admin/managed-environment-overview"],
+ sec:["Segurança no Dataverse: funções de segurança",LA+"power-platform/admin/security-roles-privileges"],
+ dlp:["Políticas de prevenção de perda de dados",LA+"power-platform/admin/wp-data-loss-prevention"],
+ privacy:["Conformidade e privacidade de dados",LA+"power-platform/admin/wp-compliance-data-privacy"],
+ a11y:["Criar apps acessíveis",LA+"power-apps/maker/canvas-apps/accessible-apps"],
+ monitor:["Análise de uso no admin center",LA+"power-platform/admin/analytics-powerapps"],
+ alm:["Visão geral do ALM",LA+"power-platform/alm/overview-alm"],
+ pipes:["Pipelines na Power Platform",LA+"power-platform/alm/pipelines"],
+ canvas:["Canvas apps: primeiros passos",LA+"power-apps/maker/canvas-apps/getting-started"],
+ mda:["Apps orientados a modelo",LA+"power-apps/maker/model-driven-apps/model-driven-app-overview"],
+ plan:["Plans no Power Apps",LA+"power-apps/maker/plan-designer/plan-designer"],
+ codeapps:["Code apps do Power Apps",LA+"power-apps/developer/code-apps/overview"],
+ appsai:["Copilot no Power Apps",LA+"power-apps/maker/canvas-apps/ai-overview"],
+ vibe:["Experiência vibe do Power Apps",LA+"power-apps/vibe/overview"],
+ flowtypes:["Tipos de fluxos",LA+"power-automate/flow-types"],
+ desktop:["Fluxos de desktop",LA+"power-automate/desktop-flows/introduction"],
+ approvals:["Aprovações no Power Automate",LA+"power-automate/get-started-approvals"],
+ fnteams:["Power Automate com SharePoint",LA+"power-automate/sharepoint-overview"],
+ docauto:["Processamento de faturas com AI Builder",LA+"ai-builder/prebuilt-invoice-processing"],
+ copilotflow:["Criar um fluxo com Copilot",LA+"power-automate/get-started-with-copilot"],
+ copilotdesk:["Copilot no Power Automate",LA+"power-automate/copilot-overview"],
+ cstopics:["Topics no Copilot Studio",LA+"microsoft-copilot-studio/authoring-create-edit-topics"],
+ csknow:["Fontes de conhecimento",LA+"microsoft-copilot-studio/knowledge-copilot-studio"],
+ cstools:["Ferramentas do agente",LA+"microsoft-copilot-studio/add-tools-custom-agent"],
+ csmcp:["MCP no Copilot Studio",LA+"microsoft-copilot-studio/agent-extend-action-mcp"],
+ csflows:["Agent flows",LA+"microsoft-copilot-studio/flows-overview"],
+ cschan:["Publicar em canais",LA+"microsoft-copilot-studio/publication-fundamentals-publish-channels"],
+ csmanage:["Compartilhar agentes",LA+"microsoft-copilot-studio/admin-share-bots"],
+ a365:["Microsoft Agent 365",LA+"microsoft-agent-365/overview"],
+ csmonitor:["Análises do agente (Monitor)",LA+"microsoft-copilot-studio/analytics-overview"],
+ cseval:["Avaliação de agentes",LA+"microsoft-copilot-studio/analytics-agent-evaluation-intro"]
+};
+var DLINK={d1:"pp",d2:"dv",d3:"apps",d4:"auto",d5:"cs"};
+var RMAP={};
+var WEIGHT={d1:2,d2:5,d3:5,d4:4,d5:4};
+
+/* ---------- Documentação oficial (marcadores) ---------- */
+var ML="https://learn.microsoft.com/";
+var MSMOD={
+ m_val:["Describe the business value of Microsoft Power Platform","training/modules/describe-business-value-microsoft-power-platform/",1],
+ m_pages:["Power Pages: introdução","power-pages/introduction",1],
+ m_dv:["Describe Microsoft Dataverse","training/modules/describe-microsoft-dataverse/",2],
+ m_adm:["Describe Power Platform governance and administration","training/modules/describe-microsoft-power-platform-administration-governance/",2],
+ m_dev:["Power Apps Developer Plan","power-platform/developer/plan",2],
+ m_alm:["Pipelines na Power Platform","power-platform/alm/pipelines",2],
+ m_apps:["Identify basic Microsoft Power Apps capabilities","training/modules/identify-basic-microsoft-power-apps-capabilities/",3],
+ m_plan:["Plans no Power Apps","power-apps/maker/plan-designer/plan-designer",3],
+ m_code:["Code apps do Power Apps","power-apps/developer/code-apps/overview",3],
+ m_auto:["Identify Microsoft Power Automate components","training/modules/identify-microsoft-power-automate-components/",4],
+ m_cflow:["Copilot no Power Automate","power-automate/copilot-overview",4],
+ m_cs:["Understand features of Copilot Studio agents","training/modules/understand-features-copilot-studio-agents/",5],
+ m_know:["Copilot Studio: fontes de conhecimento","microsoft-copilot-studio/knowledge-copilot-studio",5],
+ m_mcp:["Copilot Studio: MCP","microsoft-copilot-studio/agent-extend-action-mcp",5],
+ m_a365:["Microsoft Agent 365","microsoft-agent-365/overview",5],
+ m_eval:["Copilot Studio: avaliação de agentes","microsoft-copilot-studio/analytics-agent-evaluation-intro",5]};
+var MODDOM={m_val:"1",m_pages:"1",m_dv:"2",m_adm:"2",m_dev:"2",m_alm:"2",m_apps:"3",m_plan:"3",m_code:"3",m_auto:"4",m_cflow:"4",m_cs:"5",m_know:"5",m_mcp:"5",m_a365:"5",m_eval:"5"};
+var MAPMS={
+ d1:[["m_val"],["m_pages","m_val"],["m_cs"]],
+ d2:[["m_dv"],["m_dv"],["m_dv"],["m_dv"],["m_adm","m_dev"],["m_adm"],["m_adm"],["m_alm"]],
+ d3:[["m_apps"],["m_apps"],["m_apps"],["m_plan"],["m_code"],["m_apps"],["m_apps","m_plan"]],
+ d4:[["m_auto"],["m_auto"],["m_auto"],["m_auto"],["m_cflow"]],
+ d5:[["m_cs"],["m_cs"],["m_know"],["m_mcp"],["m_cs"],["m_a365"],["m_eval"]]};
+
+/* ---------- Laboratórios ---------- */
+var LABS=[
+ {id:"l0",d:"d0",tp:[],t:"Preparação do laboratório",min:25,req:"Power Platform developer plan (grátis, exige conta escolar ou corporativa do Microsoft Entra ID)",goal:"Ter um ambiente de desenvolvimento com Dataverse e acesso ao Power Apps, ao Power Automate e ao Copilot Studio antes de criar qualquer recurso.",
+  steps:["Cadastre-se no <b>Power Apps Developer Plan</b> com uma conta escolar ou corporativa (Microsoft Entra ID), que é o que a página oficial exige.","Entre em <code>make.powerapps.com</code> e, no seletor no canto superior direito, escolha o ambiente do tipo <b>Developer</b> criado para você.","No <b>Power Platform admin center</b>, abra o ambiente e confira tipo, região e a URL do Dataverse.","Atenção: a Microsoft marcou como obsoletos os ambientes de desenvolvedor <b>não gerenciados</b>. Se o seu ambiente for removido ou suspenso, exporte as soluções dos labs ou ative Managed Environments nele.","Opcional, para o Lab 4: instale a <b>Power Platform CLI</b> (<code>pac</code>) e crie o perfil de autenticação.","Use somente dados fictícios em todos os labs."],
+  code:"# Power Platform CLI (opcional)\ndotnet tool install --global Microsoft.PowerApps.CLI.Tool\npac auth create --environment https://<sua-org>.crm.dynamics.com\npac org who\n\n# ao fim do estudo: apague os recursos dos labs (tabelas, apps, fluxos, agente) ou o ambiente de teste",
+  check:["Você abriu o ambiente Developer em make.powerapps.com.","Você sabe a URL e o tipo do ambiente no admin center."],peg:"",ms:["m_dev"]},
+ {id:"l1",d:"d2",tp:["d2-1","d2-2"],t:"Dataverse: tabelas, colunas e relacionamentos",min:35,req:"Grátis (ambiente Developer)",goal:"Criar duas tabelas e ligá-las com um relacionamento um-para-muitos e outro muitos-para-muitos.",
+  steps:["Em <b>make.powerapps.com</b>, no ambiente Developer, abra <b>Tables</b> e crie a tabela <b>Projeto</b> (coluna principal: <b>Nome</b>).","Crie a tabela <b>Tarefa</b> com as colunas <b>Horas</b> (decimal), <b>Valor hora</b> (decimal) e <b>Status</b> (choice com Nova, Em andamento, Concluída e Bloqueada).","Na tabela Tarefa, adicione uma coluna <b>Projeto</b> do tipo <b>Lookup</b> apontando para Projeto. Isso cria um relacionamento muitos-para-um (Tarefa para Projeto).","Crie a tabela <b>Etiqueta</b> e um relacionamento <b>muitos-para-muitos</b> entre Tarefa e Etiqueta.","Abra a tabela Tarefa e, em <b>Relationships</b>, confira os três relacionamentos.","Use <b>Edit data</b> para inserir um projeto, duas tarefas ligadas a ele e uma etiqueta."],
+  code:"# ver tabelas do ambiente (opcional, Power Platform CLI)\npac org who\npac solution list",
+  check:["O relacionamento Tarefa para Projeto aparece como muitos-para-um.","A relação N:N entre Tarefa e Etiqueta aparece em Relationships."],peg:"Lookup = muitos-para-um; um aluno em vários cursos e um curso com vários alunos = muitos-para-muitos.",ms:["m_dv"]},
+ {id:"l2",d:"d2",tp:["d2-3","d2-4"],t:"Dataverse: forms, views, coluna de fórmula e regra de negócio",min:40,req:"Grátis (ambiente Developer)",goal:"Aplicar lógica sem código sobre a tabela Tarefa e ver a diferença entre fórmula e regra de negócio.",
+  steps:["Na tabela Tarefa, crie a coluna de <b>fórmula</b> <b>Custo</b> com a expressão abaixo (use os nomes de exibição; nomes com espaço ficam entre apóstrofos).","Abra um registro: o Custo é calculado sozinho e não pode ser editado.","Crie a <b>regra de negócio</b> que torna o campo <b>Motivo do bloqueio</b> obrigatório quando Status for Bloqueada (crie antes a coluna de texto Motivo do bloqueio).","Edite o <b>form principal</b>: coloque Custo e Motivo do bloqueio na tela e salve e publique.","Crie uma <b>view</b> Tarefas bloqueadas, com filtro Status igual a Bloqueada, e ordene por Horas.","Opcional: use o <b>Copilot</b> para criar a tabela Evento descrevendo as colunas em linguagem natural, se o recurso estiver disponível na sua região."],
+  code:"// Coluna de fórmula Custo (Power Fx)\nHoras * 'Valor hora'",
+  check:["Custo mostra o resultado de Horas vezes Valor hora.","A regra de negócio exige o motivo quando o status é Bloqueada."],peg:"Fórmula calcula valor; regra de negócio aplica lógica de campo (obrigatório, visível, padrão); view é a lista, form é o registro.",ms:["m_dv"]},
+ {id:"l3",d:"d2",tp:["d2-5","d2-6"],t:"Ambientes, funções de segurança e política de DLP",min:35,req:"Grátis (ambiente Developer; funções de administrador do ambiente)",goal:"Reconhecer tipos de ambiente, ler as funções de segurança do Dataverse e ver uma política de DLP bloquear um conector.",
+  steps:["No <b>Power Platform admin center</b>, abra <b>Environments</b> e identifique o tipo de cada ambiente (Default, Developer, Sandbox, Production).","Abra o ambiente Developer, vá em <b>Users</b> e <b>Security roles</b> e veja as funções, como System Administrator, System Customizer e Basic User.","Adicione sua conta de teste como <b>Basic User</b> e compare os privilégios com os de System Administrator (somente se você tiver outra conta fictícia).","Em <b>Policies</b>, abra <b>Data policies</b> e crie uma política com escopo <b>só deste ambiente</b>: mantenha os conectores de negócio e coloque um conector que você não usa em <b>Blocked</b>.","No Power Automate, tente salvar um fluxo que usa o conector bloqueado: o salvamento deve ser impedido.","Exclua a política no fim."],
+  code:"",
+  check:["Você diferencia ambientes Default, Developer, Sandbox e Production.","O fluxo com o conector bloqueado foi recusado pela política."],peg:"Security role dá privilégios sobre dados; DLP controla combinações de conectores; ambiente default não pode ser excluído.",ms:["m_adm"]},
+ {id:"l4",d:"d2",tp:["d2-8"],t:"Soluções, exportação e pipelines",min:35,req:"Grátis para solução; pipelines exigem ambientes gerenciados (licença premium)",goal:"Empacotar os componentes dos labs em uma solução, exportá-la e entender onde os pipelines entram.",
+  steps:["Em <b>Solutions</b>, crie a solução <b>EstudoPL900</b> com um publisher próprio.","Use <b>Add existing</b> para incluir as tabelas Projeto, Tarefa e Etiqueta.","Exporte a solução como <b>não gerenciada</b> e depois como <b>gerenciada</b> e compare os arquivos .zip.","Opcional, pela CLI: liste e exporte a solução.","Leia a página oficial de pipelines: eles movem soluções entre ambientes (por exemplo, desenvolvimento, teste e produção), usam um ambiente host e exigem que os ambientes de destino sejam gerenciados. Só execute o passo de pipeline se tiver esses ambientes e licença."],
+  code:"pac solution list\npac solution export --name EstudoPL900 --path .\\EstudoPL900_managed.zip --managed",
+  check:["A solução contém as três tabelas.","Você sabe a diferença entre solução gerenciada e não gerenciada."],peg:"Solução é o contêiner de ALM; pipeline é o caminho guiado entre ambientes.",ms:["m_alm"]},
+ {id:"l5",d:"d3",tp:["d3-2","d3-6"],t:"Canvas app sobre o Dataverse",min:45,req:"Grátis (ambiente Developer)",goal:"Construir um canvas app com galeria, busca e criação de registro usando Power Fx.",
+  steps:["Em <b>make.powerapps.com</b>, escolha <b>Start with data</b> e selecione a tabela Tarefa, ou descreva o app ao Copilot se estiver disponível.","No Power Apps Studio, localize a <b>galeria</b> e veja a propriedade <b>Items</b>.","Adicione uma <b>caixa de texto</b> de busca e altere o Items para filtrar pelo texto digitado.","Adicione um <b>botão</b> Novo com <b>OnSelect</b> criando um registro.","Rode o app (F5), busque e crie uma tarefa; confira no Dataverse.","Salve, <b>publique</b> e abra <b>Share</b> para ver como se compartilha com um colega."],
+  code:"// Items da galeria\nFilter(Tarefas, StartsWith(Nome, TextInput1.Text))\n\n// OnSelect do botão Novo\nPatch(Tarefas, Defaults(Tarefas), {Nome: TextInput1.Text});\nNotify(\"Tarefa criada\")",
+  check:["A galeria filtra conforme o texto digitado.","O registro criado aparece na tabela Tarefa."],peg:"Canvas = interface desenhada por você com Power Fx; salvar não publica.",ms:["m_apps"]},
+ {id:"l6",d:"d3",tp:["d3-3","d3-5"],t:"Model-driven app e Plans",min:40,req:"Grátis (ambiente Developer com Dataverse)",goal:"Montar um model-driven app a partir de tabelas e conhecer o Plans como ponto de partida.",
+  steps:["Em <b>Apps</b>, crie um app orientado a modelo (<b>Start from blank</b>).","Adicione as tabelas Projeto e Tarefa à navegação e escolha as views e os forms.","Salve, <b>publique</b> e execute (Play). Navegue pelas views e abra um form.","Compare com o canvas app do Lab 5: aqui a interface veio dos componentes da tabela.","Opcional: abra <b>Plans</b> no Power Apps, descreva um processo fictício e veja o plano gerado. Revise e apague os componentes que não usar; o Plans exige um ambiente com Dataverse."],
+  code:"",
+  check:["O app mostra a navegação e as views das tabelas.","Você explica por que escolheria model-driven ou canvas para um mesmo caso."],peg:"Model-driven exige Dataverse e é orientado a dados e processos; Plans gera uma solução completa a partir de uma descrição.",ms:["m_apps","m_plan"]},
+ {id:"l7",d:"d4",tp:["d4-3","d4-4","d4-5"],t:"Cloud flow com Dataverse, aprovação e condição",min:45,req:"Grátis no ambiente Developer (conectores premium incluídos); e-mail do Outlook exige conta com caixa de correio",goal:"Criar um fluxo automatizado que pede aprovação quando uma tarefa é criada e atualiza o status.",
+  steps:["Em <b>make.powerautomate.com</b>, crie um fluxo de nuvem <b>automatizado</b> (ou use <b>Create with Copilot</b> e descreva o fluxo).","Gatilho do Dataverse: <b>When a row is added, modified or deleted</b>, em Tarefa, evento Added.","Adicione <b>Start and wait for an approval</b> (tipo Approve/Reject: First to respond), com você como aprovador.","Adicione uma <b>Condition</b> com o resultado da aprovação: se Approve, atualize o status para Em andamento (<b>Update a row</b>); senão, Bloqueada.","Salve e crie uma tarefa para testar. Responda à aprovação pelo e-mail ou pelo app Approvals.","Veja o histórico da execução e identifique gatilho, ações e condição."],
+  code:"",
+  check:["O fluxo disparou ao criar a tarefa e esperou pela aprovação.","O status foi atualizado conforme a resposta."],peg:"Gatilho inicia; ação executa; Start and wait for an approval pausa o fluxo até a resposta.",ms:["m_auto","m_cflow"]},
+ {id:"l8",d:"d5",tp:["d5-1","d5-2","d5-3","d5-5"],t:"Copilot Studio: agente com topic, conhecimento e teste",min:50,req:"Trial ou licença do Copilot Studio (o uso é medido em créditos, confira os limites na página de licenciamento)",goal:"Criar um agente, dar a ele conhecimento e um topic próprio, testar e revisar o que é publicado.",
+  steps:["Abra o <b>Copilot Studio</b>, crie um agente descrevendo-o em linguagem natural (por exemplo, assistente de dúvidas sobre horários e políticas fictícias) e revise as <b>instruções</b>.","Em <b>Knowledge</b>, adicione um arquivo fictício (por exemplo, um PDF curto de política) como fonte de conhecimento.","Em <b>Topics</b>, crie o topic <b>Horário de atendimento</b>: descrição ou frases de gatilho, um nó de <b>pergunta</b> (filial), uma <b>condição</b> e <b>mensagens</b> diferentes.","Use o painel de <b>teste</b>: pergunte sobre o horário e sobre a política e veja de onde veio cada resposta.","Abra <b>Channels</b> e confira os canais disponíveis (Teams, sites e outros) e a opção de autenticação padrão.","Leia a página <b>Monitor</b> e a de avaliação de agentes. Observe que a atividade do painel de teste não aparece no Monitor."],
+  code:"",
+  check:["O topic respondeu pelo caminho esperado.","A resposta sobre a política veio da fonte de conhecimento."],peg:"Topic define o caminho; conhecimento fundamenta respostas; é preciso publicar de novo após alterar o agente.",ms:["m_cs","m_know"]}
+];
+var VIEWS=["plano","d1","d2","d3","d4","d5","simulados","pegadinhas","marcadores","relatos","laboratorios"];
+
+function dayDone(day){return day.tasks.every(function(t){return S.tasks[t[0]];});}
+function renderPlan(){
+  var cur=-1;PLAN.forEach(function(d,i){if(cur<0&&!dayDone(d))cur=i;});
+  var html="";
+  PLAN.forEach(function(day,i){
+    var done=dayDone(day),isCur=i===cur;
+    var cls="day"+(isCur?" today":"")+(done?" past":"")+(day.exam?" exam":"");
+    var tag=done?"concluído":(isCur?"agora":"");
+    html+='<div class="'+cls+'"><div class="dl">'+day.label+(tag?"<small>"+tag+"</small>":"")+'</div><div class="dt">'+esc(day.title)+'</div>'+(day.desc?'<div class="dd">'+esc(day.desc)+'</div>':'')+'<ul class="tasks">';
+    day.tasks.forEach(function(tk){
+      var go="",g=tk[2];
+      if(g){
+        if(/^d\d+q$/.test(g)){go='<button class="go" data-goquiz="'+g.slice(1,-1)+'">Fazer</button>';}
+        else if(GO[g]){var ext=GO[g][0].indexOf("http")===0;go='<a class="go" href="'+GO[g][0]+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+GO[g][1]+'</a>';}
+        else if(/^d\d(-\d+)?$/.test(g)){go='<a class="go" href="#'+g+'">Ler</a>';}
+      }
+      html+='<li><label><input type="checkbox" id="task-'+tk[0]+'" data-task="'+tk[0]+'"'+(S.tasks[tk[0]]?" checked":"")+'><span>'+esc(tk[1])+'</span></label>'+go+'</li>';
+    });
+    html+="</ul></div>";
+  });
+  document.getElementById("days").innerHTML=html;
+  var c=document.getElementById("cd"),cs=document.getElementById("cdsub");
+  if(cur<0){c.textContent="Pronto";cs.textContent="plano concluído · boa prova";}
+  else if(PLAN[cur].exam){c.textContent="Prova";cs.textContent="todos os 7 dias concluídos";}
+  else{c.textContent=PLAN[cur].label;cs.textContent="de 7 · "+PLAN[cur].title;}
+}
+function renderMeters(){
+  var all=0,done=0;PLAN.forEach(function(d){d.tasks.forEach(function(t){all++;if(S.tasks[t[0]])done++;});});
+  document.getElementById("planbar").style.width=(all?done/all*100:0)+"%";
+  document.getElementById("plantxt").textContent=done+" de "+all+" tarefas do plano";
+  var best=S.history.reduce(function(m,h){return Math.max(m,h.pct);},-1);
+  document.getElementById("stBest").textContent=best<0?"—":best+"%";
+  document.getElementById("stRuns").textContent=S.history.length;
+  var w=S.wrong.filter(function(id){return QI[id];}).length;
+  document.getElementById("stWrong").textContent=w;
+  document.getElementById("navwrong").textContent=w?w+" a revisar":"";
+  document.getElementById("errinfo").textContent=w?w+" questões que você errou e ainda não acertou.":"Nenhum erro pendente. Faça um simulado primeiro.";
+  document.getElementById("errbtn").disabled=!w;
+  Object.keys(DN).forEach(function(d){
+    var el=document.querySelector('[data-done="'+d+'"]');if(el)el.textContent=S.studied[d]?" ✓":"";
+    var b=document.querySelector('button.study[data-d="'+d+'"]');if(b)b.textContent=S.studied[d]?"Estudado ✓ (desmarcar)":"Marcar como estudado";
+  });
+  renderHistory();
+}
+document.addEventListener("change",function(e){
+  var t=e.target;if(t.dataset&&t.dataset.task){S.tasks[t.dataset.task]=t.checked;save();renderPlan();renderMeters();}
+});
+var QI={};Q.forEach(function(q){QI[q.id]=q;});
+document.getElementById("bankinfo").textContent="Banco com "+Q.length+" questões · 3 simulados";
+Q.forEach(function(q){if(!q.r)q.r=RMAP[q.id]||DLINK[q.d];});
+/* três simulados fixos: cada domínio dividido em três partes iguais, sem repetição */
+var VERS=[[],[],[]];(function(){var cnt={};Q.forEach(function(q){var k=cnt[q.d]||0;q.v=k%3;cnt[q.d]=k+1;VERS[q.v].push(q);});})();
+var Z=null,tick=null;
+function pick(mode,dom,ver){
+  if(mode==="v"||mode==="vp")return shuffle(VERS[ver].slice());
+  if(mode==="aleatorio"){var out=[];Object.keys(WEIGHT).forEach(function(d){out=out.concat(shuffle(Q.filter(function(q){return q.d===d;})).slice(0,WEIGHT[d]));});return shuffle(out);}
+  if(mode==="dominio"){var ds=String(dom).split("");return shuffle(Q.filter(function(q){return ds.indexOf(q.d.slice(1))>=0;}));}
+  if(mode==="erros")return shuffle(Q.filter(function(q){return S.wrong.indexOf(q.id)>=0;}));
+  return shuffle(Q.slice());
+}
+function start(mode,dom,ver){
+  var list=pick(mode,dom,ver);if(!list.length)return;
+  Z={mode:mode,dom:dom,ver:ver,items:list.map(function(q){return {q:q,order:shuffle(q.o.map(function(_,i){return i;})),a:null,checked:false};}),i:0,exam:mode==="vp",endAt:null};
+  if(Z.exam&&!(window.MSLH&&MSLH.get("noTimer"))){Z.endAt=Date.now()+Math.round(list.length*100/60*(window.MSLH?MSLH.get("examTime"):1))*60000;}
+  document.getElementById("chooser").hidden=true;document.getElementById("quiz").hidden=false;
+  if(location.hash!=="#simulados")location.hash="#simulados";
+  clearInterval(tick);if(Z.endAt){tick=setInterval(updTimer,1000);}
+  renderQ();window.scrollTo(0,0);
+}
+function modeName(){
+  if(Z.mode==="v")return "Simulado "+(Z.ver+1)+" · treino";
+  if(Z.mode==="vp")return "Simulado "+(Z.ver+1)+" · prova";
+  if(Z.mode==="aleatorio")return "Aleatório";
+  if(Z.mode==="erros")return "Revisar erros";
+  var ds=String(Z.dom).split("");return ds.length>1?"Domínios "+ds.join(", ").replace(/, (\d)$/," e $1"):"Domínio "+ds[0]+" · "+DN["d"+ds[0]];
+}
+function updTimer(){
+  if(!Z||!Z.endAt)return;var ms=Z.endAt-Date.now(),el=document.getElementById("tmr");
+  if(ms<=0){finish();return;}
+  var m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);
+  if(el){el.textContent=m+":"+String(s).padStart(2,"0");el.classList.toggle("low",ms<5*60000);}
+}
+function learnMore(q){var l=LINK[q.r];return l?'<a href="'+l[1]+'" target="_blank" rel="noopener">Saiba mais: '+esc(l[0])+' ↗</a>':'';}
+function explain(it){
+  var q=it.q,ok=it.a===q.c,letter="ABCD".charAt(it.order.indexOf(q.c));
+  return '<div class="fb '+(ok?"ok":"no")+'" role="status"><b>'+(it.a===null?"Sem resposta.":(ok?"Correto.":"Incorreto."))+'</b>'+
+    '<div class="ans">Resposta correta: <b>'+letter+'</b> · '+fmt(q.o[q.c])+'</div>'+
+    '<div><b>Por quê:</b> '+fmt(q.e)+'</div>'+learnMore(q)+'</div>';
+}
+function renderQ(){
+  var it=Z.items[Z.i],q=it.q,n=Z.items.length,last=Z.i===n-1;
+  var h='<div class="qhead"><span class="chip">'+esc(modeName())+'</span><span>Questão '+(Z.i+1)+' de '+n+'</span><span>Domínio '+q.d.slice(1)+' · '+DN[q.d]+'</span><span class="spacer"></span>'+(Z.endAt?'<span class="timer" id="tmr" aria-live="off"></span>':'')+'</div>';
+  h+='<div class="meter"><i style="width:'+((Z.i)/n*100)+'%"></i></div>';
+  h+='<div class="qtext">'+fmt(q.p)+'</div><div class="opts">';
+  it.order.forEach(function(oi,pos){
+    var cls="opt";
+    if(it.checked){if(oi===q.c)cls+=" right";else if(it.a===oi)cls+=" wrong";}
+    else if(it.a===oi)cls+=" sel";
+    h+='<button class="'+cls+'" data-opt="'+oi+'"'+(it.checked?" disabled":"")+' aria-pressed="'+(it.a===oi)+'"><span class="k">'+"ABCD".charAt(pos)+'</span><span>'+fmt(q.o[oi])+'</span></button>';
+  });
+  h+='</div>';
+  if(it.checked)h+=explain(it);
+  h+='<div class="row"><button data-act="sair">Sair</button><span class="spacer"></span>';
+  h+='<button data-act="prev"'+(Z.i===0?" disabled":"")+'>Anterior</button>';
+  if(Z.exam){
+    h+=last?'<button class="primary" data-act="fim">Entregar</button>':'<button class="primary" data-act="next">Próxima</button>';
+    h+='</div><p class="muted" style="font-size:13px">'+Z.items.filter(function(x){return x.a!==null;}).length+' de '+n+' respondidas. Modo prova: as respostas aparecem só no fim, como no exame.</p>';
+  }else{
+    if(!it.checked)h+='<button class="primary" data-act="check"'+(it.a===null?" disabled":"")+'>Verificar resposta</button>';
+    h+=last?'<button class="'+(it.checked?"primary":"")+'" data-act="fim">Ver resultado</button>':'<button class="'+(it.checked?"primary":"")+'" data-act="next">'+(it.checked||it.a!==null?"Próxima":"Pular")+'</button>';
+    h+='</div>';
+  }
+  document.getElementById("quiz").innerHTML=h;updTimer();
+}
+function finish(){
+  clearInterval(tick);tick=null;
+  var by={},right=0,n=Z.items.length;
+  Z.items.forEach(function(it){
+    var d=it.q.d;by[d]=by[d]||{r:0,t:0};by[d].t++;
+    var ok=it.a===it.q.c;if(ok){right++;by[d].r++;}
+    var k=S.wrong.indexOf(it.q.id);
+    if(ok&&k>=0)S.wrong.splice(k,1);
+    if(!ok&&k<0)S.wrong.push(it.q.id);
+  });
+  var pct=Math.round(right/n*100);
+  if(Z.mode==="v"||Z.mode==="vp"){S.best=S.best||{};var key="s"+Z.ver;S.best[key]=Math.max(S.best[key]||0,pct);}
+  S.history.unshift({when:new Date().toISOString(),mode:modeName(),r:right,t:n,pct:pct});S.history=S.history.slice(0,30);save();
+  var h='<div class="eyebrow">'+esc(modeName())+'</div><h1>Resultado</h1>';
+  h+='<div class="score"><span class="big">'+pct+'%</span><div><div>'+right+' de '+n+' corretas</div><span class="pass '+(pct>=70?"y":"n")+'">'+(pct>=70?"acima da linha de 70%":"abaixo da linha de 70%")+'</span></div></div>';
+  h+='<div class="panel"><h3>Por domínio</h3>';
+  Object.keys(DN).forEach(function(k){if(!by[k])return;var p=Math.round(by[k].r/by[k].t*100);
+    h+='<div class="dbar"><span>'+k.slice(1)+' · '+DN[k]+'</span><span class="tr"><i style="width:'+p+'%;background:'+(p>=70?"var(--good)":"var(--bad)")+'"></i><span class="line70"></span></span><span>'+by[k].r+'/'+by[k].t+'</span></div>';});
+  h+='<p class="muted" style="font-size:12.5px">A marca vertical indica 70%, aproximação da nota de corte.</p></div>';
+  var rv=Z.items.filter(function(it){return Z.exam||it.a!==it.q.c;});
+  h+='<h2>'+(Z.exam?"Correção completa":"Questões para revisar")+'</h2><div class="review">';
+  if(!rv.length)h+='<p class="empty">Nenhum erro neste simulado.</p>';
+  rv.forEach(function(it){var ok=it.a===it.q.c;
+    h+='<div class="rv '+(ok?"good":"bad")+'"><div><b>'+fmt(it.q.p)+'</b></div>';
+    if(!ok)h+='<div>Sua resposta: '+(it.a===null?"<i>em branco</i>":fmt(it.q.o[it.a]))+'</div>';
+    h+='<div>Correta: <b>'+fmt(it.q.o[it.q.c])+'</b></div><div class="muted"><b>Por quê:</b> '+fmt(it.q.e)+'</div>'+learnMore(it.q)+'</div>';});
+  h+='</div><div class="row"><button class="primary" data-act="sair">Voltar aos simulados</button>'+(S.wrong.length?'<button data-start="erros">Revisar erros ('+S.wrong.length+')</button>':'')+'</div>';
+  document.getElementById("quiz").innerHTML=h;window.scrollTo(0,0);
+  Z=null;renderMeters();
+}
+function exitQuiz(){clearInterval(tick);tick=null;Z=null;document.getElementById("quiz").hidden=true;document.getElementById("chooser").hidden=false;renderMeters();}
+function renderHistory(){
+  var b=S.best||{};
+  [0,1,2].forEach(function(v){var el=document.getElementById("best"+v);if(el)el.innerHTML=b["s"+v]!==undefined?'Melhor nota: <b>'+b["s"+v]+'%</b>':'Ainda não feito';});
+  var el=document.getElementById("history");
+  if(!S.history.length){el.innerHTML='<p class="empty">Nenhum simulado feito ainda. Comece pelo Simulado 1 no modo treino.</p>';return;}
+  var h='<div class="tbl"><table><tr><th>Quando</th><th>Modo</th><th>Acertos</th><th>Nota</th></tr>';
+  S.history.slice(0,12).forEach(function(x){var d=new Date(x.when);
+    h+='<tr><td class="num">'+String(d.getDate()).padStart(2,"0")+'/'+String(d.getMonth()+1).padStart(2,"0")+' '+String(d.getHours()).padStart(2,"0")+':'+String(d.getMinutes()).padStart(2,"0")+'</td><td>'+esc(x.mode)+'</td><td class="num">'+x.r+'/'+x.t+'</td><td class="num"><b style="color:'+(x.pct>=70?"var(--good)":"var(--bad)")+'">'+x.pct+'%</b></td></tr>';});
+  el.innerHTML=h+'</table></div>';
+}
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.start){var m=b.dataset.start;start(m,m==="dominio"?document.getElementById("domsel").value:null,b.dataset.ver!==undefined?Number(b.dataset.ver):null);return;}
+  if(b.dataset.quiz){start("dominio",b.dataset.quiz.slice(1),null);return;}
+  if(b.dataset.goquiz){start("dominio",b.dataset.goquiz,null);return;}
+  if(b.classList.contains("study")){var d=b.dataset.d;S.studied[d]=!S.studied[d];save();renderMeters();return;}
+  if(b.dataset.opt!==undefined&&Z){var it=Z.items[Z.i];if(it.checked)return;it.a=Number(b.dataset.opt);renderQ();return;}
+  var a=b.dataset.act;if(!a)return;
+  if(a==="sair"){exitQuiz();return;}
+  if(!Z)return;
+  if(a==="check"){var c=Z.items[Z.i];if(c.a===null)return;c.checked=true;renderQ();var f=document.querySelector("#quiz .fb");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"});}
+  else if(a==="next"){Z.i++;renderQ();window.scrollTo(0,0);}
+  else if(a==="prev"){Z.i--;renderQ();window.scrollTo(0,0);}
+  else if(a==="fim"){finish();}
+});
+
+var NMOD=Object.keys(MSMOD).length;
+function modLink(k){var m=MSMOD[k];return '<a href="'+ML+m[1]+'" target="_blank" rel="noopener">'+esc(m[0])+' ↗</a>';}
+function topics(d){var out=[];document.querySelectorAll('section[data-view="'+d+'"] h2[id]').forEach(function(h){if(/-peg$/.test(h.id))return;var i=Number(h.id.split("-")[1])-1;out.push({id:h.id,label:h.textContent.replace(/^\d+\.\s*/,"").trim(),ms:(MAPMS[d]&&MAPMS[d][i])||[]});});return out;}
+function bmRows(d){return topics(d).map(function(t){var b=S.bm[t.id]||{};
+  var lk=labsFor(t.id).map(function(x){return '<a class="lablink" href="#lab-'+x.id+'">'+(S.labs[x.id]?"✓ ":"")+'Lab '+x.id.slice(1)+'</a>';}).join("");
+  return '<div class="bmrow"><div><a href="#'+t.id+'">'+esc(t.label)+'</a>'+lk+'<span class="ms">Microsoft Learn: '+t.ms.map(modLink).join(" · ")+'</span></div>'+
+  '<label><input type="checkbox" data-bm="'+t.id+'" data-k="h"'+(b.h?" checked":"")+'>Estudei aqui</label>'+
+  '<label><input type="checkbox" data-bm="'+t.id+'" data-k="m"'+(b.m?" checked":"")+'>Li no MS Learn</label></div>';}).join("");}
+function bmCount(d){var t=topics(d),h=0,m=0;t.forEach(function(x){var b=S.bm[x.id]||{};if(b.h)h++;if(b.m)m++;});return {n:t.length,h:h,m:m};}
+function renderBM(){
+  var TH=0,TM=0,TN=0,all="";
+  Object.keys(DN).forEach(function(d){var c=bmCount(d);TH+=c.h;TM+=c.m;TN+=c.n;
+    var head='<div class="bmh">Marcadores · Domínio '+d.slice(1)+' · '+DN[d]+'<span class="muted">'+c.h+'/'+c.n+' aqui · '+c.m+'/'+c.n+' no MS Learn</span></div>';
+    var box=document.querySelector('.bm[data-d="'+d+'"]');if(box)box.innerHTML=head+bmRows(d);
+    all+='<div class="bm">'+head+bmRows(d)+'</div>';});
+  document.getElementById("bmall").innerHTML=all;
+  var md=Object.keys(MSMOD).filter(function(k){return S.mod[k];}).length;
+  document.getElementById("bmHere").textContent=TH+"/"+TN;document.getElementById("bmMs").textContent=TM+"/"+TN;document.getElementById("bmMod").textContent=md+"/"+NMOD;
+  document.getElementById("navbm").textContent=TN?Math.round((TH+TM)/(2*TN)*100)+"%":"";
+  var h='<table><tr><th>Dom.</th><th>Página oficial</th><th>Domínios</th><th>Concluído</th></tr>';
+  Object.keys(MSMOD).sort(function(a,b){return MSMOD[a][2]-MSMOD[b][2];}).forEach(function(k){
+    h+='<tr><td class="num">'+MSMOD[k][2]+'</td><td>'+modLink(k)+'</td><td class="num">'+MODDOM[k]+'</td><td><input type="checkbox" data-mod="'+k+'"'+(S.mod[k]?" checked":"")+' aria-label="Concluído" class="ck"></td></tr>';});
+  document.getElementById("modlist").innerHTML=h+'</table>';
+}
+document.addEventListener("change",function(e){var t=e.target;
+  if(t.dataset&&t.dataset.bm){var b=S.bm[t.dataset.bm]||{};b[t.dataset.k]=t.checked;S.bm[t.dataset.bm]=b;save();renderBM();}
+  else if(t.dataset&&t.dataset.mod){S.mod[t.dataset.mod]=t.checked;save();renderBM();}
+});
+var LF="all";
+function labsFor(topic){return LABS.filter(function(x){return x.tp.indexOf(topic)>=0;});}
+function labHTML(x){
+  var n=x.id.slice(1),done=!!S.labs[x.id],dn=x.d==="d0"?"Preparação":"Domínio "+x.d.slice(1)+" · "+DN[x.d];
+  var ent=/hora/.test(x.req);
+  var h='<details class="lab'+(done?" done":"")+'" id="lab-'+x.id+'"><summary><span class="ln">LAB '+n+'</span><span class="lt">'+x.t+'</span>'+(done?'<span class="ok">✓ feito</span>':'<span></span>')+
+   '<span class="lm">'+dn+' · ~'+x.min+' min<span class="req'+(ent?" ent":"")+'">'+x.req+'</span></span></summary><div class="lb">';
+  h+='<p><b>Objetivo:</b> '+x.goal+'</p><ol>'+x.steps.map(function(s){return "<li>"+s+"</li>";}).join("")+'</ol>';
+  if(x.code)h+='<pre><code>'+esc(x.code)+'</code></pre><div class="copyrow"><button data-copy="'+x.id+'">Copiar código</button></div>';
+  h+='<div class="chk"><b>Confira:</b><ul>'+x.check.map(function(c){return "<li>"+c+"</li>";}).join("")+'</ul></div>';
+  if(x.peg)h+='<div class="pg"><b>Pegadinha que este lab fixa:</b> '+x.peg+'</div>';
+  h+='<div class="links">'+x.tp.map(function(t){var el=document.getElementById(t);return '<a href="#'+t+'">Teoria: '+esc(el?el.textContent.replace(/^\d+\.\s*/,"").trim():t)+'</a>';}).join("")+
+    x.ms.map(function(k){return '<a href="'+ML+MSMOD[k][1]+'" target="_blank" rel="noopener">MS Learn: '+esc(MSMOD[k][0])+' ↗</a>';}).join("")+'</div>';
+  h+='<label><input type="checkbox" data-lab="'+x.id+'"'+(done?" checked":"")+'>Fiz este lab e conferi o resultado</label></div></details>';
+  return h;
+}
+function renderLabs(){
+  var list=LABS.filter(function(x){if(LF==="all")return true;if(LF==="pend")return !S.labs[x.id];return x.d===LF||(LF==="d1"&&x.d==="d0");});
+  var open={};document.querySelectorAll("details.lab[open]").forEach(function(d){open[d.id]=1;});
+  document.getElementById("lablist").innerHTML=list.map(labHTML).join("")||'<p class="empty">Nenhum lab pendente aqui.</p>';
+  Object.keys(open).forEach(function(id){var d=document.getElementById(id);if(d)d.open=true;});
+  var done=LABS.filter(function(x){return S.labs[x.id];}),rest=LABS.filter(function(x){return !S.labs[x.id];}).reduce(function(m,x){return m+x.min;},0);
+  document.getElementById("labDone").textContent=done.length+"/"+LABS.length;
+  document.getElementById("labMin").textContent=(Math.round(rest/6)/10).toString().replace(".",",")+" h";
+  document.getElementById("navlab").textContent=done.length+"/"+LABS.length;
+}
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.lab){S.labs[t.dataset.lab]=t.checked;save();renderLabs();renderBM();}});
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-lf]");if(b){LF=b.dataset.lf;document.querySelectorAll("[data-lf]").forEach(function(x){x.classList.toggle("on",x===b);});renderLabs();return;}
+  var c=e.target.closest("[data-copy]");if(c){var x=LABS.filter(function(l){return l.id===c.dataset.copy;})[0];
+    var fail=function(){c.textContent="Selecione e copie manualmente";var pre=c.parentNode.previousElementSibling;if(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}};
+    try{navigator.clipboard.writeText(x.code).then(function(){c.textContent="Copiado ✓";setTimeout(function(){c.textContent="Copiar código";},1500);},fail);}catch(err){fail();}}
+});
+/* ---------- Sincronização com a conta Claude ---------- */
+var SY={ref:null,busy:false,again:false,t:null};
+function syncMsg(t,ok){var el=document.getElementById("syncst");if(el){el.textContent=t;el.className="sync"+(ok?" ok":"");}}
+function scheduleRemote(){if(!SY.ref)return;clearTimeout(SY.t);SY.t=setTimeout(pushRemote,1200);}
+function pushRemote(){if(!SY.ref)return;if(SY.busy){SY.again=true;return;}SY.busy=true;
+  SY.ref.set({state:JSON.stringify(S),updatedAt:S.updatedAt||Date.now()}).then(function(){syncMsg("Progresso salvo na sua conta Claude ✓",true);},function(e){syncMsg(e&&e.code==="quota_exceeded"?"Sem espaço na conta; salvo só neste navegador":"Não consegui salvar na conta agora; salvo neste navegador");}).then(function(){SY.busy=false;if(SY.again){SY.again=false;pushRemote();}});}
+function localHasData(){return Object.keys(S.tasks).length||S.history.length||Object.keys(S.labs).length||Object.keys(S.bm).length||Object.keys(S.mod).length||Object.keys(S.studied).length;}
+function rerenderAll(){renderPlan();renderMeters();renderLabs();renderBM();}
+(async function(){
+  try{
+    if(!window.claude||typeof window.claude.use!=="function"){syncMsg("Salvo só neste navegador");return;}
+    var db=await window.claude.use("db"),user=await window.claude.use("user");
+    if(!db||!user){syncMsg("Salvo só neste navegador (abra logado no claude.ai para sincronizar)");return;}
+    var id=await user.id();if(!id){syncMsg("Salvo só neste navegador");return;}
+    var ref=db.collection("data/users/"+id).doc("pl900");
+    var timer=setTimeout(function(){syncMsg("A conta ainda não respondeu; salvando neste navegador");},10000);
+    var snap;
+    try{snap=await ref.get();}catch(e){clearTimeout(timer);syncMsg("Não consegui ler a conta; salvo neste navegador");return;}
+    clearTimeout(timer);SY.ref=ref;
+    var remote=null;
+    if(snap.exists){try{var d=snap.data();remote=JSON.parse(d.state);remote.updatedAt=d.updatedAt||remote.updatedAt||0;}catch(e){remote=null;}}
+    var localT=S.updatedAt||0;
+    if(remote&&(!localHasData()||remote.updatedAt>=localT)){applyState(remote);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}rerenderAll();syncMsg("Progresso carregado da sua conta Claude ✓",true);}
+    else if(localHasData()){if(!S.updatedAt)S.updatedAt=Date.now();pushRemote();}
+    else syncMsg("Sincronização ativa: o progresso fica salvo na sua conta Claude",true);
+  }catch(e){syncMsg("Salvo só neste navegador");}
+})();
+/* ---------- Rotas ---------- */
+var cur=null;
+function route(){
+  var h=location.hash.slice(1),sub=null,mm=h.match(/^(d\d)-([a-z0-9]+)$/);if(mm){sub=h;h=mm[1];}
+  var lm=h.match(/^lab-(l\d+)$/);if(lm){sub=h;h="laboratorios";if(LF!=="all"){LF="all";document.querySelectorAll("[data-lf]").forEach(function(x){x.classList.toggle("on",x.dataset.lf==="all");});renderLabs();}var dd=document.getElementById(sub);if(dd)dd.open=true;}
+  if(h==="hoje")h="plano";
+  if(VIEWS.indexOf(h)<0)h="plano";
+  document.querySelectorAll("[data-view]").forEach(function(s){s.hidden=s.dataset.view!==h;});
+  document.querySelectorAll("[data-nav]").forEach(function(a){if(a.dataset.nav===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  if(h==="simulados"&&!Z){document.getElementById("quiz").hidden=true;document.getElementById("chooser").hidden=false;}
+  if(sub){var se=document.getElementById(sub);if(se)setTimeout(function(){se.scrollIntoView({block:"start"});},0);}
+  else if(cur!==null&&cur!==h)window.scrollTo(0,0);
+  cur=h;
+}
+window.addEventListener("hashchange",route);
+
+[0,1,2].forEach(function(v){var card=document.querySelectorAll(".vers .mode")[v];if(!card)return;var n=VERS[v].length;
+  card.querySelector(".vn").textContent=n+" questões · peso da prova";card.querySelector(".vt").textContent="Prova · "+(window.MSLH&&MSLH.get("noTimer")?"sem cronômetro":Math.round(n*100/60*(window.MSLH?MSLH.get("examTime"):1))+" min");});
+renderPlan();renderMeters();renderLabs();renderBM();route();
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(function(){});}
+function focusPre(){document.querySelectorAll("pre:not([tabindex])").forEach(function(p){p.tabIndex=0;});}
+focusPre();window.addEventListener("hashchange",function(){setTimeout(focusPre,0);});
+})();
+</script>
+</body>
+</html>
