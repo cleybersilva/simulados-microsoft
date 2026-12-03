@@ -1,0 +1,538 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">GH-300</span><span class="sub">GitHub Copilot · 6 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d2" data-nav="d2"><span>2 · Recursos do Copilot<span class="done" data-done="d2"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:83.3%;width:16.7%"></i></span></a>
+    <a href="#d1" data-nav="d1"><span>1 · Uso responsável<span class="done" data-done="d1"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:50%;width:16.7%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Dados e arquitetura<span class="done" data-done="d3"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Prompts e contexto<span class="done" data-done="d4"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+    <a href="#d5" data-nav="d5"><span>5 · Produtividade<span class="done" data-done="d5"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+    <a href="#d6" data-nav="d6"><span>6 · Privacidade e salvaguardas<span class="done" data-done="d6"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do GH-300 (skills measured de 7/ago/2026), conferido na documentação do GitHub em dez/2026.<br><a href="https://aka.ms/GH300-StudyGuide" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">GitHub Copilot</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 1 a 2 horas por dia. O GH-300 cobre uso responsável de IA, recursos do Copilot no IDE, na CLI e no github.com, dados e arquitetura, engenharia de prompts, produtividade e privacidade com exclusão de conteúdo. A prova mistura conceito e cenário: escolher o recurso, o plano ou a configuração certa. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>100 min</b><span>de prova, segundo a página da certificação</span></div>
+    <div class="fact"><b>6</b><span>domínios; Recursos do Copilot pesa mais</span></div>
+    <div class="fact"><b>2 anos</b><span>de validade das certificações GitHub, segundo a página oficial</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>A documentação do Copilot muda rápido: hoje o consumo é medido em <b>GitHub AI Credits</b> e o termo "premium requests" ficou legado. A prova pode refletir a terminologia do guia, que é mais antiga. Aprenda o conceito e confira os números na página atual. Diferenças que mais caem: <b>ask x agent x edit x plan</b>, <b>instruções x prompt files</b>, <b>content exclusion x filtro de código público</b>, <b>Business x Enterprise</b>. Veja <a href="#relatos" style="color:var(--accent)">o formato e as ressalvas</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 15–20%</div>
+  <h1>Uso responsável do Copilot</h1>
+  <p class="lead">Princípios de IA responsável, riscos e limitações dos modelos, como validar a saída antes de aceitar e como operar o Copilot, inclusive os agentes, com segurança.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Princípios e riscos</h2>
+  <ul>
+    <li>A GitHub segue os princípios de IA responsável da Microsoft: <b>equidade, confiabilidade e segurança, privacidade e segurança, inclusão, transparência e responsabilização</b>.</li>
+    <li>O Copilot é uma ferramenta de apoio: <b>a responsabilidade pelo código aceito é de quem o aceita</b>. Revisão humana não é opcional.</li>
+    <li>Riscos típicos: <b>hallucination</b> (saída plausível porém falsa), código inseguro ou desatualizado, <b>viés</b> nos dados de treinamento, vazamento de informação sensível em prompts e dependência excessiva da ferramenta.</li>
+    <li>A qualidade varia com a <b>linguagem e o domínio</b>: linguagens bem representadas no treinamento rendem sugestões melhores.</li>
+  </ul>
+
+  <h2 id="d1-2">2. Danos e mitigações</h2>
+  <ul>
+    <li>Possíveis danos: <b>qualidade do serviço</b> desigual entre grupos e idiomas, <b>estereótipos</b> e linguagem inadequada, <b>segurança</b> (vulnerabilidades sugeridas), <b>propriedade intelectual</b> (trechos semelhantes a código público) e <b>privacidade</b>.</li>
+    <li>Mitigações do produto: filtros de conteúdo ofensivo, <b>filtro de código público</b>, análise de vulnerabilidades em algumas superfícies e controles administrativos. Nenhum controle isolado elimina o risco.</li>
+    <li>Mitigações suas: revisão, testes, análise estática, políticas da organização e treinamento do time.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Validar a saída</h2>
+  <ul>
+    <li>Ordem prática: <b>1)</b> funciona? (rode, escreva testes) · <b>2)</b> é seguro? (análise estática como CodeQL, revisão de segredos, injeção) · <b>3)</b> as dependências existem e são mantidas? · <b>4)</b> segue o estilo e a arquitetura do projeto? · <b>5)</b> licença e origem.</li>
+    <li>Pergunte ao próprio Copilot sobre riscos ("quais vulnerabilidades este código pode introduzir?"), mas <b>não trate a resposta como garantia</b>.</li>
+    <li>Pacotes inventados ("package hallucination") são um vetor de ataque: confirme que a dependência existe no registro e é confiável antes de instalar.</li>
+    <li>Saída plausível não é saída correta: teste casos de borda e erros.</li>
+  </ul>
+
+  <h2 id="d1-4">4. Operar com responsabilidade, inclusive agentes</h2>
+  <ul>
+    <li>No agent mode e no CLI o Copilot <b>executa comandos e edita arquivos</b>: leia cada aprovação, use pastas confiáveis, evite liberar tudo (<code>--allow-all-tools</code>) e revise o diff final.</li>
+    <li>O <b>cloud agent</b> trabalha numa branch própria e abre PR em rascunho: o PR precisa de revisão humana como qualquer outro.</li>
+    <li>Não cole segredos, dados pessoais ou dados de clientes em prompts. Use exclusão de conteúdo e políticas onde o plano permitir.</li>
+    <li>Seja transparente com o time sobre o uso de IA e siga as políticas da empresa e a legislação aplicável.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Quem responde pelo código aceito?</td><td>A pessoa que o aceita, não o Copilot nem a GitHub</td></tr>
+    <tr><td>O que é hallucination?</td><td>Saída plausível, porém falsa ou sem base</td></tr>
+    <tr><td>Saída que compila está correta?</td><td>Não: compilar não prova correção nem segurança</td></tr>
+    <tr><td>Um filtro elimina todos os riscos?</td><td>Não: use camadas (revisão, testes, análise estática, políticas)</td></tr>
+    <tr><td>Primeiro passo ao receber código gerado</td><td>Entender e testar antes de aceitar</td></tr>
+    <tr><td>Pacote sugerido que você não conhece</td><td>Verificar se existe e é mantido antes de instalar</td></tr>
+    <tr><td>Aprovar tudo no agente</td><td>Arriscado: leia as aprovações e revise o diff</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 25–30% · o mais pesado</div>
+  <h1>Recursos do Copilot</h1>
+  <p class="lead">Planos e superfícies, sugestões no IDE, chat e seus modos, MCP, Copilot CLI, github.com (code review, resumo de PR, Spaces, Spark), instruções e prompt files e as políticas administrativas.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Planos e onde usar</h2>
+  <div class="tbl"><table>
+    <tr><th>Plano</th><th>Para quem</th><th>Pontos que a prova cobra</th></tr>
+    <tr><td><b>Free</b></td><td>Conta pessoal, sem custo</td><td>Franquia mensal limitada; sem resumo de PR; só para quem não recebe Copilot de uma organização</td></tr>
+    <tr><td><b>Pro, Pro+ e Max</b></td><td>Indivíduos</td><td>Mais franquia e mais modelos; o treino com seus dados pode ser desativado nas configurações pessoais</td></tr>
+    <tr><td><b>Student</b></td><td>Estudantes verificados</td><td>Gratuito para quem comprova elegibilidade</td></tr>
+    <tr><td><b>Business</b></td><td>Organizações</td><td>Políticas, <b>content exclusion</b>, audit log, seats gerenciados, dados não usados para treino</td></tr>
+    <tr><td><b>Enterprise</b></td><td>Enterprises</td><td>Tudo do Business mais governança no nível da enterprise e recursos extras</td></tr>
+  </table></div>
+  <ul>
+    <li>Valores citados na documentação em dez/2026: Pro US$ 10, Pro+ US$ 39, Max US$ 100, Business US$ 19 e Enterprise US$ 39 por usuário. <b>Preços e franquias mudam</b>: confirme na página de planos antes de decorar.</li>
+    <li>O consumo hoje é medido em <b>GitHub AI Credits</b> (1 crédito = US$ 0,01). Sugestões inline e <i>next edit suggestions</i> não consomem crédito. "Premium requests" é a medida legada de planos anuais antigos.</li>
+    <li>Superfícies: IDEs (VS Code, Visual Studio, JetBrains, Xcode e outros), <b>github.com</b>, GitHub Mobile, <b>CLI</b> e o app do Copilot. Nem todo recurso existe em todo IDE (por exemplo, o edit mode é de VS Code e JetBrains).</li>
+  </ul>
+
+  <h2 id="d2-2">2. IDE: sugestões inline e chat</h2>
+  <ul>
+    <li><b>Sugestões inline:</b> texto cinza com base no cursor, nos comentários e no contexto aberto. <b>Tab</b> aceita, <b>Esc</b> rejeita, Alt+] e Alt+[ alternam alternativas, e dá para aceitar palavra por palavra.</li>
+    <li><b>Next edit suggestions:</b> sugerem a próxima edição provável, não só o texto no cursor.</li>
+    <li><b>Chat:</b> <code>@</code> chama participantes (por exemplo <code>@workspace</code>), <code>#</code> anexa contexto (<code>#file</code>, <code>#selection</code>) e <code>/</code> são slash commands: <code>/explain</code>, <code>/fix</code>, <code>/tests</code>, <code>/fixTestFailure</code>, <code>/new</code>, <code>/clear</code>, <code>/help</code>.</li>
+    <li><b>Inline chat</b> edita no próprio arquivo; <b>quick chat</b> responde rápido sem abrir o painel.</li>
+    <li>É possível escolher o <b>modelo</b> no seletor (conforme plano e políticas) ou deixar em seleção automática.</li>
+  </ul>
+
+  <h2 id="d2-3">3. Modos: ask, agent, edit e plan; subagents e sessões</h2>
+  <div class="tbl"><table>
+    <tr><th>Modo</th><th>O que faz</th><th>Detalhe</th></tr>
+    <tr><td><b>Ask</b></td><td>Conversa e explica</td><td>Não altera arquivos</td></tr>
+    <tr><td><b>Agent</b></td><td>Planeja, edita vários arquivos e roda comandos, iterando até terminar</td><td>Pede aprovação para comandos de terminal; usa ferramentas e MCP</td></tr>
+    <tr><td><b>Edit</b></td><td>Edições multiarquivo com você escolhendo os arquivos</td><td>Só em VS Code e JetBrains; controle por edição</td></tr>
+    <tr><td><b>Plan</b></td><td>Monta o plano antes de codar</td><td>Revise o plano e depois execute</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Subagents:</b> o agente delega uma tarefa a um subagent com <b>contexto próprio</b>; só o resultado volta. Subagents <b>não criam outros subagents</b> e não existem no Visual Studio.</li>
+    <li>Sessões de agente podem rodar localmente, em segundo plano ou na nuvem. O <b>cloud agent</b> trabalha em uma branch e abre PR em rascunho.</li>
+  </ul>
+
+  <h2 id="d2-4">4. MCP e extensões</h2>
+  <ul>
+    <li><b>MCP (Model Context Protocol)</b> é um padrão aberto para o agente chamar ferramentas e fontes de dados externas. Um servidor MCP expõe ferramentas; o agente decide usá-las e pede aprovação.</li>
+    <li>O <b>GitHub MCP server</b> dá acesso a issues, PRs e repositórios. O cloud agent já vem com os servidores do GitHub e do Playwright.</li>
+    <li>Em Business e Enterprise a política <b>MCP servers in Copilot</b> vem <b>desabilitada por padrão</b>; o administrador habilita e pode restringir a servidores do registro.</li>
+    <li>Servidores de terceiros ficam fora da proteção da exclusão de conteúdo.</li>
+  </ul>
+
+  <h2 id="d2-5">5. Copilot CLI</h2>
+  <ul>
+    <li><b>Instalação:</b> <code>npm install -g @github/copilot</code> (Node 22 ou superior), WinGet, Homebrew ou script. <b>Autenticação:</b> <code>/login</code> ou um PAT fine-grained com a permissão <b>Copilot Requests</b>.</li>
+    <li><b>Interativo</b> (<code>copilot</code>) ou <b>programático</b> (<code>-p "prompt"</code>, com <code>-s</code> para saída só da resposta). <code>--continue</code> e <code>--resume</code> retomam sessões.</li>
+    <li><b>Permissões:</b> o CLI pergunta antes de rodar ferramentas. <code>--allow-tool</code> e <code>--deny-tool</code> definem exceções; <code>--allow-all-tools</code> desliga os pedidos. Confie só em pastas conhecidas.</li>
+    <li>Comandos: <code>/plan</code> (ou Shift+Tab), <code>/context</code>, <code>/compact</code>, <code>/usage</code>, <code>/delegate</code> (passa a tarefa ao cloud agent), <code>/diff</code>, <code>/review</code>, <code>/undo</code>, <code>/rewind</code>, <code>/add-dir</code>, <code>/mcp add</code>. Referências: <code>@arquivo</code>, <code>#issue</code> e <code>!comando</code>.</li>
+    <li>Agentes customizados ficam em <code>~/.copilot/agents</code>, <code>.github/agents</code> ou no repositório <code>.github-private</code>.</li>
+  </ul>
+
+  <h2 id="d2-6">6. github.com: code review, resumo de PR, Spaces e Spark</h2>
+  <ul>
+    <li><b>Copilot code review:</b> adicione o Copilot como revisor. Deixa uma revisão do tipo <b>Comment</b> (nunca Approve nem Request changes), com sugestões aplicáveis. <b>Não re-revisa</b> sozinho a cada push, a menos que você ative a revisão de novos pushes. Lê as instruções da <b>branch do PR</b>.</li>
+    <li><b>Resumo de PR:</b> gera a descrição a partir das mudanças; não está disponível no Copilot Free.</li>
+    <li><b>Copilot Spaces:</b> reúnem repositórios, arquivos e instruções como contexto de conversa. Funcionam em todos os planos.</li>
+    <li><b>Copilot Chat no github.com</b> responde sobre repositórios, issues e PRs, com links de referência.</li>
+    <li><b>Spark:</b> aparece na documentação atual apenas dentro da cobrança por créditos; não decore detalhes dele, confirme na página do recurso.</li>
+  </ul>
+
+  <h2 id="d2-7">7. Instruções, prompt files e comandos</h2>
+  <div class="tbl"><table>
+    <tr><th>Arquivo</th><th>Escopo</th><th>Uso</th></tr>
+    <tr><td><code>.github/copilot-instructions.md</code></td><td>Repositório inteiro</td><td>Automático, em toda conversa</td></tr>
+    <tr><td><code>.github/instructions/NOME.instructions.md</code></td><td>Caminhos específicos</td><td>Automático quando o arquivo casa com o padrão</td></tr>
+    <tr><td><code>AGENTS.md</code> (e <code>CLAUDE.md</code>, <code>GEMINI.md</code>)</td><td>Agentes</td><td>Orientações lidas por agentes compatíveis</td></tr>
+    <tr><td><code>.github/prompts/NOME.prompt.md</code></td><td>Tarefa reutilizável</td><td><b>Sob demanda</b>, invocado por você</td></tr>
+    <tr><td>Instruções pessoais</td><td>Sua conta</td><td>Maior precedência no chat do github.com</td></tr>
+    <tr><td>Instruções da organização</td><td>Business e Enterprise</td><td>Valem em sessões web e code review, não em sessões locais</td></tr>
+  </table></div>
+  <ul>
+    <li>Precedência no chat do github.com: <b>pessoal, depois por caminho, depois do repositório, depois AGENTS.md, depois da organização</b>. O cumprimento das instruções não é garantido.</li>
+  </ul>
+
+  <h2 id="d2-8">8. Políticas, audit log e API REST</h2>
+  <ul>
+    <li>Administradores definem <b>políticas</b> por organização ou enterprise (por exemplo, código público, MCP, CLI, modelos). Na enterprise, a política mais restritiva tende a prevalecer.</li>
+    <li><b>Audit log:</b> eventos com <code>action:copilot</code> e <code>actor:Copilot</code>, retenção de <b>180 dias</b>. Não registra o conteúdo dos prompts.</li>
+    <li><b>Seats:</b> atribuídos por usuário ou por equipe. API REST: <code>POST</code> e <code>DELETE</code> em <code>/orgs/{org}/copilot/billing/selected_users</code> (corpo <code>selected_usernames</code>) e <code>selected_teams</code>; <code>GET</code> em <code>.../billing</code> e <code>.../billing/seats</code>. O endpoint de gerenciamento está em <b>public preview</b> e responde <b>422</b> se a política de código público não estiver configurada.</li>
+  </ul>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Conversar sem alterar arquivos</td><td>Ask mode</td></tr>
+    <tr><td>Executar comandos e editar vários arquivos sozinho</td><td>Agent mode (com aprovações)</td></tr>
+    <tr><td>Escolher manualmente os arquivos a editar</td><td>Edit mode (VS Code e JetBrains)</td></tr>
+    <tr><td>Revisão do Copilot aprova o PR?</td><td>Não: é sempre Comment</td></tr>
+    <tr><td>Instruções automáticas x tarefa sob demanda</td><td><code>copilot-instructions.md</code> x <code>.prompt.md</code></td></tr>
+    <tr><td>Instruções da organização valem no IDE local?</td><td>Não: só sessões web e code review</td></tr>
+    <tr><td>Resumo de PR no Free</td><td>Não disponível</td></tr>
+    <tr><td>MCP em Business e Enterprise</td><td>Desabilitado por padrão</td></tr>
+    <tr><td>Subagent cria subagent?</td><td>Não</td></tr>
+    <tr><td>Retenção do audit log</td><td>180 dias; sem prompts</td></tr>
+    <tr><td><code>-p</code> no CLI</td><td>Modo programático (não interativo)</td></tr>
+    <tr><td>Quem pode acionar o cloud agent</td><td>Quem tem acesso de escrita</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 10–15%</div>
+  <h1>Dados e arquitetura</h1>
+  <p class="lead">Como o prompt viaja até o modelo e volta, o que acontece com os dados, quais filtros e verificações atuam no caminho e quais são as limitações dos modelos.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Fluxo de dados e prompt</h2>
+  <ul>
+    <li>O Copilot monta o <b>prompt</b> com o seu texto, o código ao redor do cursor, arquivos relacionados abertos e as instruções aplicáveis, e envia ao modelo por conexão criptografada.</li>
+    <li>Antes e depois do modelo há verificações: filtragem do conteúdo da entrada, e na saída filtros de conteúdo ofensivo, <b>filtro de código público</b> (quando configurado como Block) e verificações de qualidade.</li>
+    <li>A sugestão chega ao editor; o que você aceita ou rejeita pode ser registrado como telemetria de uso, conforme o plano e as políticas.</li>
+    <li>Arquivos <b>excluídos por content exclusion</b> não entram no contexto (Business e Enterprise).</li>
+  </ul>
+
+  <h2 id="d3-2">2. Proxy, filtros e ciclo da sugestão</h2>
+  <ul>
+    <li>O tráfego passa por serviços do GitHub que fazem autenticação, verificam a assinatura e aplicam políticas antes de chamar o modelo. Detalhes de infraestrutura não são cobrados a fundo: concentre-se no <b>papel</b> de cada etapa.</li>
+    <li>Ciclo: contexto, prompt, modelo, filtros de saída, sugestão exibida, aceitação ou rejeição.</li>
+    <li>O filtro de código público compara a sugestão com código público usando uma janela de cerca de 150 caracteres.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Limitações, treinamento e retenção</h2>
+  <ul>
+    <li>LLMs preveem o próximo texto provável: podem <b>alucinar</b>, ter <b>conhecimento defasado</b>, errar em cenários raros e variar de uma execução para outra.</li>
+    <li>O <b>contexto é limitado</b>: conversas longas e arquivos enormes perdem detalhes. Comece uma conversa nova para um assunto novo.</li>
+    <li><b>Treinamento:</b> dados de Copilot Business e Enterprise <b>não são usados</b> para treinar modelos. Em Free, Pro, Pro+ e Max, a documentação indica que a interação pode ser usada para treino a partir de abril de 2026, com <b>opt-out</b> nas configurações pessoais.</li>
+    <li>A retenção de prompts e sugestões depende da superfície e do plano. Em caso de dúvida, consulte a página de privacidade do plano.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Business e Enterprise treinam o modelo com seu código?</td><td>Não</td></tr>
+    <tr><td>Planos individuais</td><td>Podem permitir treino, com opt-out nas configurações pessoais</td></tr>
+    <tr><td>O que entra no prompt?</td><td>Seu texto, código ao redor, arquivos relacionados e instruções</td></tr>
+    <tr><td>Arquivo excluído entra no contexto?</td><td>Não</td></tr>
+    <tr><td>Conversa longa melhora o resultado?</td><td>Nem sempre: contexto demais atrapalha; reinicie</td></tr>
+    <tr><td>O modelo sabe tudo de ontem?</td><td>Não: o conhecimento tem data de corte</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 10–15%</div>
+  <h1>Prompts e contexto</h1>
+  <p class="lead">Como escrever prompts melhores, quando dar exemplos, como o contexto e o histórico influenciam a resposta e como manter o desempenho em conversas longas.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Estrutura e contexto</h2>
+  <ul>
+    <li>Um bom prompt tem <b>objetivo claro</b>, requisitos explícitos (linguagem, versão, formato de saída), restrições e, se útil, exemplo. <b>Comece geral e depois específico.</b></li>
+    <li>Contexto vem de: arquivo aberto, seleção, <code>#file</code>, <code>@workspace</code>, instruções do repositório e histórico da conversa. <b>Nomeie o alvo</b> em vez de dizer "isso".</li>
+    <li>Arquivos relacionados abertos melhoram as sugestões inline; feche o que é irrelevante.</li>
+  </ul>
+
+  <h2 id="d4-2">2. Zero-shot, few-shot e boas práticas</h2>
+  <ul>
+    <li><b>Zero-shot:</b> pede sem exemplos. <b>One-shot</b> e <b>few-shot:</b> incluem um ou mais exemplos de entrada e saída, o que fixa o formato.</li>
+    <li><b>Divida tarefas grandes</b> em passos pequenos. Evite ambiguidade. Declare regras diretamente ("retorne JSON") em vez de metainstruções vagas.</li>
+    <li>Itere: refine o prompt com base na resposta, em vez de começar do zero toda vez.</li>
+  </ul>
+
+  <h2 id="d4-3">3. Histórico e desempenho</h2>
+  <ul>
+    <li>O Copilot considera o <b>histórico</b> da conversa. Tema novo pede <b>conversa nova</b> (<code>/new</code> ou <code>/clear</code>), para não contaminar a resposta.</li>
+    <li>Contexto longo demais é cortado ou diluído. No CLI use <code>/context</code> e <code>/compact</code>.</li>
+    <li>Instruções do repositório e prompt files reduzem repetição: o que vale sempre vai em instruções; o que você aciona vai em prompt file.</li>
+  </ul>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Prompt vago ("faça isso")</td><td>Nomeie o alvo e os requisitos</td></tr>
+    <tr><td>Fixar o formato de saída</td><td>Few-shot com exemplo</td></tr>
+    <tr><td>Tarefa grande</td><td>Dividir em passos</td></tr>
+    <tr><td>Mudou de assunto na mesma conversa</td><td>Abrir conversa nova</td></tr>
+    <tr><td>Regra que vale sempre</td><td>Instruções do repositório</td></tr>
+    <tr><td>Tarefa recorrente que você escolhe quando usar</td><td>Prompt file</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D5 ============ -->
+<section data-view="d5" class="col" hidden>
+  <div class="eyebrow">Domínio 5 · 10–15%</div>
+  <h1>Produtividade</h1>
+  <p class="lead">Escrita e refatoração de código, documentação e aprendizado, dados de exemplo e código legado, testes, segurança e desempenho.</p>
+  <div class="bm" data-d="d5"></div>
+
+  <h2 id="d5-1">1. Código, refatoração, documentação e aprendizado</h2>
+  <ul>
+    <li>Use o Copilot para <b>explicar código desconhecido</b> (<code>/explain</code>), propor <b>refatorações</b>, gerar <b>comentários e README</b> e traduzir entre linguagens. Revise sempre: documentação gerada pode descrever o que o código deveria fazer e não o que ele faz.</li>
+    <li>Para aprender, peça explicações em camadas e exemplos mínimos, e confirme na documentação oficial.</li>
+  </ul>
+
+  <h2 id="d5-2">2. Dados de exemplo e código legado</h2>
+  <ul>
+    <li>Peça <b>dados sintéticos</b> (JSON, CSV, linhas SQL) para testes e demos, <b>sem usar dados reais ou pessoais</b>.</li>
+    <li>Em código legado: peça um resumo do que ele faz, mapeie dependências, escreva testes de caracterização antes de mudar e refatore em passos pequenos.</li>
+  </ul>
+
+  <h2 id="d5-3">3. Testes</h2>
+  <ul>
+    <li><code>/tests</code> gera testes unitários; peça <b>casos de borda, exceções e validação de entrada</b>. <code>/fixTestFailure</code> ajuda a corrigir um teste que falhou.</li>
+    <li>Teste gerado também precisa de revisão: verifique se as <b>asserções</b> realmente validam valores e se o teste falharia diante de um defeito.</li>
+    <li>Testes de integração e end-to-end exigem ambiente e dados; o Copilot pode estruturar, mas não substitui rodar no ambiente real.</li>
+  </ul>
+
+  <h2 id="d5-4">4. Segurança e desempenho</h2>
+  <ul>
+    <li>Peça ao Copilot para <b>apontar vulnerabilidades</b> (injeção, XSS, segredos no código), e complemente com ferramentas dedicadas: <b>CodeQL</b> (code scanning), Dependabot e secret scanning.</li>
+    <li>Para desempenho, peça análise de complexidade e alternativas, e <b>meça</b> antes e depois com profiler ou benchmark.</li>
+    <li>O cloud agent roda CodeQL, consulta o Advisory Database e usa secret scanning por padrão nas mudanças que entrega.</li>
+  </ul>
+
+  <h2 id="d5-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Gerar testes de borda</td><td>Pedir casos de borda, exceções e validação no prompt</td></tr>
+    <tr><td>Teste passou, então está bom?</td><td>Não: confira asserções e mutações</td></tr>
+    <tr><td>Dados de exemplo</td><td>Sintéticos, nunca reais</td></tr>
+    <tr><td>Código legado sem testes</td><td>Testes de caracterização antes de refatorar</td></tr>
+    <tr><td>Achar vulnerabilidades</td><td>Copilot ajuda, mas CodeQL e revisão fecham o ciclo</td></tr>
+    <tr><td>Otimizar desempenho</td><td>Medir antes e depois</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d5"></button><span class="spacer"></span><button data-quiz="d5">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D6 ============ -->
+<section data-view="d6" class="col" hidden>
+  <div class="eyebrow">Domínio 6 · 10–15%</div>
+  <h1>Privacidade e salvaguardas</h1>
+  <p class="lead">Exclusão de conteúdo, filtro de código público, propriedade e limites da saída e solução de problemas de configuração.</p>
+  <div class="bm" data-d="d6"></div>
+
+  <h2 id="d6-1">1. Exclusão de conteúdo (content exclusion)</h2>
+  <ul>
+    <li>Disponível <b>só em Business e Enterprise</b>. Impede que arquivos configurados sejam usados como contexto e que recebam sugestões inline e chat, em IDEs compatíveis.</li>
+    <li><b>Quem configura:</b> admins de repositório (apenas repositórios de organização), owners de organização e owners de enterprise.</li>
+    <li>Sintaxe em YAML com padrões <b>fnmatch</b>. Em repositório: lista de caminhos (<code>- "/scripts/**"</code>). Na organização: chave de repositório (ou <code>"*"</code>) seguida de caminhos.</li>
+    <li>A mudança leva <b>até 30 minutos</b> para propagar; no VS Code, use <b>Developer: Reload Window</b>.</li>
+    <li><b>Não é barreira de segurança</b>: symlinks, servidores MCP de terceiros e informação semântica indireta podem escapar. O IDE mostra um ícone de status com linha diagonal para arquivo excluído.</li>
+  </ul>
+
+  <h2 id="d6-2">2. Filtro de código público</h2>
+  <ul>
+    <li>Configuração <b>Allow</b> ou <b>Block</b> para sugestões que casam com código público. Em Block, a sugestão é comparada com código público (janela de cerca de 150 caracteres) e descartada se casar.</li>
+    <li>Em Allow, o VS Code pode registrar as correspondências no log <b>GitHub Copilot Log (Code References)</b>, com licença e origem.</li>
+    <li>Contas de Business e Enterprise <b>herdam a política</b> da organização.</li>
+  </ul>
+
+  <h2 id="d6-3">3. Propriedade e limites da saída</h2>
+  <ul>
+    <li>A documentação consultada não oferece uma regra de "propriedade" da saída com garantia jurídica: <b>você responde</b> por revisar licença, origem e adequação do que usa.</li>
+    <li>Proteções de PI variam por plano e contrato. Para dúvida jurídica, consulte os termos do seu plano e o jurídico da empresa.</li>
+  </ul>
+
+  <h2 id="d6-4">4. Solução de problemas</h2>
+  <ul>
+    <li><b>Sem sugestões:</b> verifique login e plano ativos, extensão atualizada, arquivo excluído, limite de uso do plano ou política da organização.</li>
+    <li><b>Recurso ausente:</b> pode ser limite do plano, política desabilitada ou IDE sem suporte (por exemplo, edit mode no Visual Studio).</li>
+    <li><b>Regra que não surtiu efeito:</b> espere a propagação, recarregue o IDE e confira a política mais restritiva (organização x enterprise).</li>
+    <li>Ao atingir o limite de uso, <b>espere o reset</b> ou ajuste o plano; não é um bug.</li>
+  </ul>
+
+  <h2 id="d6-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Content exclusion no Pro?</td><td>Não: só Business e Enterprise</td></tr>
+    <tr><td>Quem edita a exclusão em repositório</td><td>Admin do repositório (de organização), owners</td></tr>
+    <tr><td>Tempo para valer</td><td>Até 30 minutos; recarregue o IDE</td></tr>
+    <tr><td>Exclusão garante sigilo absoluto?</td><td>Não: não é barreira de segurança</td></tr>
+    <tr><td>Filtro de código público Block</td><td>Descarta sugestões que casam com código público</td></tr>
+    <tr><td>Onde ver as correspondências</td><td>Log Code References no VS Code</td></tr>
+    <tr><td>Sem sugestões</td><td>Cheque login, plano, política, arquivo excluído e limite</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d6"></button><span class="spacer"></span><button data-quiz="d6">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1" selected>1 · Uso responsável</option><option value="2">2 · Recursos do Copilot</option><option value="3">3 · Dados e arquitetura</option><option value="4">4 · Prompts e contexto</option><option value="5">5 · Produtividade</option><option value="6">6 · Privacidade e salvaguardas</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Gratuito com Copilot Free, com exceções sinalizadas</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Exercícios para os temas principais da prova: VS Code, chat, modos agent, edit e plan, prompts e contexto, instruções personalizadas, CLI, github.com, testes, MCP, filtro de código público e administração. Cada lab diz o <b>plano necessário</b> no cabeçalho. Os que exigem Business ou Enterprise são descritos por completo, para você ler e entender o fluxo mesmo sem o plano.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 repositório</b><span>tudo em <code>gh300-lab</code>, público</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0. Use uma conta pessoal (GitHub Free e Copilot Free), nunca a da empresa, e nenhum código ou dado real de trabalho. O Copilot Free tem franquia mensal limitada: se ela acabar, <b>espere o reset</b> e continue depois. Nenhum lab exige comprar créditos extras. Labs com recurso de plano pago (Lab 7, resumo de PR do Lab 6) trazem alternativa gratuita ou leitura guiada, e o Lab 12 exige uma organização com Business ou Enterprise.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Uso responsável</button>
+    <button class="chipbtn" data-lf="d2">2 · Recursos</button>
+    <button class="chipbtn" data-lf="d4">4 · Prompts</button>
+    <button class="chipbtn" data-lf="d5">5 · Produtividade</button>
+    <button class="chipbtn" data-lf="d6">6 · Privacidade</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial (Microsoft Learn e GitHub Docs). Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos na documentação</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">O guia do GH-300 recomenda as trilhas do GitHub Copilot no Microsoft Learn e a documentação do GitHub por assunto. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O GH-300 (GitHub Copilot) valida o uso do Copilot para aumentar produtividade com responsabilidade: recursos, prompts, dados, privacidade e configuração administrativa.</p>
+  <h2>O que a documentação oficial diz</h2>
+  <ul>
+    <li><b>Domínios e pesos:</b> uso responsável (15–20%), recursos do Copilot (25–30%), dados e arquitetura (10–15%), engenharia de prompts e contexto (10–15%), produtividade (10–15%) e privacidade, exclusão de conteúdo e salvaguardas (10–15%).</li>
+    <li><b>Duração:</b> a página da certificação informa <b>100 minutos</b>. <b>Nota:</b> 700 ou mais, em escala de 1000.</li>
+    <li><b>Idiomas:</b> inglês, espanhol, português do Brasil, coreano e japonês. Versões localizadas atualizam cerca de 8 semanas depois do inglês. Se o idioma não estiver disponível, dá para pedir 30 minutos extras.</li>
+    <li><b>Validade:</b> as certificações GitHub valem 2 anos. A transição para a recertificação da Microsoft estende em 6 meses as que expiram antes; confirme as regras atuais na página oficial.</li>
+    <li><b>Practice assessment</b> oficial e <b>sandbox do exame</b> (<code>aka.ms/examdemo</code>) estão disponíveis para conhecer a interface.</li>
+  </ul>
+  <div class="note"><b>Anomalia do guia:</b> a página de skills do guia lista o domínio de recursos do Copilot duas vezes, com o mesmo peso. Este material adota um único domínio de 25–30%, e a soma dos pesos fica coerente. Confira o guia atual antes de agendar.</div>
+  <div class="note"><b>Documentação mais nova que o guia:</b> a documentação do Copilot mudou (créditos de IA em vez de "premium requests", novos planos, MCP, modos agent e plan). A prova pode usar termos mais antigos. Estude o conceito, não o rótulo, e confira números na página atual.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: ver o recurso funcionando fixa muito mais que ler.</li>
+    <li>Faça o practice assessment oficial no dia 9 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com "dumps":</b> violam o acordo de confidencialidade do exame. Confira qualquer resposta na documentação oficial. Planos, créditos e modelos mudam rápido.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://aka.ms/GH300-StudyGuide" target="_blank" rel="noopener">Guia oficial de estudo do GH-300 (Microsoft Learn)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/" target="_blank" rel="noopener">Página da certificação GitHub Copilot</a></li>
+    <li><a style="color:var(--accent)" href="https://docs.github.com/en/copilot" target="_blank" rel="noopener">Documentação do GitHub Copilot</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um par de recursos parecidos que a prova gosta de confundir.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Ask x agent x edit x plan</td><td>Conversa x executa com aprovações x edita arquivos escolhidos x planeja</td></tr>
+    <tr><td>Instruções x prompt file</td><td>Automáticas x sob demanda</td></tr>
+    <tr><td><code>copilot-instructions.md</code> x <code>NOME.instructions.md</code></td><td>Repositório inteiro x caminhos específicos</td></tr>
+    <tr><td>Content exclusion x filtro de código público</td><td>Arquivos que o Copilot não lê (Business e Enterprise) x sugestões que casam com código público</td></tr>
+    <tr><td>Business x Enterprise</td><td>Organização x enterprise; ambos não treinam com seus dados</td></tr>
+    <tr><td>Code review do Copilot</td><td>Comment, nunca aprova; não re-revisa sozinho</td></tr>
+    <tr><td>Cloud agent</td><td>Escrita; branch única; PR em rascunho</td></tr>
+    <tr><td>MCP em Business e Enterprise</td><td>Política desabilitada por padrão</td></tr>
+    <tr><td>Subagents</td><td>Contexto próprio; não aninham</td></tr>
+    <tr><td>CLI programático</td><td><code>-p</code>; <code>-s</code> só a resposta</td></tr>
+    <tr><td>Exclusão de conteúdo</td><td>Até 30 min; não é barreira de segurança</td></tr>
+    <tr><td>Audit log</td><td>180 dias; sem prompts</td></tr>
+    <tr><td>Hallucination</td><td>Saída plausível e falsa: revisão humana</td></tr>
+    <tr><td>Resumo de PR</td><td>Não existe no Copilot Free</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>exclusão de conteúdo</td><td>content exclusion</td></tr>
+    <tr><td>modo agente, modo de edição</td><td>agent mode, edit mode</td></tr>
+    <tr><td>arquivos de prompt</td><td>prompt files</td></tr>
+    <tr><td>instruções personalizadas</td><td>custom instructions</td></tr>
+    <tr><td>alucinação</td><td>hallucination</td></tr>
+    <tr><td>revisão de código</td><td>code review</td></tr>
+    <tr><td>servidor MCP</td><td>MCP server</td></tr>
+    <tr><td>engenharia de prompts</td><td>prompt engineering</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>100 min</b></td><td>Duração segundo a página da certificação</td></tr>
+    <tr><td class="num"><b>25–30%</b></td><td>Peso do domínio Recursos do Copilot</td></tr>
+    <tr><td class="num"><b>30 min</b></td><td>Tempo máximo de propagação da exclusão de conteúdo</td></tr>
+    <tr><td class="num"><b>180 dias</b></td><td>Retenção do audit log</td></tr>
+    <tr><td class="num"><b>~150 caracteres</b></td><td>Janela de comparação do filtro de código público</td></tr>
+    <tr><td class="num"><b>2 anos</b></td><td>Validade da certificação, conforme a página oficial</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox (<code>aka.ms/examdemo</code>).</li>
+    <li>Procure a palavra decisiva: <i>sem alterar arquivos</i> → ask; <i>executar comandos</i> → agent; <i>sempre aplicado</i> → instruções; <i>sob demanda</i> → prompt file; <i>não ler este arquivo</i> → content exclusion; <i>código público</i> → filtro; <i>auditar</i> → audit log.</li>
+    <li>Planos e créditos mudam: se a questão citar números ou preços, desconfie e volte ao conceito.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
