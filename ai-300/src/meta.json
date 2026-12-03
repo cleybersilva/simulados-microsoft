@@ -1,0 +1,8 @@
+{
+  "code": "AI-300",
+  "title": "Machine Learning Operations Engineer Associate",
+  "exam": "Operationalizing Machine Learning and Generative AI Solutions",
+  "description": "MLOps e GenAIOps no Azure: infraestrutura do Azure Machine Learning, ciclo de vida do modelo (MLflow, pipelines, endpoints, monitoramento), ambientes do Microsoft Foundry, avaliação e observabilidade de IA generativa, RAG e fine-tuning.",
+  "guideUpdated": "2026-11-30",
+  "published": true
+}

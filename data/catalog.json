@@ -1978,7 +1978,147 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-300",
-   "status": "soon"
+   "status": "available",
+   "path": "ai-300/",
+   "storageKey": "ai300-estudo-v1",
+   "exam": "Operationalizing Machine Learning and Generative AI Solutions",
+   "description": "MLOps e GenAIOps no Azure: infraestrutura do Azure Machine Learning, ciclo de vida do modelo (MLflow, pipelines, endpoints, monitoramento), ambientes do Microsoft Foundry, avaliação e observabilidade de IA generativa, RAG e fine-tuning.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 14,
+    "simulados": 3,
+    "planDays": 10,
+    "planTasks": 49,
+    "labHours": 11,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Infraestrutura MLOps",
+      "questions": 24
+     },
+     {
+      "id": "d2",
+      "name": "Ciclo de vida do modelo",
+      "questions": 40
+     },
+     {
+      "id": "d3",
+      "name": "Infraestrutura GenAIOps",
+      "questions": 30
+     },
+     {
+      "id": "d4",
+      "name": "Qualidade e observabilidade de GenAI",
+      "questions": 17
+     },
+     {
+      "id": "d5",
+      "name": "Otimização de GenAI",
+      "questions": 17
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 30,
+      "domain": "d0",
+      "cost": "Grátis"
+     },
+     {
+      "id": "l1",
+      "title": "Workspace com Bicep, datastore por identidade e cluster a zero",
+      "minutes": 45,
+      "domain": "d1",
+      "cost": "Custo baixo (storage e Log Analytics; cluster com mínimo 0 não cobra parado)"
+     },
+     {
+      "id": "l2",
+      "title": "Data asset, environment e registry",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Custo baixo (registry cria storage e ACR; apague no fim)"
+     },
+     {
+      "id": "l3",
+      "title": "Tracking com MLflow e comparação de runs",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Custo baixo (cluster por poucos minutos)"
+     },
+     {
+      "id": "l4",
+      "title": "Sweep com early termination e AutoML",
+      "minutes": 50,
+      "domain": "d2",
+      "cost": "Custo baixo (cluster por alguns minutos)"
+     },
+     {
+      "id": "l5",
+      "title": "Pipeline com componentes e reuso",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Custo baixo (cluster por poucos minutos)"
+     },
+     {
+      "id": "l6",
+      "title": "Registro, versões, tags e arquivamento",
+      "minutes": 30,
+      "domain": "d2",
+      "cost": "Grátis"
+     },
+     {
+      "id": "l7",
+      "title": "Online endpoint blue/green com mirror e rollback",
+      "minutes": 60,
+      "domain": "d2",
+      "cost": "Custo por hora (instâncias do endpoint): apague no fim"
+     },
+     {
+      "id": "l8",
+      "title": "Batch endpoint com modelo MLflow",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Custo baixo (cluster só durante o job)"
+     },
+     {
+      "id": "l9",
+      "title": "Coleta de dados e monitor de drift",
+      "minutes": 50,
+      "domain": "d2",
+      "cost": "Custo baixo a médio (computação Spark serverless do monitor); apague o schedule"
+     },
+     {
+      "id": "l10",
+      "title": "CI/CD com GitHub Actions e OIDC",
+      "minutes": 60,
+      "domain": "d1",
+      "cost": "GitHub Free; custo do job de treino é baixo"
+     },
+     {
+      "id": "l11",
+      "title": "Foundry com Bicep, deployment de modelo e RBAC",
+      "minutes": 50,
+      "domain": "d3",
+      "cost": "Custo baixo (pay-per-token)"
+     },
+     {
+      "id": "l12",
+      "title": "Avaliação automatizada e tracing",
+      "minutes": 50,
+      "domain": "d4",
+      "cost": "Custo baixo (tokens do modelo juiz)"
+     },
+     {
+      "id": "l13",
+      "title": "RAG: chunking, busca híbrida e dados de fine-tuning",
+      "minutes": 60,
+      "domain": "d5",
+      "cost": "Custo baixo (AI Search Free e tokens de embedding)"
+     }
+    ]
+   }
   },
   {
    "code": "DP-300",
