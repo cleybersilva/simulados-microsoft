@@ -1,0 +1,515 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">AI-500</span><span class="sub">Multi-Agent AI Solutions Expert · 4 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 14 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 14 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d2" data-nav="d2"><span>2 · Desenvolvimento no Azure<span class="done" data-done="d2"></span></span><span class="pct">30–35%</span><span class="wbar"><i style="left:75%;width:12.5%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Avaliação e monitoramento<span class="done" data-done="d3"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:50%;width:12.5%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Segurança, governança e deploy<span class="done" data-done="d4"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:50%;width:12.5%"></i></span></a>
+    <a href="#d1" data-nav="d1"><span>1 · Arquitetura multiagente<span class="done" data-done="d1"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:37.5%;width:12.5%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–40% do exame. Conteúdo baseado no guia oficial do AI-500 (página atualizada em 30/nov/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-500" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Multi-Agent AI Solutions Expert</div>
+  <h1>Plano de 14 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O AI-500 é uma prova Expert: quase toda questão é um cenário de arquitetura em que várias respostas funcionam e só uma respeita a restrição do enunciado (custo, segurança, latência, governança). O plano vai do desenho lógico à implementação com Foundry Agent Service e Microsoft Agent Framework, depois avaliação, observabilidade, guardrails e release. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>4</b><span>domínios; desenvolvimento no Azure pesa mais</span></div>
+    <div class="fact"><b>Expert</b><span>cenários de arquitetura e trade-offs</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>Esta prova assume que você já constrói agentes: o caminho oficial passa pela certificação de desenvolvedor de aplicações e agentes de IA (AI-103). Quem não tem essa base deve fazer os labs 0 a 4 antes de tudo. Vários recursos citados no guia estão em <b>preview</b> (guardrails de agente, red teaming, agent optimizer, MCP em Logic Apps): leia <a href="#relatos" style="color:var(--accent)">a lista do que é preview</a> e confira o status na documentação antes de agendar.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">-</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 15–20%</div>
+  <h1>Arquitetura multiagente</h1>
+  <p class="lead">Decidir se o problema pede um agente, um workflow ou vários agentes, desenhar fronteiras, ferramentas, memória e componentes, e deixar o sistema observável e seguro desde o desenho.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Decomposição, workflows, autonomia e humano no circuito</h2>
+  <ul>
+    <li><b>Comece pelo mais simples.</b> Uma chamada ao modelo, depois um workflow determinístico, depois um agente único com ferramentas e só então vários agentes. Cada degrau soma custo, latência e superfície de falha.</li>
+    <li><b>Quando dividir em vários agentes:</b> fronteiras de segurança diferentes (dados ou ferramentas que um agente não deve ver), conjuntos de ferramentas grandes demais para um só prompt, equipes distintas donas de cada parte, ou necessidade de paralelismo.</li>
+    <li><b>Workflow versus agente:</b> se o caminho é conhecido e as etapas são fixas, use workflow (previsível, barato, testável). Se o caminho depende do que se descobre no meio, use agente.</li>
+    <li><b>Autonomia gradual:</b> defina por ferramenta o que roda sozinho, o que exige <b>aprovação humana</b> (escrita, pagamento, exclusão) e o que é proibido. Ações irreversíveis ficam sempre atrás de aprovação.</li>
+    <li><b>Critério de parada e orçamento:</b> limite de iterações, de tokens e de tempo por tarefa, para um laço de agentes não gastar sem fim.</li>
+  </ul>
+
+  <h2 id="d1-2">2. Escopo de ferramentas, protocolos e IA responsável</h2>
+  <ul>
+    <li><b>Menor privilégio por agente:</b> cada agente recebe só as ferramentas de que precisa, com identidade e permissões próprias. Ferramenta demais confunde o modelo e amplia o estrago de uma injeção de prompt.</li>
+    <li><b>MCP</b> padroniza como agentes descobrem e chamam ferramentas e dados. <b>A2A</b> padroniza a conversa entre agentes de fornecedores e frameworks diferentes. São camadas distintas: MCP liga agente a ferramenta, A2A liga agente a agente.</li>
+    <li><b>Ferramentas gerenciadas:</b> o Foundry Agent Service oferece ferramentas prontas e conexão a servidores MCP. Servidores MCP também podem ser expostos por Azure Functions, API Management e Logic Apps (este último em preview).</li>
+    <li><b>IA responsável:</b> transparência sobre o uso de IA, filtros de conteúdo, proteção contra injeção de prompt, revisão humana em decisões de alto impacto e registro de quem aprovou o quê.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Memória e escolha de modelo</h2>
+  <ul>
+    <li><b>Curto prazo:</b> o estado da conversa ou da execução atual (histórico, resultados de ferramentas). Vive na janela de contexto e em checkpoints.</li>
+    <li><b>Longo prazo:</b> fatos e preferências que sobrevivem entre sessões, guardados fora do modelo (memória do agente, banco, índice de busca). Defina <b>retenção, TTL e exclusão</b> por requisito de privacidade.</li>
+    <li><b>Escolha de modelo por papel:</b> modelo maior para planejar e decidir, menor e mais barato para tarefas simples de classificação ou extração. O <b>model router</b> escolhe o modelo por pedido quando faz sentido.</li>
+    <li><b>Fine-tuning não é memória:</b> ele ajusta comportamento e estilo; conhecimento que muda deve vir por recuperação (RAG), com fonte e controle de acesso.</li>
+  </ul>
+
+  <h2 id="d1-4">4. Componentes, Zero Trust, estado e compute</h2>
+  <ul>
+    <li><b>Zero Trust para agentes:</b> identidade própria por agente, autorização a cada chamada de ferramenta, rede privada, segredos fora do código e registro de auditoria. Nunca confie no texto vindo do modelo ou de uma ferramenta como se fosse instrução.</li>
+    <li><b>Estado em camadas:</b> estado efêmero da execução em memória ou cache, estado durável de workflow em checkpoints, conhecimento em índice ou banco, e conversa em armazenamento próprio do serviço.</li>
+    <li><b>Onde rodar:</b> Foundry Agent Service (agentes gerenciados e hospedados), Azure Container Apps (APIs e agentes em contêiner, escala por eventos) e Azure Functions (ferramentas e MCP sem servidor). A escolha depende de controle, escala e tempo de execução.</li>
+    <li><b>Gateway de IA:</b> o API Management centraliza limites de tokens, cache semântico, métricas e roteamento entre implantações de modelo.</li>
+  </ul>
+
+  <h2 id="d1-5">5. Observabilidade, monitoramento e SDLC</h2>
+  <ul>
+    <li><b>Desenhe para observar:</b> cada decisão do agente, chamada de ferramenta e troca entre agentes vira um <b>span</b> de trace, com contagem de tokens, custo e resultado.</li>
+    <li><b>Ciclo de vida:</b> desenvolver e testar localmente, avaliar com dataset, publicar uma versão do agente, monitorar em produção e voltar ao dataset com os casos que falharam.</li>
+    <li><b>Ferramentas de SDLC:</b> controle de versão, IaC (Bicep), pipeline com testes e portão de avaliação, ambientes separados (DTAP) e publicação do agente como aplicativo com endpoint próprio.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Caminho conhecido, etapas fixas</td><td><b>Workflow</b>, não agente autônomo</td></tr>
+    <tr><td>Quando separar em vários agentes</td><td>Fronteira de segurança, ferramentas demais, times ou paralelismo</td></tr>
+    <tr><td>MCP ou A2A para agente falar com agente de outro fornecedor</td><td><b>A2A</b> (MCP é agente para ferramenta)</td></tr>
+    <tr><td>Ação irreversível (pagar, apagar)</td><td>Sempre atrás de <b>aprovação humana</b></td></tr>
+    <tr><td>Conhecimento que muda toda semana</td><td><b>RAG</b>, não fine-tuning</td></tr>
+    <tr><td>Texto devolvido por uma ferramenta</td><td>É <b>dado</b>, não instrução (injeção indireta)</td></tr>
+    <tr><td>Memória de longo prazo com requisito de privacidade</td><td>TTL, retenção e exclusão por usuário</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 30–35% · o mais pesado</div>
+  <h1>Desenvolvimento no Azure</h1>
+  <p class="lead">Construir de fato: prompts e contexto, RAG, ferramentas e MCP, os padrões de orquestração do Microsoft Agent Framework, humano no circuito, cache e escala, A2A e middleware.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Prompts, ciclo de vida e fine-tuning</h2>
+  <ul>
+    <li><b>Instruções do agente</b> definem papel, escopo, formato de saída e o que recusar. Mantenha curtas, específicas e testáveis, e versione junto com o agente.</li>
+    <li><b>Versões:</b> no Foundry Agent Service, cada alteração publica uma versão do agente. Teste a nova versão com o dataset de avaliação antes de promover.</li>
+    <li><b>Saída estruturada</b> (esquema JSON) reduz erro de parsing entre agentes. Prefira-a a pedir "responda em JSON" no texto.</li>
+    <li><b>Prompt caching:</b> prefixos longos e estáveis (instruções, ferramentas, exemplos) são reaproveitados; coloque o conteúdo variável <b>no fim</b> do prompt.</li>
+    <li><b>Fine-tuning</b> serve para estilo, formato e tarefas estreitas com muitos exemplos; não para injetar conhecimento que muda.</li>
+  </ul>
+
+  <h2 id="d2-2">2. Gestão de contexto, compactação e memória</h2>
+  <ul>
+    <li><b>Janela de contexto é orçamento.</b> Histórico e resultados de ferramentas competem pelo mesmo espaço; contexto longo custa mais e degrada a atenção do modelo.</li>
+    <li><b>Estratégias:</b> truncar por janela deslizante, <b>resumir</b> o histórico antigo, guardar entidades e fatos extraídos, e descartar resultados de ferramentas já usados.</li>
+    <li><b>Sessões e checkpoints:</b> a sessão guarda o estado da conversa; o workflow guarda checkpoints para retomar após falha ou espera humana.</li>
+    <li><b>Memória de longo prazo:</b> gravar só o que tem valor duradouro, com <b>escopo por usuário</b>, TTL e caminho de exclusão. Memória compartilhada entre usuários é risco de vazamento.</li>
+  </ul>
+
+  <h2 id="d2-3">3. RAG e conhecimento para agentes</h2>
+  <ul>
+    <li><b>Pipeline:</b> ingestão, <b>chunking</b>, embeddings, índice, recuperação, reclassificação e geração com citação da fonte.</li>
+    <li><b>Azure AI Search:</b> busca <b>híbrida</b> (texto mais vetorial) com <b>semantic ranker</b> costuma superar só vetor ou só texto. Filtros por campo aplicam <b>segurança por documento</b> (ex.: grupos permitidos) antes de entregar ao modelo.</li>
+    <li><b>Recuperação agêntica</b> (agentic retrieval) usa o modelo para decompor a pergunta em subconsultas paralelas e mesclar resultados, indicada para perguntas complexas e multi-turno.</li>
+    <li><b>RAG multiagente:</b> um agente de recuperação dedicado, com acesso ao índice, e agentes de resposta sem acesso direto aos dados brutos.</li>
+    <li><b>Qualidade:</b> avalie recuperação (a informação certa veio?) separadamente da geração (a resposta é fiel ao contexto?).</li>
+  </ul>
+
+  <h2 id="d2-4">4. Function calling, servidores MCP e erros de ferramenta</h2>
+  <ul>
+    <li><b>Function calling:</b> o modelo propõe a chamada e os argumentos; quem executa é o seu código ou o serviço. Descrições e esquemas claros melhoram a escolha da ferramenta.</li>
+    <li><b>MCP:</b> servidor expõe ferramentas e recursos por um protocolo padrão. No Foundry, o agente se conecta a um servidor MCP remoto; no Agent Framework, um cliente MCP expõe as ferramentas ao agente. Servidores podem rodar em <b>Azure Functions</b> (extensão MCP), atrás do <b>API Management</b> (que aplica autenticação, limites e políticas) ou em <b>Logic Apps</b> (preview).</li>
+    <li><b>Aprovação de ferramenta:</b> marque ferramentas sensíveis como "exigir aprovação"; a execução pausa até um humano aprovar ou negar.</li>
+    <li><b>Erros de ferramenta:</b> devolva ao modelo um erro estruturado e curto (o que falhou, se vale repetir), com <b>retentativa limitada</b> e backoff. Nunca devolva stack trace ou segredo.</li>
+    <li><b>Idempotência:</b> ferramentas que escrevem devem aceitar chave de idempotência, porque o laço do agente pode repetir a chamada.</li>
+  </ul>
+
+  <h2 id="d2-5">5. Padrões de orquestração do Agent Framework</h2>
+  <div class="tbl"><table>
+    <tr><th>Padrão</th><th>Quando usar</th></tr>
+    <tr><td><b>Sequential</b></td><td>Pipeline em que cada agente refina a saída do anterior (rascunho, revisão, tradução)</td></tr>
+    <tr><td><b>Concurrent</b></td><td>Vários agentes analisam a mesma entrada em paralelo e um agregador combina as saídas</td></tr>
+    <tr><td><b>Handoff</b></td><td>Um agente transfere o controle a outro especialista conforme o contexto (triagem para suporte, cobrança ou técnico). Sem coordenador central</td></tr>
+    <tr><td><b>Group chat</b></td><td>Agentes debatem numa conversa compartilhada, com um gerenciador que escolhe quem fala e quando parar</td></tr>
+    <tr><td><b>Magentic</b></td><td>Um gerente mantém um plano e um registro de tarefas e delega a agentes especializados, para problemas abertos que exigem planejamento</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Escolha pelo custo da coordenação:</b> sequential e concurrent são previsíveis e baratos; group chat e Magentic gastam mais chamadas e são mais difíceis de testar.</li>
+    <li>O modo de handoff totalmente autônomo é <b>experimental</b>; confira o status na documentação.</li>
+    <li>Os padrões são construídos sobre <b>workflows</b> (executores e arestas), então combinam com checkpoints e humano no circuito.</li>
+  </ul>
+
+  <h2 id="d2-6">6. Humano no circuito, cache, escala e concorrência</h2>
+  <ul>
+    <li><b>Humano no circuito:</b> o workflow emite uma solicitação, <b>pausa</b> (com checkpoint) e retoma quando a resposta chega, mesmo horas depois e em outro processo.</li>
+    <li><b>Cache:</b> prompt caching reduz custo e latência de prefixos repetidos; <b>cache semântico</b> no API Management devolve respostas para perguntas parecidas, com risco de resposta defasada ou de vazar entre usuários se a chave não incluir o escopo.</li>
+    <li><b>Escala e cotas:</b> limite de tokens por minuto (TPM) por implantação. Distribua carga entre implantações e regiões; use <b>limite de tokens por chave</b> no gateway para um agente ruidoso não esgotar a cota dos outros.</li>
+    <li><b>Concorrência:</b> agentes paralelos multiplicam o consumo de tokens. Defina limite de paralelismo e trate o erro 429 com backoff e jitter.</li>
+  </ul>
+
+  <h2 id="d2-7">7. A2A, outros frameworks e middleware</h2>
+  <ul>
+    <li><b>A2A:</b> protocolo aberto para um agente descobrir (por um <i>agent card</i>) e delegar tarefas a outro agente, mesmo de outro fornecedor. O Foundry pode expor um endpoint A2A de um agente e consumir agentes remotos como ferramenta.</li>
+    <li><b>Outros frameworks:</b> o Agent Framework sucede o Semantic Kernel e o AutoGen para novos projetos. LangGraph e modelos do Hugging Face podem ser integrados quando há uma razão (código existente, modelo específico), mantendo identidade, rastreamento e guardrails do lado Azure.</li>
+    <li><b>Middleware:</b> intercepta a execução do agente, de funções e das chamadas ao modelo, para <b>log, autorização, redação de dados, tratamento de exceção e limites</b>, sem mexer na lógica do agente.</li>
+    <li><b>Ordem:</b> o middleware registrado no agente envolve o da execução (<code>run</code>). Para barrar uma chamada, defina o resultado e <b>não chame</b> <code>call_next()</code>.</li>
+  </ul>
+  <pre><code>@agent_middleware
+async def bloquear(context: AgentContext, call_next):
+    if "senha" in (context.messages[-1].text or "").lower():
+        context.result = AgentResponse(messages=[Message("assistant", ["Bloqueado."])])
+        return            # sem call_next(): o modelo nem é chamado
+    await call_next()</code></pre>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Triagem que passa o controle a um especialista, sem coordenador</td><td><b>Handoff</b></td></tr>
+    <tr><td>Vários analistas em paralelo e um consolidado</td><td><b>Concurrent</b> com agregador</td></tr>
+    <tr><td>Problema aberto que exige plano e registro de tarefas</td><td><b>Magentic</b></td></tr>
+    <tr><td>Pipeline de refinamento em etapas fixas</td><td><b>Sequential</b></td></tr>
+    <tr><td>Segurança por documento no RAG</td><td><b>Filtro</b> por campo de grupo no índice, aplicado na consulta</td></tr>
+    <tr><td>Pergunta complexa que precisa de várias subconsultas</td><td><b>Recuperação agêntica</b> do AI Search</td></tr>
+    <tr><td>Reduzir custo de prefixo longo e repetido</td><td><b>Prompt caching</b>, parte variável no fim</td></tr>
+    <tr><td>Barrar a chamada no middleware</td><td>Definir o resultado e <b>não</b> chamar <code>call_next()</code></td></tr>
+    <tr><td>MCP ou A2A?</td><td>MCP: agente para ferramenta. A2A: agente para agente</td></tr>
+    <tr><td>Retentativa de ferramenta que escreve</td><td>Exige <b>idempotência</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 20–25%</div>
+  <h1>Avaliação e monitoramento</h1>
+  <p class="lead">Medir se o sistema é bom e continua bom: evaluators e juízes, diagnóstico de contexto, melhoria contínua, tracing, SLA, drift e a economia de tokens, cotas e chargeback.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Avaliação: humana, evaluators e LLM-as-a-judge</h2>
+  <ul>
+    <li><b>Avaliação humana</b> é a referência. Use para criar o conjunto dourado e para <b>calibrar</b> os juízes automáticos.</li>
+    <li><b>Evaluators built-in</b> do Foundry cobrem qualidade (coerência, relevância, fluência), fidelidade ao contexto (groundedness), segurança e, para agentes, aderência à tarefa, resolução de intenção e acerto de chamadas de ferramenta.</li>
+    <li><b>LLM-as-a-judge:</b> um modelo avalia a saída com uma <b>rubrica</b> explícita. Calibre com rótulos humanos e meça a concordância; reveja o viés de posição e de verbosidade.</li>
+    <li><b>Avaliar memória, conhecimento e ferramentas:</b> a memória recuperou o fato certo? A recuperação trouxe o trecho certo? A ferramenta certa foi chamada com os argumentos certos?</li>
+    <li><b>Avaliação em nuvem</b> roda evaluators sobre um dataset em escala e guarda os resultados no projeto; <b>avaliação contínua</b> amostra tráfego de produção.</li>
+  </ul>
+
+  <h2 id="d3-2">2. Janela de contexto, melhoria contínua e otimização</h2>
+  <ul>
+    <li><b>Diagnóstico de contexto:</b> se a resposta ignora uma instrução ou um fato presente, suspeite de contexto longo demais, instrução enterrada no meio ou resultado de ferramenta ruidoso. Meça com e sem compactação.</li>
+    <li><b>Melhoria contínua:</b> falhas de produção viram casos de teste; a nova versão só é promovida se superar a anterior no conjunto, <b>por fatia</b> (não só na média).</li>
+    <li><b>Agent optimizer</b> (preview) propõe e testa melhorias de instruções e configuração contra um dataset. Trate a sugestão como hipótese a validar.</li>
+    <li><b>Regressão:</b> mudança de modelo, de prompt ou de ferramenta exige reavaliação; o mesmo prompt pode piorar em outro modelo.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Tracing, monitoramento, SLA e drift</h2>
+  <ul>
+    <li><b>Trace de agente:</b> árvore de spans da execução (<code>invoke_agent</code>, chamadas ao modelo, <code>execute_tool</code>, trocas entre agentes), com tokens e latência por passo. Segue o <b>OpenTelemetry</b> com as convenções semânticas de IA generativa (ainda em estágio de desenvolvimento).</li>
+    <li><b>Application Insights</b> recebe os traces; o painel de monitoramento do Foundry mostra uso de tokens, latência, taxa de erro e resultados de avaliação. Consulte com <b>KQL</b>.</li>
+    <li><b>Correlação:</b> propague o contexto de trace entre agentes e serviços (<code>traceparent</code>) para ver a conversa inteira numa só transação.</li>
+    <li><b>Dados sensíveis:</b> prompts e respostas nos traces podem conter dados pessoais. Decida o que registrar, redija e restrinja o acesso.</li>
+    <li><b>SLA e alertas:</b> defina SLI (latência p95, taxa de sucesso, qualidade amostrada) e alerte sobre eles. Qualidade também é SLI: um agente pode estar "no ar" e respondendo mal.</li>
+    <li><b>Drift:</b> mudança na distribuição de entradas, atualização de modelo ou de fonte de conhecimento degrada a qualidade sem erro de infraestrutura. Detecte com avaliação contínua e comparação de linha de base.</li>
+  </ul>
+
+  <h2 id="d3-4">4. Tokens, cotas, alocação e chargeback</h2>
+  <ul>
+    <li><b>Quotas e limites:</b> TPM e RPM por implantação e por região, em cima da cota da assinatura. O erro 429 indica limite atingido.</li>
+    <li><b>Tipos de implantação:</b> padrão (pague pelo uso, sujeita a variação de latência), <b>provisionada</b> (capacidade reservada, latência previsível) e em lote para cargas assíncronas mais baratas.</li>
+    <li><b>Controle no gateway:</b> políticas de limite de tokens e de emissão de métricas de tokens no API Management, por chamador, para alocação e <b>chargeback</b> por equipe ou produto.</li>
+    <li><b>Reduzir custo:</b> modelo menor para tarefas simples, prompt caching, cache semântico, contexto enxuto e limite de iterações do agente.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Juiz LLM confiável</td><td>Rubrica explícita e <b>calibração com rótulos humanos</b></td></tr>
+    <tr><td>Média de qualidade subiu, mas um grupo piorou</td><td>Analisar e travar o release <b>por fatia</b></td></tr>
+    <tr><td>Agente no ar, mas respostas piores</td><td><b>Drift</b> de qualidade: avaliação contínua, não só disponibilidade</td></tr>
+    <tr><td>Ver a conversa inteira entre agentes</td><td>Propagar contexto de trace e abrir a <b>árvore de spans</b></td></tr>
+    <tr><td>Telemetria com prompts</td><td>Pode conter dado pessoal: redigir e restringir acesso</td></tr>
+    <tr><td>Cobrar o consumo por equipe</td><td>Métricas de tokens no gateway com dimensão de chamador</td></tr>
+    <tr><td>Latência previsível sob carga constante</td><td>Implantação <b>provisionada</b></td></tr>
+    <tr><td>Erro 429</td><td>Limite de TPM/RPM: backoff com jitter, distribuir implantações</td></tr>
+    <tr><td>Groundedness em agentes</td><td>Não se aplica a agentes (preview, com aposentadoria prevista em 30/abr/2027); use evaluators de agente</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 20–25%</div>
+  <h1>Segurança, governança e deploy</h1>
+  <p class="lead">Identidade e rede de cada agente, delegação em nome do usuário, segredos e chaves, red teaming e guardrails, estratégias de release e CI/CD com infraestrutura como código.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Identidade, rede e RBAC</h2>
+  <ul>
+    <li><b>Identidade gerenciada:</b> o agente e os serviços autenticam com identidade do Microsoft Entra, sem segredo no código. Prefira <b>system-assigned</b> para um recurso e <b>user-assigned</b> quando várias instâncias compartilham a mesma permissão.</li>
+    <li><b>Identidade do agente:</b> o Foundry dá identidade própria ao agente, para que a autorização nas ferramentas seja por agente e não pela do projeto inteiro.</li>
+    <li><b>RBAC do Foundry:</b> funções separam quem constrói e opera agentes de quem só os usa. Confira os nomes atuais das funções na documentação, pois foram renomeadas.</li>
+    <li><b>Rede privada:</b> endpoints privados, injeção em VNet para a execução do agente e para as ferramentas, e desabilitar acesso público quando o requisito é isolamento.</li>
+    <li><b>Menor privilégio:</b> escopo no menor nível possível (recurso, não assinatura), funções de dados em vez de funções amplas.</li>
+  </ul>
+
+  <h2 id="d4-2">2. On-Behalf-Of, OAuth 2.0, chaves e Key Vault</h2>
+  <ul>
+    <li><b>On-Behalf-Of (OBO):</b> o serviço troca o token do usuário por um token para chamar outra API <b>em nome dele</b>, preservando a identidade e as permissões do usuário final. Use quando a ferramenta deve respeitar o que aquele usuário pode ver.</li>
+    <li><b>Identidade do agente ou do usuário?</b> Dados compartilhados e tarefas de sistema: identidade do agente. Dados por usuário (e-mail, arquivos pessoais): delegação com OBO.</li>
+    <li><b>Key Vault:</b> segredos, chaves e certificados com RBAC, soft delete e proteção contra purga. Referência a segredo pela identidade gerenciada, sem copiar o valor.</li>
+    <li><b>Rotação:</b> chaves têm <b>política de rotação</b> nativa; segredos usam eventos (Event Grid) e uma função. Chave gerenciada pelo cliente (CMK) quando o requisito de conformidade pede.</li>
+  </ul>
+
+  <h2 id="d4-3">3. AI Red Teaming Agent e shift-left</h2>
+  <ul>
+    <li><b>Shift-left:</b> testar segurança no desenvolvimento e no pipeline, não só em produção.</li>
+    <li><b>AI Red Teaming Agent</b> (preview) automatiza ataques adversariais com estratégias de transformação (como codificações e cifras) contra seu alvo e mede a <b>taxa de sucesso do ataque</b> (ASR) por categoria de risco e complexidade.</li>
+    <li><b>Limites:</b> roda localmente com o SDK de avaliação, cobre texto e interação de turno único, depende de região suportada. Complementa, não substitui, revisão humana e testes de injeção de prompt direcionados.</li>
+    <li><b>Vetores a testar:</b> injeção de prompt direta e <b>indireta</b> (por documento ou resultado de ferramenta), exfiltração de dados, abuso de ferramentas e escalonamento de privilégio entre agentes.</li>
+  </ul>
+
+  <h2 id="d4-4">4. Guardrails, pontos de intervenção e dados sintéticos</h2>
+  <ul>
+    <li><b>Guardrails do Foundry</b> reúnem controles (categorias de dano, Prompt Shields contra jailbreak e injeção, material protegido, dados pessoais) com ação e limiar por controle.</li>
+    <li><b>Pontos de intervenção:</b> entrada do usuário e saída do modelo; para agentes, também <b>chamada de ferramenta</b> e <b>resposta de ferramenta</b> (em preview). A resposta da ferramenta é o ponto da injeção indireta.</li>
+    <li><b>Guardrail do agente sobrescreve o do modelo:</b> ao atribuir um guardrail a um agente, ele substitui o do modelo implantado, não se soma a ele. Inclua todos os controles necessários.</li>
+    <li><b>Dados sintéticos:</b> gere casos adversariais e de borda para testar guardrails e avaliações sem expor dados reais.</li>
+    <li><b>Falha segura:</b> decida o que acontece quando o guardrail bloqueia (resposta padrão, escalonamento a humano) e registre o evento.</li>
+  </ul>
+
+  <h2 id="d4-5">5. Ambientes, blue/green, canário e rollback</h2>
+  <ul>
+    <li><b>DTAP:</b> desenvolvimento, teste, aceitação e produção separados, com identidade, dados e cotas próprios.</li>
+    <li><b>Blue/green:</b> duas versões completas lado a lado e troca de tráfego de uma vez; rollback instantâneo. <b>Canário:</b> pequena fatia do tráfego (ex.: 10%) na nova versão, com métricas de qualidade e erro, antes de ampliar.</li>
+    <li><b>Container Apps:</b> o modo de revisão <b>multiple</b> permite dividir o tráfego por peso. Mudar imagem, variável de ambiente ou escala cria revisão; mudar segredo ou ingress não.</li>
+    <li><b>Agentes publicados:</b> publique o agente como aplicativo com endpoint e identidade próprios; promova versões entre ambientes por pipeline.</li>
+    <li><b>Rollback de IA:</b> reverter código não basta se o modelo, o prompt ou o índice mudaram. Versione tudo junto e mantenha a versão anterior implantada durante o canário.</li>
+  </ul>
+
+  <h2 id="d4-6">6. Estratégia de testes e CI/CD com IaC</h2>
+  <ul>
+    <li><b>Pirâmide de testes:</b> unitários para ferramentas e middleware (determinísticos), de integração com dublês do modelo, e <b>avaliações</b> com dataset para o comportamento do agente.</li>
+    <li><b>Portão de avaliação:</b> o pipeline roda a avaliação, compara com um limiar e <b>bloqueia o release</b> se a média ou uma fatia crítica ficar abaixo.</li>
+    <li><b>IaC:</b> Bicep (ou azd) para projeto, implantações, rede e identidades; revise com <code>what-if</code> antes de aplicar.</li>
+    <li><b>GitHub Actions com OIDC:</b> credencial federada no Entra, sem segredo de longa duração; o workflow precisa da permissão <code>id-token: write</code>, e o <i>subject</i> da credencial precisa casar com a branch ou o ambiente.</li>
+    <li><b>Aprovações:</b> ambientes protegidos com revisores exigidos para produção.</li>
+  </ul>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Ferramenta deve respeitar o que o usuário pode ver</td><td><b>On-Behalf-Of</b> (delegação), não identidade do agente</td></tr>
+    <tr><td>Chamar serviço sem segredo no código</td><td><b>Identidade gerenciada</b> + RBAC</td></tr>
+    <tr><td>Guardrail atribuído ao agente</td><td><b>Substitui</b> o do modelo</td></tr>
+    <tr><td>Interceptar injeção vinda de um documento ou API</td><td>Ponto de intervenção <b>resposta da ferramenta</b></td></tr>
+    <tr><td>Red Teaming Agent mede</td><td><b>ASR</b> por categoria e complexidade (preview, local, texto, turno único)</td></tr>
+    <tr><td>Rotação automática nativa no Key Vault</td><td><b>Chaves</b>; segredos via evento</td></tr>
+    <tr><td>Testar nova versão com 10% do tráfego</td><td><b>Canário</b> com revisão <code>multiple</code> e pesos</td></tr>
+    <tr><td>Troca instantânea e rollback imediato</td><td><b>Blue/green</b></td></tr>
+    <tr><td>Pipeline sem segredo de longa duração</td><td><b>OIDC</b> com credencial federada e <code>id-token: write</code></td></tr>
+    <tr><td>Média boa mas fatia crítica ruim</td><td>O portão bloqueia por <b>fatia</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo em formato de cenário, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Arquitetura multiagente</option><option value="2" selected>2 · Desenvolvimento no Azure</option><option value="3">3 · Avaliação e monitoramento</option><option value="4">4 · Segurança, governança e deploy</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema da prova, com Azure CLI e Python. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa. Os SDKs de agentes mudam rápido: se um nome de classe ou parâmetro divergir, confira a página oficial do mesmo tema (links nos marcadores) antes de concluir que o erro é seu.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-ai500</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo (conta gratuita ou créditos), nunca a da empresa, e nenhum dado real. Implantações de modelo cobram por token, e Application Insights, Container Apps, Key Vault e AI Search cobram enquanto existirem: faça o lab e rode <code>az group delete -n rg-ai500 --yes --no-wait</code>. Chaves de API usadas em alguns labs são só para o exercício: apague-as ao terminar.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Arquitetura</button>
+    <button class="chipbtn" data-lf="d2">2 · Desenvolvimento</button>
+    <button class="chipbtn" data-lf="d3">3 · Avaliação</button>
+    <button class="chipbtn" data-lf="d4">4 · Segurança</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">A leitura de referência é a documentação de cada serviço e framework citado nas skills do guia. Vários desses recursos mudam de nome e de status com frequência: confira a data da página e marque quando concluir.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e o que é preview</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O AI-500 (Designing and Implementing Multi-Agent AI Solutions) leva à certificação <b>Microsoft Certified: Multi-Agent AI Solutions Expert</b>. O foco é projetar, construir, avaliar, proteger e operar soluções com vários agentes no Azure.</p>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Nível:</b> Expert. As questões são cenários de arquitetura e decisão com trade-offs, não perguntas de sintaxe isolada.</li>
+    <li><b>Domínios e pesos:</b> Arquitetura multiagente 15–20%, Desenvolvimento no Azure 30–35%, Avaliação e monitoramento 20–25%, Segurança, governança e deploy 20–25%.</li>
+    <li><b>Nota:</b> 700 ou mais, em escala de 1000.</li>
+    <li><b>Idioma:</b> o guia lista a prova apenas em <b>inglês</b>. Leia os termos originais (o glossário em Pegadinhas e cola ajuda).</li>
+    <li><b>Pré-requisito:</b> a certificação de desenvolvedor de aplicações e agentes de IA do Azure (AI-103) é indicada como base. Confira a exigência atual na página oficial.</li>
+    <li><b>Practice assessment e vídeo de preparação:</b> na data desta conferência, o guia informava que ainda não havia avaliação prática oficial nem vídeo de preparação. Confira de novo antes de agendar.</li>
+    <li><b>Renovação:</b> a certificação Expert expira em 1 ano; renova com avaliação online gratuita no Microsoft Learn.</li>
+  </ul>
+  <h2>O que é preview ou está mudando</h2>
+  <p>A prova costuma privilegiar recursos GA, mas o guia cita itens que estão em preview ou em transição. Estude o conceito e confira o status:</p>
+  <div class="tbl"><table>
+    <tr><th>Recurso</th><th>Situação conferida na documentação</th></tr>
+    <tr><td>Guardrails de agente e intervenção em chamada e resposta de ferramenta</td><td>Preview</td></tr>
+    <tr><td>AI Red Teaming Agent (local)</td><td>Preview; texto e turno único; regiões limitadas</td></tr>
+    <tr><td>Agent optimizer</td><td>Preview</td></tr>
+    <tr><td>Servidor MCP em Logic Apps Standard</td><td>Preview</td></tr>
+    <tr><td>Evaluators de agente (Task Adherence, Intent Resolution) e Task Adherence ou PII em guardrails</td><td>Preview em partes; confira cada página</td></tr>
+    <tr><td>Handoff totalmente autônomo no Agent Framework</td><td>Experimental</td></tr>
+    <tr><td>Convenções semânticas GenAI do OpenTelemetry</td><td>Estágio Development</td></tr>
+    <tr><td>Evaluator de groundedness (preview) para agentes</td><td>Aposentadoria anunciada para 30/abr/2027</td></tr>
+  </table></div>
+  <div class="note"><b>Divergências possíveis:</b> nomes de funções do RBAC do Foundry e classes dos SDKs foram renomeados mais de uma vez. Quando o enunciado da prova e a documentação divergirem, vale o conceito: identidade própria do agente, menor privilégio, guardrail por ponto de intervenção, avaliação por fatia, rollback versionado.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova assume experiência de quem já construiu e operou agentes.</li>
+    <li>Em cada questão de cenário, ache a <b>restrição decisiva</b> (custo, isolamento, latência, auditoria, humano no circuito) antes de olhar as alternativas.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e, numa prova nova, costumam ser imprecisos. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-500" target="_blank" rel="noopener">Guia oficial de estudo do AI-500 (Microsoft Learn, atualizado em 30/nov/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank" rel="noopener">Foundry Agent Service (Microsoft Learn)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/agent-framework/overview/" target="_blank" rel="noopener">Microsoft Agent Framework (Microsoft Learn)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem escolhe a alternativa tecnicamente possível, e não a que atende à restrição do cenário.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Etapas fixas e caminho conhecido</td><td><b>Workflow</b>, não agente autônomo</td></tr>
+    <tr><td>Agente para ferramenta / agente para agente</td><td><b>MCP</b> / <b>A2A</b></td></tr>
+    <tr><td>Ação irreversível</td><td>Aprovação humana por ferramenta</td></tr>
+    <tr><td>Triagem que repassa a um especialista</td><td><b>Handoff</b></td></tr>
+    <tr><td>Análises paralelas e consolidação</td><td><b>Concurrent</b> com agregador</td></tr>
+    <tr><td>Refinamento em etapas</td><td><b>Sequential</b></td></tr>
+    <tr><td>Planejamento aberto com registro de tarefas</td><td><b>Magentic</b></td></tr>
+    <tr><td>Segurança por documento no RAG</td><td>Filtro por grupo aplicado na consulta ao índice</td></tr>
+    <tr><td>Pergunta complexa em várias subconsultas</td><td><b>Recuperação agêntica</b></td></tr>
+    <tr><td>Prefixo longo e repetido</td><td><b>Prompt caching</b>, variável no fim</td></tr>
+    <tr><td>Barrar no middleware</td><td>Definir resultado e não chamar <code>call_next()</code></td></tr>
+    <tr><td>Conhecimento que muda</td><td>RAG, não fine-tuning</td></tr>
+    <tr><td>Ferramenta respeita permissão do usuário</td><td><b>On-Behalf-Of</b></td></tr>
+    <tr><td>Segredo no código</td><td>Identidade gerenciada, Key Vault</td></tr>
+    <tr><td>Guardrail no agente</td><td>Substitui o do modelo</td></tr>
+    <tr><td>Injeção indireta (documento, API)</td><td>Intervenção na <b>resposta da ferramenta</b></td></tr>
+    <tr><td>Juiz LLM</td><td>Rubrica + calibração humana</td></tr>
+    <tr><td>Média sobe, grupo piora</td><td>Portão por <b>fatia</b></td></tr>
+    <tr><td>Agente no ar com qualidade caindo</td><td>Drift: avaliação contínua</td></tr>
+    <tr><td>Cobrança por equipe</td><td>Métricas de tokens no gateway</td></tr>
+    <tr><td>Canário de 10%</td><td>Revisão <code>multiple</code> com pesos</td></tr>
+    <tr><td>Pipeline sem segredo</td><td>OIDC com credencial federada</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>A prova é em inglês. Estes são os termos como costumam aparecer em tradução; reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>humano no circuito</td><td>human-in-the-loop (HITL)</td></tr>
+    <tr><td>passagem de controle</td><td>handoff</td></tr>
+    <tr><td>chamada de função</td><td>function calling</td></tr>
+    <tr><td>geração aumentada por recuperação</td><td>retrieval-augmented generation (RAG)</td></tr>
+    <tr><td>recuperação agêntica</td><td>agentic retrieval</td></tr>
+    <tr><td>compactação de contexto</td><td>context compaction</td></tr>
+    <tr><td>juiz baseado em LLM</td><td>LLM-as-a-judge</td></tr>
+    <tr><td>taxa de sucesso do ataque</td><td>attack success rate (ASR)</td></tr>
+    <tr><td>ponto de intervenção</td><td>intervention point</td></tr>
+    <tr><td>em nome do usuário</td><td>on-behalf-of (OBO)</td></tr>
+    <tr><td>implantação azul e verde, canário</td><td>blue/green, canary deployment</td></tr>
+    <tr><td>rastreamento distribuído</td><td>distributed tracing</td></tr>
+    <tr><td>estorno interno de custo</td><td>chargeback</td></tr>
+  </table></div>
+  <h2>Números e fatos para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>30–35%</b></td><td>Peso do domínio mais pesado (desenvolvimento no Azure)</td></tr>
+    <tr><td class="num"><b>5 padrões</b></td><td>Sequential, concurrent, handoff, group chat e Magentic</td></tr>
+    <tr><td class="num"><b>4 pontos</b></td><td>Intervenção de guardrail: entrada, saída, chamada e resposta de ferramenta (os dois últimos em preview)</td></tr>
+    <tr><td class="num"><b>90 / 10</b></td><td>Exemplo de divisão de tráfego num canário</td></tr>
+    <tr><td class="num"><b>30/abr/2027</b></td><td>Aposentadoria anunciada do evaluator de groundedness em preview</td></tr>
+    <tr><td class="num"><b>429</b></td><td>Limite de taxa: backoff com jitter</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Leia a pergunta final primeiro, depois o cenário, e ache a <b>restrição decisiva</b> (menor custo, menor latência, sem segredo, isolamento, auditoria).</li>
+    <li>Elimine alternativas que funcionam mas violam a restrição; entre as que sobram, escolha a de menor complexidade operacional.</li>
+    <li>Palavras que decidem: <i>em nome do usuário</i> → OBO; <i>sem senha</i> → identidade gerenciada; <i>aprovação</i> → HITL; <i>documento malicioso</i> → intervenção na resposta da ferramenta; <i>cada vez pior sem erro</i> → drift; <i>por equipe</i> → métricas de tokens.</li>
+    <li>Marque e volte nas difíceis; não gaste mais de 2 minutos na primeira passada.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
