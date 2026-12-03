@@ -1,0 +1,8 @@
+{
+  "code": "DP-600",
+  "title": "Fabric Analytics Engineer Associate",
+  "exam": "Implementing Analytics Solutions Using Microsoft Fabric",
+  "description": "Manter a solução de analytics (segurança, governança, Git e deployment pipelines), preparar dados no Fabric (lakehouse, warehouse, Dataflow Gen2, SQL, KQL e DAX) e implementar modelos semânticos com Direct Lake, DAX e incremental refresh.",
+  "guideUpdated": "2026-10-19",
+  "published": true
+}
