@@ -1190,7 +1190,147 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-700",
-   "status": "soon"
+   "status": "available",
+   "path": "az-700/",
+   "storageKey": "az700-estudo-v1",
+   "exam": "Designing and Implementing Microsoft Azure Networking Solutions",
+   "description": "Redes no Azure de ponta a ponta: infraestrutura de rede (VNets, DNS, roteamento, NAT), conectividade híbrida (VPN, ExpressRoute, Virtual WAN), entrega de aplicações (Load Balancer, Application Gateway, Front Door), acesso privado (Private Link) e segurança de rede (NSG, Firewall, WAF).",
+   "simulados": 3,
+   "stats": {
+    "questions": 132,
+    "labs": 14,
+    "simulados": 3,
+    "planDays": 10,
+    "planTasks": 46,
+    "labHours": 12,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Infraestrutura de rede",
+      "questions": 38
+     },
+     {
+      "id": "d2",
+      "name": "Conectividade híbrida",
+      "questions": 31
+     },
+     {
+      "id": "d3",
+      "name": "Entrega de aplicações",
+      "questions": 23
+     },
+     {
+      "id": "d4",
+      "name": "Acesso privado",
+      "questions": 16
+     },
+     {
+      "id": "d5",
+      "name": "Segurança de rede",
+      "questions": 24
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 30,
+      "domain": "d0",
+      "cost": "Grátis"
+     },
+     {
+      "id": "l1",
+      "title": "VNet com sub-redes especiais, delegação e IP público (Bicep)",
+      "minutes": 30,
+      "domain": "d1",
+      "cost": "Grátis (IP público Standard custa centavos por hora)"
+     },
+     {
+      "id": "l2",
+      "title": "Peering, UDR, next hop e IP flow verify",
+      "minutes": 50,
+      "domain": "d1",
+      "cost": "Custo baixo (2 VMs B1s)"
+     },
+     {
+      "id": "l3",
+      "title": "DNS privado com autoregistro e DNS Private Resolver",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Custo baixo (zona privada); o DNS Private Resolver cobra por hora"
+     },
+     {
+      "id": "l4",
+      "title": "NAT Gateway: IP de saída previsível",
+      "minutes": 30,
+      "domain": "d1",
+      "cost": "Custo baixo (por hora enquanto existir)"
+     },
+     {
+      "id": "l5",
+      "title": "VPN Gateway: conexão VNet a VNet (simula o site a site)",
+      "minutes": 90,
+      "domain": "d2",
+      "cost": "Custo por hora, alto (2 VPN Gateways VpnGw1AZ): apague no mesmo dia"
+     },
+     {
+      "id": "l6",
+      "title": "Ponto a site com certificado e OpenVPN",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Usa o gateway do Lab 5 (custo por hora enquanto existir)"
+     },
+     {
+      "id": "l7",
+      "title": "Virtual WAN: hub e conexão de VNet",
+      "minutes": 60,
+      "domain": "d2",
+      "cost": "Custo por hora (virtual hub Standard): apague logo"
+     },
+     {
+      "id": "l8",
+      "title": "Standard Load Balancer, regra de saída, NAT de entrada e Traffic Manager",
+      "minutes": 60,
+      "domain": "d3",
+      "cost": "Custo baixo (Load Balancer Standard e 2 VMs B1s)"
+     },
+     {
+      "id": "l9",
+      "title": "Application Gateway v2: probe personalizado e rewrite de cabeçalho",
+      "minutes": 60,
+      "domain": "d3",
+      "cost": "Custo por hora (Standard_v2): apague no fim"
+     },
+     {
+      "id": "l10",
+      "title": "Front Door Standard com origem em site estático e cache",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Custo baixo (taxa base do perfil Standard, proporcional ao tempo)"
+     },
+     {
+      "id": "l11",
+      "title": "Private endpoint com DNS privado e service endpoint",
+      "minutes": 50,
+      "domain": "d4",
+      "cost": "Custo baixo (private endpoint cobra por hora e por dado)"
+     },
+     {
+      "id": "l12",
+      "title": "NSG, ASG, IP flow verify e flow logs de VNet",
+      "minutes": 45,
+      "domain": "d5",
+      "cost": "Custo baixo (usa as VMs do Lab 8; flow logs gravam em storage)"
+     },
+     {
+      "id": "l13",
+      "title": "Azure Firewall com política e UDR (PowerShell)",
+      "minutes": 60,
+      "domain": "d5",
+      "cost": "Custo por hora (Azure Firewall Standard): apague logo"
+     }
+    ]
+   }
   },
   {
    "code": "AZ-802",

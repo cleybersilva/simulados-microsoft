@@ -1,0 +1,8 @@
+{
+  "code": "AZ-700",
+  "title": "Azure Network Engineer Associate",
+  "exam": "Designing and Implementing Microsoft Azure Networking Solutions",
+  "description": "Redes no Azure de ponta a ponta: infraestrutura de rede (VNets, DNS, roteamento, NAT), conectividade híbrida (VPN, ExpressRoute, Virtual WAN), entrega de aplicações (Load Balancer, Application Gateway, Front Door), acesso privado (Private Link) e segurança de rede (NSG, Firewall, WAF).",
+  "guideUpdated": "2026-07-27",
+  "published": true
+}
