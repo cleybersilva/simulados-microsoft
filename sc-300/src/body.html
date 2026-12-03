@@ -1,0 +1,590 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">SC-300</span><span class="sub">Identity and Access Administrator · 4 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Identidades de usuário<span class="done" data-done="d1"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Autenticação e acesso<span class="done" data-done="d2"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:83.3%;width:16.7%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Workload e apps<span class="done" data-done="d3"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Governança de identidade<span class="done" data-done="d4"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do SC-300 (skills measured as of 28/out/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-300" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Identity and Access Administrator Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O SC-300 cobre o ciclo completo de identidade com Microsoft Entra: identidades de usuário, híbridas e externas, autenticação com Conditional Access e ID Protection, Global Secure Access, identidades de workload e aplicativos, e governança com entitlement management, access reviews e PIM. A prova cobra muito a licença certa de cada recurso, então anote o requisito (P1, P2, ID Governance) enquanto estuda. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>4</b><span>domínios; autenticação e acesso pesa mais (25–30%)</span></div>
+    <div class="fact"><b>100 min</b><span>de prova, segundo a página da certificação</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>Os nomes mudam rápido no Microsoft Entra. Estude com os nomes atuais: <b>passkeys (FIDO2) com passkey profiles</b>, <b>Require risk remediation</b> nas políticas de risco, <b>Global Secure Access</b> com os perfis Microsoft, Internet Access e Private Access, e <b>Microsoft Entra ID Governance</b> para entitlement management e access reviews. Veja <a href="#relatos" style="color:var(--accent)">o que mudou e o que o guia pede</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 20–25%</div>
+  <h1>Implementar e gerenciar identidades de usuário</h1>
+  <p class="lead">Do tenant ao ciclo de vida das identidades: roles e escopo administrativo, usuários, grupos, dispositivos e licenças, colaboração com parceiros externos e a ponte com o Active Directory local.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Tenant do Microsoft Entra: roles, administrative units e configurações</h2>
+  <ul>
+    <li><b>Roles internas:</b> usar roles internas é grátis. <b>Roles personalizadas</b> exigem <b>Entra ID P1</b> para cada usuário com a atribuição. Prefira a role de menor privilégio (por exemplo, User Administrator, Helpdesk Administrator, Password Administrator) a Global Administrator.</li>
+    <li><b>Permissões efetivas:</b> as atribuições são <b>aditivas</b>. A permissão efetiva sobre um objeto é a união do que as atribuições aplicáveis concedem (escopo de diretório, de administrative unit ou de objeto). Não há negação explícita nem precedência por escopo.</li>
+    <li><b>Administrative units (AU):</b> contêineres de usuários, grupos e dispositivos usados como <b>escopo</b> de uma role. O administrador do AU precisa de Entra ID <b>P1 ou P2</b>; os membros, de Free. Use quando uma equipe local deve gerenciar só parte do diretório.</li>
+    <li><b>AU de gerenciamento restrito:</b> protege objetos (por exemplo, executivos) até de administradores do tenant: só quem tem role com escopo no AU pode alterá-los. Aceita usuários, dispositivos e <b>grupos de segurança</b>, mas <b>não</b> grupos Microsoft 365, de distribuição ou de segurança com email.</li>
+    <li><b>Domínios:</b> adicione o domínio personalizado e valide com o registro DNS (<b>TXT</b> ou MX) informado. Um domínio só é verificado em um tenant por vez. O domínio padrão <code>.onmicrosoft.com</code> não pode ser removido.</li>
+    <li><b>Company branding:</b> logotipo, plano de fundo e textos da página de entrada, com <b>localização por idioma</b> e uma experiência padrão para os demais.</li>
+    <li><b>Configurações do tenant:</b> em <i>User settings</i> controle quem registra aplicativos e quem cria tenants; em <i>Group settings</i>, criação de grupos e políticas de nomes; em <i>Device settings</i>, quem faz join e o limite de dispositivos por usuário.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Recurso</th><th>Licença</th></tr>
+    <tr><td>Roles internas</td><td>Free</td></tr>
+    <tr><td>Roles personalizadas, grupos dinâmicos, licença por grupo</td><td><b>P1</b></td></tr>
+    <tr><td>Administrative units (administradores)</td><td><b>P1 ou P2</b></td></tr>
+    <tr><td>PIM, access reviews, entitlement management</td><td><b>P2 ou ID Governance</b></td></tr>
+  </table></div>
+
+  <h2 id="d1-2">2. Usuários, grupos, atributos de segurança, dispositivos e licenças</h2>
+  <ul>
+    <li><b>Usuários:</b> criação individual, em massa (<i>Bulk create</i> com CSV) ou por Microsoft Graph PowerShell. Os módulos <b>MSOnline</b> e <b>AzureAD</b> são legados: use <code>Microsoft.Graph</code> (<code>Connect-MgGraph</code>, <code>New-MgUser</code>, <code>Update-MgUser</code>).</li>
+    <li><b>Grupos:</b> <b>Security</b> e <b>Microsoft 365</b>. Associação <b>atribuída</b>, <b>dinâmica de usuário</b> ou <b>dinâmica de dispositivo</b> (P1). Exemplo de regra: <code>(user.department -eq "Vendas")</code>. Role-assignable groups recebem roles do Entra.</li>
+    <li><b>Custom security attributes:</b> pares chave-valor definidos pela organização, em <i>attribute sets</i>, atribuídos a usuários e a service principals. Nem o Global Administrator tem acesso por padrão: use <b>Attribute Definition Administrator</b>, <b>Attribute Assignment Administrator</b> e as roles de leitura. Servem a ABAC no Azure e ao <i>filter for applications</i> do Conditional Access.</li>
+    <li><b>Dispositivos:</b> <b>Entra registered</b> (BYOD), <b>Entra joined</b> (corporativo, cloud-only) e <b>Entra hybrid joined</b> (domain joined ao AD DS e registrado no Entra). Em Device settings: quem pode fazer join, MFA no registro e o máximo de dispositivos por usuário.</li>
+    <li><b>Licenças:</b> atribuição direta ou <b>baseada em grupo</b> (P1). O usuário precisa de <b>usage location</b>; erros aparecem na coluna de status do grupo e são corrigidos com reprocessamento. Relatórios em <i>Billing &gt; Licenses</i>.</li>
+  </ul>
+  <pre><code>Connect-MgGraph -Scopes 'User.ReadWrite.All','Group.ReadWrite.All'
+New-MgUser -DisplayName 'Ana Lima' -UserPrincipalName ana@contoso.com -MailNickname ana `
+  -AccountEnabled -UsageLocation 'BR' -PasswordProfile @{ Password='&lt;senha&gt;'; ForceChangePasswordNextSignIn=$true }
+New-MgGroup -DisplayName 'Vendas' -MailEnabled:$false -MailNickname vendas -SecurityEnabled `
+  -GroupTypes @('DynamicMembership') -MembershipRule '(user.department -eq "Vendas")' -MembershipRuleProcessingState 'On'</code></pre>
+
+  <h2 id="d1-3">3. Identidades externas, cross-tenant access e sincronização entre tenants</h2>
+  <ul>
+    <li><b>B2B collaboration:</b> convida usuários externos como <i>guest</i> (convite individual ou <b>em massa</b> por CSV). O resgate cria o objeto convidado no diretório.</li>
+    <li><b>External collaboration settings:</b> nível de acesso do convidado (igual a membro, <b>limitado</b> por padrão, ou <b>mais restritivo</b>: só o próprio perfil), quem pode convidar e <b>collaboration restrictions</b> (lista de domínios permitidos ou bloqueados).</li>
+    <li><b>Cross-tenant access settings:</b> configuração <b>padrão</b> e por <b>organização</b>, com regras inbound e outbound para B2B collaboration, <b>B2B direct connect</b> e tenant restrictions. Os <b>trust settings</b> aceitam MFA, dispositivo em conformidade e híbrido do parceiro, evitando MFA duplo.</li>
+    <li><b>B2B direct connect:</b> relação mútua, sem objeto convidado, usada em <b>canais compartilhados do Teams</b>.</li>
+    <li><b>Cross-tenant synchronization:</b> <b>push</b> a partir do tenant de <b>origem</b> (escopo e mapeamento) para o de destino, que habilita a sincronização de entrada e o <b>automatic redemption</b>. Sincroniza só membros internos da origem. Exige P1 nos tenants (a sincronização de grupos exige ID Governance).</li>
+    <li><b>Provedores de identidade externos:</b> contas Microsoft, Google, <b>federação direta SAML/WS-Fed</b> para o domínio do parceiro e e-mail one-time passcode.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Cenário</th><th>Recurso</th></tr>
+    <tr><td>Parceiro entra nos seus apps como convidado</td><td>B2B collaboration</td></tr>
+    <tr><td>Canal compartilhado do Teams sem convidado</td><td>B2B direct connect</td></tr>
+    <tr><td>Usuários de outro tenant do mesmo grupo, criados automaticamente</td><td>Cross-tenant synchronization</td></tr>
+    <tr><td>Parceiro com AD FS próprio</td><td>Federação direta SAML/WS-Fed</td></tr>
+  </table></div>
+
+  <h2 id="d1-4">4. Identidade híbrida: Connect Sync, Cloud Sync, PHS, PTA, SSO e AD FS</h2>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>O que lembrar</th></tr>
+    <tr><td><b>Entra Connect Sync</b></td><td>Servidor local, mais completo (regras, filtros). Versão V2 é a suportada. A Microsoft recomenda considerar o Cloud Sync.</td></tr>
+    <tr><td><b>Entra Cloud Sync</b></td><td>Agente leve, configuração na nuvem, <b>várias florestas desconectadas</b>, alta disponibilidade com vários agentes, sincronização a cada <b>2 minutos</b>.</td></tr>
+    <tr><td><b>PHS</b></td><td>Sincroniza o hash do hash; habilita detecção de <b>credenciais vazadas</b>; serve de contingência da PTA e da federação.</td></tr>
+    <tr><td><b>PTA</b></td><td>Valida a senha no AD local por agentes (só conexões de saída); sem hash na nuvem; instale mais de um agente. Gratuita.</td></tr>
+    <tr><td><b>Seamless SSO</b></td><td>Com PHS ou PTA (<b>não</b> com AD FS). Conta <code>AZUREADSSOACC</code>; renove a chave Kerberos pelo menos a cada <b>30 dias</b> (<code>Update-AzureADSSOForest</code>).</td></tr>
+    <tr><td><b>Staged Rollout</b></td><td>Migra grupos de usuários da federação para PHS ou PTA por etapas.</td></tr>
+    <tr><td><b>Connect Health</b></td><td>Monitora sincronização, AD FS e AD DS. Exige <b>Entra ID P1 ou P2</b>.</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Migração do AD FS:</b> planeje (inventário de apps e regras de claims), habilite PHS, use Staged Rollout para o piloto, converta o domínio de federado para gerenciado e só então desative o AD FS.</li>
+    <li><b>Writeback:</b> o SSPR com password writeback para o AD local exige P1 e é habilitado no Connect Sync ou no Cloud Sync.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Role com permissões sob medida</td><td><b>Custom role</b> (P1)</td></tr>
+    <tr><td>Helpdesk só para uma filial</td><td>Role <b>com escopo</b> em administrative unit</td></tr>
+    <tr><td>Proteger executivos até de admins do tenant</td><td>AU de <b>gerenciamento restrito</b> (sem grupos M365)</td></tr>
+    <tr><td>Global Administrator define atributo de segurança?</td><td><b>Não</b> por padrão: precisa da role de atributos</td></tr>
+    <tr><td>Erro de licença por grupo</td><td>Falta <b>usage location</b></td></tr>
+    <tr><td>Evitar MFA duplo para parceiro</td><td><b>Trust settings</b> inbound do parceiro</td></tr>
+    <tr><td>Canal compartilhado do Teams</td><td><b>B2B direct connect</b></td></tr>
+    <tr><td>Sync entre tenants: onde configurar escopo</td><td>No tenant de <b>origem</b> (push)</td></tr>
+    <tr><td>Várias florestas sem conexão entre si</td><td><b>Cloud Sync</b></td></tr>
+    <tr><td>Credenciais vazadas exigem</td><td><b>PHS</b></td></tr>
+    <tr><td>Seamless SSO com AD FS?</td><td><b>Não</b>: só com PHS ou PTA</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 25–30%</div>
+  <h1>Autenticação e gerenciamento de acesso</h1>
+  <p class="lead">Como o usuário prova quem é (métodos, MFA, SSPR, passwordless), sob que condições entra (Conditional Access), como o risco é tratado (ID Protection) e como o tráfego passa a ser protegido na rede (Global Secure Access).</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Autenticação de usuário: métodos, MFA, SSPR, WHfB, password protection e Kerberos</h2>
+  <ul>
+    <li><b>Authentication methods policy:</b> local central que habilita cada método e define o escopo por grupos de inclusão e exclusão. Substitui as políticas legadas de MFA e de SSPR por método.</li>
+    <li><b>Microsoft Authenticator:</b> notificação com <b>number matching</b>, contexto adicional e login sem senha. A passkey no Authenticator é resistente a phishing; o push comum não é.</li>
+    <li><b>Passkeys (FIDO2):</b> chaves de segurança, passkeys no Authenticator e passkeys sincronizadas. Os <b>passkey profiles</b> definem, por grupo, tipo (vinculada ao dispositivo ou sincronizada), <b>atestado</b> e restrição por <b>AAGUID</b>. Disponível em todas as edições do Entra ID.</li>
+    <li><b>Certificate-based authentication (CBA):</b> carrega as autoridades certificadoras (e CRL), define <b>username binding</b> e regras de afinidade por <b>emissor ou policy OID</b> para tratar o certificado como fator único ou multifator. É gratuita; MFA exige edição licenciada.</li>
+    <li><b>Temporary Access Pass (TAP):</b> credencial temporária para onboarding e recuperação, aceita para registrar métodos sem senha. Padrões: mínimo e padrão de <b>1 hora</b>, máximo de <b>8 horas</b> (faixa de 10 minutos a 30 dias), <b>uso único desligado</b>, 8 caracteres.</li>
+    <li><b>MFA do tenant:</b> <b>security defaults</b> (grátis, sem políticas manuais), Conditional Access (P1) ou, no legado, MFA por usuário. SMS e voz são métodos fracos; prefira Authenticator e passkeys.</li>
+    <li><b>SSPR:</b> escopo None, Selected ou All; 1 ou 2 métodos exigidos; registro combinado. Para usuários híbridos, <b>password writeback</b> (P1 ou superior) pelo Connect Sync ou Cloud Sync.</li>
+    <li><b>Windows Hello for Business:</b> modelos <b>cloud Kerberos trust</b> (recomendado em ambientes híbridos, sem PKI), key trust e certificate trust. Cada dispositivo gera uma chave protegida por TPM e PIN ou biometria.</li>
+    <li><b>Desabilitar contas e revogar sessões:</b> desabilitar impede novas entradas; <b>Revoke sessions</b> (<code>Revoke-MgUserSignInSession</code>) invalida refresh tokens. Com CAE, o acesso a Exchange, SharePoint e Teams cai em minutos.</li>
+    <li><b>Password protection:</b> lista global de senhas proibidas (todas as edições para usuários de nuvem) e <b>lista personalizada de até 1.000 termos</b> (P1 ou P2). Para o AD local, proxy e agente no DC, nos modos <b>Audit</b> e <b>Enforced</b>.</li>
+    <li><b>Entra Kerberos para identidades híbridas:</b> um <b>objeto de servidor Kerberos</b> publicado no Entra permite TGT parcial para o domínio, base do SSO com chaves FIDO2 e do cloud Kerberos trust em recursos locais.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Método</th><th>Resistente a phishing?</th></tr>
+    <tr><td>Passkey (FIDO2), Windows Hello for Business, CBA multifator</td><td><b>Sim</b></td></tr>
+    <tr><td>Authenticator push com number matching</td><td>Não (MFA forte, mas phishable)</td></tr>
+    <tr><td>SMS, voz, TAP</td><td>Não</td></tr>
+  </table></div>
+
+  <h2 id="d2-2">2. Conditional Access</h2>
+  <ul>
+    <li><b>Licença:</b> Entra ID <b>P1</b>. Uma política é <i>if-then</i>: <b>assignments</b> (usuários, roles, workload identities), <b>target resources</b> (apps, ações do usuário, authentication context), <b>conditions</b> (risco, plataforma, locais, client apps, filtro de dispositivo) e <b>controls</b> (grant e session).</li>
+    <li><b>Planejar:</b> comece pelas <b>templates</b> (<i>Create new policy from template</i>: Secure foundation, Zero Trust, Remote work, Protect administrators, Emerging threats), use <b>report-only</b>, exclua as <b>contas de emergência</b> e não use só uma exclusão grande de grupo permanente.</li>
+    <li><b>Grant controls:</b> bloquear, exigir MFA, <b>authentication strength</b>, dispositivo em conformidade, híbrido ingressado, app protection policy, <b>terms of use</b>, troca de senha e <b>Require risk remediation</b>. Escolha entre <i>todos</i> os controles (AND) ou <i>um</i> deles (OR). Authentication strength não se combina com Require MFA.</li>
+    <li><b>Session controls:</b> <b>sign-in frequency</b>, <b>persistent browser session</b>, <b>use app enforced restrictions</b> (Exchange e SharePoint), <b>Conditional Access app control</b> (Defender for Cloud Apps), <b>token protection</b> (vincula o token ao dispositivo em apps nativos) e <b>CAE</b> estrito.</li>
+    <li><b>Dispositivos:</b> exigir compliant (Intune) ou hybrid joined, filtros por propriedades do dispositivo, plataformas. <b>Bloqueio de autenticação legada</b>: clientes <i>Exchange ActiveSync</i> e <i>Other clients</i>.</li>
+    <li><b>CAE (continuous access evaluation):</b> Exchange Online, SharePoint Online e Teams reagem a eventos críticos (usuário excluído ou desabilitado, senha alterada, tokens revogados, risco alto, mudança de localização) em quase tempo real, em vez de esperar o token de 1 hora.</li>
+    <li><b>Authentication context:</b> rótulo (por exemplo, "Confidencial") aplicado a sites com rótulo de sensibilidade, apps próprios e ativação de role no PIM, para exigir controles mais fortes só nesses dados.</li>
+    <li><b>Protected actions:</b> permissões sensíveis (por exemplo, excluir políticas de Conditional Access) exigem satisfazer um authentication context no momento da ação.</li>
+    <li><b>Teste e troubleshooting:</b> <b>What If</b> simula; <b>report-only</b> mede; sign-in logs, aba <b>Conditional Access</b>, mostram o que ocorreu; o workbook <b>Insights and reporting</b> exige Log Analytics.</li>
+  </ul>
+  <pre><code>Políticas de partida (todas em report-only primeiro, excluindo a break glass):
+1. Block legacy authentication       -&gt; clientes: Exchange ActiveSync + Other clients, Block
+2. Admins                            -&gt; authentication strength: Phishing-resistant MFA
+3. Todos os usuários                 -&gt; Require multifactor authentication
+4. Sign-in risk Medium/High          -&gt; Require MFA          (P2)
+5. User risk High                    -&gt; Require risk remediation (P2)</code></pre>
+
+  <h2 id="d2-3">3. Gerenciar risco com o Microsoft Entra ID Protection</h2>
+  <ul>
+    <li><b>Licença:</b> <b>Entra ID P2</b> (ou Entra Suite) para risk policies e relatórios completos. Riscos de <b>identidades de workload</b> exigem <b>Workload ID Premium</b> para políticas e detalhes.</li>
+    <li><b>User risk:</b> a conta pode estar comprometida (<b>credenciais vazadas</b>, inteligência de ameaças); em geral detectado offline. <b>Sign-in risk:</b> a tentativa de entrada é suspeita (IP anônimo, viagem atípica, propriedades desconhecidas, password spray); detectado em tempo real ou offline.</li>
+    <li><b>Políticas baseadas em risco:</b> implemente no <b>Conditional Access</b>. Recomendação: user risk <b>High</b> com <b>Require risk remediation</b> (usuários com senha fazem troca segura após MFA; usuários sem senha têm sessões revogadas; aplica authentication strength e sign-in frequency Every time); sign-in risk <b>Medium e High</b> com MFA. Não combine user risk e sign-in risk na mesma política.</li>
+    <li><b>Autoatendimento:</b> o usuário precisa estar registrado em MFA antes; híbridos precisam de <b>password writeback</b>. Use a <b>registration campaign</b> para empurrar o registro do Authenticator ou de passkeys (Microsoft managed ou Enabled, com configuração de adiamento).</li>
+    <li><b>Investigar e remediar:</b> em <i>Risky users</i> e <i>Risky sign-ins</i>, ações: <b>Confirm sign-in safe</b>, <b>Confirm compromised</b> (eleva para High), <b>Dismiss user risk</b>, redefinir senha e bloquear. Funções: Security Reader (ver), Security Operator (dispensar e confirmar), Security Administrator (configurar).</li>
+    <li><b>Retenção:</b> risky users sem limite; risky sign-ins 7 dias (Free), 30 (P1) e 90 (P2).</li>
+    <li><b>Workload identities:</b> detecções (credenciais vazadas, atividade anômala) com política de Conditional Access que bloqueia service principals de risco.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Global Secure Access</h2>
+  <ul>
+    <li><b>O que é:</b> serviço de borda de acesso seguro (SSE) integrado ao Entra, com <b>clientes para Windows, macOS, Android e iOS</b> e três perfis de encaminhamento: <b>Microsoft</b>, <b>Internet Access</b> e <b>Private Access</b>. As políticas de Conditional Access podem ter como destino os perfis de encaminhamento.</li>
+    <li><b>Perfil Microsoft (Internet Access for Microsoft services):</b> adquire o tráfego para Exchange Online, SharePoint Online e OneDrive, Teams e Microsoft 365 Common e Office Online. Incluído em <b>Entra ID P1 ou P2</b>. Permite, por exemplo, a verificação de rede compatível (compliant network) no Conditional Access.</li>
+    <li><b>Entra Internet Access:</b> protege acesso à internet e a SaaS (filtragem de conteúdo web, políticas de rede); incluído no <b>Entra Suite</b> ou licenciado à parte.</li>
+    <li><b>Entra Private Access:</b> alternativa a VPN (ZTNA). Usa o <b>private network connector</b> instalado na rede dos recursos (só conexões de saída) e o cliente no dispositivo. <b>Quick Access</b> reúne FQDNs e IPs principais; apps <b>per-app</b> (Global Secure Access app) permitem Conditional Access e atribuição por aplicativo. Incluído no Entra Suite ou licenciado à parte.</li>
+    <li><b>Implantar o cliente:</b> Windows em dispositivos Entra joined ou hybrid joined, distribuído por Intune ou outra ferramenta; os perfis são habilitados no tenant. Os <b>traffic logs</b> mostram o tráfego adquirido.</li>
+    <li>Todos os serviços do Global Secure Access exigem ao menos <b>Entra ID P1 ou P2</b> como base.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Perfil</th><th>Cobre</th><th>Licença</th></tr>
+    <tr><td>Microsoft</td><td>Exchange, SharePoint e OneDrive, Teams, M365 Common</td><td>Entra ID P1 ou P2</td></tr>
+    <tr><td>Internet Access</td><td>Internet e SaaS</td><td>Entra Internet Access (ou Suite)</td></tr>
+    <tr><td>Private Access</td><td>Apps e recursos privados (substitui VPN)</td><td>Entra Private Access (ou Suite)</td></tr>
+  </table></div>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Onboarding sem nenhum método registrado</td><td><b>Temporary Access Pass</b> (padrão 1 h, máx. 8 h)</td></tr>
+    <tr><td>Métodos resistentes a phishing</td><td><b>Passkey (FIDO2), WHfB, CBA</b>; push e SMS não</td></tr>
+    <tr><td>MFA grátis sem Conditional Access</td><td><b>Security defaults</b></td></tr>
+    <tr><td>SSPR com writeback</td><td><b>P1</b> + writeback no Connect ou Cloud Sync</td></tr>
+    <tr><td>WHfB híbrido sem PKI</td><td><b>Cloud Kerberos trust</b></td></tr>
+    <tr><td>Lista personalizada de senhas proibidas</td><td>Até <b>1.000</b> termos, P1 ou P2</td></tr>
+    <tr><td>Testar política sem bloquear</td><td><b>Report-only</b></td></tr>
+    <tr><td>Admins só com FIDO2, WHfB ou CBA</td><td>Authentication strength <b>Phishing-resistant MFA</b></td></tr>
+    <tr><td>Ver e não baixar em dispositivo não gerenciado</td><td><b>App enforced restrictions</b> (EXO e SPO) ou app control</td></tr>
+    <tr><td>Cortar acesso em minutos ao desabilitar a conta</td><td><b>CAE</b> + revogar sessões</td></tr>
+    <tr><td>Proteger ações sensíveis do administrador</td><td><b>Protected actions</b> + authentication context</td></tr>
+    <tr><td>Credenciais vazadas é risco de</td><td><b>Usuário</b> (user risk)</td></tr>
+    <tr><td>Remediação recomendada para user risk High</td><td><b>Require risk remediation</b> no Conditional Access</td></tr>
+    <tr><td>Política de risco em service principal</td><td><b>Workload ID Premium</b></td></tr>
+    <tr><td>Perfil Microsoft do Global Secure Access</td><td><b>P1 ou P2</b>; Private e Internet Access têm licença própria</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 20–25%</div>
+  <h1>Identidades de workload e aplicativos</h1>
+  <p class="lead">Que identidade dar a um aplicativo ou recurso do Azure, como integrar aplicativos corporativos (SaaS e locais), como registrar aplicativos próprios com permissões corretas e como monitorar o uso de aplicativos de nuvem com o Defender for Cloud Apps.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Identidades para aplicativos e workloads do Azure</h2>
+  <div class="tbl"><table>
+    <tr><th>Necessidade</th><th>Identidade</th></tr>
+    <tr><td>Recurso do Azure acessando outro recurso, sem segredo</td><td><b>Managed identity</b></td></tr>
+    <tr><td>Vários recursos compartilhando a mesma identidade e permissões</td><td><b>User-assigned</b> managed identity</td></tr>
+    <tr><td>Identidade atrelada a um único recurso, apagada junto com ele</td><td><b>System-assigned</b> managed identity</td></tr>
+    <tr><td>App fora do Azure (CI/CD, on-premises sem Arc)</td><td><b>Service principal</b>, de preferência com certificado ou <b>federated credential</b></td></tr>
+    <tr><td>Serviço do Windows em vários servidores do AD DS</td><td><b>gMSA</b> (group managed service account)</td></tr>
+    <tr><td>Pessoa interativa</td><td>Conta de usuário (evite para automação)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Criar e atribuir:</b> na seção <i>Identity</i> do recurso (ou <code>az vm identity assign</code>, <code>az identity create</code>). A system-assigned é criada com o recurso; a user-assigned é um recurso independente.</li>
+    <li><b>Usar:</b> habilitar a identidade <b>não concede acesso</b>: atribua <b>roles do Azure RBAC</b> (ou de dados, como Key Vault Secrets User) no recurso de destino. O código obtém o token pelo IMDS (<code>169.254.169.254</code>) ou pelo SDK com <code>DefaultAzureCredential</code>.</li>
+    <li><b>Federação de identidades de workload:</b> app registration confia em um emissor externo (por exemplo, GitHub Actions ou Kubernetes) e troca o token do workflow por token do Entra, <b>sem segredo</b>.</li>
+    <li><b>Servidores Azure Arc</b> podem usar managed identity; servidores sem Arc, não.</li>
+  </ul>
+
+  <h2 id="d3-2">2. Aplicativos corporativos: configurações, Application Proxy, SaaS, consentimento e coleções</h2>
+  <ul>
+    <li><b>App registration x enterprise application:</b> o <b>app object</b> mora no tenant de origem; cada tenant que usa o app tem um <b>service principal</b> (o enterprise application), onde ficam atribuição, SSO e consentimento daquele tenant.</li>
+    <li><b>Configurações do aplicativo:</b> <i>Enabled for users to sign-in</i>, <b>Assignment required</b> (só atribuídos entram), <i>Visible to users</i> (esconde só o ícone). Atribuição por <b>grupo</b> exige P1; <b>grupos aninhados não herdam</b> a atribuição.</li>
+    <li><b>Roles:</b> <b>Application Administrator</b> gerencia apps e o Application Proxy; <b>Cloud Application Administrator</b> faz o mesmo, exceto Application Proxy. Dono do aplicativo gerencia só aquele app.</li>
+    <li><b>Application Proxy:</b> publica apps web locais sem abrir portas de entrada. O <b>conector</b> (Windows Server na rede interna) só faz conexões de <b>saída</b> (80 e 443), a pré-autenticação é do Entra (Conditional Access e MFA) e o SSO para apps Kerberos usa <b>KCD</b>. <b>Connector groups</b> organizam conectores por local; use mais de um conector por grupo para alta disponibilidade. Exige <b>P1 ou P2</b>.</li>
+    <li><b>Aplicativos SaaS:</b> galeria (SAML, OIDC, senha, linked). No SAML, confira <b>Identifier</b> (Entity ID), <b>Reply URL</b> (ACS), claims e o <b>certificado de assinatura</b> (monitore a expiração). Erro <code>AADSTS50011</code>: reply URL não confere.</li>
+    <li><b>Consentimento do usuário:</b> do not allow; <b>verified publishers e permissões de baixo impacto selecionadas</b> (<code>microsoft-user-default-low</code>); ou todos os apps (legado). Classifique as permissões de baixo impacto. Políticas personalizadas de consentimento também são possíveis.</li>
+    <li><b>Consentimento do administrador:</b> conceda para o tenant; habilite o <b>admin consent workflow</b> para que usuários solicitem e revisores aprovem, com notificação por email.</li>
+    <li><b>Coleções:</b> agrupam apps no portal <b>My Apps</b> por público (atribuídas a grupos). Organizam a exibição, mas não substituem a atribuição.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Registros de aplicativo</h2>
+  <ul>
+    <li><b>Planejar:</b> tipos de conta (single tenant, multitenant, contas pessoais), plataforma e <b>redirect URIs</b> (Web, <b>SPA</b>, mobile e desktop). SPA usa <b>authorization code com PKCE</b>; o implicit grant não é mais recomendado.</li>
+    <li><b>Autenticação do app:</b> <b>certificado</b> (ou credencial federada) é preferível a <b>client secret</b>, que expira e precisa ser rotacionado. Clientes públicos (mobile, device code) não guardam segredo.</li>
+    <li><b>Permissões de API:</b> <b>delegated</b> (em nome de um usuário, com consentimento do usuário ou do admin) e <b>application</b> (sem usuário, <b>sempre com admin consent</b>). Use o menor privilégio e fluxo <b>client credentials</b> para daemons.</li>
+    <li><b>Expose an API:</b> Application ID URI (<code>api://...</code>) e escopos que outros apps consomem.</li>
+    <li><b>App roles:</b> definidas no registro, atribuídas a usuários, grupos ou aplicações no <b>enterprise application</b>, e emitidas na claim <code>roles</code> do token.</li>
+    <li><b>Erros comuns:</b> <code>AADSTS65001</code> (sem consentimento), <code>AADSTS50011</code> (reply URL), <code>AADSTS7000215</code> (secret inválido).</li>
+  </ul>
+  <pre><code>az ad app create --display-name api-pedidos --sign-in-audience AzureADMyOrg
+az ad sp create --id &lt;appId&gt;
+az ad app permission admin-consent --id &lt;appId&gt;     # application permissions exigem consentimento de admin</code></pre>
+
+  <h2 id="d3-4">4. Gerenciar e monitorar o acesso a aplicativos com o Defender for Cloud Apps</h2>
+  <ul>
+    <li><b>Cloud discovery:</b> descobre apps (shadow IT) a partir de <b>logs carregados</b> ou do tráfego de dispositivos integrados ao <b>Defender for Endpoint</b>; mostra uso, usuários e <b>pontuação de risco</b> no catálogo de apps. Marque como <b>Sanctioned</b> ou <b>Unsanctioned</b>; o Defender for Endpoint pode <b>bloquear</b> os não sancionados.</li>
+    <li><b>Conectores de aplicativo (API):</b> conectam Microsoft 365, Azure, Google Workspace, Salesforce e outros para ler atividades, arquivos e contas, com políticas de arquivo e de atividade e governança.</li>
+    <li><b>Conditional Access app control:</b> política de Conditional Access com a sessão <b>Use Conditional Access App Control</b> encaminha a sessão ao <b>proxy reverso</b> do Defender for Cloud Apps. Requer Entra ID P1 e licença do Defender for Cloud Apps.</li>
+    <li><b>Access policy:</b> permite ou bloqueia a <b>entrada</b> (por exemplo, dispositivo não gerenciado). <b>Session policy:</b> controla a <b>sessão</b> (bloquear download, exigir rótulo, monitorar atividade).</li>
+    <li><b>Application-enforced restrictions:</b> o próprio serviço (Exchange Online, SharePoint Online) aplica o acesso limitado conforme o contexto do dispositivo enviado pelo Entra.</li>
+    <li><b>Políticas para aplicativos OAuth:</b> detectam apps por permissões, número de usuários e publicador verificado, geram alerta e revogam consentimento. O <b>app governance</b> complementa com análise de comportamento.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Recurso do Azure sem segredo</td><td><b>Managed identity</b> + role no recurso</td></tr>
+    <tr><td>Identidade compartilhada por vários recursos</td><td><b>User-assigned</b></td></tr>
+    <tr><td>Pipeline do GitHub sem segredo</td><td><b>Federated credential</b> (workload identity federation)</td></tr>
+    <tr><td>Servidor do domínio, serviço do Windows</td><td><b>gMSA</b></td></tr>
+    <tr><td>Só atribuídos entram no app</td><td><b>Assignment required = Yes</b></td></tr>
+    <tr><td>Grupo aninhado na atribuição do app</td><td><b>Não herda</b></td></tr>
+    <tr><td>Gerenciar o Application Proxy</td><td><b>Application Administrator</b>, não o Cloud Application Administrator</td></tr>
+    <tr><td>Publicar app local sem abrir entrada no firewall</td><td><b>Application Proxy</b> (conector de saída, P1)</td></tr>
+    <tr><td>SSO para app com Kerberos no Proxy</td><td><b>KCD</b></td></tr>
+    <tr><td>Usuário sem caminho para pedir consentimento</td><td><b>Admin consent workflow</b></td></tr>
+    <tr><td>Permissão de aplicativo (sem usuário)</td><td>Sempre <b>admin consent</b></td></tr>
+    <tr><td>SPA</td><td><b>Authorization code + PKCE</b></td></tr>
+    <tr><td>Bloquear download em SaaS de terceiro, dispositivo não gerenciado</td><td><b>Session policy</b> via Conditional Access app control</td></tr>
+    <tr><td>Bloquear app Unsanctioned nos dispositivos</td><td>Integração com <b>Defender for Endpoint</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 20–25%</div>
+  <h1>Planejar e automatizar a governança de identidade</h1>
+  <p class="lead">Conceder acesso por pacotes com aprovação e expiração, revisar quem ainda precisa de acesso, dar privilégio apenas na hora certa com o PIM e acompanhar tudo com logs, workbooks e o Identity Secure Score.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Entitlement management</h2>
+  <ul>
+    <li><b>Licença:</b> <b>Entra ID P2 ou Entra ID Governance</b> (ou Entra Suite). Capacidades avançadas, como políticas de <b>atribuição automática</b>, extensões personalizadas (Logic Apps) e <b>PIM for Groups</b> em access packages, exigem o ID Governance.</li>
+    <li><b>Catálogo:</b> contêiner de recursos (grupos, Teams, aplicativos, sites do SharePoint) e de access packages, com donos e gerentes para <b>delegação</b>.</li>
+    <li><b>Access package:</b> conjunto de <b>resource roles</b> do catálogo mais uma ou mais <b>políticas</b> (quem pode pedir: usuários do diretório, connected organizations, qualquer externo), <b>aprovação</b> (um ou vários estágios, aprovadores alternativos), <b>perguntas ao solicitante</b>, <b>expiração</b> e extensão, e revisões.</li>
+    <li><b>Solicitações:</b> o usuário pede no My Access; o aprovador decide; o administrador pode <b>atribuir diretamente</b>, cancelar e reprocessar. Separação de funções com access packages e grupos <b>incompatíveis</b>.</li>
+    <li><b>Terms of use:</b> documento (PDF) que o usuário precisa aceitar; pode ser exigido no pedido do access package ou por Conditional Access (grant control).</li>
+    <li><b>Ciclo de vida de externos:</b> convidados criados via access package podem ser <b>bloqueados e removidos</b> ao perderem a última atribuição (por padrão, bloqueio por 30 dias e depois remoção).</li>
+    <li><b>Connected organizations:</b> representam organizações externas (por domínio ou tenant), com <b>sponsors</b> como aprovadores; estados <i>configured</i> e <i>proposed</i> (criada ao pedir sob política aberta).</li>
+  </ul>
+
+  <h2 id="d4-2">2. Access reviews</h2>
+  <ul>
+    <li><b>Licença:</b> P2 ou ID Governance. Revisões de usuários inativos e recomendações avançadas exigem ID Governance.</li>
+    <li><b>O que revisar:</b> membros de grupos (security e Microsoft 365), acesso a aplicativos, roles do Entra e do Azure (via PIM) e atribuições de access packages.</li>
+    <li><b>Planejar:</b> escopo (todos os usuários, apenas convidados), <b>revisores</b> (donos, gerentes, usuários selecionados, <b>autorrevisão</b>), <b>fallback reviewers</b> (quando não há gerente), recorrência, duração e justificativa obrigatória.</li>
+    <li><b>Sem resposta:</b> <i>No change</i>, <i>Remove access</i>, <i>Approve access</i> ou <i>Take recommendations</i>. <b>Auto apply results</b> executa as negações ao final.</li>
+    <li><b>Recomendações</b> usam a atividade de entrada do usuário para sugerir negar ou aprovar.</li>
+    <li><b>Monitorar:</b> a página <i>Access reviews</i> mostra o andamento e os resultados; o administrador pode parar, aplicar manualmente ou reiniciar. O revisor responde no <b>My Access</b>.</li>
+  </ul>
+
+  <h2 id="d4-3">3. Acesso privilegiado com o PIM</h2>
+  <ul>
+    <li><b>Licença:</b> P2 ou ID Governance. Identidades suportadas: usuários e grupos, para roles do Entra, roles de recursos do Azure e PIM for Groups.</li>
+    <li><b>Atribuições:</b> <b>eligible</b> (precisa ativar) ou <b>active</b> (sempre ligada), permanentes ou com <b>prazo</b>. Meta: ninguém com privilégio permanente, exceto as contas de emergência.</li>
+    <li><b>Role settings:</b> duração máxima de ativação de <b>1 a 24 horas</b>; exigir <b>MFA</b> ou <b>authentication context</b>, <b>justificativa</b>, <b>ticket</b> e <b>aprovação</b> com aprovadores definidos; duração máxima das atribuições; notificações.</li>
+    <li><b>Aprovação:</b> aprovadores veem as pendências em <i>Approve requests</i>. Cuidado: se todos os Global e Privileged Role Administrators forem eligible com aprovação exigida e sem aprovadores, o tenant fica bloqueado.</li>
+    <li><b>Recursos do Azure:</b> assinaturas, grupos de gerenciamento e grupos de recursos precisam ser <b>descobertos e gerenciados</b> no PIM (por Owner ou User Access Administrator); depois as roles do Azure RBAC viram eligible.</li>
+    <li><b>PIM for Groups:</b> associação ou propriedade <b>eligible</b> de grupos (de segurança ou role-assignable) que concedem roles, apps e Teams, com as mesmas regras de ativação.</li>
+    <li><b>Auditoria:</b> <i>Resource audit</i> (atribuições, ativações, mudanças de política) com dados dos últimos <b>30 dias</b>; exportável. Relatórios de revisões de acesso a roles também vivem no PIM.</li>
+    <li><b>Contas de emergência:</b> <b>duas ou mais</b> contas <b>cloud-only</b> (<code>.onmicrosoft.com</code>), Global Administrator <b>permanente</b>, método resistente a phishing e independente dos demais (<b>passkey FIDO2</b> recomendado, ou CBA), credenciais guardadas em cofre físico, <b>excluídas</b> das políticas de Conditional Access que possam bloqueá-las e com alerta de uso.</li>
+  </ul>
+
+  <h2 id="d4-4">4. Monitorar identidade com logs, workbooks e relatórios</h2>
+  <div class="tbl"><table>
+    <tr><th>Log</th><th>Quando usar</th><th>Tabela no Log Analytics</th></tr>
+    <tr><td><b>Sign-in logs</b>: interativos</td><td>Usuário forneceu credencial</td><td><code>SigninLogs</code></td></tr>
+    <tr><td>Sign-in: <b>não interativos</b></td><td>Refresh de token, clientes em segundo plano</td><td><code>AADNonInteractiveUserSignInLogs</code></td></tr>
+    <tr><td>Sign-in: service principal e managed identity</td><td>Identidades de workload</td><td><code>AADServicePrincipalSignInLogs</code>, <code>AADManagedIdentitySignInLogs</code></td></tr>
+    <tr><td><b>Audit logs</b></td><td>Mudanças no diretório (quem fez o quê)</td><td><code>AuditLogs</code></td></tr>
+    <tr><td><b>Provisioning logs</b></td><td>Provisionamento para apps e sincronização entre tenants</td><td><code>AADProvisioningLogs</code></td></tr>
+  </table></div>
+  <ul>
+    <li><b>Retenção no Entra:</b> audit e sign-in logs, <b>7 dias</b> no Free e <b>30 dias</b> em P1 e P2. Para mais, use <b>diagnostic settings</b>.</li>
+    <li><b>Diagnostic settings:</b> destinos <b>Log Analytics workspace</b> (consultas KQL e workbooks), <b>Storage account</b> (retenção longa e baixo custo), <b>Event Hub</b> (SIEM em streaming) e soluções de parceiros.</li>
+    <li><b>KQL:</b> <code>where</code>, <code>summarize</code>, <code>top</code>, <code>project</code>, <code>has</code> (mais rápido que <code>contains</code>). <code>ResultType != 0</code> indica falha de entrada.</li>
+    <li><b>Workbooks:</b> modelos prontos (Conditional Access insights and reporting, sign-ins, risco) que consultam o Log Analytics, por isso dependem das diagnostic settings.</li>
+    <li><b>Identity Secure Score:</b> mede a postura de segurança de identidade, com ações de melhoria priorizadas e comparação com organizações semelhantes.</li>
+  </ul>
+  <pre><code>SigninLogs
+| where TimeGenerated &gt; ago(7d) and ResultType != 0
+| summarize falhas = count() by UserPrincipalName
+| top 10 by falhas desc
+
+AuditLogs
+| where OperationName has "Add member to group"
+| project TimeGenerated, InitiatedBy, TargetResources</code></pre>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Licença de entitlement management, access reviews e PIM</td><td><b>P2 ou ID Governance</b></td></tr>
+    <tr><td>Atribuição automática e Logic Apps no entitlement</td><td>Exigem <b>ID Governance</b></td></tr>
+    <tr><td>Departamento administra os próprios pacotes</td><td><b>Catálogo</b> com donos delegados</td></tr>
+    <tr><td>Aprovador não responde</td><td>Aprovadores <b>alternativos</b> e prazo</td></tr>
+    <tr><td>Convidado órfão após perder o acesso</td><td>Ciclo de vida de externos: bloqueia e <b>remove</b></td></tr>
+    <tr><td>Revisão sem gerente cadastrado</td><td><b>Fallback reviewers</b></td></tr>
+    <tr><td>Executar as negações sem intervenção</td><td><b>Auto apply results</b></td></tr>
+    <tr><td>Privilégio só quando precisa</td><td><b>Eligible</b> no PIM, ativação 1 a 24 h</td></tr>
+    <tr><td>Acesso temporário a grupo com role e Teams</td><td><b>PIM for Groups</b></td></tr>
+    <tr><td>Roles do Azure no PIM</td><td>Primeiro <b>descobrir e gerenciar</b> o recurso</td></tr>
+    <tr><td>Break glass</td><td>2+ contas cloud-only, <b>active</b> permanente, passkey FIDO2, fora das políticas de bloqueio</td></tr>
+    <tr><td>Token refresh nos logs</td><td>Sign-in <b>não interativo</b></td></tr>
+    <tr><td>Logs para SIEM e para 7 anos</td><td><b>Event Hub</b> e <b>Storage account</b></td></tr>
+    <tr><td>Workbook vazio</td><td>Faltam as <b>diagnostic settings</b> para o Log Analytics</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Identidades de usuário</option><option value="2" selected>2 · Autenticação e acesso</option><option value="3">3 · Workload e apps</option><option value="4">4 · Governança de identidade</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer num tenant de teste do Microsoft Entra</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema da prova, com o centro de administração do Entra, Microsoft Graph PowerShell, Azure CLI e KQL. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 tenant de teste</b><span>trial do Microsoft 365 E5 ou do Entra ID P2</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 num <b>tenant separado e descartável</b>, nunca no da empresa, e sem dados reais. Cada recurso exige uma licença: grupos dinâmicos, roles personalizadas, Conditional Access e Application Proxy pedem <b>Entra ID P1</b>; ID Protection e PIM, <b>P2</b>; entitlement management e access reviews, <b>P2 ou ID Governance</b>; o perfil Microsoft do Global Secure Access, <b>P1 ou P2</b>; Private Access e Internet Access, licença própria; Defender for Cloud Apps vem no <b>Microsoft 365 E5</b>. Ao terminar, cancele o trial e, nos labs com Azure, rode <code>az group delete -n rg-sc300 --yes --no-wait</code>.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Identidades</button>
+    <button class="chipbtn" data-lf="d2">2 · Autenticação</button>
+    <button class="chipbtn" data-lf="d3">3 · Workload e apps</button>
+    <button class="chipbtn" data-lf="d4">4 · Governança</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">A leitura de referência é a documentação do Microsoft Entra citada nas skills do guia. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O SC-300 (Microsoft Identity and Access Administrator) leva à certificação <b>Microsoft Certified: Identity and Access Administrator Associate</b>. O foco é projetar, implementar e operar gestão de identidade e acesso com o Microsoft Entra, aplicando princípios de Zero Trust.</p>
+  <h2>O que as páginas oficiais dizem</h2>
+  <ul>
+    <li><b>Público:</b> administradores de identidade e acesso que gerenciam identidades de usuários, dispositivos, recursos do Azure e aplicativos, autenticação, autorização, identidade híbrida e governança. Espera-se familiaridade com Azure, serviços e workloads do Microsoft 365, AD DS, PowerShell e <b>KQL</b>.</li>
+    <li><b>Domínios e pesos:</b> identidades de usuário (20–25%), autenticação e acesso (25–30%), identidades de workload (20–25%) e governança (20–25%).</li>
+    <li><b>Duração e idiomas:</b> a página da certificação informa <b>100 minutos</b> de prova, com possíveis componentes interativos, e inclui português do Brasil entre os idiomas. Se não houver o seu idioma, dá para pedir <b>30 minutos extras</b>. Traduções chegam cerca de oito semanas depois de cada atualização em inglês.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Practice assessment</b> no AI Skills Navigator (<code>aka.ms/SC300-PA</code>); a versão legada no Microsoft Learn (<code>aka.ms/SC300-LearnPA</code>) não é mais atualizada. Vídeo oficial de preparação: <code>aka.ms/SC300-ExamPrep</code>.</li>
+    <li><b>Renovação:</b> associate expira em 1 ano; renova com avaliação online gratuita no Microsoft Learn.</li>
+  </ul>
+  <h2>Atualização do guia em 28/out/2026</h2>
+  <div class="tbl"><table>
+    <tr><th>Grupo de habilidades</th><th>Mudança informada no guia</th></tr>
+    <tr><td>Autenticação de usuário do Microsoft Entra</td><td>Pequena (o guia cita certificate-based authentication, Temporary Access Pass, Microsoft Authenticator e <b>passkeys (FIDO2)</b>)</td></tr>
+    <tr><td>Global Secure Access</td><td>Pequena</td></tr>
+    <tr><td>Acesso privilegiado</td><td>Pequena</td></tr>
+    <tr><td>Demais grupos</td><td>Sem mudança</td></tr>
+  </table></div>
+  <div class="note"><b>Atenção a uma divergência:</b> na lista "Skills at a glance" do guia, o domínio de autenticação e acesso aparece com <b>25–30%</b>, mas o título da seção detalhada mostra 20–25%. Este material usa 25–30% (a soma só fecha 100% assim). Confira o guia antes de agendar.</div>
+  <h2>O que mudou nos nomes e recursos</h2>
+  <div class="tbl"><table>
+    <tr><th>Antes</th><th>Agora</th></tr>
+    <tr><td>Chaves FIDO2 como método único tenant-wide</td><td><b>Passkeys (FIDO2)</b> com <b>passkey profiles</b> por grupo (atestado, AAGUID, sincronizada ou vinculada ao dispositivo)</td></tr>
+    <tr><td>Políticas de risco legadas no ID Protection</td><td>Políticas de risco no <b>Conditional Access</b>, com <b>Require risk remediation</b></td></tr>
+    <tr><td>Módulos MSOnline e AzureAD</td><td><b>Microsoft Graph PowerShell</b></td></tr>
+    <tr><td>Entra Connect como padrão para sincronizar</td><td><b>Cloud Sync</b> recomendado quando atende (Connect Sync V2 segue suportado)</td></tr>
+    <tr><td>Governança como parte do P2</td><td><b>Microsoft Entra ID Governance</b> (P2 mantém as capacidades básicas)</td></tr>
+    <tr><td>Acesso à rede só por VPN e proxy</td><td><b>Global Secure Access</b>: Private Access, Internet Access e perfil Microsoft</td></tr>
+  </table></div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra configuração, licença e o recurso certo para cada cenário.</li>
+    <li>Faça o practice assessment oficial no dia 10 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-300" target="_blank" rel="noopener">Guia oficial de estudo do SC-300 (Microsoft Learn, skills measured as of 28/out/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/" target="_blank" rel="noopener">Página da certificação Identity and Access Administrator Associate</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/entra/" target="_blank" rel="noopener">Documentação do Microsoft Entra</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem estuda por nomes antigos ou confunde licenças e escopos.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Role com permissões sob medida</td><td><b>Custom role</b> (P1)</td></tr>
+    <tr><td>Delegar a uma filial</td><td>Role com escopo em <b>administrative unit</b></td></tr>
+    <tr><td>Proteger executivos até de admins do tenant</td><td>AU de <b>gerenciamento restrito</b></td></tr>
+    <tr><td>Grupo dinâmico, licença por grupo</td><td><b>P1</b>; licença por grupo exige usage location</td></tr>
+    <tr><td>Canal compartilhado do Teams sem convidado</td><td><b>B2B direct connect</b></td></tr>
+    <tr><td>Evitar MFA duplo para parceiro</td><td>Trust settings nas <b>cross-tenant access settings</b></td></tr>
+    <tr><td>Várias florestas desconectadas</td><td><b>Cloud Sync</b></td></tr>
+    <tr><td>Seamless SSO</td><td>Com PHS ou PTA; <b>nunca</b> com AD FS</td></tr>
+    <tr><td>Onboarding sem método registrado</td><td><b>TAP</b> (1 h padrão, 8 h máximo)</td></tr>
+    <tr><td>Resistentes a phishing</td><td>Passkey FIDO2, WHfB, CBA multifator</td></tr>
+    <tr><td>MFA grátis</td><td><b>Security defaults</b></td></tr>
+    <tr><td>Testar CA sem bloquear</td><td><b>Report-only</b> + What If</td></tr>
+    <tr><td>Exigir FIDO2, WHfB ou CBA</td><td><b>Authentication strength</b> (não Require MFA)</td></tr>
+    <tr><td>Cortar acesso em minutos</td><td><b>CAE</b> + revogar sessões</td></tr>
+    <tr><td>Ação sensível do administrador</td><td><b>Protected actions</b> + authentication context</td></tr>
+    <tr><td>Credenciais vazadas</td><td><b>User risk</b> (exige PHS); risk policies exigem <b>P2</b></td></tr>
+    <tr><td>User risk High</td><td><b>Require risk remediation</b> no CA</td></tr>
+    <tr><td>Substituir VPN</td><td><b>Entra Private Access</b> + private network connector</td></tr>
+    <tr><td>Tráfego Microsoft 365 no Global Secure Access</td><td>Perfil <b>Microsoft</b> (P1 ou P2)</td></tr>
+    <tr><td>Recurso Azure sem segredo</td><td><b>Managed identity</b> + role no recurso</td></tr>
+    <tr><td>GitHub Actions sem segredo</td><td><b>Federated credential</b></td></tr>
+    <tr><td>Publicar app local sem abrir portas</td><td><b>Application Proxy</b> (P1)</td></tr>
+    <tr><td>Permissão de aplicativo</td><td>Sempre <b>admin consent</b></td></tr>
+    <tr><td>Bloquear download em SaaS de terceiro</td><td><b>Session policy</b> via CA app control</td></tr>
+    <tr><td>Entitlement, access reviews, PIM</td><td><b>P2 ou ID Governance</b></td></tr>
+    <tr><td>Privilégio na hora certa</td><td><b>PIM eligible</b>, ativação 1 a 24 h</td></tr>
+    <tr><td>Break glass</td><td>2+ cloud-only, permanentes, passkey, fora das políticas de bloqueio</td></tr>
+    <tr><td>Logs para SIEM e retenção longa</td><td><b>Event Hub</b> e <b>Storage account</b></td></tr>
+    <tr><td>Retenção nativa dos logs</td><td>7 dias Free, <b>30 dias</b> P1 e P2</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>unidade administrativa</td><td>administrative unit</td></tr>
+    <tr><td>acesso condicional</td><td>Conditional Access</td></tr>
+    <tr><td>força de autenticação</td><td>authentication strength</td></tr>
+    <tr><td>avaliação contínua de acesso</td><td>continuous access evaluation</td></tr>
+    <tr><td>Passe de Acesso Temporário</td><td>Temporary Access Pass</td></tr>
+    <tr><td>redefinição de senha por autoatendimento</td><td>self-service password reset</td></tr>
+    <tr><td>identidade gerenciada</td><td>managed identity</td></tr>
+    <tr><td>registro de aplicativo, aplicativo empresarial</td><td>app registration, enterprise application</td></tr>
+    <tr><td>gerenciamento de direitos</td><td>entitlement management</td></tr>
+    <tr><td>pacote de acesso, catálogo</td><td>access package, catalog</td></tr>
+    <tr><td>revisões de acesso</td><td>access reviews</td></tr>
+    <tr><td>organização conectada</td><td>connected organization</td></tr>
+    <tr><td>Privileged Identity Management, elegível</td><td>PIM, eligible</td></tr>
+    <tr><td>Proteção de Identidade</td><td>ID Protection</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>1 h · 8 h</b></td><td>Duração padrão e máxima do TAP (faixa de 10 min a 30 dias)</td></tr>
+    <tr><td class="num"><b>1.000</b></td><td>Termos máximos na lista personalizada de senhas proibidas</td></tr>
+    <tr><td class="num"><b>2 min</b></td><td>Intervalo de sincronização do Cloud Sync</td></tr>
+    <tr><td class="num"><b>30 dias</b></td><td>Renovação recomendada da chave Kerberos do seamless SSO; retenção dos logs no Entra (P1 e P2)</td></tr>
+    <tr><td class="num"><b>7 · 30 · 90</b></td><td>Retenção de risky sign-ins: Free, P1 e P2 (dias)</td></tr>
+    <tr><td class="num"><b>1 a 24 h</b></td><td>Duração máxima de ativação no PIM</td></tr>
+    <tr><td class="num"><b>30 dias</b></td><td>Janela do histórico de auditoria do PIM</td></tr>
+    <tr><td class="num"><b>2+</b></td><td>Contas de emergência</td></tr>
+    <tr><td class="num"><b>100 min</b></td><td>Duração da prova (página da certificação)</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: no máximo 90 segundos por questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>menor privilégio</i> → role com escopo ou eligible no PIM; <i>sem segredo</i> → managed identity ou federated credential; <i>parceiro</i> → B2B, cross-tenant ou connected organization; <i>só observar</i> → report-only; <i>resistente a phishing</i> → passkey, WHfB, CBA; <i>substituir VPN</i> → Private Access.</li>
+    <li>Em cada cenário, confirme a <b>licença</b> exigida: muitas alternativas erradas só diferem aí.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>

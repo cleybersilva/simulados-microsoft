@@ -1032,7 +1032,147 @@
    "expert": true,
    "prerequisite": true,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-400",
-   "status": "soon"
+   "status": "available",
+   "path": "az-400/",
+   "storageKey": "az400-estudo-v1",
+   "exam": "Designing and Implementing Microsoft DevOps Solutions",
+   "description": "DevOps com Azure DevOps e GitHub: processos e comunicação, estratégia de controle de código, pipelines de build e release (a maior parte da prova), segurança e conformidade e instrumentação com Azure Monitor.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 14,
+    "simulados": 3,
+    "planDays": 14,
+    "planTasks": 63,
+    "labHours": 11,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Processos e comunicação",
+      "questions": 16
+     },
+     {
+      "id": "d2",
+      "name": "Controle de código",
+      "questions": 16
+     },
+     {
+      "id": "d3",
+      "name": "Pipelines de build e release",
+      "questions": 69
+     },
+     {
+      "id": "d4",
+      "name": "Segurança e conformidade",
+      "questions": 16
+     },
+     {
+      "id": "d5",
+      "name": "Instrumentação",
+      "questions": 11
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 40,
+      "domain": "d0",
+      "cost": "Grátis"
+     },
+     {
+      "id": "l1",
+      "title": "Rastreabilidade: Boards, GitHub Issues, Mermaid e release notes",
+      "minutes": 60,
+      "domain": "d1",
+      "cost": "Grátis (Azure DevOps até 5 usuários, GitHub Free)"
+     },
+     {
+      "id": "l2",
+      "title": "Branch policies e rulesets",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Grátis (ruleset exige repositório público no GitHub Free)"
+     },
+     {
+      "id": "l3",
+      "title": "Git LFS, tags, reflog e remoção de dados do histórico",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Grátis"
+     },
+     {
+      "id": "l4",
+      "title": "Azure Artifacts: feed, upstream, views e SemVer",
+      "minutes": 40,
+      "domain": "d3",
+      "cost": "Grátis (dentro da cota gratuita do Azure Artifacts)"
+     },
+     {
+      "id": "l5",
+      "title": "GitHub Actions: CI com matriz, cache, cobertura e workflow reutilizável",
+      "minutes": 50,
+      "domain": "d3",
+      "cost": "GitHub Free (minutos incluídos; repositório público não consome a cota)"
+     },
+     {
+      "id": "l6",
+      "title": "Azure Pipelines: multi-stage, template, variable group e aprovação",
+      "minutes": 60,
+      "domain": "d3",
+      "cost": "Grátis (precisa de paralelismo gratuito ou agente self-hosted do Lab 7)"
+     },
+     {
+      "id": "l7",
+      "title": "Agente e runner self-hosted",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Grátis (usa sua máquina; 1 job paralelo self-hosted gratuito, confira em Parallel jobs)"
+     },
+     {
+      "id": "l8",
+      "title": "OIDC com o Azure e swap de slots",
+      "minutes": 60,
+      "domain": "d3",
+      "cost": "Custo baixo (plano S1: slots exigem Standard ou superior)"
+     },
+     {
+      "id": "l9",
+      "title": "Bicep com what-if em pipeline",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Custo baixo (uma storage account)"
+     },
+     {
+      "id": "l10",
+      "title": "Feature flag no Azure App Configuration",
+      "minutes": 25,
+      "domain": "d3",
+      "cost": "Grátis (SKU Free; use Standard e apague no fim se já houver uma loja Free na assinatura)"
+     },
+     {
+      "id": "l11",
+      "title": "Key Vault e secure files no pipeline",
+      "minutes": 40,
+      "domain": "d4",
+      "cost": "Custo baixo (Key Vault)"
+     },
+     {
+      "id": "l12",
+      "title": "CodeQL, Dependabot e secret scanning",
+      "minutes": 40,
+      "domain": "d4",
+      "cost": "Grátis (repositório público no GitHub Free)"
+     },
+     {
+      "id": "l13",
+      "title": "Application Insights, KQL e alerta",
+      "minutes": 50,
+      "domain": "d5",
+      "cost": "Custo baixo (Log Analytics e Application Insights)"
+     }
+    ]
+   }
   },
   {
    "code": "AZ-700",
@@ -2022,7 +2162,142 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/sc-300",
-   "status": "soon"
+   "status": "available",
+   "path": "sc-300/",
+   "storageKey": "sc300-estudo-v1",
+   "exam": "Microsoft Identity and Access Administrator",
+   "description": "Gestão de identidade e acesso com Microsoft Entra: identidades de usuário, híbridas e externas, autenticação e Conditional Access, proteção contra risco, Global Secure Access, identidades de workload e aplicativos, e governança com entitlement management, access reviews e PIM.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 14,
+    "simulados": 3,
+    "planDays": 10,
+    "planTasks": 45,
+    "labHours": 11,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Identidades de usuário",
+      "questions": 28
+     },
+     {
+      "id": "d2",
+      "name": "Autenticação e acesso",
+      "questions": 36
+     },
+     {
+      "id": "d3",
+      "name": "Identidades de workload e apps",
+      "questions": 32
+     },
+     {
+      "id": "d4",
+      "name": "Governança de identidade",
+      "questions": 32
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 40,
+      "domain": "d0",
+      "cost": "Trial de 30 dias (Microsoft 365 E5 ou Entra ID P2)"
+     },
+     {
+      "id": "l1",
+      "title": "Domínio, branding e administrative unit com role com escopo",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Entra ID P1 (trial); domínio opcional"
+     },
+     {
+      "id": "l2",
+      "title": "Grupos dinâmicos, licença por grupo e custom security attributes",
+      "minutes": 45,
+      "domain": "d1",
+      "cost": "Entra ID P1 (trial)"
+     },
+     {
+      "id": "l3",
+      "title": "Convidado, restrições de colaboração e cross-tenant access",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Grátis (um segundo e-mail ou tenant ajuda)"
+     },
+     {
+      "id": "l4",
+      "title": "Métodos de autenticação: TAP, passkey profile, SSPR e campanha",
+      "minutes": 50,
+      "domain": "d2",
+      "cost": "Grátis (SSPR em nuvem) e P1 (recursos avançados)"
+     },
+     {
+      "id": "l5",
+      "title": "Conditional Access: template, report-only, What If e strengths",
+      "minutes": 50,
+      "domain": "d2",
+      "cost": "Entra ID P1 (trial)"
+     },
+     {
+      "id": "l6",
+      "title": "ID Protection: risk policies e simulação de risco",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Entra ID P2 (trial)"
+     },
+     {
+      "id": "l7",
+      "title": "Global Secure Access: perfil Microsoft e cliente",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Entra ID P1 ou P2 (perfil Microsoft); Windows Entra joined"
+     },
+     {
+      "id": "l8",
+      "title": "Managed identity em uma VM acessando o Key Vault",
+      "minutes": 40,
+      "domain": "d3",
+      "cost": "Custo baixo (VM B1s e Key Vault)"
+     },
+     {
+      "id": "l9",
+      "title": "Aplicativo corporativo: SSO, atribuição e consentimento",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Grátis (galeria) e P1 (atribuição por grupo)"
+     },
+     {
+      "id": "l10",
+      "title": "App registration: certificado, permissões e app roles",
+      "minutes": 50,
+      "domain": "d3",
+      "cost": "Grátis"
+     },
+     {
+      "id": "l11",
+      "title": "Defender for Cloud Apps: Conditional Access app control",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Defender for Cloud Apps (incluído no Microsoft 365 E5 trial) e Entra ID P1"
+     },
+     {
+      "id": "l12",
+      "title": "Entitlement management e access review",
+      "minutes": 60,
+      "domain": "d4",
+      "cost": "Entra ID P2 ou ID Governance (trial)"
+     },
+     {
+      "id": "l13",
+      "title": "PIM, emergency access e KQL no Log Analytics",
+      "minutes": 60,
+      "domain": "d4",
+      "cost": "Entra ID P2 ou ID Governance (trial) e Log Analytics (custo baixo)"
+     }
+    ]
+   }
   },
   {
    "code": "SC-401",

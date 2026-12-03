@@ -1,0 +1,828 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">AZ-400</span><span class="sub">DevOps Engineer Expert · 5 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 14 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 14 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Processos e comunicação<span class="done" data-done="d1"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:16.7%;width:8.3%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Controle de código<span class="done" data-done="d2"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:16.7%;width:8.3%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Pipelines de build e release<span class="done" data-done="d3"></span></span><span class="pct">50–55%</span><span class="wbar"><i style="left:83.3%;width:8.3%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Segurança e conformidade<span class="done" data-done="d4"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:16.7%;width:8.3%"></i></span></a>
+    <a href="#d5" data-nav="d5"><span>5 · Instrumentação<span class="done" data-done="d5"></span></span><span class="pct">5–10%</span><span class="wbar"><i style="left:8.3%;width:8.3%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–60% do exame. Conteúdo baseado no guia oficial do AZ-400 (skills measured de 27/jul/2026, página atualizada em 30/out/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-400" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: DevOps Engineer Expert</div>
+  <h1>Plano de 14 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. Mais da metade da prova (50–55%) é o Domínio 3, pipelines de build e release: por isso ele ocupa seis dos catorze dias, com YAML de Azure Pipelines e de GitHub Actions, agentes e runners, deployments, IaC e manutenção. Os outros quatro domínios pesam 5–15% cada. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>5</b><span>domínios; pipelines pesa 50–55%</span></div>
+    <div class="fact"><b>2 opções</b><span>pré-requisito: Azure Administrator ou Azure Developer Associate</span></div>
+    <div class="fact"><b>1/fev/2027</b><span>aposentadoria anunciada do exame e da certificação</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>A página oficial do exame e da certificação traz o aviso de que o AZ-400 e a certificação <b>serão aposentados em 1º de fevereiro de 2027</b>. Depois dessa data não será possível obter nem renovar a certificação. Se você quer agendar, confira a disponibilidade no Microsoft Learn antes de investir semanas de estudo. Veja <a href="#relatos" style="color:var(--accent)">Sobre a prova</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 10–15%</div>
+  <h1>Processos e comunicação</h1>
+  <p class="lead">Como o trabalho flui e como se prova isso: rastreabilidade entre ideia, código e deploy, métricas e dashboards para decidir, e a documentação e as integrações que mantêm o time informado.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Fluxo de trabalho, feedback e rastreabilidade</h2>
+  <ul>
+    <li><b>GitHub Flow:</b> a <code>main</code> está sempre pronta para deploy; cada mudança nasce em um branch curto, vira pull request, é revisada, mesclada e implantada.</li>
+    <li><b>Feedback:</b> <b>GitHub Issues</b> com <b>issue forms</b> (YAML em <code>.github/ISSUE_TEMPLATE</code>, campos com <code>validations: required: true</code>), labels, milestones e atribuição. No Azure DevOps, notificações por e-mail e canais.</li>
+    <li><b>GitHub Projects:</b> visões de tabela, quadro e roadmap sobre issues e PRs, campos personalizados, automações e gráficos (insights).</li>
+    <li><b>Azure Boards:</b> work items (Epic, Feature, User Story, Bug, Task), backlog, quadro, sprints e queries.</li>
+    <li><b>Integração Azure Boards e GitHub:</b> instale o aplicativo <b>Azure Boards</b> no GitHub e conecte repositórios ao projeto. Use <code>AB#123</code> em commits, PRs e issues; com <code>Fixes AB#123</code> no PR, o item é concluído no merge. O inverso também vale: o GitHub mostra o work item vinculado.</li>
+    <li><b>Fechar issues pelo PR:</b> palavras-chave como <code>Fixes #45</code>, <code>Closes #45</code> ou <code>Resolves #45</code> no PR fecham o issue ao mesclar no branch padrão.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Rastreabilidade</th><th>Onde aparece</th></tr>
+    <tr><td>Código para work item</td><td><code>AB#id</code> ou link no PR; seção <b>Development</b> do work item</td></tr>
+    <tr><td>Build e release para work item</td><td>Seção <b>Deployment</b> e <b>Development</b> (build, release, stage)</td></tr>
+    <tr><td>Bug de qualidade para teste</td><td>Bug criado a partir de um teste com falha, vinculado ao teste e ao build</td></tr>
+    <tr><td>Quem mudou o quê, quando</td><td>Histórico do Git, PRs aprovados, tags e releases</td></tr>
+  </table></div>
+
+  <h2 id="d1-2">2. Métricas, consultas e dashboards</h2>
+  <ul>
+    <li><b>Lead time:</b> da criação do pedido até a conclusão. <b>Cycle time:</b> do início do trabalho ativo até a conclusão. Lead time é sempre maior ou igual ao cycle time.</li>
+    <li><b>Métricas DORA:</b> deployment frequency, lead time for changes, change failure rate e time to restore service (tempo de recuperação, MTTR).</li>
+    <li><b>Widgets no Azure DevOps:</b> Lead Time, Cycle Time, Velocity, Burndown, <b>Cumulative Flow Diagram</b> (faixas que se alargam indicam gargalo), Query Results, Build History e Test Results Trend.</li>
+    <li><b>Queries do Boards:</b> lista simples, árvore e links diretos; macros como <code>@Me</code>, <code>@Today</code>, <code>@CurrentIteration</code> e <code>@Project</code>. Os dados de Analytics (OData, Power BI) alimentam os widgets de fluxo.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Área</th><th>Exemplos de métrica</th></tr>
+    <tr><td>Planejamento</td><td>Velocity, burndown, capacidade, itens por estado</td></tr>
+    <tr><td>Desenvolvimento</td><td>Tempo de revisão de PR, tamanho do PR, taxa de sucesso do build, churn</td></tr>
+    <tr><td>Testes</td><td>Taxa de aprovação, testes instáveis, cobertura, bugs escapados</td></tr>
+    <tr><td>Segurança</td><td>Alertas abertos por severidade, tempo de correção, segredos expostos</td></tr>
+    <tr><td>Entrega</td><td>Deployment frequency, duração do pipeline, change failure rate</td></tr>
+    <tr><td>Operações</td><td>MTTR, disponibilidade, taxa de erro, incidentes</td></tr>
+  </table></div>
+
+  <h2 id="d1-3">3. Documentação, release notes e integrações</h2>
+  <ul>
+    <li><b>Wiki do Azure DevOps:</b> <i>provisioned wiki</i> (repositório próprio) ou <i>publish code as wiki</i> (pasta de um repositório). Diagramas Mermaid entre <code>::: mermaid</code> e <code>:::</code>.</li>
+    <li><b>GitHub:</b> Markdown com Mermaid em bloco cercado <code>```mermaid</code>, em README, issues, PRs e wikis.</li>
+    <li><b>Release notes:</b> no GitHub, notas automáticas por PRs e labels, configuradas em <code>.github/release.yml</code>; com a CLI, <code>gh release create v1.0.0 --generate-notes</code>.</li>
+    <li><b>Documentação a partir do Git:</b> <code>git log v1.2.0..v1.3.0 --pretty=format:"- %s (%h)"</code>; convenção de commits facilita agrupar o changelog.</li>
+    <li><b>API docs:</b> gerar a partir do código (por exemplo, OpenAPI) em um passo do pipeline e publicar em wiki, GitHub Pages ou artefato.</li>
+    <li><b>Webhooks:</b> no GitHub, configure URL, content type e <code>secret</code>; o GitHub assina o payload (HMAC SHA-256) em <code>X-Hub-Signature-256</code>. No Azure DevOps, <b>service hooks</b> disparam consumidores como Webhooks, Teams, Slack e Service Bus.</li>
+    <li><b>Microsoft Teams:</b> aplicativos do Azure Pipelines, do Azure Boards e do GitHub; no Azure Pipelines, <code>@azure pipelines subscribe &lt;URL do pipeline&gt;</code> no canal.</li>
+  </ul>
+  <pre><code># .github/release.yml
+changelog:
+  categories:
+    - title: Novidades
+      labels: [enhancement]
+    - title: Correções
+      labels: [bug]
+    - title: Outros
+      labels: ["*"]</code></pre>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Vincular commit ao work item do Boards</td><td><code>AB#123</code>; <code>#123</code> é do GitHub</td></tr>
+    <tr><td>Tempo do pedido até a entrega</td><td><b>Lead time</b>; do início do trabalho: <b>cycle time</b></td></tr>
+    <tr><td>Achar gargalo no fluxo</td><td><b>Cumulative flow diagram</b></td></tr>
+    <tr><td>Mermaid na wiki do Azure DevOps</td><td><code>::: mermaid</code>; no GitHub, bloco <code>mermaid</code></td></tr>
+    <tr><td>Provar a origem de um webhook do GitHub</td><td>Secret e <code>X-Hub-Signature-256</code></td></tr>
+    <tr><td>Formulário de issue com campos obrigatórios</td><td>Issue forms em YAML</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 10–15%</div>
+  <h1>Estratégia de controle de código</h1>
+  <p class="lead">Escolher a estratégia de branches, proteger a integração com policies e rulesets, lidar com arquivos e repositórios grandes, controlar permissões e saber recuperar ou remover dados no Git.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Estratégias de branch, pull requests e policies</h2>
+  <div class="tbl"><table>
+    <tr><th>Estratégia</th><th>Como funciona</th><th>Quando usar</th></tr>
+    <tr><td><b>Trunk-based</b></td><td>Branches muito curtos (ou commits no tronco), integração diária, feature flags para código incompleto</td><td>Entrega contínua, equipes maduras em testes</td></tr>
+    <tr><td><b>Feature branch</b></td><td>Um branch por funcionalidade, PR para a <code>main</code></td><td>Maioria das equipes; GitHub Flow é a versão leve</td></tr>
+    <tr><td><b>Release branch</b></td><td>Branch por versão suportada; correções por cherry-pick</td><td>Várias versões em manutenção ao mesmo tempo</td></tr>
+    <tr><td><b>GitFlow</b></td><td><code>main</code>, <code>develop</code>, <code>feature</code>, <code>release</code>, <code>hotfix</code></td><td>Releases planejadas; pesado para entrega contínua</td></tr>
+  </table></div>
+  <h3>Azure Repos: branch policies</h3>
+  <ul>
+    <li>Número mínimo de revisores (com ou sem permitir que o autor aprove o próprio PR), <b>check de work items vinculados</b>, resolução de comentários, <b>limite de tipos de merge</b> (squash, rebase, merge sem fast-forward, rebase com merge commit), <b>build validation</b>, status checks externos e revisores automáticos por caminho.</li>
+    <li><b>Build validation</b> é como o PR dispara pipeline no Azure Repos. A palavra-chave <code>pr:</code> do YAML só vale para <b>GitHub e Bitbucket</b>.</li>
+    <li>Permissão <i>Bypass policies</i> deve ser rara e auditada.</li>
+  </ul>
+  <h3>GitHub: branch protection e rulesets</h3>
+  <ul>
+    <li><b>Exigir PR</b> com número de aprovações, descartar aprovações antigas, revisão de <b>Code Owners</b> (<code>CODEOWNERS</code>), <b>status checks obrigatórios</b> (e branch atualizado), resolução de conversas, commits assinados, histórico linear, merge queue e bloqueio de force push e de exclusão.</li>
+    <li><b>Rulesets</b> evoluem a proteção por branch: várias regras se combinam, aplicam-se a branches e tags, têm status de enforcement e <b>bypass list</b>, e podem ser definidos na <b>organização</b> para vários repositórios por padrão de nome.</li>
+    <li>Em repositórios privados, proteção de branch e rulesets dependem do plano do GitHub; em repositórios públicos funcionam no plano gratuito.</li>
+  </ul>
+
+  <h2 id="d2-2">2. Repositórios: arquivos grandes, escala, permissões, tags e recuperação</h2>
+  <ul>
+    <li><b>Git LFS:</b> o repositório guarda <i>ponteiros</i> e o conteúdo vai para o armazenamento de LFS. <code>git lfs install</code>, <code>git lfs track "*.psd"</code>, commit do <code>.gitattributes</code>. Para arquivos já commitados: <code>git lfs migrate import --include="*.psd" --everything</code>. O GitHub bloqueia arquivos acima de 100 MiB no Git comum. <b>git-fat</b> é a alternativa antiga; LFS é o padrão suportado.</li>
+    <li><b>Repositórios grandes:</b> <b>Scalar</b> (incluído no Git) configura clone parcial, <i>sparse checkout</i>, commit-graph e manutenção em segundo plano (<code>scalar clone &lt;url&gt;</code>). Também: <code>git clone --filter=blob:none</code> (clone parcial) e <code>--depth 1</code> (shallow).</li>
+    <li><b>Compartilhar código entre repositórios:</b> <b>submodules</b> (apontam para um commit exato de outro repositório), <i>subtree</i>, pacotes versionados em um feed (Azure Artifacts, GitHub Packages) ou monorepo.</li>
+    <li><b>Permissões no Azure Repos:</b> grupos Readers, Contributors e Project Administrators; permissões por repositório e por branch (Contribute, Force push, Bypass policies, Manage permissions), com Allow, Deny e herança. <b>GitHub:</b> roles Read, Triage, Write, Maintain e Admin; <b>outside collaborators</b> acessam repositórios específicos sem ser membros.</li>
+    <li><b>Tags:</b> leve (<code>git tag v1</code>) ou anotada (<code>git tag -a v1 -m "texto"</code>, com autor, data e mensagem). <code>git push</code> não envia tags: use <code>git push origin v1</code> ou <code>--tags</code>. Rulesets protegem tags no GitHub.</li>
+    <li><b>Recuperar dados:</b> <code>git reflog</code> mostra onde o HEAD esteve (<code>git reset --hard HEAD@{1}</code>); <code>git revert</code> desfaz um commit com outro commit; <code>git restore</code>/<code>git checkout -- arquivo</code>; <code>git cherry-pick</code>; branch excluído pode ser restaurado pelo portal do Azure Repos ou pelo botão no PR do GitHub.</li>
+    <li><b>Remover dados:</b> apagar o arquivo em novo commit não tira do histórico. Use <code>git filter-repo</code> ou BFG, faça force push, peça novo clone e <b>rotacione o segredo</b>: ele deve ser tratado como vazado. <code>git filter-branch</code> é desencorajado.</li>
+  </ul>
+  <pre><code>git lfs install
+git lfs track "*.psd"
+git add .gitattributes
+git lfs migrate import --include="*.psd" --everything
+
+git tag -a v2.1.0 -m "Release 2.1.0"
+git push origin v2.1.0
+
+git reflog
+git reset --hard HEAD@{1}
+
+git filter-repo --path .env --invert-paths</code></pre>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td><code>pr:</code> no YAML para PR do Azure Repos</td><td>Não dispara: use <b>build validation</b> na branch policy</td></tr>
+    <tr><td>Versões 1.x e 2.x suportadas juntas</td><td><b>Release branches</b> com cherry-pick</td></tr>
+    <tr><td>Integração diária com flags</td><td><b>Trunk-based</b></td></tr>
+    <tr><td>Regras para vários repositórios por padrão de nome</td><td><b>Rulesets da organização</b></td></tr>
+    <tr><td>Arquivo de 200 MB rejeitado</td><td><b>Git LFS</b> (limite de 100 MiB no Git comum)</td></tr>
+    <tr><td>Segredo commitado</td><td>Rotacionar + <code>git filter-repo</code>; novo commit não basta</td></tr>
+    <tr><td>Tag não chegou ao remoto</td><td><code>git push origin &lt;tag&gt;</code>; push comum não envia</td></tr>
+    <tr><td>Recuperar commits após <code>reset --hard</code></td><td><code>git reflog</code></td></tr>
+    <tr><td>Acesso a um só repositório sem ser membro</td><td><b>Outside collaborator</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 50–55%</div>
+  <h1>Pipelines de build e release</h1>
+  <p class="lead">Metade da prova. Pacotes e versionamento, estratégia de testes, escolha e infraestrutura de agentes e runners, pipelines em YAML nas duas plataformas, estratégias de deployment, infraestrutura como código e manutenção. Exemplos de Azure Pipelines e de GitHub Actions: a prova cobra os dois.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Gerenciamento de pacotes e versionamento</h2>
+  <div class="tbl"><table>
+    <tr><th>Ferramenta</th><th>O que oferece</th></tr>
+    <tr><td><b>Azure Artifacts</b></td><td>Feeds de NuGet, npm, Maven, Python, Cargo e Universal Packages; <b>upstream sources</b>; <b>views</b>; permissões do Azure DevOps</td></tr>
+    <tr><td><b>GitHub Packages</b></td><td>npm, NuGet, Maven, RubyGems e contêineres (<code>ghcr.io</code>); herda permissões do repositório; <code>GITHUB_TOKEN</code> com <code>packages: write</code></td></tr>
+  </table></div>
+  <ul>
+    <li><b>Feed:</b> escopo de organização ou de projeto. Roles: Reader, Collaborator (lê e salva do upstream), Contributor (publica) e Owner. O <b>Build Service</b> do projeto precisa de Contributor para publicar.</li>
+    <li><b>Upstream sources:</b> o feed consulta npmjs, NuGet.org, PyPI, Maven Central ou outro feed e <b>salva uma cópia</b> do pacote usado. Para evitar <i>dependency confusion</i>, controle o comportamento de upstream de pacotes internos (bloquear versões de origem externa).</li>
+    <li><b>Views:</b> <code>@Local</code> (padrão do feed), <code>@Prerelease</code> e <code>@Release</code>. O CI publica; a promoção move o pacote validado para a view que os consumidores usam.</li>
+    <li><b>SemVer</b> <code>MAJOR.MINOR.PATCH</code>: MAJOR para quebra de compatibilidade, MINOR para funcionalidade compatível, PATCH para correção. Pré-lançamento: <code>1.0.0-beta.1</code> (é menor que <code>1.0.0</code>). Metadado de build: <code>+sha</code>, sem efeito na ordenação.</li>
+    <li><b>CalVer:</b> a data entra no número (<code>2026.12.1</code>); comunica quando saiu, não compatibilidade.</li>
+    <li><b>Artefatos de pipeline:</b> <code>publish:</code>/<code>download:</code> (Azure Pipelines) e <code>upload-artifact</code>/<code>download-artifact</code> v4 (Actions). Nomeie execuções com <code>name: $(Date:yyyyMMdd)$(Rev:.r)</code>; <code>$(Build.BuildNumber)</code> vira a versão rastreável. Em Actions, artefatos v4 têm nome único por execução.</li>
+  </ul>
+  <pre><code>- task: NuGetAuthenticate@1
+- script: dotnet pack -c Release -p:Version=1.2.0-beta.$(Build.BuildId)
+- script: dotnet nuget push **/*.nupkg --source "MeuFeed" --api-key az</code></pre>
+
+  <h2 id="d3-2">2. Estratégia de testes, gates e cobertura</h2>
+  <ul>
+    <li><b>Pirâmide:</b> muitos testes unitários (rápidos), menos de integração, poucos de ponta a ponta. <b>Locais</b> (pré-commit, na máquina) dão feedback antes do PR; <b>carga</b> e desempenho rodam em estágios próprios.</li>
+    <li><b>Integração com dependências efêmeras:</b> contêineres de serviço (<code>services:</code> no GitHub Actions; <code>resources: containers</code> no Azure Pipelines).</li>
+    <li><b>Publicar resultados:</b> <code>PublishTestResults@2</code> (JUnit, NUnit, VSTest, xUnit); no .NET, <code>dotnet test --collect:"XPlat Code Coverage"</code> gera Cobertura, publicada com <code>PublishCodeCoverageResults@2</code>. Em Actions, publique o relatório como artefato ou use uma action de relatório.</li>
+    <li><b>Agentes de teste e paralelismo:</b> divida a suíte em jobs paralelos (<code>strategy: parallel</code> ou <code>matrix</code> no Azure Pipelines; <code>matrix</code> com shards no Actions).</li>
+    <li><b>Azure Load Testing:</b> testes JMeter em escala com <b>critérios de falha</b>; task <code>AzureLoadTest@1</code> e action oficial para o CI/CD.</li>
+    <li><b>Gates de qualidade e release:</b> <b>branch policy</b> (build validation) no PR; <b>environments</b> com checks (Approvals, Branch control, Business hours, Invoke Azure Function, Invoke REST API, <b>Query Azure Monitor alerts</b>, Required template, Exclusive lock); no GitHub, environments com required reviewers e status checks obrigatórios. Os <i>gates</i> são a versão dos releases clássicos; em YAML, use <b>checks</b>.</li>
+    <li><b>Testes instáveis (flaky):</b> identifique e marque, corrija a causa e não esconda a falha com repetição indiscriminada.</li>
+  </ul>
+  <pre><code>- script: dotnet test --collect:"XPlat Code Coverage" --logger trx
+- task: PublishTestResults@2
+  condition: succeededOrFailed()
+  inputs:
+    testResultsFormat: VSTest
+    testResultsFiles: '**/*.trx'
+- task: PublishCodeCoverageResults@2
+  inputs:
+    summaryFileLocation: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'</code></pre>
+
+  <h2 id="d3-3">3. Escolha da ferramenta, agentes e runners</h2>
+  <div class="tbl"><table>
+    <tr><th>Cenário</th><th>Escolha</th></tr>
+    <tr><td>Código no GitHub, comunidade de actions, deploy no Azure</td><td><b>GitHub Actions</b> (com OIDC)</td></tr>
+    <tr><td>Código no Azure Repos, Boards, Test Plans e releases com checks</td><td><b>Azure Pipelines</b></td></tr>
+    <tr><td>Código no GitHub, mas ambientes e bibliotecas já em Azure Pipelines</td><td>Azure Pipelines com o <b>aplicativo Azure Pipelines</b> no GitHub e service connection do GitHub</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Infraestrutura de execução</th><th>Quando usar</th><th>Pontos de atenção</th></tr>
+    <tr><td><b>Microsoft-hosted</b> (Azure Pipelines) e <b>GitHub-hosted</b></td><td>Padrão: sem manutenção, VM limpa por job</td><td>Fora da sua rede; minutos e jobs paralelos limitados pelo plano</td></tr>
+    <tr><td><b>Self-hosted</b> (agente ou runner)</td><td>Rede privada, hardware ou ferramentas específicas, cache persistente</td><td>Você cuida de patches, segurança e escala; só <b>conexões de saída</b> (HTTPS 443)</td></tr>
+    <tr><td><b>Scale set agents</b> (VMSS)</td><td>Controle da imagem e escala automática por demanda</td><td>Você gerencia a imagem (Packer, Azure Image Builder) e o VMSS</td></tr>
+    <tr><td><b>Managed DevOps Pools</b></td><td>Agentes gerenciados na sua assinatura e rede virtual, com escala</td><td>Menos operação que VMSS; configurações de imagem e de pool</td></tr>
+    <tr><td><b>ARC</b> (Actions Runner Controller)</td><td>Runners efêmeros em Kubernetes</td><td>Cluster para operar</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Licenças:</b> jobs paralelos limitam a concorrência no Azure Pipelines (Microsoft-hosted e self-hosted são contados em separado); no GitHub, os minutos dependem do plano, e repositórios públicos têm runners hospedados sem consumo de cota.</li>
+    <li><b>Agente self-hosted:</b> <code>./config.sh --unattended --url https://dev.azure.com/org --auth pat --token ... --pool Default --agent nome --acceptTeeEula</code> e <code>./run.sh</code>. Direcione com <code>pool: { name: Default, demands: [Agent.Name -equals nome] }</code>.</li>
+    <li><b>Runner self-hosted:</b> <code>./config.sh --url https://github.com/org/repo --token ... --labels lab --ephemeral</code> e <code>runs-on: [self-hosted, lab]</code>. <b>Nunca</b> em repositório público: PRs de fork executariam código na sua rede. Runners efêmeros ou JIT evitam resíduos entre jobs.</li>
+    <li><b>Integração GitHub e Azure Pipelines:</b> o pipeline YAML usa <code>trigger:</code> e <code>pr:</code> para repositórios do GitHub; segredos não vão a PRs de forks por padrão.</li>
+    <li><b>Cenários complexos:</b> pipelines híbridos (nuvem mais agentes on-premises), imagens de VM personalizadas (VM templates) para os agentes, e pools separados por requisito.</li>
+  </ul>
+
+  <h2 id="d3-4">4. Azure Pipelines em YAML</h2>
+  <div class="tbl"><table>
+    <tr><th>Elemento</th><th>Detalhes</th></tr>
+    <tr><td><b>Triggers</b></td><td><code>trigger</code> (CI, com <code>branches</code>, <code>paths</code>, <code>tags</code>, <code>batch</code>), <code>pr</code> (só GitHub/Bitbucket), <code>schedules</code> com <code>cron</code> (UTC; <code>always: true</code> roda sem mudanças), <code>resources.pipelines</code> com <code>trigger</code></td></tr>
+    <tr><td><b>Estrutura</b></td><td><code>stages</code> &gt; <code>jobs</code> &gt; <code>steps</code>. Estágios rodam em sequência; use <code>dependsOn: []</code> para paralelo. <code>condition</code>: <code>succeeded()</code> (padrão), <code>failed()</code>, <code>always()</code>, <code>succeededOrFailed()</code></td></tr>
+    <tr><td><b>Paralelismo</b></td><td><code>strategy: matrix</code>, <code>maxParallel</code>, <code>parallel</code>; jobs independentes rodam em paralelo se houver jobs paralelos livres</td></tr>
+    <tr><td><b>Variáveis</b></td><td>Macro <code>$(x)</code> (antes da task), template <code>${{ }}</code> (compilação), runtime <code>$[ ]</code>. Segredo não vai ao ambiente do script: mapeie com <code>env:</code>. Saída entre jobs: <code>isOutput=true</code> + <code>dependencies.job.outputs['step.var']</code></td></tr>
+    <tr><td><b>Reuso</b></td><td><b>Templates</b> de steps, jobs, stages e variáveis (com parâmetros), de outro repositório via <code>resources.repositories</code>; <code>extends</code> com check <b>Required template</b>; <b>variable groups</b> (inclusive vinculados ao Key Vault). <b>Task groups</b> existem só no editor clássico</td></tr>
+    <tr><td><b>Environments</b></td><td><code>deployment</code> job com <code>environment:</code>; checks e aprovações são avaliados <b>antes</b> do estágio; recursos de Kubernetes e de VM; estratégias <code>runOnce</code>, <code>rolling</code> (VMs) e <code>canary</code></td></tr>
+    <tr><td><b>Resiliência</b></td><td><code>retryCountOnTaskFailure</code>, <code>timeoutInMinutes</code>, <code>continueOnError</code>; no Exclusive lock, <code>lockBehavior: sequential</code> enfileira execuções</td></tr>
+  </table></div>
+  <pre><code>trigger:
+  branches:
+    include: [main]
+  paths:
+    exclude: [docs/*]
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: vg-prod
+
+stages:
+  - stage: Build
+    jobs:
+      - job: Compilar
+        steps:
+          - template: templates/build-steps.yml
+            parameters:
+              configuracao: Release
+          - publish: $(Build.ArtifactStagingDirectory)
+            artifact: drop
+  - stage: Deploy
+    dependsOn: Build
+    condition: succeeded()
+    jobs:
+      - deployment: Producao
+        environment: prod
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - download: current
+                  artifact: drop
+                - script: ./deploy.sh
+                  env:
+                    TOKEN: $(token)</code></pre>
+  <pre><code># Deploy rolling em VMs de um environment
+- deployment: Web
+  environment:
+    name: prod
+    resourceType: VirtualMachine
+  strategy:
+    rolling:
+      maxParallel: 1
+      deploy:
+        steps:
+          - script: ./atualizar.sh
+
+# Canary em Kubernetes (outro deployment job)
+- deployment: Api
+  environment: aks-prod.default
+  strategy:
+    canary:
+      increments: [10, 20]
+      deploy:
+        steps:
+          - script: echo implantar</code></pre>
+
+  <h2 id="d3-5">5. GitHub Actions</h2>
+  <ul>
+    <li><b>Estrutura:</b> workflow (<code>.github/workflows/*.yml</code>) &gt; jobs &gt; steps. Jobs rodam em paralelo; <code>needs:</code> cria dependência. <code>runs-on</code> escolhe o runner.</li>
+    <li><b>Eventos:</b> <code>push</code> e <code>pull_request</code> (com <code>branches</code>, <code>paths</code>, <code>tags</code>), <code>schedule</code> (cron, UTC), <code>workflow_dispatch</code> (manual, com inputs), <code>workflow_call</code> (reutilizável), <code>workflow_run</code>, <code>release</code>, <code>repository_dispatch</code>.</li>
+    <li><b>Matriz:</b> <code>strategy.matrix</code> gera combinações; <code>fail-fast: false</code> mantém as outras; <code>max-parallel</code> limita; <code>include</code> e <code>exclude</code> ajustam.</li>
+    <li><b>Cache:</b> <code>actions/cache@v4</code> com <code>key</code> (use <code>hashFiles</code>) e <code>restore-keys</code>, ou o cache embutido de <code>setup-node</code>.</li>
+    <li><b>Artefatos:</b> <code>upload-artifact@v4</code> e <code>download-artifact@v4</code> passam arquivos entre jobs; retenção padrão de 90 dias, ajustável com <code>retention-days</code>.</li>
+    <li><b>Reuso:</b> <b>workflows reutilizáveis</b> (<code>on: workflow_call</code>, chamados com <code>jobs.id.uses</code>, <code>with</code> e <code>secrets</code> ou <code>secrets: inherit</code>) e <b>composite actions</b> (<code>runs: using: composite</code>).</li>
+    <li><b>Ambientes:</b> <code>environment:</code> aplica required reviewers, wait timer, restrição de branches e secrets e variáveis próprios.</li>
+    <li><b>Concorrência:</b> <code>concurrency: { group, cancel-in-progress }</code> evita deploys simultâneos ou execuções obsoletas.</li>
+    <li><b>Permissões:</b> <code>permissions:</code> restringe o <code>GITHUB_TOKEN</code> (mínimo no topo, elevação por job). Eventos criados pelo <code>GITHUB_TOKEN</code> não disparam novos workflows (exceto <code>workflow_dispatch</code> e <code>repository_dispatch</code>).</li>
+    <li><b>Outras opções:</b> <code>container:</code> e <code>services:</code> por job; <code>if:</code> com <code>success()</code>, <code>failure()</code>, <code>always()</code> e <code>cancelled()</code>; <code>timeout-minutes</code>.</li>
+  </ul>
+  <pre><code>name: ci
+on:
+  push:
+    branches: [main]
+    paths: ['src/**']
+  pull_request:
+    branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: teste
+        ports: ['5432:5432']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit</code></pre>
+
+  <h2 id="d3-6">6. Estratégias de deployment</h2>
+  <div class="tbl"><table>
+    <tr><th>Estratégia</th><th>Como funciona</th><th>Ferramenta típica</th></tr>
+    <tr><td><b>Blue-green</b></td><td>Dois ambientes idênticos; troca-se o tráfego de uma vez; rollback é trocar de volta</td><td>Slots do App Service (<b>Standard ou superior</b>), Front Door, Traffic Manager</td></tr>
+    <tr><td><b>Canary</b></td><td>Pequena fração do tráfego vai para a nova versão e cresce se estiver saudável</td><td>Roteamento entre slots (<code>az webapp traffic-routing set --distribution staging=10</code>), <code>canary</code> no deployment job, Kubernetes</td></tr>
+    <tr><td><b>Ring</b></td><td>Anéis de usuários de risco crescente (internos, early adopters, todos), com validação entre eles</td><td>Estágios por anel, feature flags com targeting</td></tr>
+    <tr><td><b>Progressive exposure</b></td><td>Termo guarda-chuva: canary, ring e flags</td><td>Telemetria decide avançar</td></tr>
+    <tr><td><b>Feature flags</b></td><td>Desacoplam deploy de release: código vai desligado e é ligado por filtro</td><td>Azure App Configuration (Feature Manager)</td></tr>
+    <tr><td><b>A/B testing</b></td><td>Variantes para grupos distintos e comparação de uma métrica de negócio</td><td>Flags com variantes e telemetria</td></tr>
+    <tr><td><b>Rolling</b></td><td>Atualiza em lotes, mantendo capacidade</td><td>VMSS, Kubernetes, <code>rolling</code> no deployment job</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Ordem entre dependências:</b> <code>dependsOn</code> entre estágios (infraestrutura, banco, API, front) e check <b>Exclusive lock</b> para impedir deploys simultâneos no mesmo ambiente. Dependências entre pipelines: <code>resources.pipelines</code>.</li>
+    <li><b>Minimizar downtime:</b> load balancer com health probe e drenagem, deploy rolling, slots com <i>warm-up</i> e swap (preserva a versão anterior no slot); swap com preview em duas fases; <i>slot settings</i> ficam no slot.</li>
+    <li><b>Hotfix:</b> branch a partir do código em produção (tag ou branch de release), correção mínima, pipeline com gates essenciais, deploy e <b>retorno à <code>main</code></b> por merge ou cherry-pick.</li>
+    <li><b>Resiliência do deploy:</b> retentativas em falhas transitórias (<code>retryCountOnTaskFailure</code>), verificações de saúde após o deploy, rollback automático (swap de volta, redeploy do artefato anterior, <code>on: failure</code> nos ganchos do deployment job).</li>
+    <li><b>Feature flags no App Configuration:</b> tipos de filtro <code>Microsoft.Percentage</code>, <code>Microsoft.Targeting</code> (usuários, grupos e percentual padrão) e <code>Microsoft.TimeWindow</code>. A CLI: <code>az appconfig feature set|enable|disable|filter add</code>.</li>
+    <li><b>Contêineres, binários e scripts:</b> <code>Docker@2</code> (<code>buildAndPush</code>), <code>KubernetesManifest@1</code>, <code>HelmDeploy@1</code>, <code>AzureWebApp@1</code> (zip), <code>AzureCLI@2</code> e <code>Bash@3</code>; no GitHub, <code>docker/build-push-action</code>, <code>azure/k8s-deploy</code>, <code>azure/webapps-deploy</code> e <code>azure/login</code>.</li>
+    <li><b>Banco de dados:</b> DACPAC (<code>SqlAzureDacpacDeployment@1</code>, <code>sqlpackage</code>) ou scripts de migração versionados (por exemplo, EF Core idempotente). Mudanças <b>compatíveis com a versão anterior</b> (expand e contract) permitem swap e rollback; backup ou ponto de restauração antes de mudanças destrutivas.</li>
+  </ul>
+  <pre><code>az webapp deployment slot create -g rg -n app --slot staging --configuration-source app
+az webapp deployment slot swap -g rg -n app --slot staging --target-slot production
+az webapp traffic-routing set -g rg -n app --distribution staging=10
+az webapp traffic-routing clear -g rg -n app</code></pre>
+
+  <h2 id="d3-7">7. Infraestrutura como código (IaC)</h2>
+  <div class="tbl"><table>
+    <tr><th>Tecnologia</th><th>Perfil</th></tr>
+    <tr><td><b>Bicep</b></td><td>DSL declarativa do Azure que compila para ARM; módulos; <code>.bicepparam</code>; novos recursos do Azure disponíveis desde o início; sem state a gerenciar</td></tr>
+    <tr><td><b>ARM templates</b></td><td>JSON declarativo; base de tudo no Azure Resource Manager</td></tr>
+    <tr><td><b>Terraform</b></td><td>Multi-provedor, com <b>state</b> (backend remoto, como Azure Storage, com lock) e <code>plan</code></td></tr>
+    <tr><td><b>Ansible, Chef e Puppet</b></td><td>Gerenciamento de configuração de servidores (Ansible é sem agente)</td></tr>
+    <tr><td><b>Azure Machine Configuration</b> e <b>Automation State Configuration</b></td><td>DSC: estado desejado no sistema operacional. Machine Configuration usa Azure Policy para auditar e aplicar; Automation State Configuration é o serviço mais antigo, com pull server</td></tr>
+    <tr><td><b>Azure Deployment Environments</b></td><td>Catálogo de templates de IaC aprovados para autoatendimento (dev center, projetos, tipos de ambiente)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Estratégia de IaC:</b> tudo em controle de código; mudanças por PR; validação (<code>az bicep build</code>/lint), <b>what-if</b> no PR e aprovação antes de aplicar; ambientes promovidos com os mesmos módulos e parâmetros diferentes; identidade com menor privilégio e sem segredo (OIDC); detecção de <i>drift</i>.</li>
+    <li><b>Modos de implantação ARM/Bicep:</b> <b>Incremental</b> (padrão) cria e atualiza; <b>Complete</b> remove do grupo o que não está no template.</li>
+    <li><code>az deployment group create|what-if|validate</code> (escopo de resource group); <code>az deployment sub</code> para assinatura; template specs e deployment stacks para reuso e ciclo de vida.</li>
+  </ul>
+  <pre><code>az bicep build -f main.bicep
+az deployment group what-if -g rg-prod -f main.bicep -p env=prod
+az deployment group create -g rg-prod -f main.bicep -p env=prod</code></pre>
+  <pre><code># Azure Pipelines
+- task: AzureCLI@2
+  inputs:
+    azureSubscription: sc-azure
+    scriptType: bash
+    scriptLocation: inlineScript
+    inlineScript: az deployment group create -g rg-prod -f main.bicep
+
+# GitHub Actions (job com permissions: id-token: write)
+- uses: azure/login@v2
+  with:
+    client-id: ${{ vars.AZURE_CLIENT_ID }}
+    tenant-id: ${{ vars.AZURE_TENANT_ID }}
+    subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+- run: az deployment group create -g rg-prod -f main.bicep</code></pre>
+
+  <h2 id="d3-8">8. Manutenção de pipelines</h2>
+  <ul>
+    <li><b>Saúde:</b> Azure Pipelines tem relatórios de Analytics (taxa de aprovação, duração) e análise de testes, que ajudam a achar falhas recorrentes e <b>testes instáveis</b>. No GitHub, o histórico de execuções e as métricas de uso do Actions mostram falhas e duração.</li>
+    <li><b>Otimização de tempo e custo:</b> cache (<code>Cache@2</code> com chave baseada em arquivo de lock; <code>actions/cache</code>), <code>fetchDepth</code> raso, paralelismo (jobs, matriz, fatiamento de testes), filtros de <code>paths</code>, <code>batch: true</code>, <code>cancel-in-progress</code>, imagens leves, agentes self-hosted para workloads pesados ou com cache persistente.</li>
+    <li><b>Concorrência:</b> jobs paralelos são um limite contratado; excesso de CI redundante forma fila. Ajuste a demanda antes de comprar capacidade.</li>
+    <li><b>Retenção:</b> no Azure Pipelines, política por projeto para execuções, artefatos e PRs; <b>retention lease</b> (ou reter a execução) protege execuções importantes. Feeds do Artifacts têm política de retenção por pacote. No GitHub, artefatos e logs têm retenção padrão de 90 dias, configurável.</li>
+    <li><b>Migração:</b> do editor clássico para YAML com <b>View YAML</b> (exportar) nos builds e recriação dos releases como estágios; do Azure DevOps para o GitHub, o <b>GitHub Actions Importer</b> (<code>gh actions-importer audit|forecast|dry-run|migrate</code>).</li>
+  </ul>
+  <pre><code>- task: Cache@2
+  inputs:
+    key: 'npm | "$(Agent.OS)" | package-lock.json'
+    restoreKeys: |
+      npm | "$(Agent.OS)"
+    path: $(Pipeline.Workspace)/.npm
+- script: npm ci --cache $(Pipeline.Workspace)/.npm</code></pre>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Evitar dependency confusion no feed</td><td>Bloquear versões externas do pacote interno (upstream behavior)</td></tr>
+    <tr><td>Pré-lançamento <code>1.0.0-beta.1</code> versus <code>1.0.0</code></td><td>O beta é <b>menor</b></td></tr>
+    <tr><td>Quebra de API pública no SemVer</td><td>Incrementa o <b>MAJOR</b></td></tr>
+    <tr><td>Gates de release em YAML</td><td><b>Checks</b> do environment (não há gates clássicos)</td></tr>
+    <tr><td>Task groups em YAML</td><td>Não existem: use <b>templates</b></td></tr>
+    <tr><td>Segredo não chega ao script</td><td>Mapear com <code>env:</code></td></tr>
+    <tr><td>Cron do Azure Pipelines sem mudança de código</td><td><code>always: true</code></td></tr>
+    <tr><td>Estágios rodam em paralelo?</td><td>Não por padrão: precisam de <code>dependsOn</code> explícito</td></tr>
+    <tr><td><code>rolling</code> no deployment job</td><td>Recursos de <b>VM</b>; <code>canary</code> usa <code>increments</code></td></tr>
+    <tr><td>Slots do App Service</td><td>Plano <b>Standard ou superior</b></td></tr>
+    <tr><td>Evento criado pelo <code>GITHUB_TOKEN</code></td><td>Não dispara outro workflow</td></tr>
+    <tr><td>Runner self-hosted em repositório público</td><td>Risco: PR de fork executa código na sua rede</td></tr>
+    <tr><td>Artefatos <code>upload-artifact</code> v4</td><td>Nome único por execução</td></tr>
+    <tr><td>ARM modo Complete</td><td><b>Remove</b> o que não está no template; padrão é Incremental</td></tr>
+    <tr><td>Auditar e corrigir configuração do SO via Azure Policy</td><td><b>Azure Machine Configuration</b></td></tr>
+    <tr><td>Banco novo com app antigo durante swap</td><td>Mudanças compatíveis (<b>expand e contract</b>)</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 10–15%</div>
+  <h1>Segurança e conformidade</h1>
+  <p class="lead">Quem é a identidade do pipeline e o que ela pode fazer, como guardar e usar segredos sem vazá-los, e como automatizar a varredura de código, dependências, segredos e contêineres.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Autenticação e autorização</h2>
+  <div class="tbl"><table>
+    <tr><th>Identidade</th><th>Características</th></tr>
+    <tr><td><b>Service principal</b> (Entra)</td><td>Identidade de aplicativo; autentica com segredo, certificado ou <b>credencial federada</b>. Você cuida da rotação, exceto com federação</td></tr>
+    <tr><td><b>Managed identity system-assigned</b></td><td>Criada com o recurso e excluída com ele; 1:1; sem credencial</td></tr>
+    <tr><td><b>Managed identity user-assigned</b></td><td>Recurso independente, compartilhável por vários recursos, ciclo de vida próprio</td></tr>
+    <tr><td><b>Workload identity federation</b></td><td>O pipeline troca um token OIDC por um token do Entra: sem segredo armazenado, tokens de curta duração</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Managed identity</b> serve a recursos do Azure (VM, App Service, Functions, agente self-hosted em VM). Agentes Microsoft-hosted e runners GitHub-hosted não têm identidade gerenciada sua: use federação.</li>
+    <li><b>Azure Pipelines, service connections:</b> tipos (Azure Resource Manager, GitHub, Docker Registry, Kubernetes etc.). No ARM, prefira <b>workload identity federation</b>; evite client secret. Restrinja o escopo (resource group), controle quais pipelines podem usá-la e adicione checks.</li>
+    <li><b>PAT do Azure DevOps:</b> ligado a uma pessoa, com escopos e expiração; prefira tokens do Entra (service principal ou managed identity) para automações. <b>GitHub:</b> PAT classic e fine-grained (atrelados a um usuário), <b>GitHub Apps</b> (permissões granulares, tokens de instalação de cerca de 1 hora, independentes de pessoas) e <b>GITHUB_TOKEN</b> (automático por job, escopo do repositório, expira ao fim do job).</li>
+    <li><b>Permissões no GitHub:</b> roles Read, Triage, Write, Maintain e Admin; organização com owners e members; times; <b>outside collaborators</b> com acesso por repositório. <b>Azure DevOps:</b> grupos de segurança (Readers, Contributors, Project Administrators, Project Collection Administrators), permissões Allow, Deny e herança; roles em pipelines, service connections, environments e feeds.</li>
+    <li><b>Níveis de acesso do Azure DevOps:</b> Stakeholder (gratuito, acompanhar e comentar work items), Basic (os primeiros 5 usuários são gratuitos), Basic + Test Plans e Visual Studio subscriber. Projetos e <b>teams</b>: o projeto agrupa repositórios, boards e pipelines; teams têm backlog, quadro, dashboards, area paths e iterations.</li>
+  </ul>
+
+  <h2 id="d4-2">2. Segredos, chaves e certificados nos pipelines</h2>
+  <ul>
+    <li><b>Key Vault:</b> segredos, chaves e certificados. Use <b>RBAC</b> (Key Vault Secrets User para ler, Secrets Officer para gerenciar), <b>soft delete</b> e <b>purge protection</b>. <code>AzureKeyVault@2</code> traz segredos como variáveis secretas mascaradas; variable groups podem ser vinculados ao cofre.</li>
+    <li><b>Autenticação sem segredo (OIDC):</b> no GitHub, <code>permissions: id-token: write</code> e <code>azure/login@v2</code> com <code>client-id</code>, <code>tenant-id</code> e <code>subscription-id</code>; no Entra, uma credencial federada com issuer <code>https://token.actions.githubusercontent.com</code>, audience <code>api://AzureADTokenExchange</code> e <b>subject</b> que casa com o job: <code>repo:org/repo:ref:refs/heads/main</code>, <code>repo:org/repo:environment:prod</code> ou <code>repo:org/repo:pull_request</code>. Sem casamento: erro <code>AADSTS70021</code>.</li>
+    <li><b>Azure Pipelines:</b> service connection ARM com workload identity federation (o emissor e o subject usam a organização, o projeto e o nome da conexão).</li>
+    <li><b>Secure files:</b> Library &gt; Secure files, baixados com <code>DownloadSecureFile@1</code> e usados por <code>$(nome.secureFilePath)</code>; removidos do agente no fim do job.</li>
+    <li><b>Evitar vazamento:</b> segredos não vão ao ambiente do script sem <code>env:</code>; mascare valores derivados (<code>::add-mask::</code> no GitHub, <code>issecret=true</code> no Azure Pipelines); não imprima segredos nem os passe em argumentos de linha de comando; PRs de fork não recebem secrets; cuidado com <code>pull_request_target</code> (roda com secrets no contexto da base); evite injeção de script usando <code>${{ github.event.* }}</code> direto em <code>run:</code> (passe por <code>env</code>); fixe actions por SHA; use environments e reviewers.</li>
+  </ul>
+  <pre><code>permissions:
+  id-token: write
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - run: az keyvault secret show --vault-name kv-prod -n db-pass --query value -o tsv
+        # use a saída com ::add-mask:: se precisar guardá-la em variável</code></pre>
+  <pre><code>- task: AzureKeyVault@2
+  inputs:
+    azureSubscription: sc-azure
+    KeyVaultName: kv-prod
+    SecretsFilter: 'db-pass'
+- script: ./migrar.sh
+  env:
+    DB_PASS: $(db-pass)
+- task: DownloadSecureFile@1
+  name: cert
+  inputs:
+    secureFile: assinatura.pfx</code></pre>
+
+  <h2 id="d4-3">3. Varredura de segurança e conformidade</h2>
+  <div class="tbl"><table>
+    <tr><th>Recurso</th><th>O que faz</th></tr>
+    <tr><td><b>GitHub Advanced Security</b></td><td><b>Code scanning</b> (CodeQL), <b>secret scanning</b> com <b>push protection</b>, <b>Dependabot</b> e <b>dependency review</b>. Gratuito em repositórios públicos; repositórios privados exigem licença</td></tr>
+    <tr><td><b>Dependabot alerts</b></td><td>Avisam de vulnerabilidade conhecida em dependência</td></tr>
+    <tr><td><b>Dependabot security updates</b></td><td>Abrem PR com a versão corrigida</td></tr>
+    <tr><td><b>Dependabot version updates</b></td><td>PRs periódicos conforme <code>.github/dependabot.yml</code> (npm, nuget, pip, docker, github-actions...)</td></tr>
+    <tr><td><b>Dependency review</b></td><td>Em PRs, compara dependências e pode falhar por severidade ou licença (<code>actions/dependency-review-action</code>)</td></tr>
+    <tr><td><b>GitHub Advanced Security for Azure DevOps</b></td><td>Secret scanning (com push protection), dependency scanning e code scanning (CodeQL em tasks <code>AdvancedSecurity-Codeql-Init</code>, <code>-Autobuild</code> e <code>-Analyze</code>), habilitado por repositório</td></tr>
+    <tr><td><b>Defender for Cloud: DevOps security</b></td><td>Conectores com Azure DevOps e GitHub; visão central de postura e de alertas (inclusive os do GHAS); <b>Microsoft Security DevOps</b> (action e extensão) executa analisadores de código e IaC no pipeline</td></tr>
+    <tr><td><b>Contêineres</b></td><td>Defender for Containers avalia imagens no ACR; scanners como Trivy no pipeline; CodeQL em job com <code>container:</code></td></tr>
+    <tr><td><b>Licenciamento</b></td><td>Dependency review com regras de licença; Component Governance no Azure Pipelines</td></tr>
+  </table></div>
+  <pre><code>name: codeql
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@v3</code></pre>
+  <pre><code># .github/dependabot.yml
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly</code></pre>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Sem credencial de longa duração para o Azure</td><td><b>Workload identity federation</b> (OIDC)</td></tr>
+    <tr><td>Identidade compartilhada por vários recursos</td><td><b>User-assigned</b></td></tr>
+    <tr><td>Managed identity em agente Microsoft-hosted</td><td>Não: use federação</td></tr>
+    <tr><td>Subject OIDC com <code>environment:</code></td><td><code>repo:org/repo:environment:nome</code></td></tr>
+    <tr><td>Erro <code>AADSTS70021</code></td><td>Credencial federada não casa com o subject</td></tr>
+    <tr><td>Token OIDC no job</td><td><code>permissions: id-token: write</code></td></tr>
+    <tr><td>Automação organizacional sem pessoa</td><td><b>GitHub App</b></td></tr>
+    <tr><td>Triagem de issues sem escrever código</td><td>Role <b>Triage</b></td></tr>
+    <tr><td>Parte interessada sem pagar licença</td><td>Acesso <b>Stakeholder</b></td></tr>
+    <tr><td>Valor derivado do segredo no log</td><td>Mascarar explicitamente</td></tr>
+    <tr><td>PR automático de atualização semanal</td><td>Dependabot <b>version updates</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D5 ============ -->
+<section data-view="d5" class="col" hidden>
+  <div class="eyebrow">Domínio 5 · 5–10%</div>
+  <h1>Instrumentação</h1>
+  <p class="lead">Observar o ambiente e o próprio DevOps: Azure Monitor, Application Insights e os insights de VM, contêiner, storage e rede, alertas para pipelines e GitHub e a análise de métricas, rastreamento e logs com KQL.</p>
+  <div class="bm" data-d="d5"></div>
+
+  <h2 id="d5-1">1. Monitoramento do ambiente e das ferramentas DevOps</h2>
+  <div class="tbl"><table>
+    <tr><th>Recurso</th><th>Para quê</th></tr>
+    <tr><td><b>Azure Monitor</b> (métricas e logs)</td><td>Plataforma: métricas, <b>Azure Monitor Logs</b> (Log Analytics workspace), alertas, workbooks. Regras de coleta (DCR) e <b>Azure Monitor Agent</b></td></tr>
+    <tr><td><b>Application Insights</b></td><td>APM: requisições, falhas, dependências, Application Map, Live Metrics, disponibilidade, uso. Use <b>connection string</b> e OpenTelemetry</td></tr>
+    <tr><td><b>VM insights</b></td><td>Desempenho do SO convidado (CPU, memória, disco, rede) e mapa de dependências, via Azure Monitor Agent</td></tr>
+    <tr><td><b>Container insights</b></td><td>Métricas e logs de AKS e outros clusters Kubernetes</td></tr>
+    <tr><td><b>Storage insights</b></td><td>Capacidade, latência, disponibilidade e transações de contas de armazenamento</td></tr>
+    <tr><td><b>Network Insights</b></td><td>Saúde e métricas de recursos de rede; Connection Monitor para testar conectividade</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Integração com ferramentas DevOps:</b> <b>audit streaming</b> do Azure DevOps para o Azure Monitor Logs; check de environment <b>Query Azure Monitor alerts</b>; anotações e telemetria de release; em GitHub, dados de Actions e do repositório exportados por API ou webhooks.</li>
+    <li><b>Monitoramento no GitHub:</b> aba <b>Insights</b> do repositório (Pulse, Contributors, Traffic, Commits, Code frequency, Dependency graph, Forks) e <b>Insights de Projects</b>, onde você cria gráficos (colunas, barras, linhas) escolhendo eixos e agrupamentos.</li>
+    <li><b>Alertas de eventos:</b> <b>Azure DevOps</b>: notificações por projeto, time ou usuário (por exemplo, build falhou) e <b>service hooks</b> (Teams, Slack, Webhooks, Service Bus). <b>GitHub</b>: preferências de notificação para Actions (somente falhas), aplicativos do Teams/Slack, step <code>if: failure()</code> que chama um webhook, e <code>workflow_run</code> para reagir à falha de outro workflow. <b>Azure Monitor</b>: alertas de métrica, de log e de activity log com <b>action groups</b> (e-mail, SMS, webhook, Logic App, Function).</li>
+  </ul>
+
+  <h2 id="d5-2">2. Análise de métricas, tracing e logs</h2>
+  <ul>
+    <li><b>Indicadores de infraestrutura:</b> CPU, memória, disco e rede. As métricas de plataforma do host cobrem parte; memória e disco do convidado vêm do <b>VM insights</b> (Azure Monitor Agent). Metrics Explorer para gráficos e alertas de métrica.</li>
+    <li><b>Uso e desempenho da aplicação:</b> Application Insights: tempos de resposta, taxa de falha, dependências lentas, e as ferramentas de uso (Users, Sessions, Funnels, Retention).</li>
+    <li><b>Distributed tracing:</b> <b>Application Map</b> (topologia e saúde) e <b>transaction diagnostics</b> de ponta a ponta. A correlação usa o <b>W3C Trace Context</b> (<code>traceparent</code>) e o <code>operation_Id</code>. A instrumentação atual usa <b>OpenTelemetry</b> (<code>azure-monitor-opentelemetry</code>, <code>configure_azure_monitor()</code>); o <code>service.name</code> nomeia o componente no mapa.</li>
+    <li><b>KQL básico:</b> <code>where</code>, <code>project</code>, <code>extend</code>, <code>summarize</code>, <code>bin()</code>, <code>ago()</code>, <code>top</code>/<code>take</code>, <code>order by</code>, <code>join</code>, <code>render</code>. Em Application Insights baseado em workspace, as tabelas são <code>AppRequests</code>, <code>AppExceptions</code>, <code>AppDependencies</code> e <code>AppTraces</code>.</li>
+  </ul>
+  <pre><code>AppRequests
+| where TimeGenerated > ago(24h)
+| summarize total = count(), falhas = countif(Success == false),
+            p95 = percentile(DurationMs, 95) by bin(TimeGenerated, 1h)
+| render timechart
+
+AppExceptions
+| where TimeGenerated > ago(1h)
+| summarize n = count() by ExceptionType
+| top 5 by n desc</code></pre>
+
+  <h2 id="d5-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Memória e disco do convidado da VM</td><td><b>VM insights</b> (Azure Monitor Agent)</td></tr>
+    <tr><td>Métricas e logs de AKS</td><td><b>Container insights</b></td></tr>
+    <tr><td>Topologia e saúde de dependências</td><td><b>Application Map</b></td></tr>
+    <tr><td>Auditoria do Azure DevOps com KQL</td><td><b>Audit streaming</b> para o Azure Monitor Logs</td></tr>
+    <tr><td>Receber e-mail quando o build falha</td><td>Notificação do projeto ou <b>service hook</b></td></tr>
+    <tr><td>Actions: avisar só falhas</td><td>Preferência de notificação de Actions</td></tr>
+    <tr><td>Contar falhas por hora no KQL</td><td><code>summarize count() by bin(TimeGenerated, 1h)</code></td></tr>
+    <tr><td>Ingestão por instrumentation key</td><td>Use <b>connection string</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d5"></button><span class="spacer"></span><button data-quiz="d5">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Processos e comunicação</option><option value="2">2 · Controle de código</option><option value="3" selected>3 · Pipelines de build e release</option><option value="4">4 · Segurança e conformidade</option><option value="5">5 · Instrumentação</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Azure DevOps gratuito, GitHub Free e uma assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema da prova, com Azure DevOps, GitHub, Azure CLI e YAML. A maior parte roda de graça (Azure DevOps para até 5 usuários e GitHub Free); só os labs de App Service, Key Vault, Bicep e Application Insights usam a assinatura Azure e têm limpeza no fim. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-az400</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo, nunca a da empresa, e nenhum dado ou segredo real. O plano S1 do App Service (slots) cobra por hora enquanto existir: crie, faça o lab e rode <code>az group delete -n rg-az400 --yes --no-wait</code>. Não rode runners self-hosted em repositórios públicos e revogue PATs ao terminar.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Processos</button>
+    <button class="chipbtn" data-lf="d2">2 · Código</button>
+    <button class="chipbtn" data-lf="d3">3 · Pipelines</button>
+    <button class="chipbtn" data-lf="d4">4 · Segurança</button>
+    <button class="chipbtn" data-lf="d5">5 · Instrumentação</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">A página do exame no Microsoft Learn não traz módulos de treinamento para esta certificação, então a leitura de referência aqui é a documentação de cada serviço. A parte de GitHub (Actions, rulesets, Dependabot) está nos links de “Saiba mais” de cada questão, em docs.github.com. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial, pré-requisitos e aposentadoria</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O AZ-400 (Designing and Implementing Microsoft DevOps Solutions) leva à certificação <b>Microsoft Certified: DevOps Engineer Expert</b>. As páginas oficiais do exame e da certificação exibem o aviso de que <b>o exame, a certificação e as avaliações de renovação serão aposentados em 1º de fevereiro de 2027</b>.</p>
+  <div class="note"><b>Aposentadoria:</b> de acordo com a página do exame, depois de 1/fev/2027 não será mais possível obter nem renovar a certificação. Antes de agendar, confira a página do exame no Microsoft Learn e, se for o caso, planeje a prova com folga antes da data.</div>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Público:</b> desenvolvedor ou administrador de infraestrutura com conhecimento de especialista em pessoas, processos e produtos para entregar valor continuamente. Atua em times com desenvolvedores, SREs, administradores de Azure e engenheiros de segurança.</li>
+    <li><b>Experiência esperada:</b> administrar e desenvolver no Azure, com forte conhecimento em pelo menos uma das áreas, e experiência com soluções em <b>GitHub e Azure DevOps</b>.</li>
+    <li><b>Domínios e pesos:</b> processos e comunicação (10–15%), estratégia de controle de código (10–15%), pipelines de build e release (50–55%), plano de segurança e conformidade (10–15%) e estratégia de instrumentação (5–10%).</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Atualização:</b> a versão em inglês foi atualizada em 27/jul/2026 (mudanças menores em rastreabilidade e fluxo de trabalho, varredura de segurança e conformidade, e monitoramento). Versões traduzidas são atualizadas cerca de oito semanas depois.</li>
+    <li><b>Idiomas listados na página do exame:</b> inglês, japonês, chinês simplificado e tradicional, coreano, alemão, francês, espanhol, português (Brasil) e italiano.</li>
+    <li><b>Practice assessment</b> oficial no AI Skills Navigator (<code>aka.ms/AZ400-PA</code>); a versão antiga no Microsoft Learn (<code>aka.ms/AZ400-LearnPA</code>) não é mais atualizada. Vídeo de preparação: <code>aka.ms/AZ400-ExamPrep</code>.</li>
+    <li><b>Duração e formato da prova:</b> não constam nas páginas oficiais consultadas para este material; confira ao agendar.</li>
+  </ul>
+  <h2>Pré-requisitos da certificação</h2>
+  <div class="tbl"><table>
+    <tr><th>Para receber a certificação</th><th>Detalhe</th></tr>
+    <tr><td><b>Exame</b></td><td>AZ-400</td></tr>
+    <tr><td><b>Pré-requisito</b></td><td>Ter pelo menos uma destas certificações: <b>Microsoft Certified: Azure Administrator Associate</b> ou <b>Microsoft Certified: Azure Developer Associate</b></td></tr>
+  </table></div>
+  <p class="muted" style="font-size:14px">Segundo a página oficial, a certificação lista “2 certificações” como pré-requisito e exige ao menos uma das duas acima. O exame em si pode ser feito antes; a certificação Expert só é concedida com o pré-requisito.</p>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra YAML de Azure Pipelines e de GitHub Actions, comandos e configurações.</li>
+    <li>Faça o practice assessment oficial no dia 12 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova, lembrando da data de aposentadoria.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-400" target="_blank" rel="noopener">Guia oficial de estudo do AZ-400 (Microsoft Learn, skills measured de 27/jul/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/exams/az-400/" target="_blank" rel="noopener">Página oficial do exame AZ-400</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/devops-engineer/" target="_blank" rel="noopener">Página oficial da certificação DevOps Engineer Expert</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum em questões de DevOps: a diferença entre Azure Pipelines e GitHub Actions, e entre o que parece certo e o que a plataforma realmente faz.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Vincular commit ao work item</td><td><code>AB#123</code></td></tr>
+    <tr><td>Lead time versus cycle time</td><td>Lead: do pedido; cycle: do início do trabalho</td></tr>
+    <tr><td><code>pr:</code> no Azure Repos</td><td>Não vale: <b>build validation</b> na branch policy</td></tr>
+    <tr><td>Rulesets para vários repositórios</td><td>Rulesets da <b>organização</b></td></tr>
+    <tr><td>Arquivo acima de 100 MiB no GitHub</td><td><b>Git LFS</b></td></tr>
+    <tr><td>Segredo commitado</td><td>Rotacionar e reescrever o histórico</td></tr>
+    <tr><td>Pacote interno com mesmo nome do público</td><td>Bloquear versões externas no feed</td></tr>
+    <tr><td>Views do Artifacts</td><td><code>@Local</code>, <code>@Prerelease</code>, <code>@Release</code></td></tr>
+    <tr><td>Quebra de compatibilidade no SemVer</td><td><b>MAJOR</b></td></tr>
+    <tr><td>Gates de release em YAML</td><td><b>Checks</b> do environment</td></tr>
+    <tr><td>Aprovação manual antes do estágio</td><td>Approvals no <b>environment</b></td></tr>
+    <tr><td>Task groups em YAML</td><td>Não existem: templates</td></tr>
+    <tr><td>Segredo no script</td><td><code>env:</code> explícito</td></tr>
+    <tr><td>Cron rodar sem commits</td><td><code>always: true</code></td></tr>
+    <tr><td>Estágios em paralelo</td><td><code>dependsOn</code> explícito</td></tr>
+    <tr><td>Deploy em VMs por lote</td><td><code>rolling</code> + <code>maxParallel</code></td></tr>
+    <tr><td>Canary por etapas</td><td><code>canary</code> + <code>increments</code></td></tr>
+    <tr><td>Slots de App Service</td><td>Standard ou superior; canary com <code>traffic-routing</code></td></tr>
+    <tr><td>Evento do <code>GITHUB_TOKEN</code></td><td>Não dispara workflow</td></tr>
+    <tr><td>Self-hosted em repositório público</td><td>Risco de código de fork</td></tr>
+    <tr><td>ARM Complete versus Incremental</td><td>Complete remove; Incremental é o padrão</td></tr>
+    <tr><td>Previsão de mudanças em IaC</td><td><code>what-if</code></td></tr>
+    <tr><td>Config do SO por Azure Policy</td><td>Machine Configuration</td></tr>
+    <tr><td>Azure sem segredo</td><td>OIDC / workload identity federation</td></tr>
+    <tr><td>Identidade reutilizável entre recursos</td><td>Managed identity <b>user-assigned</b></td></tr>
+    <tr><td>Erro AADSTS70021</td><td>Subject da credencial federada não casa</td></tr>
+    <tr><td>Automação sem pessoa</td><td>GitHub App</td></tr>
+    <tr><td>PR semanal de atualização</td><td>Dependabot version updates</td></tr>
+    <tr><td>Memória da VM</td><td>VM insights</td></tr>
+    <tr><td>Mapa de dependências de serviços</td><td>Application Map</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>política de branch, regra de proteção de branch</td><td>branch policy, branch protection rule</td></tr>
+    <tr><td>solicitação de pull</td><td>pull request</td></tr>
+    <tr><td>pool de agentes, agente auto-hospedado</td><td>agent pool, self-hosted agent</td></tr>
+    <tr><td>conexão de serviço</td><td>service connection</td></tr>
+    <tr><td>grupo de variáveis</td><td>variable group</td></tr>
+    <tr><td>ambiente, verificações e aprovações</td><td>environment, checks and approvals</td></tr>
+    <tr><td>fluxos de trabalho reutilizáveis</td><td>reusable workflows</td></tr>
+    <tr><td>identidade gerenciada atribuída pelo sistema ou pelo usuário</td><td>system-assigned or user-assigned managed identity</td></tr>
+    <tr><td>federação de identidade de carga de trabalho</td><td>workload identity federation</td></tr>
+    <tr><td>sinalizador de recurso</td><td>feature flag</td></tr>
+    <tr><td>infraestrutura como código</td><td>infrastructure as code (IaC)</td></tr>
+    <tr><td>rastreamento distribuído</td><td>distributed tracing</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>50–55%</b></td><td>Peso do domínio de pipelines de build e release</td></tr>
+    <tr><td class="num"><b>100 MiB</b></td><td>Tamanho de arquivo a partir do qual o GitHub bloqueia o push sem LFS</td></tr>
+    <tr><td class="num"><b>443</b></td><td>Porta de saída (HTTPS) que o agente self-hosted usa</td></tr>
+    <tr><td class="num"><b>90 dias</b></td><td>Retenção padrão de artefatos e logs no GitHub Actions</td></tr>
+    <tr><td class="num"><b>1 hora</b></td><td>Duração aproximada do token de instalação de um GitHub App</td></tr>
+    <tr><td class="num"><b>5 usuários</b></td><td>Basic gratuitos no Azure DevOps; Stakeholder é gratuito</td></tr>
+    <tr><td class="num"><b>1/fev/2027</b></td><td>Aposentadoria anunciada do exame e da certificação</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: no máximo 90 segundos por questão; marque e volte nas difíceis. Em questões de YAML, leia a indentação e os nomes de chave com calma.</li>
+    <li>Procure a palavra decisiva: <i>sem segredo</i> → OIDC ou identidade gerenciada; <i>sem downtime</i> → slots ou rolling; <i>fração do tráfego</i> → canary; <i>desacoplar release de deploy</i> → feature flag; <i>antes do estágio</i> → checks no environment; <i>mesmo conteúdo em vários pipelines</i> → template.</li>
+    <li>Descubra a plataforma da pergunta: Azure Pipelines e GitHub Actions têm sintaxes e recursos diferentes para a mesma ideia.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
