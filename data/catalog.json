@@ -2296,7 +2296,130 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-600",
-   "status": "soon"
+   "status": "available",
+   "path": "dp-600/",
+   "storageKey": "dp600-estudo-v1",
+   "exam": "Implementing Analytics Solutions Using Microsoft Fabric",
+   "description": "Manter a solução de analytics (segurança, governança, Git e deployment pipelines), preparar dados no Fabric (lakehouse, warehouse, Dataflow Gen2, SQL, KQL e DAX) e implementar modelos semânticos com Direct Lake, DAX e incremental refresh.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 13,
+    "simulados": 3,
+    "planDays": 10,
+    "planTasks": 46,
+    "labHours": 9,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Manter a solução",
+      "questions": 34
+     },
+     {
+      "id": "d2",
+      "name": "Preparar dados",
+      "questions": 60
+     },
+     {
+      "id": "d3",
+      "name": "Modelos semânticos",
+      "questions": 34
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação: trial do Fabric, workspace e controle de custo",
+      "minutes": 30,
+      "domain": "d0",
+      "cost": "Trial de 60 dias (ou capacidade F paga com pausa)"
+     },
+     {
+      "id": "l1",
+      "title": "Warehouse: RLS, CLS e máscara dinâmica",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Trial de 60 dias (consome capacidade pouco)"
+     },
+     {
+      "id": "l2",
+      "title": "Git integration com GitHub e projeto .pbip",
+      "minutes": 45,
+      "domain": "d1",
+      "cost": "Trial de 60 dias + GitHub Free"
+     },
+     {
+      "id": "l3",
+      "title": "Deployment pipeline, regras e análise de impacto",
+      "minutes": 45,
+      "domain": "d1",
+      "cost": "Trial de 60 dias"
+     },
+     {
+      "id": "l4",
+      "title": "Lakehouse: dados de exemplo, shortcut e OneLake catalog",
+      "minutes": 50,
+      "domain": "d2",
+      "cost": "Trial de 60 dias"
+     },
+     {
+      "id": "l5",
+      "title": "Dataflow Gen2: limpar duplicados e nulos com Power Query",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Trial de 60 dias"
+     },
+     {
+      "id": "l6",
+      "title": "Warehouse: esquema estrela com T-SQL, view, função e procedure",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Trial de 60 dias"
+     },
+     {
+      "id": "l7",
+      "title": "SQL analytics endpoint, visual query editor e limpeza em SQL",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Trial de 60 dias"
+     },
+     {
+      "id": "l8",
+      "title": "Eventstream, Eventhouse e KQL",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Trial de 60 dias (eventstream consome capacidade enquanto ativo)"
+     },
+     {
+      "id": "l9",
+      "title": "Modelo semântico Direct Lake e DAX query view",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Trial de 60 dias (Direct Lake exige capacidade Fabric)"
+     },
+     {
+      "id": "l10",
+      "title": "DAX: variáveis, iteradores, KEEPFILTERS, janela e funções de informação",
+      "minutes": 40,
+      "domain": "d3",
+      "cost": "Trial de 60 dias"
+     },
+     {
+      "id": "l11",
+      "title": "Calculation group, dynamic format string e field parameter",
+      "minutes": 40,
+      "domain": "d3",
+      "cost": "Trial de 60 dias + Power BI Desktop"
+     },
+     {
+      "id": "l12",
+      "title": "Incremental refresh, large format, XMLA e Performance Analyzer",
+      "minutes": 60,
+      "domain": "d3",
+      "cost": "Trial de 60 dias + Power BI Desktop"
+     }
+    ]
+   }
   },
   {
    "code": "DP-700",

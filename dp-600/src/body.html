@@ -1,0 +1,651 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">DP-600</span><span class="sub">Fabric Analytics Engineer Associate · 3 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Manter a solução<span class="done" data-done="d1"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:50%;width:10%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Preparar dados<span class="done" data-done="d2"></span></span><span class="pct">45–50%</span><span class="wbar"><i style="left:90%;width:10%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Modelos semânticos<span class="done" data-done="d3"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:50%;width:10%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–50% do exame. Conteúdo baseado no guia oficial do DP-600 (habilidades medidas em 19/out/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Fabric Analytics Engineer Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O DP-600 mede como você mantém, prepara e modela dados de analytics no Microsoft Fabric: segurança e ciclo de vida, ingestão e transformação com lakehouse, warehouse, Dataflow Gen2, SQL e KQL, e modelos semânticos com DAX e Direct Lake. O Domínio 2 (Preparar dados) pesa quase metade da prova: dê a ele o maior tempo. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>100 min</b><span>de prova, com componentes interativos possíveis</span></div>
+    <div class="fact"><b>SQL · KQL · DAX</b><span>as três linguagens de consulta que o guia exige</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>O guia atual (habilidades medidas em 19/out/2026) coloca <b>Direct Lake on OneLake versus on SQL analytics endpoint</b>, <b>Real-Time hub</b>, <b>OneLake catalog</b>, <b>.pbip</b> e <b>OneLake integration para Eventhouse e modelos semânticos</b> na lista de habilidades. Veja <a href="#relatos" style="color:var(--accent)">o que a página oficial diz sobre a prova</a>. Os labs usam o <b>trial de 60 dias do Fabric</b>: confira no Lab 0 se o seu tenant consegue iniciá-lo.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 25–30%</div>
+  <h1>Manter uma solução de analytics</h1>
+  <p class="lead">Quem pode ver e fazer o quê (workspace, item, linha, coluna, arquivo), como classificar e endossar, e como levar mudanças do desenvolvimento à produção com Git, deployment pipelines, XMLA e ativos reutilizáveis.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Controle de acesso no workspace e no item</h2>
+  <ul>
+    <li><b>Roles de workspace:</b> <b>Admin</b>, <b>Member</b>, <b>Contributor</b> e <b>Viewer</b>. Quem tem mais de uma (por grupos) fica com a mais alta. Roles podem ser dadas a pessoas, grupos de segurança, grupos do Microsoft 365 e a <b>service principals</b> do Entra (úteis para APIs).</li>
+    <li><b>Admin</b> atualiza e exclui o workspace, adiciona e remove pessoas (inclusive outros Admins) e é o único que <b>conecta o workspace a um repositório Git</b>. <b>Member</b> adiciona pessoas com role igual ou menor e permite o <b>reshare</b> de itens. <b>Contributor</b> cria e modifica itens (warehouse, pipelines, notebooks), mas não gerencia pessoas nem permite reshare. <b>Viewer</b> lê o conteúdo.</li>
+    <li><b>Permissões de item</b> (compartilhamento direto, sem role de workspace) dão acesso mais estreito. Para lakehouse e warehouse: <b>Read</b> (conectar ao item), <b>ReadData</b> (ler dados via SQL) e <b>ReadAll</b> (ler os dados do OneLake por Spark e arquivos).</li>
+    <li><b>Plano de controle × plano de dados:</b> roles de workspace e permissões de item governam o que se pode <i>fazer com o item</i> (criar, configurar, compartilhar). A leitura fina dos dados (pasta, tabela, linha, coluna) é do plano de dados: <b>OneLake security</b>, SQL e modelo semântico.</li>
+    <li>Princípio do menor privilégio: para um analista que só consulta um warehouse, compartilhe o <b>item</b> com Read e ReadData em vez de dar role de workspace.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Necessidade</th><th>Como atender</th></tr>
+    <tr><td>Engenheiro cria itens, sem gerenciar pessoas</td><td>Role <b>Contributor</b></td></tr>
+    <tr><td>Analista só consulta T-SQL de um warehouse</td><td>Compartilhar o item com <b>Read + ReadData</b></td></tr>
+    <tr><td>Cientista lê tabelas e arquivos por Spark</td><td>Compartilhar o lakehouse com <b>ReadAll</b></td></tr>
+    <tr><td>Automação por API sem usuário</td><td><b>Service principal</b> com role de workspace</td></tr>
+  </table></div>
+
+  <h2 id="d1-2">2. RLS, CLS, OLS e acesso em nível de arquivo</h2>
+  <ul>
+    <li><b>RLS no Warehouse e no SQL analytics endpoint (T-SQL):</b> predicado como <b>inline table-valued function</b> e <code>CREATE SECURITY POLICY</code> com <code>ADD FILTER PREDICATE</code>. A policy vale para <b>todos</b>, inclusive dbo e Admin do workspace; se Admin, Member e Contributor precisam ver tudo, o predicado deve permitir.</li>
+    <li><b>CLS:</b> <code>GRANT SELECT ON tabela (col1, col2) TO usuário</code>. Consultar uma coluna não concedida (inclusive com <code>SELECT *</code>) dá erro de permissão negada.</li>
+    <li><b>Dynamic data masking:</b> <code>MASKED WITH (FUNCTION = 'email()')</code>, <code>'default()'</code> e outras. Só altera o que é exibido; quem tem permissão <b>UNMASK</b> vê o valor real.</li>
+    <li><b>Modelo semântico:</b> <b>RLS</b> por role com filtros DAX (estático por valor, ou dinâmico com <code>USERPRINCIPALNAME()</code>) e <b>OLS</b> para ocultar tabelas e colunas. Valide com <i>Exibir como</i> (Desktop) ou <i>Testar como função</i> (serviço). A RLS do modelo se aplica a <b>Viewer</b>; Admin, Member e Contributor têm escrita e <b>contornam</b> o filtro.</li>
+    <li><b>OneLake security:</b> roles de dados definidas no item e escopadas a <b>pastas, tabelas, schemas, linhas e colunas</b>; é o que atende acesso em nível de <b>arquivo</b> e pasta. Confira na documentação o status atual e as limitações do recurso.</li>
+    <li><b>Direct Lake e segurança de SQL:</b> no <b>Direct Lake on SQL endpoint</b>, RLS ou CLS do SQL provocam <b>fallback para DirectQuery</b> (ou falha, se o fallback estiver desabilitado). No <b>Direct Lake on OneLake</b>, a segurança do SQL endpoint <b>não é aplicada</b>: o acesso é pelos arquivos; proteja com RLS do modelo e/ou OneLake security.</li>
+  </ul>
+  <pre><code>CREATE FUNCTION seg.fn_rls (@Vendedor AS varchar(100))
+RETURNS TABLE WITH SCHEMABINDING AS
+RETURN SELECT 1 AS permitido WHERE @Vendedor = USER_NAME();
+GO
+CREATE SECURITY POLICY seg.PoliticaVendas
+ADD FILTER PREDICATE seg.fn_rls(Vendedor) ON dbo.Vendas WITH (STATE = ON);
+
+GRANT SELECT ON dbo.Clientes (CustomerID, Nome, Email) TO [grupo-marketing];
+ALTER TABLE dbo.Clientes ALTER COLUMN Email ADD MASKED WITH (FUNCTION = 'email()');
+
+-- RLS dinâmica no modelo semântico (filtro DAX da tabela DimGerente)
+[Email] = USERPRINCIPALNAME()</code></pre>
+
+  <h2 id="d1-3">3. Sensitivity labels e endosso</h2>
+  <ul>
+    <li><b>Sensitivity labels</b> vêm do <b>Microsoft Purview Information Protection</b> e são aplicadas a itens do Fabric. Recursos: <b>herança downstream</b> (a label do item vai para os dependentes), <b>herança na criação</b> (item criado a partir de outro herda), <b>herança da fonte de dados</b>, <b>mandatory labeling</b> (não salva sem label) e <b>programmatic labeling</b> (APIs administrativas). A proteção pode acompanhar a exportação (Excel, PowerPoint, PDF).</li>
+    <li><b>Endosso</b> tem três selos: <b>Promoted</b> (qualquer pessoa com escrita no item, quando acha que está pronto para reuso), <b>Certified</b> (somente revisores autorizados pelo administrador na configuração de tenant) e <b>Master data</b> (fonte principal de um tipo de dado da organização).</li>
+    <li>Quase qualquer item do Fabric ou do Power BI pode ser endossado (exceto dashboards no caso de Promoted). Itens endossados aparecem com selo e ganham prioridade em listas e no OneLake catalog.</li>
+    <li>Label classifica e protege; endosso comunica <i>confiança e qualidade</i>. Não confunda: nenhum dos dois restringe linhas ou colunas.</li>
+  </ul>
+
+  <h2 id="d1-4">4. Controle de versão e projetos do Power BI Desktop (.pbip)</h2>
+  <ul>
+    <li><b>Git integration</b> do workspace: provedores <b>Azure DevOps</b>, <b>GitHub</b> e <b>GitHub Enterprise</b> (cloud). Só o <b>Admin</b> do workspace conecta; escolha repositório, branch e pasta.</li>
+    <li>Fluxo: alterações no workspace aparecem como <i>uncommitted</i> e saem com <b>Commit</b>; mudanças que chegaram à branch entram com <b>Update all</b>. Cada item vira uma pasta <code>&lt;nome&gt;.&lt;Tipo&gt;</code> com a definição em texto.</li>
+    <li><b>Branch por desenvolvedor:</b> cada pessoa trabalha em branch própria ligada a um workspace isolado (<i>Branch out to new workspace</i>) e promove por pull request. Git controla <b>versão</b>; deployment pipelines controlam <b>promoção entre estágios</b>: os dois se complementam.</li>
+    <li><b>Projeto do Power BI Desktop (.pbip):</b> grava o relatório e o modelo semântico em <b>pastas de arquivos de texto</b> (o modelo em <b>TMDL</b>), adequado a diff, revisão e Git, ao contrário do <b>.pbix</b> binário. O <b>TMDL view</b> do Desktop edita o modelo como código.</li>
+    <li>No warehouse, só um subconjunto de <code>ALTER TABLE</code> é suportado e há limitações ao adicionar constraints com Git integration: confira a documentação de limitações.</li>
+  </ul>
+  <pre><code>Vendas.pbip
+Vendas.Report/
+Vendas.SemanticModel/
+  definition.pbism
+  definition/          # model.tmdl, relationships.tmdl, tables/*.tmdl</code></pre>
+
+  <h2 id="d1-5">5. Deployment pipelines e análise de impacto</h2>
+  <ul>
+    <li>Um <b>deployment pipeline</b> tem estágios (tipicamente <b>Development, Test, Production</b>), cada um ligado a um workspace. O deploy <b>copia o conteúdo</b> do estágio de origem para o de destino, preservando as conexões entre os itens e aplicando as <b>deployment rules</b>.</li>
+    <li><b>Regras</b> são definidas no estágio de <b>destino</b>: <b>data source</b>, <b>parameter</b> e <b>default lakehouse</b> (conforme o tipo de item). Servem para trocar servidor, banco ou parâmetro entre ambientes sem editar o item.</li>
+    <li><b>Direct Lake on OneLake:</b> regras de data source <b>não</b> são suportadas; use <b>parâmetros M</b> e <b>parameter rules</b>. Para Direct Lake on SQL, regras de data source são suportadas.</li>
+    <li>Pipelines suportam muitos itens do Fabric (lakehouse, notebook, pipeline, Dataflow Gen2, eventstream, eventhouse, KQL database e outros) e do Power BI. Desde 12/fev/2026, modelos semânticos que não foram atualizados para o <b>Enhanced Metadata</b> deixaram de ser suportados. Um <b>deployment plan</b> opcional define a ordem e as ações antes e depois do deploy.</li>
+    <li><b>Lineage view</b> mostra dependências; <b>impact analysis</b> parte de um item (por exemplo, um lakehouse) e lista os <b>itens downstream afetados</b>, por tipo ou por workspace, e permite <b>notificar</b> as pessoas relevantes antes de uma mudança.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Quero</th><th>Use</th></tr>
+    <tr><td>Servidor diferente em Test e Prod (modelo Import)</td><td><b>Data source rule</b> ou parameter rule no destino</td></tr>
+    <tr><td>Lakehouse diferente por estágio (Direct Lake on OneLake)</td><td><b>Parâmetro M</b> + parameter rule</td></tr>
+    <tr><td>Saber o que quebra se eu mudar o lakehouse</td><td><b>Impact analysis</b></td></tr>
+    <tr><td>Histórico, diff e revisão de mudanças</td><td><b>Git integration</b> / .pbip</td></tr>
+  </table></div>
+
+  <h2 id="d1-6">6. XMLA e ativos reutilizáveis</h2>
+  <ul>
+    <li><b>Endpoint XMLA:</b> protocolo do Analysis Services pelo qual SSMS, Tabular Editor, ALM Toolkit e outros acessam o modelo semântico no serviço. Por padrão, só <b>leitura</b> está habilitada; para <b>implantar e gerenciar</b> modelos (e partições) por essas ferramentas, o administrador habilita <b>read-write</b> nas configurações da capacidade. Exige capacidade Fabric/Premium.</li>
+    <li>Com read-write, você faz deploy de modelo, gerencia partições (por exemplo, de incremental refresh) e usa scripts TMSL e TOM. Conexão no formato <code>powerbi://api.powerbi.com/v1.0/myorg/&lt;workspace&gt;</code>.</li>
+    <li><b>Template .pbit:</b> modelo, consultas e layout, <b>sem dados</b>; pede os valores dos parâmetros ao abrir. <b>.pbids:</b> JSON com a definição da conexão (sem credenciais) para abrir o Desktop já apontando para a fonte.</li>
+    <li><b>Modelo semântico compartilhado:</b> publicar uma vez (idealmente endossado) e criar relatórios em outros workspaces, com permissão <b>Build</b>, evita duplicar modelos e mantém uma só definição de métrica.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Quem conecta o workspace ao Git</td><td>Somente <b>Admin</b></td></tr>
+    <tr><td>Quem permite reshare por padrão</td><td><b>Admin e Member</b>; Contributor não</td></tr>
+    <tr><td>RLS do modelo semântico para um Contributor</td><td><b>Não se aplica</b> (escrita contorna); vale para Viewer</td></tr>
+    <tr><td>RLS de T-SQL no warehouse para o Admin do workspace</td><td><b>Se aplica</b>; o predicado precisa liberar</td></tr>
+    <tr><td>Direct Lake on SQL com RLS de SQL</td><td><b>Fallback para DirectQuery</b> (ou falha)</td></tr>
+    <tr><td>Direct Lake on OneLake com RLS de SQL</td><td>Consulta funciona e a RLS de SQL <b>não é aplicada</b></td></tr>
+    <tr><td>Selo Certified</td><td>Só revisor autorizado pelo administrador; Promoted qualquer um com escrita</td></tr>
+    <tr><td>Modo do endpoint XMLA por padrão</td><td><b>Somente leitura</b>; gravação exige habilitar read-write</td></tr>
+    <tr><td>Rebind em Direct Lake on OneLake no pipeline</td><td><b>Parâmetro M</b> e parameter rule, não data source rule</td></tr>
+    <tr><td>Formato para Git e diffs no Desktop</td><td><b>.pbip</b> (TMDL), não .pbix</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 45–50% · o mais pesado</div>
+  <h1>Preparar dados</h1>
+  <p class="lead">Conectar, descobrir e ingerir dados no OneLake, escolher o armazenamento certo, transformar com T-SQL, Power Query e PySpark, e consultar com o visual query editor, SQL, KQL e DAX. Quase metade da prova.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Conexões, OneLake catalog e Real-Time hub</h2>
+  <ul>
+    <li><b>OneLake</b> é o armazenamento único e lógico do tenant: tudo no Fabric fica em <b>Delta/Parquet</b> sobre ele. <b>OneLake catalog</b> (aba Explore) descobre lakehouses, warehouses, modelos e outros itens, com filtros por tipo, workspace, proprietário e endosso; a aba <b>Govern</b> concentra capacidades e configurações administrativas.</li>
+    <li><b>Real-Time hub</b> é o catálogo de <b>dados em movimento</b>: eventstreams, tabelas KQL, eventos do Azure e do Fabric; permite descobrir, assinar, criar eventstreams e alertas.</li>
+    <li><b>Conexões</b> (cloud connections) guardam credencial e fonte e podem ser compartilhadas entre Dataflow Gen2, pipelines e outros itens. Fonte dentro de rede privada ou local exige <b>on-premises data gateway</b> (ou virtual network data gateway para redes virtuais).</li>
+    <li>Trusted workspace access e Private Link existem para proteger acesso a armazenamento e rede; no trial, Private Link fica desativado e o trusted workspace access não é suportado.</li>
+  </ul>
+
+  <h2 id="d2-2">2. Ingerir ou acessar dados: shortcuts, mirroring, pipelines e Dataflow Gen2</h2>
+  <div class="tbl"><table>
+    <tr><th>Necessidade</th><th>Ferramenta</th></tr>
+    <tr><td>Acessar dados sem copiar (S3, ADLS Gen2, outro lakehouse)</td><td><b>Shortcut</b> do OneLake: referência virtual. Só Delta aparece como tabela em Tables; o resto fica em Files</td></tr>
+    <tr><td>Replicar continuamente um banco operacional (Azure SQL, Cosmos DB, Snowflake e outros)</td><td><b>Mirroring</b>: cópia Delta mantida em quase tempo real, sem ETL</td></tr>
+    <tr><td>Mover grandes volumes sem transformação</td><td><b>Copy data</b> (pipeline) ou <b>Copy job</b> (cópia simplificada, com modo incremental)</td></tr>
+    <tr><td>Transformação low-code com Power Query (M) e destino de dados</td><td><b>Dataflow Gen2</b></td></tr>
+    <tr><td>Transformação em código, bibliotecas, ML</td><td><b>Notebook</b> (PySpark, Python, Spark SQL)</td></tr>
+    <tr><td>Orquestrar vários passos com dependência e agenda</td><td><b>Data pipeline</b> (notebook, dataflow, stored procedure, refresh de modelo)</td></tr>
+    <tr><td>Eventos em tempo real, com transformações no-code</td><td><b>Eventstream</b> para Eventhouse, lakehouse e outros destinos</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Dataflow Gen2:</b> o resultado só vai para onde o <b>data destination</b> apontar (lakehouse, warehouse e outros). Passos são código <b>M</b>.</li>
+    <li><b>Warehouse:</b> <code>COPY INTO</code> ingere arquivos CSV ou Parquet do armazenamento; <code>INSERT ... SELECT</code> e CTAS movem dados já no OneLake.</li>
+  </ul>
+  <pre><code>df.write.format("delta").mode("overwrite").saveAsTable("vendas")    # tabela Delta gerenciada no lakehouse
+
+COPY INTO dbo.Stg_Vendas
+FROM 'https://conta.blob.core.windows.net/raw/vendas/*.csv'
+WITH (FILE_TYPE = 'CSV', FIRSTROW = 2);</code></pre>
+
+  <h2 id="d2-3">3. Escolher o armazenamento e OneLake integration</h2>
+  <div class="tbl"><table>
+    <tr><th>Cenário</th><th>Armazenamento</th></tr>
+    <tr><td>Eventos de streaming, análise interativa em alta granularidade, KQL</td><td><b>Eventhouse</b> (KQL database)</td></tr>
+    <tr><td>Data warehouse corporativo, T-SQL com transações e DML, BI governado</td><td><b>Warehouse</b></td></tr>
+    <tr><td>Big data, ML, dados não estruturados e semiestruturados, Spark</td><td><b>Lakehouse</b></td></tr>
+    <tr><td>OLTP relacional dentro do Fabric (e vetores)</td><td><b>SQL database in Fabric</b></td></tr>
+    <tr><td>NoSQL (e vetores)</td><td><b>Cosmos DB in Fabric</b></td></tr>
+  </table></div>
+  <ul>
+    <li>Todos guardam dados no OneLake em formato aberto. O <b>SQL analytics endpoint</b> do lakehouse é <b>somente leitura</b> para as tabelas (permite views, funções e procedures); DML em T-SQL é do <b>warehouse</b>, e as tabelas do lakehouse mudam por Spark.</li>
+    <li>Dentro do mesmo workspace, o warehouse consulta o lakehouse (e vice-versa) com <b>nomes de três partes</b> (<code>Item.schema.tabela</code>), sem copiar dados.</li>
+    <li><b>OneLake availability do Eventhouse:</b> cria cópia lógica em Delta dos dados do KQL database, legível por Direct Lake, lakehouse, warehouse e notebooks.</li>
+    <li><b>OneLake integration de modelos semânticos:</b> grava as tabelas em <b>Import</b> como Delta no OneLake, liberando shortcuts, SQL e notebooks sem migrar o modelo.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Views, funções e stored procedures</h2>
+  <ul>
+    <li>Warehouse e SQL analytics endpoint aceitam <b>views</b>, <b>funções</b> (incluindo <b>inline table-valued</b>) e <b>stored procedures</b>. Procedures que alteram dados só rodam no <b>warehouse</b>.</li>
+    <li><b>TVF</b> devolve tabela e entra no <code>FROM</code>; <b>procedure</b> é chamada com <code>EXEC</code> e pode ser agendada por uma atividade de <b>Stored procedure</b> ou <b>Script</b> no pipeline.</li>
+    <li><b>CTAS</b> (<code>CREATE TABLE ... AS SELECT</code>) cria e carrega a tabela de uma vez. Temp tables de sessão são suportadas.</li>
+    <li><b>Constraints:</b> <code>PRIMARY KEY</code>, <code>UNIQUE</code> e <code>FOREIGN KEY</code> só com <b>NOT ENFORCED</b> (metadado). Colunas de PK precisam ser <code>NOT NULL</code>. Só um subconjunto de <code>ALTER TABLE</code> é suportado (adicionar coluna anulável, dropar coluna, constraints NOT ENFORCED).</li>
+    <li>Uma view baseada no SQL endpoint usada em Direct Lake on SQL causa <b>fallback para DirectQuery</b>; para Direct Lake on OneLake, não se cria tabela de modelo sobre view não materializada.</li>
+  </ul>
+  <pre><code>CREATE VIEW dbo.vw_vendas_mes AS
+SELECT d.Ano, d.Mes, SUM(f.Total) AS Receita
+FROM dbo.fato_vendas f JOIN dbo.dim_data d ON d.DataId = f.DataId
+GROUP BY d.Ano, d.Mes;
+
+CREATE FUNCTION dbo.fn_vendas_regiao (@regiao varchar(20))
+RETURNS TABLE AS
+RETURN (SELECT c.Regiao, SUM(f.Total) AS Receita
+        FROM dbo.fato_vendas f JOIN dbo.dim_cliente c ON c.ClienteId = f.ClienteId
+        WHERE c.Regiao = @regiao GROUP BY c.Regiao);
+
+CREATE PROCEDURE dbo.sp_recarrega AS
+BEGIN
+  DROP TABLE IF EXISTS dbo.vendas_resumo;
+  CREATE TABLE dbo.vendas_resumo AS SELECT * FROM dbo.vw_vendas_mes;
+END;</code></pre>
+
+  <h2 id="d2-5">5. Esquema estrela, desnormalização e enriquecimento</h2>
+  <ul>
+    <li><b>Esquema estrela:</b> uma <b>fato</b> (medidas numéricas e chaves) ligada a <b>dimensões</b> descritivas por chaves. Desnormalize hierarquias (produto, subcategoria, categoria) em uma dimensão para reduzir junções (de <i>snowflake</i> para <i>star</i>).</li>
+    <li><b>Chaves substitutas</b> e <b>SCD tipo 2</b> (nova linha por mudança, com início, fim e flag de linha atual) preservam histórico; o tipo 1 sobrescreve.</li>
+    <li><b>Dimensão de data</b> contínua, sem lacunas, marcada como tabela de datas: pré-requisito de inteligência de tempo.</li>
+    <li><b>Enriquecer:</b> colunas derivadas (<code>withColumn</code> no PySpark, coluna condicional ou calculada no Power Query, expressões no SQL) e novas tabelas (junções com tabelas de referência, <b>Merge</b> no Power Query).</li>
+    <li>Fatos e dimensões ficam melhor em Delta com tipos adequados (inteiros em vez de texto), o que melhora compressão e desempenho no Direct Lake.</li>
+  </ul>
+  <pre><code>from pyspark.sql import functions as F
+df = df.withColumn("Margem", F.col("Receita") - F.col("Custo"))
+dim_data = (spark.sql("SELECT explode(sequence(to_date('2025-01-01'), to_date('2026-12-31'), interval 1 day)) AS Data")
+            .withColumn("DataId", F.date_format("Data", "yyyyMMdd").cast("int"))
+            .withColumn("Ano", F.year("Data")))</code></pre>
+
+  <h2 id="d2-6">6. Agregar, juntar, duplicados, nulos, tipos e filtros</h2>
+  <div class="tbl"><table>
+    <tr><th>Tarefa</th><th>T-SQL</th><th>PySpark</th><th>Power Query (M)</th></tr>
+    <tr><td>Agregar</td><td><code>GROUP BY</code> + <code>HAVING</code></td><td><code>df.groupBy("r").agg(F.sum("v"))</code></td><td><code>Table.Group</code></td></tr>
+    <tr><td>Juntar</td><td><code>JOIN</code> (left, inner, anti)</td><td><code>df.join(o, "k", "left")</code></td><td><code>Table.NestedJoin</code> (Merge)</td></tr>
+    <tr><td>Empilhar</td><td><code>UNION ALL</code></td><td><code>df.union(o)</code></td><td><code>Table.Combine</code> (Append)</td></tr>
+    <tr><td>Duplicados</td><td><code>ROW_NUMBER() OVER (PARTITION BY ...)</code> = 1</td><td><code>df.dropDuplicates(["k"])</code></td><td><code>Table.Distinct(t, {"k"})</code></td></tr>
+    <tr><td>Nulos</td><td><code>COALESCE</code>, <code>ISNULL</code></td><td><code>df.fillna({"c": 0})</code>, <code>dropna</code></td><td><code>Table.ReplaceValue</code></td></tr>
+    <tr><td>Tipos</td><td><code>CAST</code>, <code>TRY_CAST</code> (NULL em falha)</td><td><code>.cast("int")</code></td><td><code>Table.TransformColumnTypes</code></td></tr>
+    <tr><td>Filtrar</td><td><code>WHERE</code> (antes de agrupar)</td><td><code>df.filter(...)</code></td><td><code>Table.SelectRows</code></td></tr>
+  </table></div>
+  <ul>
+    <li><b>Anti-join:</b> <code>LEFT JOIN ... WHERE d.chave IS NULL</code> (no M, <code>JoinKind.LeftAnti</code>). <b>Merge</b> combina colunas por chave; <b>Append</b> empilha linhas.</li>
+    <li><b>Filtro sargable:</b> compare a coluna a um intervalo (<code>Data &gt;= '2026-01-01' AND Data &lt; '2027-01-01'</code>) em vez de aplicar função à coluna.</li>
+    <li>Prefira transformar uma vez, no armazenamento (Spark, T-SQL, dataflow), e deixar o modelo consumir Delta limpo; no Power Query, filtros no início favorecem <b>query folding</b>.</li>
+  </ul>
+  <pre><code>WITH ranq AS (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY ClienteId ORDER BY AtualizadoEm DESC) AS rn
+  FROM dbo.stg_cliente)
+SELECT ClienteId, Nome, COALESCE(Desconto, 0) AS Desconto FROM ranq WHERE rn = 1;
+
+SELECT TRY_CAST(ValorTexto AS decimal(18,2)) AS Valor FROM dbo.stg_lancamentos;
+
+let
+  Unico = Table.Distinct(Fonte, {"ClienteId"}),
+  Sem0 = Table.ReplaceValue(Unico, null, 0, Replacer.ReplaceValue, {"Desconto"}),
+  Junto = Table.NestedJoin(Sem0, {"Regiao"}, Regioes, {"Regiao"}, "R", JoinKind.LeftOuter)
+in Junto</code></pre>
+
+  <h2 id="d2-7">7. Visual query editor e SQL</h2>
+  <ul>
+    <li><b>Visual query editor</b> (warehouse e SQL analytics endpoint): consultas sem código, com <b>Merge</b>, <b>Group by</b> e filtros; <b>View SQL</b> mostra o T-SQL gerado e <b>Save as view</b> cria uma view com o SQL. Os resultados podem ir para o Excel ou para um relatório.</li>
+    <li><b>SQL analytics endpoint:</b> use para ler e criar views, funções e procedures sobre tabelas Delta do lakehouse; não para DML nas tabelas.</li>
+    <li><b>Funções de janela:</b> <code>SUM(x) OVER (PARTITION BY c ORDER BY d ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)</code> para acumulados; <code>ROW_NUMBER</code>, <code>RANK</code> e <code>LAG</code> para ranking e comparação com linha anterior.</li>
+    <li><b>CTE</b> (<code>WITH</code>) organiza consultas longas em etapas nomeadas.</li>
+  </ul>
+
+  <h2 id="d2-8">8. KQL</h2>
+  <ul>
+    <li>KQL encadeia operadores com pipe (<code>|</code>), do dado ao resultado. Roda em KQL databases (Eventhouse) por <b>KQL queryset</b>.</li>
+    <li><code>where</code> filtra; <code>project</code> escolhe colunas; <code>extend</code> cria colunas mantendo as demais; <code>summarize ... by</code> agrega; <code>bin()</code> agrupa por intervalo; <code>top n by x desc</code> ordena e limita; <code>take n</code> devolve linhas <b>arbitrárias</b>.</li>
+    <li><b>join:</b> o tipo <b>padrão é <code>innerunique</code></b> (deduplica as chaves da esquerda); use <code>kind=inner</code> para o comportamento relacional comum. <code>dcount()</code> é aproximado; <code>count_distinct()</code> é exato.</li>
+    <li><code>has</code> é mais rápido que <code>contains</code> (busca por termo). <code>render timechart</code> plota séries temporais. <code>getschema</code> mostra colunas e tipos.</li>
+    <li>Com <b>OneLake availability</b>, a mesma tabela também aparece como Delta para SQL, Spark e Direct Lake.</li>
+  </ul>
+  <pre><code>Eventos
+| where Timestamp > ago(1d)
+| summarize Total = count(), Usuarios = dcount(UserId) by bin(Timestamp, 1h), Tipo
+| top 5 by Total desc
+
+Pedidos
+| join kind=inner (Clientes) on ClienteId
+| extend Liquido = Valor - Desconto
+| project PedidoId, Nome, Liquido</code></pre>
+
+  <h2 id="d2-9">9. DAX para consulta</h2>
+  <ul>
+    <li>No <b>DAX query view</b> (Desktop e web), uma consulta começa com <code>EVALUATE</code> e devolve uma tabela. A ordem do resultado só é garantida com <code>ORDER BY</code>.</li>
+    <li><code>SUMMARIZECOLUMNS</code> agrupa e avalia expressões nomeadas por grupo; para adicionar colunas calculadas prefira <code>ADDCOLUMNS(SUMMARIZE(...), "col", expr)</code> em vez de expressões dentro do <code>SUMMARIZE</code>.</li>
+    <li><code>DEFINE MEASURE Tabela[Nome] = expressão</code> testa medidas sem alterar o modelo; <code>TOPN(n, tabela, expressão, DESC)</code> devolve os n maiores; <code>FILTER</code> e <code>CALCULATETABLE</code> restringem tabelas.</li>
+    <li><code>INFO.TABLES()</code>, <code>INFO.COLUMNS()</code> e <code>INFO.MEASURES()</code> expõem metadados do modelo; <code>INFO.STORAGETABLECOLUMNSEGMENTS()</code> mostra residência em memória no Direct Lake.</li>
+    <li>O <b>Performance Analyzer</b> permite copiar a consulta DAX de um visual para rodar e depurar no DAX query view.</li>
+  </ul>
+  <pre><code>DEFINE
+  MEASURE Vendas[Margem] = SUM(Vendas[Receita]) - SUM(Vendas[Custo])
+EVALUATE
+TOPN(5, ADDCOLUMNS(SUMMARIZE(Vendas, Produto[Categoria]), "Margem", [Margem]), [Margem], DESC)
+ORDER BY [Margem] DESC</code></pre>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Ler dados externos sem copiar</td><td><b>Shortcut</b> (referência), não cópia</td></tr>
+    <tr><td>Réplica contínua de banco operacional</td><td><b>Mirroring</b></td></tr>
+    <tr><td>DML em T-SQL em tabela do lakehouse pelo SQL endpoint</td><td><b>Não</b>: endpoint é somente leitura; use warehouse ou Spark</td></tr>
+    <tr><td>Constraints do warehouse</td><td>Só <b>NOT ENFORCED</b>; PK exige coluna NOT NULL</td></tr>
+    <tr><td>Streaming + KQL</td><td><b>Eventhouse</b>; Delta via OneLake availability</td></tr>
+    <tr><td>Query T-SQL entre lakehouse e warehouse do workspace</td><td>Nome de <b>três partes</b></td></tr>
+    <tr><td>Join padrão do KQL</td><td><b>innerunique</b></td></tr>
+    <tr><td><code>take</code> × <code>top</code> no KQL</td><td><code>take</code> é arbitrário; <code>top ... by</code> ordena</td></tr>
+    <tr><td>Conversão que não deve falhar a carga</td><td><code>TRY_CAST</code></td></tr>
+    <tr><td>Ordem do resultado de EVALUATE</td><td>Só com <code>ORDER BY</code></td></tr>
+    <tr><td>Merge × Append no Power Query</td><td>Merge junta <b>colunas</b>; Append empilha <b>linhas</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 25–30%</div>
+  <h1>Implementar e gerenciar modelos semânticos</h1>
+  <p class="lead">Escolher o storage mode, desenhar o esquema estrela e os relacionamentos, escrever DAX avançado, usar calculation groups e field parameters, trabalhar com modelos grandes e compostos, e otimizar o desempenho, inclusive com Direct Lake e incremental refresh.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Storage mode</h2>
+  <div class="tbl"><table>
+    <tr><th>Modo</th><th>Como funciona</th><th>Use quando</th></tr>
+    <tr><td><b>Import</b></td><td>Copia os dados para a memória (VertiPaq); precisa de refresh</td><td>Melhor desempenho, qualquer conector, Power Query no modelo</td></tr>
+    <tr><td><b>DirectQuery</b></td><td>Envia a consulta à fonte a cada interação</td><td>Dados muito grandes ou muito atuais, sem cópia</td></tr>
+    <tr><td><b>Dual</b></td><td>Se comporta como Import ou DirectQuery conforme a consulta</td><td>Dimensões em modelo composto com fato em DirectQuery</td></tr>
+    <tr><td><b>Direct Lake</b></td><td>Lê colunas de tabelas Delta do OneLake sob demanda; refresh = <b>framing</b> (só metadados)</td><td>Lakehouse e warehouse grandes, desempenho próximo ao Import sem cópia</td></tr>
+  </table></div>
+  <ul>
+    <li>Storage mode é <b>propriedade da tabela</b>; um modelo com tabelas de modos diferentes é um <b>modelo composto</b>.</li>
+    <li>Import e Direct Lake são processados pelo VertiPaq; DirectQuery depende da fonte. Direct Lake exige <b>capacidade Fabric</b> (SKUs F), enquanto Import e DirectQuery funcionam com qualquer licença Fabric ou Power BI.</li>
+    <li>Preparação de dados no Direct Lake acontece a montante (Spark, T-SQL, dataflows, pipelines). Se o autor não puder alterar a fonte, tabelas Import com Power Query complementam o modelo.</li>
+  </ul>
+
+  <h2 id="d3-2">2. Esquema estrela e relacionamentos</h2>
+  <ul>
+    <li>Modele <b>fato no centro</b> e dimensões ao redor, relacionamentos <b>um-para-muitos</b> da dimensão para a fato, <b>filtro em direção única</b>. Oculte chaves estrangeiras e use <i>sort by column</i> quando preciso.</li>
+    <li><b>Muitos-para-muitos:</b> prefira uma <b>tabela de ponte (bridge)</b> com dois relacionamentos 1:N (como cliente e conta). O tipo muitos-para-muitos nativo existe, mas exige atenção à ambiguidade.</li>
+    <li><b>Role-playing dimension:</b> uma dimensão de data usada por várias colunas de data da fato. Só um relacionamento fica ativo; os demais são acionados em medidas com <code>USERELATIONSHIP</code>.</li>
+    <li><b>Filtro bidirecional</b> amplia caminhos e gera ambiguidade e lentidão. Use apenas onde necessário (ou <code>CROSSFILTER</code> na medida). Evite relacionar fato com fato: use dimensões compartilhadas.</li>
+    <li><b>Direct Lake:</b> tipos de dados das colunas relacionadas devem coincidir e o lado <b>um</b> deve ter valores <b>únicos</b>; duplicatas fazem a consulta falhar. Tabela de datas própria marcada como date table é suportada.</li>
+  </ul>
+  <pre><code>Receita por Entrega =
+CALCULATE([Receita], USERELATIONSHIP(Vendas[DataEntrega], 'Date'[Data]))</code></pre>
+
+  <h2 id="d3-3">3. DAX: variáveis, iteradores, filtros, janela e informação</h2>
+  <ul>
+    <li><b>Variáveis</b> (<code>VAR ... RETURN</code>): avaliadas <b>uma vez</b> no contexto em que são definidas, reutilizáveis e mais legíveis.</li>
+    <li><b>Iteradores</b> (<code>SUMX</code>, <code>AVERAGEX</code>, <code>MAXX</code>, <code>RANKX</code>) avaliam uma expressão por linha: <code>SUMX(Vendas, Vendas[Qtd] * Vendas[Preco])</code>. <code>SUM</code> aceita só uma coluna.</li>
+    <li><b>CALCULATE</b> altera o contexto de filtro. Um argumento booleano <b>substitui</b> o filtro existente na coluna; <code>KEEPFILTERS</code> faz a <b>interseção</b>; <code>REMOVEFILTERS</code> e <code>ALL</code> retiram filtros. Prefira predicados de coluna a <code>FILTER</code> sobre a tabela inteira.</li>
+    <li><b>Funções de janela:</b> <code>OFFSET</code>, <code>INDEX</code>, <code>WINDOW</code>, <code>RANK</code> e <code>ROWNUMBER</code>, com <code>ORDERBY</code>, <code>PARTITIONBY</code> e <code>MATCHBY</code>. Exemplo: mês anterior com <code>OFFSET(-1, ...)</code>.</li>
+    <li><b>Funções de informação e escopo:</b> <code>ISINSCOPE</code> (nível atual da hierarquia), <code>ISFILTERED</code>, <code>HASONEVALUE</code>, <code>SELECTEDVALUE(coluna, alternativa)</code>, <code>ISBLANK</code>, <code>USERPRINCIPALNAME</code>. <code>DIVIDE</code> trata divisão por zero.</li>
+    <li><b>Inteligência de tempo</b> (<code>SAMEPERIODLASTYEAR</code>, <code>DATESYTD</code>, <code>TOTALYTD</code>, <code>DATEADD</code>) exige tabela de datas contínua, marcada e relacionada.</li>
+  </ul>
+  <pre><code>Margem % =
+VAR Rec = [Receita]
+VAR Custo = SUMX(Vendas, Vendas[Qtd] * RELATED(Produto[Custo]))
+RETURN DIVIDE(Rec - Custo, Rec)
+
+Receita Mes Anterior =
+CALCULATE([Receita],
+  OFFSET(-1, ALLSELECTED('Date'[AnoMes]), ORDERBY('Date'[AnoMes], ASC)))
+
+Posicao = RANKX(ALL(Produto[Nome]), [Receita], , DESC, DENSE)
+So Produto = IF(ISINSCOPE(Produto[Nome]), [Receita])
+Azul no contexto = CALCULATE([Receita], KEEPFILTERS(Produto[Cor] = "Azul"))</code></pre>
+
+  <h2 id="d3-4">4. Calculation groups, dynamic format strings e field parameters</h2>
+  <ul>
+    <li><b>Calculation group:</b> tabela especial cujos <b>itens</b> modificam qualquer medida do contexto com <code>SELECTEDMEASURE()</code>. Resolve a explosão de medidas (YTD, ano anterior, variação para todas as métricas). A propriedade <b>precedence</b> define a ordem quando há mais de um grupo.</li>
+    <li><b>Dynamic format string:</b> expressão DAX que devolve a <b>string de formato</b> de uma medida (ou de um item do calculation group, com <code>SELECTEDMEASUREFORMATSTRING()</code>). O valor continua numérico, ao contrário de <code>FORMAT</code>, que devolve texto.</li>
+    <li><b>Field parameters:</b> tabela calculada com <code>NAMEOF</code> que um slicer usa para <b>trocar medidas ou colunas</b> em visuais.</li>
+    <li>No Direct Lake, calculation groups, parâmetros what-if e field parameters continuam suportados, mesmo criando tabelas calculadas implícitas.</li>
+  </ul>
+  <pre><code>-- itens de Tempo[Periodo]
+Atual = SELECTEDMEASURE()
+YTD = CALCULATE(SELECTEDMEASURE(), DATESYTD('Date'[Data]))
+AnoAnterior = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR('Date'[Data]))
+
+-- dynamic format string
+IF(SELECTEDVALUE(Moeda[Codigo]) = "BRL", "R$ #,0.00", "$ #,0.00")
+
+-- field parameter
+Metrica = { ("Receita", NAMEOF('Vendas'[Receita]), 0), ("Lucro", NAMEOF('Vendas'[Lucro]), 1) }</code></pre>
+
+  <h2 id="d3-5">5. Large format e composite models</h2>
+  <ul>
+    <li><b>Large semantic model storage format:</b> o limite padrão de tamanho de um modelo é de <b>1 GB</b>; com o formato grande, em capacidade Fabric, o limite passa a ser o tamanho da capacidade (ou o máximo definido pelo administrador). Habilite nas configurações do modelo semântico. Disponível em SKUs F, P, A e PPU.</li>
+    <li><b>Modelo composto:</b> combina tabelas de modos diferentes (Import, DirectQuery, Dual, Direct Lake). Pode ser <b>estendido sobre um modelo semântico publicado</b> no Desktop, adicionando tabelas e medidas sem alterar o original.</li>
+    <li><b>Agregações definidas pelo usuário:</b> tabela Import menor que resume uma fato em DirectQuery; o motor a usa quando a consulta é satisfeita por ela (<i>Manage aggregations</i>). Não suportadas em Direct Lake.</li>
+    <li>Direct Lake on OneLake pode ser composto com tabelas Import de outras fontes; Direct Lake on SQL endpoint não combina com DirectQuery ou Dual no mesmo modelo.</li>
+  </ul>
+
+  <h2 id="d3-6">6. Desempenho de consultas, visuais e DAX</h2>
+  <ul>
+    <li><b>Performance Analyzer:</b> mede por visual o tempo de <b>consulta DAX</b>, de <b>exibição</b> e outras partes; copie a consulta para o DAX query view e depure.</li>
+    <li><b>Modelo:</b> remova colunas não usadas, reduza <b>cardinalidade</b> (separe data e hora, evite GUIDs e textos únicos), desabilite a <b>data/hora automática</b>, use tipos numéricos e esquema estrela, evite colunas calculadas pesadas.</li>
+    <li><b>DAX:</b> variáveis, predicados de coluna em vez de <code>FILTER</code> sobre tabelas, medidas em vez de colunas calculadas, evitar iteradores aninhados e relacionamentos bidirecionais sem necessidade.</li>
+    <li><b>Relatório:</b> menos visuais por página, <b>botões Aplicar</b> em slicers (query reduction), evitar visuais que retornam milhares de linhas.</li>
+    <li>No Direct Lake, o desempenho depende também da saúde das tabelas Delta (item 7).</li>
+  </ul>
+
+  <h2 id="d3-7">7. Direct Lake: fallback, refresh e qual escolher</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>Direct Lake on OneLake</th><th>Direct Lake on SQL analytics endpoint</th></tr>
+    <tr><td>Fontes</td><td>Um ou mais itens do Fabric com Delta (inclusive via shortcut)</td><td>Uma única fonte com SQL analytics endpoint</td></tr>
+    <tr><td>Fallback para DirectQuery</td><td><b>Não</b> usa o SQL endpoint</td><td><b>Sim</b>, conforme <code>DirectLakeBehavior</code></td></tr>
+    <tr><td>View do SQL endpoint</td><td>Não suportada como origem (use materialized lake view)</td><td>Suportada, mas com fallback</td></tr>
+    <tr><td>RLS/CLS do SQL endpoint</td><td>Não aplicada</td><td>Aplicada via fallback (ou falha)</td></tr>
+    <tr><td>Composto com Import</td><td>Sim</td><td>Não (no mesmo modelo, com DirectQuery ou Dual)</td></tr>
+    <tr><td>Pipeline de deployment</td><td>Parâmetros M + parameter rules</td><td>Regras de data source</td></tr>
+  </table></div>
+  <ul>
+    <li><b>DirectLakeBehavior</b> (só no on SQL endpoint): <b>Automatic</b> (padrão, fallback silencioso), <b>DirectLakeOnly</b> (falha em vez de fallback, bom no desenvolvimento) e <b>DirectQueryOnly</b> (sempre DirectQuery, para medir).</li>
+    <li><b>Fallback</b> ocorre, por exemplo, com views SQL, segurança granular do SQL ou ao exceder guardrails (arquivos Parquet, row groups, linhas por tabela conforme o SKU). No on OneLake, exceder guardrails faz o refresh falhar.</li>
+    <li><b>Refresh = framing:</b> analisa o Delta log e aponta para os arquivos mais recentes (segundos, só metadados). <b>Automatic updates</b> reenquadra quando a fonte muda. Dados são carregados sob demanda por coluna (<b>transcoding</b>); estados cold, semiwarm, warm e hot.</li>
+    <li><b>Saúde do Delta:</b> aplique <b>V-Order</b>, poucos arquivos Parquet grandes, <b>row groups</b> de 1 a 16 milhões de linhas, <code>OPTIMIZE</code> periódico, <code>VACUUM</code> sem apagar a versão enquadrada, partição de baixa cardinalidade (menos de 100 a 200 valores). <b>Overwrite</b> total invalida o <b>incremental framing</b> e causa recarga a frio; prefira append e cargas incrementais.</li>
+    <li>Direct Lake não aceita tipos Delta complexos, binary e GUID; strings até 32.764 caracteres; sem gateway. Modelo e fonte precisam estar na <b>mesma região</b>.</li>
+  </ul>
+
+  <h2 id="d3-8">8. Incremental refresh</h2>
+  <ul>
+    <li>Para tabelas <b>Import</b>: crie os parâmetros <b>RangeStart</b> e <b>RangeEnd</b> (Date/Time, nomes reservados e sensíveis a maiúsculas) e filtre a coluna de data com eles; a política define quanto <b>armazenar</b> e quanto <b>atualizar</b>.</li>
+    <li>O serviço cria partições (históricas e incrementais) no primeiro refresh e substitui os valores dos parâmetros por partição. Os parâmetros do Desktop só limitam os dados carregados localmente.</li>
+    <li>O filtro precisa fazer <b>query folding</b> para ir à fonte; sem folding, o Power BI lê tudo e filtra depois.</li>
+    <li><b>Detect data changes:</b> usa uma coluna de data/hora de auditoria <b>diferente</b> da de particionamento e atualiza só os períodos cujo valor máximo mudou.</li>
+    <li>Opcionalmente, uma <b>partição DirectQuery em tempo real</b> (hybrid table) traz os dados mais recentes. Não existe incremental refresh nem partições de modelo no Direct Lake: o particionamento é no Delta.</li>
+    <li>As partições aparecem pelo endpoint <b>XMLA</b> e podem ser gerenciadas ali (gravação exige read-write).</li>
+  </ul>
+  <pre><code>let
+  Fonte = Sql.Database("servidor", "banco"),
+  Fato = Fonte{[Schema = "dbo", Item = "Vendas"]}[Data],
+  Filtrado = Table.SelectRows(Fato, each [DataPedido] >= RangeStart and [DataPedido] &lt; RangeEnd)
+in
+  Filtrado</code></pre>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Refresh do Direct Lake</td><td><b>Framing</b>: só metadados, não cópia de dados</td></tr>
+    <tr><td>Fallback para DirectQuery</td><td>Só no Direct Lake <b>on SQL endpoint</b>; padrão <b>Automatic</b></td></tr>
+    <tr><td>Falhar em vez de fallback</td><td><code>DirectLakeOnly</code></td></tr>
+    <tr><td>Duplicata no lado um de um relacionamento no Direct Lake</td><td>A consulta <b>falha</b></td></tr>
+    <tr><td>Booleano no CALCULATE × filtro existente</td><td><b>Substitui</b>; <code>KEEPFILTERS</code> faz interseção</td></tr>
+    <tr><td>Relacionamento inativo em uma medida</td><td><code>USERELATIONSHIP</code></td></tr>
+    <tr><td>Muitos-para-muitos recomendado</td><td><b>Tabela de ponte</b> com dois 1:N</td></tr>
+    <tr><td>Formato dinâmico que preserva o número</td><td><b>Dynamic format string</b>, não <code>FORMAT</code></td></tr>
+    <tr><td>Modelo acima de 1 GB</td><td><b>Large semantic model storage format</b></td></tr>
+    <tr><td>Parâmetros do incremental refresh</td><td><code>RangeStart</code> e <code>RangeEnd</code> (Date/Time)</td></tr>
+    <tr><td>Agregações definidas pelo usuário no Direct Lake</td><td><b>Não suportadas</b></td></tr>
+    <tr><td>Carga que invalida incremental framing</td><td><b>Overwrite</b> total da tabela Delta</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Manter a solução</option><option value="2" selected>2 · Preparar dados</option><option value="3">3 · Modelos semânticos</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer em um trial do Fabric ou em uma capacidade de estudo</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema do guia, com Fabric, T-SQL, PySpark, KQL, DAX e Power BI Desktop. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 trial</b><span>60 dias de capacidade Fabric; workspaces <code>ws-dp600-*</code></span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0. O trial do Fabric dura <b>60 dias</b>, vem como capacidade F4 ou F64 e <b>não é garantido</b>: depende do tenant, da região e do histórico. Sem Copilot e sem trusted workspace access. Se não conseguir o trial, use uma assinatura Azure de estudo com uma <b>capacidade F2</b>, que cobra por hora enquanto estiver ativa: <b>pause-a</b> no portal do Azure ao fim de cada sessão e exclua o recurso quando terminar. Use conta de estudo, nunca a da empresa, e nenhum dado real. Ao terminar, apague os workspaces e itens (eventstreams consomem capacidade enquanto ativos). Os Labs 4 e 9 dependem do que foi criado antes.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Manter</button>
+    <button class="chipbtn" data-lf="d2">2 · Preparar</button>
+    <button class="chipbtn" data-lf="d3">3 · Modelos</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">A lista de documentação do guia aponta para a documentação do Microsoft Fabric, do lakehouse e do data warehousing. A leitura de referência aqui é a página de cada recurso citado nas habilidades medidas. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O DP-600 (Implementing Analytics Solutions Using Microsoft Fabric) leva à certificação <b>Microsoft Certified: Fabric Analytics Engineer Associate</b>. O guia oficial atual traz as habilidades medidas a partir de <b>19 de outubro de 2026</b>.</p>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Público:</b> especialista em projetar, criar e gerenciar ativos analíticos, como modelos semânticos, warehouses e lakehouses. Responsabilidades: preparar e enriquecer dados, proteger e manter ativos de analytics e implementar e gerenciar modelos semânticos. Espera-se consultar dados com <b>SQL, KQL e DAX</b>.</li>
+    <li><b>Domínios e pesos:</b> manter uma solução de analytics (25 a 30%), preparar dados (45 a 50%) e implementar e gerenciar modelos semânticos (25 a 30%).</li>
+    <li><b>Formato:</b> 100 minutos, com supervisão (proctored) e possíveis componentes interativos. Se for reprovado, o reteste é possível 24 horas depois da primeira tentativa; os demais intervalos seguem a política de reteste.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; recursos em preview podem aparecer se forem muito usados.</li>
+    <li><b>Idiomas:</b> inglês, japonês, chinês simplificado, alemão, francês, espanhol e português do Brasil. Se a prova não estiver no seu idioma, é possível pedir <b>30 minutos extras</b>. Versões traduzidas chegam cerca de oito semanas depois de cada atualização em inglês.</li>
+    <li><b>Practice assessment</b> oficial no AI Skills Navigator (<code>aka.ms/DP600-PA</code>); o practice legado no Learn não recebe mais atualizações. Vídeo de preparação em <code>aka.ms/DP600-ExamPrep</code> e <b>exam sandbox</b> em <code>aka.ms/examdemo</code>.</li>
+    <li><b>Renovação:</b> a certificação expira em 12 meses e renova com avaliação online gratuita no Microsoft Learn. Agende com uma conta Microsoft pessoal, não com a da empresa.</li>
+  </ul>
+  <h2>O que mudou recentemente</h2>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>O que o guia registra</th></tr>
+    <tr><td>Habilidades medidas</td><td>Versão de <b>19/out/2026</b>. No quadro de mudanças, a área <b>Query and analyze data</b> aparece como mudança <b>menor</b>; as demais áreas e o perfil do público, sem mudança</td></tr>
+    <tr><td>Habilidades hoje explícitas</td><td>OneLake catalog e Real-Time hub, OneLake integration para Eventhouse e modelos semânticos, Direct Lake on OneLake <i>versus</i> on SQL analytics endpoint, projeto .pbip, impact analysis e XMLA</td></tr>
+  </table></div>
+  <div class="note"><b>Duas atenções:</b> (1) o guia lista as habilidades, mas o <b>comportamento exato dos recursos muda rápido</b> (status de preview, UI, limites): confira sempre a documentação atual antes de afirmar uma resposta. (2) Os labs deste material dependem de trial ou capacidade paga; o trial pode não estar disponível no seu tenant.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra T-SQL, KQL, DAX, PySpark e Power Query (M) sintaticamente corretos.</li>
+    <li>Faça o practice assessment oficial no dia 10 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600" target="_blank" rel="noopener">Guia oficial de estudo do DP-600 (Microsoft Learn)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/credentials/certifications/fabric-analytics-engineer-associate/" target="_blank" rel="noopener">Página da certificação Fabric Analytics Engineer Associate</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/fabric/fundamentals/fabric-trial" target="_blank" rel="noopener">Trial do Microsoft Fabric (documentação)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem estuda Fabric, Power BI e SQL de forma genérica.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Quem conecta o workspace ao Git</td><td>Só <b>Admin</b></td></tr>
+    <tr><td>Acesso só de consulta T-SQL a um warehouse</td><td>Compartilhar o item com <b>Read + ReadData</b></td></tr>
+    <tr><td>RLS do modelo semântico para Admin, Member e Contributor</td><td><b>Não se aplica</b> (só Viewer sofre o filtro)</td></tr>
+    <tr><td>RLS de T-SQL no warehouse</td><td>Vale para <b>todos</b>, inclusive Admin e dbo</td></tr>
+    <tr><td>Direct Lake on SQL endpoint com segurança de SQL</td><td><b>Fallback</b> para DirectQuery (ou falha com DirectLakeOnly)</td></tr>
+    <tr><td>Direct Lake on OneLake com RLS de SQL</td><td>RLS de SQL <b>não é aplicada</b></td></tr>
+    <tr><td>Selo Certified</td><td>Revisor autorizado pelo administrador</td></tr>
+    <tr><td>Regras de deployment pipeline</td><td>Definidas no <b>estágio de destino</b>; Direct Lake on OneLake usa <b>parâmetros M</b></td></tr>
+    <tr><td>XMLA read-write</td><td>Precisa habilitar na capacidade; padrão é leitura</td></tr>
+    <tr><td>Arquivo para Git e diff no Desktop</td><td><b>.pbip</b> (TMDL)</td></tr>
+    <tr><td>Dados externos sem cópia</td><td><b>Shortcut</b></td></tr>
+    <tr><td>Réplica de banco operacional</td><td><b>Mirroring</b></td></tr>
+    <tr><td>UPDATE em tabela do lakehouse por T-SQL</td><td>Não no endpoint (somente leitura); use <b>warehouse</b> ou Spark</td></tr>
+    <tr><td>PK e FK no warehouse</td><td>Só <b>NOT ENFORCED</b></td></tr>
+    <tr><td>Join padrão em KQL</td><td><b>innerunique</b></td></tr>
+    <tr><td><code>take</code> × <code>top</code></td><td><code>take</code> é arbitrário</td></tr>
+    <tr><td>Muitos-para-muitos no modelo</td><td><b>Tabela de ponte</b></td></tr>
+    <tr><td>Booleano no CALCULATE</td><td><b>Substitui</b> o filtro; <code>KEEPFILTERS</code> intersecta</td></tr>
+    <tr><td>Dimensão de data usada duas vezes</td><td><code>USERELATIONSHIP</code></td></tr>
+    <tr><td>Formato que preserva o número</td><td><b>Dynamic format string</b></td></tr>
+    <tr><td>Modelo acima de 1 GB</td><td><b>Large semantic model storage format</b></td></tr>
+    <tr><td>Refresh do Direct Lake</td><td><b>Framing</b> (metadados)</td></tr>
+    <tr><td>Incremental refresh</td><td><code>RangeStart</code> e <code>RangeEnd</code>, com query folding</td></tr>
+    <tr><td>Overwrite total da tabela Delta</td><td>Quebra incremental framing; prefira append</td></tr>
+    <tr><td>Agregações definidas pelo usuário</td><td>Não suportadas em Direct Lake</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>modelo semântico</td><td>semantic model (antes, dataset)</td></tr>
+    <tr><td>atalho</td><td>shortcut</td></tr>
+    <tr><td>espelhamento</td><td>mirroring</td></tr>
+    <tr><td>pipeline de implantação, regras de implantação</td><td>deployment pipeline, deployment rules</td></tr>
+    <tr><td>integração com Git</td><td>Git integration</td></tr>
+    <tr><td>segurança em nível de linha, coluna e objeto</td><td>row-level, column-level, object-level security (RLS, CLS, OLS)</td></tr>
+    <tr><td>rótulo de confidencialidade</td><td>sensitivity label</td></tr>
+    <tr><td>endosso, promovido, certificado</td><td>endorsement, Promoted, Certified</td></tr>
+    <tr><td>grupo de cálculo, parâmetro de campo</td><td>calculation group, field parameter</td></tr>
+    <tr><td>cadeia de caracteres de formato dinâmica</td><td>dynamic format string</td></tr>
+    <tr><td>atualização incremental</td><td>incremental refresh</td></tr>
+    <tr><td>modo de armazenamento</td><td>storage mode</td></tr>
+    <tr><td>análise de impacto</td><td>impact analysis</td></tr>
+    <tr><td>tabela de ponte</td><td>bridge table</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>100 min</b></td><td>Duração da prova</td></tr>
+    <tr><td class="num"><b>60 dias</b></td><td>Duração do trial do Fabric</td></tr>
+    <tr><td class="num"><b>F4 · F64</b></td><td>Tamanhos do trial (4 e 64 capacity units); o F2 é o menor SKU pago</td></tr>
+    <tr><td class="num"><b>14 dias</b></td><td>Conteúdo fica no OneLake depois que o trial expira, podendo ser reativado em capacidade paga</td></tr>
+    <tr><td class="num"><b>1 GB</b></td><td>Limite padrão de tamanho de modelo semântico; o formato grande vai até o tamanho da capacidade</td></tr>
+    <tr><td class="num"><b>1 a 16 milhões</b></td><td>Linhas por row group recomendadas para Direct Lake</td></tr>
+    <tr><td class="num"><b>&lt; 100 a 200</b></td><td>Valores distintos da coluna de partição do Delta</td></tr>
+    <tr><td class="num"><b>32.764</b></td><td>Caracteres máximos de uma string no Direct Lake</td></tr>
+    <tr><td class="num"><b>250</b></td><td>Roles de OneLake security por item</td></tr>
+    <tr><td class="num"><b>12 meses</b></td><td>Validade da certificação</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Espera para o primeiro reteste</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: no máximo 90 segundos por questão; marque e volte nas difíceis. A prova dura 100 minutos.</li>
+    <li>Procure a palavra decisiva: <i>sem copiar</i> → shortcut; <i>quase tempo real do banco operacional</i> → mirroring; <i>streaming</i> → Eventhouse; <i>DML T-SQL</i> → warehouse; <i>sem perder escala nem copiar</i> → Direct Lake; <i>trocar medida no slicer</i> → field parameter; <i>variações de tempo em todas as medidas</i> → calculation group.</li>
+    <li>Em código, confira sintaxe: <code>EVALUATE</code>, <code>summarize ... by</code>, <code>GRANT SELECT ON t (colunas)</code>, <code>df.join(o, "k", "left")</code>, <code>Table.Distinct(t, {"k"})</code>.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
