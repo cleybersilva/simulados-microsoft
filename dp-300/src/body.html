@@ -1,0 +1,706 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">DP-300</span><span class="sub">Azure Database Administrator Associate · 5 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Plataforma de dados<span class="done" data-done="d1"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:50%;width:16.7%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Ambiente seguro<span class="done" data-done="d2"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Monitoramento e desempenho<span class="done" data-done="d3"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Automação de tarefas<span class="done" data-done="d4"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:50%;width:16.7%"></i></span></a>
+    <a href="#d5" data-nav="d5"><span>5 · Alta disponibilidade e DR<span class="done" data-done="d5"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do DP-300 (habilidades medidas em 27/out/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Azure Database Administrator Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O DP-300 (Administering Microsoft Azure SQL Solutions) cobra a administração de bancos Azure SQL Database, Azure SQL Managed Instance e SQL Server em VM ou local: implantar, migrar, proteger, monitorar, automatizar e garantir disponibilidade. Muito T-SQL, portal, PowerShell e Azure CLI. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>100 min</b><span>duração informada na página da prova</span></div>
+    <div class="fact"><b>5</b><span>domínios; segurança, desempenho e HA/DR pesam mais</span></div>
+    <div class="fact"><b>12 meses</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>Três avisos sobre o que mudou na plataforma e ainda aparece no guia: o <b>database watcher</b> será aposentado em 30/abr/2027, o <b>Automated Patching</b> de VMs com SQL Server em 17/set/2027 (use Azure Update Manager) e o <b>Azure Data Studio</b> já foi aposentado (use VS Code com a extensão MSSQL). Estude o conceito, mas prefira as alternativas atuais. Veja <a href="#relatos" style="color:var(--accent)">Sobre a prova</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">-</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 15–20%</div>
+  <h1>Planejar e implementar recursos de plataforma de dados</h1>
+  <p class="lead">Escolher a oferta certa, implantar de forma automatizada ou híbrida, dimensionar para escala e desempenho, e planejar e executar migrações para o Azure e entre serviços Azure SQL.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Escolher a oferta e planejar a implantação</h2>
+  <div class="tbl"><table>
+    <tr><th>Oferta</th><th>Modelo</th><th>Use quando</th></tr>
+    <tr><td><b>Azure SQL Database</b> (banco único, pool elástico)</td><td>PaaS</td><td>Aplicação nova ou moderna, escala fácil, sem SQL Server Agent nem consultas entre bancos como no SQL Server. Camadas <b>General Purpose</b>, <b>Business Critical</b> e <b>Hyperscale</b>; modelos <b>vCore</b> e <b>DTU</b>.</td></tr>
+    <tr><td><b>Azure SQL Managed Instance</b></td><td>PaaS</td><td>Migrar com quase nenhuma alteração: SQL Server Agent, consultas entre bancos, linked servers, Database Mail, dentro de uma VNet.</td></tr>
+    <tr><td><b>SQL Server em VM do Azure</b></td><td>IaaS</td><td>Acesso ao sistema operacional, controle de versão e atualizações, software de terceiros no servidor, recursos que o PaaS não oferece.</td></tr>
+    <tr><td><b>SQL database in Microsoft Fabric</b></td><td>SaaS</td><td>Banco transacional que replica automaticamente para o OneLake para análise, sem ETL.</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Elastic pool:</b> compartilha recursos entre bancos com picos em horários diferentes (típico de SaaS multilocatário).</li>
+    <li><b>Serverless</b> (General Purpose e Hyperscale): escala a computação por demanda, cobra por segundo e pode <b>pausar</b> o banco. Mínimo de 0,5 vCore; atraso de pausa mínimo de 15 minutos na General Purpose (60 no Hyperscale em preview).</li>
+    <li><b>Oferta gratuita</b> do Azure SQL Database: por banco, 100.000 vCore segundos, 32 GB de dados e 32 GB de backup por mês; até 10 bancos General Purpose por assinatura. Use <code>--use-free-limit true</code>; ao esgotar, <code>AutoPause</code> pausa o banco, e <code>BillOverUsage</code> continua cobrando.</li>
+    <li><b>Hyperscale:</b> armazenamento até <b>128 TB</b>, até <b>30 réplicas nomeadas</b> e de 0 a 4 réplicas de alta disponibilidade; backups por snapshot.</li>
+    <li><b>Business Critical:</b> SSD local, réplicas de alta disponibilidade (uma legível) e menor latência.</li>
+  </ul>
+  <h3>Azure Arc e Fabric</h3>
+  <ul>
+    <li><b>SQL Server habilitado pelo Azure Arc</b> (instâncias fora do Azure ou em outras nuvens): inventário e inventário detalhado, avaliação de melhores práticas, Microsoft Defender, Microsoft Purview, licenciamento <b>pay-as-you-go</b>, Extended Security Updates, autenticação Microsoft Entra (SQL Server 2022 ou posterior) e avaliação de migração.</li>
+    <li><b>SQL database in Fabric:</b> mesmo mecanismo do Azure SQL Database, dados replicados para o OneLake quase em tempo real, ajuste automático e CREATE INDEX automático habilitados por padrão.</li>
+  </ul>
+  <h3>Implantação automatizada</h3>
+  <p>Prefira <b>IaC declarativa</b> (Bicep ou ARM) para ambientes repetíveis e revisáveis; PowerShell e CLI são imperativos, ótimos para scripts. O nome do servidor lógico forma <code>&lt;nome&gt;.database.windows.net</code> e precisa ser <b>único globalmente</b>.</p>
+
+  <h2 id="d1-2">2. Implantação híbrida, patches, particionamento e sharding</h2>
+  <ul>
+    <li><b>SQL Server em VM:</b> a extensão <b>SQL IaaS Agent</b> habilita gerenciamento no portal, backup automatizado, licenciamento flexível e avaliação de melhores práticas. Imagens de galeria já a incluem.</li>
+    <li><b>Patches em VMs:</b> o <b>Automated Patching</b> instala só atualizações Windows e SQL Server marcadas Important ou Critical, em uma janela de manutenção, e está programado para aposentadoria em <b>17/set/2027</b>. Para ambientes novos use o <b>Azure Update Manager</b>, que também cobre cumulative updates. Use um único mecanismo, para evitar atualizações conflitantes.</li>
+    <li><b>Managed Instance:</b> as atualizações são da plataforma; é possível definir uma <b>janela de manutenção</b>. A primeira instância de uma sub-rede demora mais para ser criada; colocar várias instâncias na mesma sub-rede reduz tempo e esforço de rede.</li>
+    <li><b>Híbrido:</b> o link da Managed Instance e o Azure Arc conectam o SQL Server local ao Azure sem migrar tudo.</li>
+  </ul>
+  <h3>Particionamento (planejar)</h3>
+  <ul>
+    <li>Particione tabelas grandes por uma coluna de acesso comum (normalmente data) para <b>gerenciar</b> dados (janela deslizante com <code>SWITCH</code>) e, às vezes, melhorar consultas.</li>
+    <li>Ordem: <b>função de partição</b> (<code>RANGE LEFT</code> ou <code>RANGE RIGHT</code>), <b>esquema de partição</b> e então tabela ou índice criado <code>ON esquema(coluna)</code>. Prefira índices <b>alinhados</b>.</li>
+    <li>No Azure SQL Database só existe o filegroup <code>PRIMARY</code>: <code>AS PARTITION pf ALL TO ([PRIMARY])</code>.</li>
+  </ul>
+  <h3>Sharding</h3>
+  <p>Particionar é dentro de <b>um</b> banco; <b>sharding</b> distribui dados entre <b>vários</b> bancos. As ferramentas de bancos elásticos (biblioteca cliente) usam o <b>shard map manager</b> para mapear a chave de fragmentação ao banco. Muito usado em SaaS multilocatário (um banco por locatário ou faixas de chaves).</p>
+
+  <h2 id="d1-3">3. Configurar recursos para escala e desempenho</h2>
+  <ul>
+    <li><b>SQL Database:</b> escale vCores ou camada online (<code>ALTER DATABASE db MODIFY (SERVICE_OBJECTIVE = 'GP_Gen5_8')</code>, portal, CLI ou PowerShell); há uma breve desconexão ao final. Em Business Critical e Hyperscale, use <b>réplicas legíveis</b> com <code>ApplicationIntent=ReadOnly</code> para relatórios.</li>
+    <li><b>Managed Instance:</b> camadas General Purpose (inclui a <b>Next-gen General Purpose</b>, com melhor desempenho e mais flexibilidade de recursos) e Business Critical; <b>instance pools</b> para várias instâncias pequenas.</li>
+    <li><b>SQL Server em VM:</b> escolha o tamanho da VM pelo limite de IOPS e vazão, <b>cache ReadOnly nos discos de dados e None nos de log</b>, nunca ReadWrite; separe discos de dados e de log; coloque o <code>tempdb</code> no disco local temporário (D:) quando adequado; use Premium SSD, Premium SSD v2 ou Ultra Disk conforme a carga.</li>
+  </ul>
+  <h3>Particionamento (configurar)</h3>
+<pre><code>CREATE PARTITION FUNCTION pf_mes (date) AS RANGE RIGHT FOR VALUES ('2026-01-01','2026-02-01');
+CREATE PARTITION SCHEME ps_mes AS PARTITION pf_mes ALL TO ([PRIMARY]);
+CREATE TABLE dbo.Log (Id bigint NOT NULL, Dia date NOT NULL,
+  CONSTRAINT pk_log PRIMARY KEY CLUSTERED (Dia, Id)) ON ps_mes(Dia);
+ALTER TABLE dbo.Log SWITCH PARTITION 2 TO dbo.Log_stage;       -- remove em metadados
+ALTER PARTITION SCHEME ps_mes NEXT USED [PRIMARY];
+ALTER PARTITION FUNCTION pf_mes() SPLIT RANGE ('2026-03-01');   -- nova partição</code></pre>
+  <h3>Compressão de dados</h3>
+  <div class="tbl"><table>
+    <tr><th>Tipo</th><th>O que faz</th></tr>
+    <tr><td><b>ROW</b></td><td>Armazena tipos de tamanho fixo como variáveis; baixo custo de CPU.</td></tr>
+    <tr><td><b>PAGE</b></td><td>Inclui ROW mais compressão de prefixo e de dicionário; maior economia e mais CPU.</td></tr>
+    <tr><td><b>COLUMNSTORE</b> / <b>COLUMNSTORE_ARCHIVE</b></td><td>Para índices columnstore; o archive comprime mais dados raramente lidos.</td></tr>
+  </table></div>
+<pre><code>EXEC sp_estimate_data_compression_savings 'dbo','Log',NULL,NULL,'PAGE';
+ALTER TABLE dbo.Log REBUILD PARTITION = ALL WITH (DATA_COMPRESSION = PAGE);</code></pre>
+
+  <h2 id="d1-4">4. Planejar e implementar a migração</h2>
+  <ul>
+    <li><b>Avaliar requisitos:</b> compatibilidade de recursos, tamanho, janela de downtime tolerada, dependências (logins, jobs, linked servers), RTO e conectividade. O <b>SQL Server habilitado pelo Arc</b> tem avaliação de migração; o DMS no portal não faz avaliação.</li>
+    <li><b>Offline</b> (downtime até o fim): BACPAC (SqlPackage, portal), backup e restore, DMS offline. <b>Online</b> (downtime mínimo no corte): DMS online (Managed Instance e SQL Server em VM), <b>Log Replay Service</b> (LRS) e <b>link da Managed Instance</b>.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Destino</th><th>Opções principais</th></tr>
+    <tr><td><b>SQL Database</b></td><td>BACPAC, DMS offline, replicação transacional. <b>Não</b> restaura backup .bak.</td></tr>
+    <tr><td><b>Managed Instance</b></td><td>Backup nativo <code>RESTORE ... FROM URL</code>, <b>LRS</b> (modos <b>autocomplete</b> para cadeia completa disponível e <b>continuous</b> para carga ativa com cutover manual), <b>link</b> (único online para Business Critical), DMS (online e offline).</td></tr>
+    <tr><td><b>SQL Server em VM</b></td><td>Backup e restore, DMS, log shipping, grupos de disponibilidade.</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Entre serviços Azure SQL:</b> <code>CREATE DATABASE novo AS COPY OF servidor.origem</code> (executado no master do destino) para cópia no SQL Database; PITR e geo-restore também criam bancos novos.</li>
+    <li><b>Managed Instance, copy and move:</b> online entre instâncias (mesmo tenant, até entre assinaturas), usando a tecnologia de grupos de disponibilidade. Você tem <b>24 horas</b> para concluir depois da semeadura, senão a operação é cancelada e o destino descartado. No move, os backups PITR da origem não acompanham o banco.</li>
+    <li><b>Troubleshooting:</b> logins e usuários de servidor <b>não</b> migram com BACPAC nem com o DMS do portal (migre por script); certificados TDE precisam ser migrados antes do restore na Managed Instance; confira o nível de compatibilidade; no LRS o banco fica em <code>RESTORING</code> até o cutover; o Azure Data Studio, antes usado com a extensão de migração, foi aposentado.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Precisa de SQL Agent, linked server e quase nenhuma mudança, sem gerir o SO</td><td><b>Managed Instance</b></td></tr>
+    <tr><td>Acesso ao sistema operacional ou software de terceiros no servidor</td><td><b>SQL Server em VM</b></td></tr>
+    <tr><td>Banco ocioso quase o dia todo, pagar por segundo</td><td><b>Serverless</b> com auto-pause (mínimo 15 min na General Purpose)</td></tr>
+    <tr><td>Muitos bancos com picos em horários diferentes</td><td><b>Pool elástico</b></td></tr>
+    <tr><td>Migração online para Managed Instance Business Critical</td><td><b>Link da Managed Instance</b></td></tr>
+    <tr><td>Backup .bak para o Azure SQL Database</td><td>Não existe: use <b>BACPAC</b> ou DMS</td></tr>
+    <tr><td>Esquema de partição no Azure SQL Database</td><td><code>ALL TO ([PRIMARY])</code></td></tr>
+    <tr><td>Cache de disco para dados e log do SQL Server em VM</td><td><b>ReadOnly</b> em dados, <b>None</b> em log</td></tr>
+    <tr><td>Patches em VMs com SQL Server (ambientes novos)</td><td><b>Azure Update Manager</b>; Automated Patching será aposentado</td></tr>
+    <tr><td>Copy and move da Managed Instance não foi concluído</td><td>Cancela em <b>24 h</b> e descarta o destino</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 20–25%</div>
+  <h1>Implementar um ambiente seguro</h1>
+  <p class="lead">Autenticação e autorização com menor privilégio, proteção de dados em repouso, em uso e em trânsito, controle de rede, e recursos de conformidade: classificação, auditoria, mascaramento, segurança em nível de linha e ledger.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Autenticação e autorização</h2>
+  <ul>
+    <li><b>Microsoft Entra ID</b> é o método preferido: MFA, grupos, identidades gerenciadas, sem senha no código. Defina um <b>administrador Entra</b> no servidor lógico (ou na Managed Instance) e crie usuários com <code>FROM EXTERNAL PROVIDER</code>.</li>
+    <li><b>Entra-only authentication:</b> desabilita a autenticação SQL (logins e senhas) no servidor. Habilite depois que as aplicações migrarem.</li>
+    <li><b>Autenticação SQL:</b> o administrador do servidor é criado na implantação. Prefira <b>usuários contidos</b> (contained users) no banco, que tornam o banco portátil entre servidores.</li>
+    <li><b>Managed Instance</b> aceita logins do servidor (<code>CREATE LOGIN ... FROM EXTERNAL PROVIDER</code>); <b>SQL Server em VM</b> aceita autenticação Windows, SQL e, no SQL Server 2022 ou posterior, Entra (via Azure Arc ou extensão).</li>
+    <li><b>Azure RBAC</b> controla o <b>plano de gerenciamento</b> (criar, escalar, configurar), não o acesso aos dados. Papéis: <b>SQL DB Contributor</b>, <b>SQL Managed Instance Contributor</b>, <b>SQL Security Manager</b>, <b>SQL Server Contributor</b>. O acesso aos dados é concedido por <b>permissões no banco</b>.</li>
+  </ul>
+<pre><code>CREATE USER [app-web] FROM EXTERNAL PROVIDER;        -- identidade gerenciada ou grupo Entra
+ALTER ROLE db_datareader ADD MEMBER [app-web];
+CREATE ROLE rel_leitura;
+GRANT SELECT ON SCHEMA::vendas TO rel_leitura;       -- menor privilégio, por esquema
+DENY  SELECT ON OBJECT::vendas.Cartao TO rel_leitura;
+ALTER ROLE rel_leitura ADD MEMBER [grupo-analistas];</code></pre>
+  <ul>
+    <li><b>Menor privilégio:</b> papéis personalizados e permissões no menor escopo (esquema, objeto, coluna). <code>DENY</code> prevalece sobre <code>GRANT</code>. Cadeia de propriedade (ownership chaining) permite acesso a objetos de mesmo dono por meio de uma view ou procedimento.</li>
+    <li>Para executar procedimentos sem conceder acesso às tabelas, conceda <code>EXECUTE</code> no procedimento.</li>
+  </ul>
+
+  <h2 id="d2-2">2. Proteção de dados e rede</h2>
+  <div class="tbl"><table>
+    <tr><th>Recurso</th><th>Protege</th><th>Detalhe de prova</th></tr>
+    <tr><td><b>TDE</b></td><td>Dados em <b>repouso</b>: arquivos de dados, log e backups</td><td>Ligado por padrão em bancos novos do SQL Database e da MI. Chave gerenciada pelo serviço ou <b>gerenciada pelo cliente</b> (protetor TDE no Key Vault). Transparente para a aplicação.</td></tr>
+    <tr><td><b>Always Encrypted</b></td><td>Dados <b>em uso</b> e em trânsito, até do DBA</td><td>Criptografia no <b>cliente</b> (driver com <code>Column Encryption Setting=Enabled</code>). Chave mestra (CMK) no Key Vault, chave de coluna (CEK) no banco. <b>Deterministic</b>: igualdade, join, group by. <b>Randomized</b>: mais seguro, sem comparações (exceto com secure enclaves).</td></tr>
+    <tr><td><b>TLS</b></td><td>Dados em <b>trânsito</b></td><td>Defina a versão mínima do TLS (1.2) no servidor.</td></tr>
+    <tr><td><b>Dynamic data masking</b></td><td>Exibição</td><td>Não é criptografia. Veja o domínio 2.3.</td></tr>
+  </table></div>
+<pre><code>ALTER DATABASE CURRENT SET ENCRYPTION ON;                    -- TDE
+SELECT DB_NAME(database_id) AS banco, encryption_state      -- 3 = criptografado
+FROM sys.dm_database_encryption_keys;</code></pre>
+  <h3>Firewall e conectividade</h3>
+  <ul>
+    <li><b>SQL Database:</b> regras de firewall no <b>nível do servidor</b> (<code>sp_set_firewall_rule</code> no master, portal ou CLI) e no <b>nível do banco</b> (<code>sp_set_database_firewall_rule</code>, ficam no próprio banco e acompanham cópias e restaurações). <b>Allow Azure services</b> (regra 0.0.0.0) libera qualquer recurso Azure, inclusive de outros clientes: evite. Para tráfego privado, use <b>Private Endpoint</b> (Private Link) e desabilite o acesso de rede pública.</li>
+    <li><b>Regras de rede virtual</b> usam service endpoints (a sub-rede alcança o serviço pelo backbone); <b>Private Endpoint</b> dá um IP privado na sua VNet e é a opção mais restritiva.</li>
+    <li><b>Managed Instance:</b> implantada <b>dentro de uma VNet</b>, em sub-rede delegada, com NSG e rota. Endpoint privado na porta <b>1433</b>; o <b>endpoint público</b> (opcional) usa a porta <b>3342</b> e precisa de regra NSG de entrada.</li>
+    <li><b>SQL Server em VM:</b> NSG e firewall do Windows; evite expor a porta 1433 à internet.</li>
+    <li><b>Microsoft Defender for SQL:</b> avaliação de vulnerabilidades (vulnerability assessment) e detecção de ameaças.</li>
+  </ul>
+<pre><code>EXEC sp_set_database_firewall_rule N'escritorio', '203.0.113.10', '203.0.113.10';</code></pre>
+
+  <h2 id="d2-3">3. Conformidade: classificação, auditoria, rastreio e proteção de linhas</h2>
+  <ul>
+    <li><b>Classificação de dados:</b> rótulos de sensibilidade e tipos de informação por coluna, visíveis em relatórios e na auditoria. <b>Não</b> altera nem protege os dados.</li>
+    <li><b>Auditoria:</b> grava eventos em <b>Storage</b>, <b>Log Analytics</b> ou <b>Event Hubs</b>. Pode ser definida no <b>servidor</b> (vale para todos os bancos) ou no banco. Leia os arquivos com <code>sys.fn_get_audit_file</code>. A auditoria é gerenciada na camada do servidor lógico, não por job.</li>
+    <li><b>Change tracking</b> (CT) registra <b>que</b> linha mudou (leve, para sincronização); <b>Change data capture</b> (CDC) registra <b>o quê</b> mudou (valores antes e depois, em tabelas de mudança) e usa um job de captura.</li>
+    <li><b>Dynamic data masking (DDM):</b> funções <code>default()</code>, <code>email()</code>, <code>random(a,b)</code>, <code>partial(prefixo,padrão,sufixo)</code>. Usuários com permissão <b>UNMASK</b> veem o dado real. Não impede inferência por filtros e não substitui criptografia.</li>
+    <li><b>Row-level security (RLS):</b> política de segurança com função inline que retorna linhas permitidas. <b>FILTER</b> predicate esconde linhas em leitura; <b>BLOCK</b> predicate impede escrita indevida.</li>
+    <li><b>Ledger:</b> tabelas <b>atualizáveis</b> (guardam histórico) e <b>somente de acréscimo</b> (append-only). Gera <b>digests</b> (hashes) armazenados em Blob imutável ou Azure Confidential Ledger; <code>sp_verify_database_ledger</code> detecta adulteração.</li>
+  </ul>
+<pre><code>ADD SENSITIVITY CLASSIFICATION TO dbo.Cliente.Email
+  WITH (LABEL = 'Confidential', INFORMATION_TYPE = 'Contact Info');
+
+ALTER TABLE dbo.Cliente ALTER COLUMN Email ADD MASKED WITH (FUNCTION = 'email()');
+GRANT UNMASK TO gerente;
+
+CREATE SCHEMA sec;
+GO
+CREATE FUNCTION sec.fn_regiao(@Regiao nvarchar(20)) RETURNS TABLE WITH SCHEMABINDING AS
+  RETURN SELECT 1 AS ok WHERE @Regiao = CAST(SESSION_CONTEXT(N'regiao') AS nvarchar(20));
+GO
+CREATE SECURITY POLICY sec.pol_regiao
+  ADD FILTER PREDICATE sec.fn_regiao(Regiao) ON dbo.Venda WITH (STATE = ON);
+
+CREATE TABLE dbo.Saldo (Id int NOT NULL PRIMARY KEY, Valor decimal(10,2) NOT NULL)
+  WITH (SYSTEM_VERSIONING = ON, LEDGER = ON);</code></pre>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Criptografar dados em repouso sem alterar a aplicação</td><td><b>TDE</b></td></tr>
+    <tr><td>DBA não pode ver o dado em texto claro</td><td><b>Always Encrypted</b> (chave fica fora do banco)</td></tr>
+    <tr><td>Ocultar e-mail para quem consulta, sem mudar o dado</td><td><b>Dynamic data masking</b> (e <code>UNMASK</code> para exceções)</td></tr>
+    <tr><td>Cada vendedor vê só as próprias linhas</td><td><b>Row-level security</b> com FILTER predicate</td></tr>
+    <tr><td>Provar que os dados não foram adulterados</td><td><b>Ledger</b> e digests</td></tr>
+    <tr><td>Acesso aos dados via papel do Azure RBAC</td><td>Não existe: RBAC é plano de gerenciamento; dados por <b>permissões no banco</b></td></tr>
+    <tr><td>Regra de firewall que acompanha o banco em restauração e cópia</td><td>Regra de <b>nível do banco</b></td></tr>
+    <tr><td>Acesso privado ao SQL Database, sem internet</td><td><b>Private Endpoint</b> e acesso público desabilitado</td></tr>
+    <tr><td>Porta do endpoint público da Managed Instance</td><td><b>3342</b></td></tr>
+    <tr><td>Quem lê as mudanças com valores antes e depois</td><td><b>CDC</b>; CT só informa quais linhas mudaram</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 20–25%</div>
+  <h1>Monitorar, configurar e otimizar recursos de banco de dados</h1>
+  <p class="lead">Medir uma linha de base, monitorar com métricas, logs e Extended Events, diagnosticar com Query Store e DMVs, e otimizar com índices, estatísticas, ajuste automático, configurações e recursos de processamento inteligente de consultas.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Linha de base, métricas e eventos</h2>
+  <ul>
+    <li><b>Baseline:</b> colete CPU, E/S, memória, esperas e tempo de consulta em carga normal. Sem baseline, não se sabe se o número atual é anormal.</li>
+    <li><b>Métricas do Azure Monitor</b> (SQL Database): <code>cpu_percent</code>, <code>dtu_consumption_percent</code>, <code>storage_percent</code>, <code>workers_percent</code>, <code>sessions_percent</code>, <code>deadlock</code>. Alertas de métrica avaliam esses valores.</li>
+    <li><b>Configurações de diagnóstico</b> enviam logs (Errors, Timeouts, Blocks, Deadlocks, QueryStoreRuntimeStatistics, QueryStoreWaitStatistics e outros) para <b>Log Analytics</b>, Storage ou Event Hubs, onde você consulta em <b>KQL</b>.</li>
+    <li><b>Database watcher:</b> coleta contínua e centralizada de dados de desempenho em um armazenamento de dados; <b>será aposentado em 30/abr/2027</b>. Conhecer o conceito basta.</li>
+    <li><b>Extended Events (XE):</b> rastreio leve e flexível. No SQL Database a sessão é <code>ON DATABASE</code> (alvos <code>event_file</code> no Azure Storage e <code>ring_buffer</code>); na Managed Instance e na VM é <code>ON SERVER</code>. Substitui o SQL Trace e o Profiler.</li>
+    <li><b>SQL Server em VM:</b> também use o Monitor de Desempenho do Windows (contadores), além de métricas da VM e dos discos.</li>
+  </ul>
+<pre><code>CREATE EVENT SESSION xe_lento ON DATABASE
+  ADD EVENT sqlserver.sql_statement_completed
+    (ACTION (sqlserver.sql_text) WHERE duration &gt; 1000000)       -- microssegundos: 1 s
+  ADD TARGET package0.event_file (SET filename = N'https://conta.blob.core.windows.net/xe/lento.xel')
+  WITH (STARTUP_STATE = OFF);
+ALTER EVENT SESSION xe_lento ON DATABASE STATE = START;</code></pre>
+  <p class="muted" style="font-size:14px">O alvo <code>event_file</code> no SQL Database exige uma credencial no escopo do banco com SAS para o contêiner.</p>
+<pre><code>AzureDiagnostics
+| where Category == "Errors" and TimeGenerated &gt; ago(1h)
+| summarize erros = count() by Message, bin(TimeGenerated, 5m)</code></pre>
+
+  <h2 id="d3-2">2. Diagnóstico: Query Store, DMVs, bloqueios e planos</h2>
+  <ul>
+    <li><b>Query Store:</b> guarda consultas, <b>planos</b> e estatísticas de execução por intervalo. Ligado por padrão no SQL Database e na MI. Permite achar regressões de plano, ver os maiores consumidores e <b>forçar um plano</b> (<code>sp_query_store_force_plan</code>). Para dica de consulta sem mudar o código: <code>sys.sp_query_store_set_hints</code>.</li>
+    <li><b>Automatic plan correction</b> (<code>FORCE_LAST_GOOD_PLAN</code>) força o último bom plano quando detecta regressão.</li>
+    <li><b>Intelligent Insights:</b> análise por IA do desempenho, com causa raiz, no SQL Database.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>DMV ou visão</th><th>Para quê</th></tr>
+    <tr><td><code>sys.dm_db_resource_stats</code></td><td>Uso de CPU, dados, log e workers do banco, granularidade de ~15 s, histórico de cerca de 1 hora (SQL Database).</td></tr>
+    <tr><td><code>sys.resource_stats</code> (master)</td><td>Mesmo tipo de dado a cada 5 min, retido por 14 dias.</td></tr>
+    <tr><td><code>sys.dm_exec_requests</code></td><td>Requisições em execução: <code>blocking_session_id</code>, <code>wait_type</code>, <code>wait_time</code>.</td></tr>
+    <tr><td><code>sys.dm_exec_query_stats</code></td><td>Estatísticas agregadas de consultas em cache (CPU, leituras, tempo).</td></tr>
+    <tr><td><code>sys.dm_os_waiting_tasks</code>, <code>sys.dm_tran_locks</code></td><td>Quem espera quem, e quais locks estão concedidos ou aguardando.</td></tr>
+    <tr><td><code>sys.dm_db_wait_stats</code></td><td>Esperas acumuladas do banco (SQL Database); na MI e na VM use <code>sys.dm_os_wait_stats</code>.</td></tr>
+  </table></div>
+<pre><code>-- bloqueios agora
+SELECT r.session_id, r.blocking_session_id, r.wait_type, r.wait_time, t.text
+FROM sys.dm_exec_requests r CROSS APPLY sys.dm_exec_sql_text(r.sql_handle) t
+WHERE r.blocking_session_id &lt;&gt; 0;
+
+-- top 5 por CPU no Query Store
+SELECT TOP 5 q.query_id, SUM(rs.count_executions * rs.avg_cpu_time) AS cpu_total
+FROM sys.query_store_query q
+JOIN sys.query_store_plan p ON p.query_id = q.query_id
+JOIN sys.query_store_runtime_stats rs ON rs.plan_id = p.plan_id
+GROUP BY q.query_id ORDER BY cpu_total DESC;
+
+EXEC sp_query_store_force_plan @query_id = 42, @plan_id = 7;</code></pre>
+  <h3>Planos de execução</h3>
+  <ul>
+    <li><b>Estimado</b> não executa a consulta; <b>real</b> inclui contagens reais de linhas. Compare estimativa e real: grande diferença indica estatísticas ruins.</li>
+    <li>Sinais de problema: <b>Table Scan</b> ou <b>Clustered Index Scan</b> em tabela grande, <b>Key Lookup</b> em excesso, aviso de <b>missing index</b>, <b>conversão implícita</b> (tipos diferentes na comparação impede <i>seek</i>), spill no tempdb, paralelismo excessivo.</li>
+    <li><b>Deadlock:</b> dois processos esperam um pelo outro; o SQL Server escolhe uma vítima (erro 1205). Capture o grafo por Extended Events ou log de Deadlocks e reduza o tempo das transações, acesse objetos na mesma ordem ou use isolamento por versão de linha (RCSI).</li>
+  </ul>
+
+  <h2 id="d3-3">3. Otimização: índices, estatísticas, ajuste e configurações</h2>
+  <ul>
+    <li><b>Índices:</b> <code>sys.dm_db_index_physical_stats</code> mostra fragmentação. Orientação comum: <b>reorganizar</b> entre ~5% e 30% e <b>reconstruir</b> acima de 30%, só em índices com muitas páginas. <code>REBUILD</code> pode ser <b>ONLINE</b> e <b>RESUMABLE</b>. Identifique índices <b>não usados</b> (<code>sys.dm_db_index_usage_stats</code>) e <b>ausentes</b> (<code>sys.dm_db_missing_index_*</code>).</li>
+    <li><b>Estatísticas:</b> alimentam o otimizador. Criação e atualização automáticas vêm ligadas; use <code>UPDATE STATISTICS</code> ou <code>sp_updatestats</code> após cargas grandes.</li>
+    <li><b>DBCC CHECKDB:</b> verifica a integridade. Em PaaS a plataforma cuida das verificações; na <b>VM</b> é sua responsabilidade agendar.</li>
+    <li><b>Ajuste automático (automatic tuning):</b> <code>FORCE_LAST_GOOD_PLAN</code>, <code>CREATE_INDEX</code>, <code>DROP_INDEX</code>. A <b>Managed Instance</b> só oferece <code>FORCE_LAST_GOOD_PLAN</code>.</li>
+    <li><b>Processamento inteligente de consultas (IQP):</b> otimização de plano sensível a parâmetro (PSP), feedback de concessão de memória, junções adaptativas, modo lote em rowstore. Dependem do <b>nível de compatibilidade</b> do banco (por exemplo, 160 para o SQL Server 2022).</li>
+    <li><b>Configuração no escopo do banco:</b> <code>MAXDOP</code>, <code>LEGACY_CARDINALITY_ESTIMATION</code>, <code>PARAMETER_SENSITIVE_PLAN_OPTIMIZATION</code>, <code>QUERY_OPTIMIZER_HOTFIXES</code>.</li>
+    <li><b>Resource Governor</b> (Managed Instance e SQL Server; não existe no SQL Database): pools e grupos de carga para limitar CPU, memória e E/S por classe de carga.</li>
+    <li><b>Configurações do servidor (VM):</b> <code>max server memory</code>, <code>MAXDOP</code>, <code>cost threshold for parallelism</code>, <code>optimize for ad hoc workloads</code> e vários arquivos de <b>tempdb</b> de mesmo tamanho.</li>
+    <li><b>Escala de recursos:</b> mudar camada, vCores ou DTUs quando o baseline mostrar saturação, antes de reescrever consultas só por causa de pico.</li>
+  </ul>
+<pre><code>SELECT OBJECT_NAME(ips.object_id) AS tabela, i.name AS indice,
+       ips.avg_fragmentation_in_percent AS frag, ips.page_count
+FROM sys.dm_db_index_physical_stats(DB_ID(), NULL, NULL, NULL, 'LIMITED') ips
+JOIN sys.indexes i ON i.object_id = ips.object_id AND i.index_id = ips.index_id
+WHERE ips.avg_fragmentation_in_percent &gt; 30 AND ips.page_count &gt; 1000;
+
+ALTER INDEX ix_venda_data ON dbo.Venda REBUILD WITH (ONLINE = ON, RESUMABLE = ON);
+UPDATE STATISTICS dbo.Venda WITH FULLSCAN;
+
+ALTER DATABASE CURRENT SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON, CREATE_INDEX = ON, DROP_INDEX = OFF);
+ALTER DATABASE SCOPED CONFIGURATION SET MAXDOP = 4;
+ALTER DATABASE CURRENT SET COMPATIBILITY_LEVEL = 160;</code></pre>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Consulta ficou lenta depois de mudar de plano</td><td><b>Query Store</b>: compare planos e force o anterior</td></tr>
+    <tr><td>Quem está bloqueando agora</td><td><code>sys.dm_exec_requests</code> (<code>blocking_session_id</code>)</td></tr>
+    <tr><td>Histórico curto de CPU do banco (~1 h, 15 s)</td><td><code>sys.dm_db_resource_stats</code></td></tr>
+    <tr><td>Histórico de 14 dias a cada 5 min</td><td><code>sys.resource_stats</code> (no master)</td></tr>
+    <tr><td>Rastrear eventos com pouco impacto</td><td><b>Extended Events</b> (não Profiler)</td></tr>
+    <tr><td>Fragmentação entre 5% e 30% / acima de 30%</td><td><b>REORGANIZE</b> / <b>REBUILD</b></td></tr>
+    <tr><td>Seek impedido por tipos diferentes na comparação</td><td><b>Conversão implícita</b></td></tr>
+    <tr><td>Ajuste automático na Managed Instance</td><td>Só <b>FORCE_LAST_GOOD_PLAN</b></td></tr>
+    <tr><td>Resource Governor no SQL Database</td><td>Não existe: use <b>MI</b> ou <b>VM</b></td></tr>
+    <tr><td>Recursos do IQP não aparecem</td><td>Aumente o <b>nível de compatibilidade</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 15–20%</div>
+  <h1>Automatizar tarefas</h1>
+  <p class="lead">Criar e gerenciar jobs do SQL Server Agent, implantar recursos com ARM, Bicep, PowerShell e CLI, e automatizar manutenção e alertas onde não existe Agent: elastic jobs, Azure Automation e Azure Monitor.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. SQL Server Agent</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>SQL Server Agent</th><th>Alternativa</th></tr>
+    <tr><td><b>Azure SQL Database</b></td><td>Não tem</td><td>Elastic jobs, Azure Automation, Logic Apps, Functions</td></tr>
+    <tr><td><b>Managed Instance</b></td><td>Tem (a maioria dos recursos; sem replicação merge e Queue reader)</td><td>Habilite o Database Mail para e-mail</td></tr>
+    <tr><td><b>SQL Server em VM</b></td><td>Tem, completo</td><td>Planos de manutenção</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Objetos:</b> <b>job</b> (conjunto de etapas), <b>step</b> (T-SQL, PowerShell, CmdExec, SSIS), <b>schedule</b>, <b>alert</b> (por número de erro, gravidade ou condição de desempenho) e <b>operator</b> (destinatário da notificação). Tudo mora no <code>msdb</code>.</li>
+    <li><b>Proxy:</b> permite que etapas de PowerShell ou CmdExec rodem sob uma <b>credencial</b> de menor privilégio, em vez da conta do Agent.</li>
+    <li><b>Histórico:</b> <code>msdb.dbo.sysjobhistory</code> e <code>sp_help_jobhistory</code>.</li>
+    <li><b>Database Mail</b> na MI: habilite <code>sp_configure 'Database Mail XPs', 1</code> antes de criar conta e perfil.</li>
+    <li><b>Planos de manutenção</b> (VM): backups, <code>CHECKDB</code>, reorganização e reconstrução de índices, estatísticas.</li>
+  </ul>
+<pre><code>USE msdb;
+EXEC dbo.sp_add_job @job_name = N'manutencao-noturna';
+EXEC dbo.sp_add_jobstep @job_name = N'manutencao-noturna', @step_name = N'estatisticas',
+     @subsystem = N'TSQL', @database_name = N'appdb', @command = N'EXEC sp_updatestats;';
+EXEC dbo.sp_add_schedule @schedule_name = N'diario-02h',
+     @freq_type = 4, @freq_interval = 1, @active_start_time = 20000;   -- HHMMSS = 02:00:00
+EXEC dbo.sp_attach_schedule @job_name = N'manutencao-noturna', @schedule_name = N'diario-02h';
+EXEC dbo.sp_add_jobserver @job_name = N'manutencao-noturna';
+
+EXEC dbo.sp_add_operator @name = N'dba', @email_address = N'dba@exemplo.com';
+EXEC dbo.sp_add_alert @name = N'sev19', @severity = 19, @include_event_description_in = 1;
+EXEC dbo.sp_add_notification @alert_name = N'sev19', @operator_name = N'dba', @notification_method = 1;</code></pre>
+
+  <h2 id="d4-2">2. Implantação automatizada: ARM, Bicep, PowerShell e CLI</h2>
+  <ul>
+    <li><b>ARM e Bicep</b> são declarativos e idempotentes. Bicep é a sintaxe mais enxuta e compila para ARM. Parâmetros com <code>@secure()</code> não aparecem em logs nem no histórico de implantação.</li>
+    <li><b>Modos de implantação:</b> <b>Incremental</b> (padrão) adiciona e atualiza; <b>Complete</b> remove do grupo de recursos o que não está no template.</li>
+    <li><b>What-if</b> mostra o que mudaria, sem aplicar. Tipos: servidor <code>Microsoft.Sql/servers</code>, banco <code>Microsoft.Sql/servers/databases</code>, MI <code>Microsoft.Sql/managedInstances</code>.</li>
+    <li>O nome do servidor forma <code>&lt;nome&gt;.database.windows.net</code> e é único globalmente: gere com <code>uniqueString()</code>.</li>
+  </ul>
+<pre><code>@secure()
+param adminPassword string
+param location string = resourceGroup().location
+param serverName string = 'sql-${uniqueString(resourceGroup().id)}'
+
+resource srv 'Microsoft.Sql/servers@2021-11-01' = {
+  name: serverName
+  location: location
+  properties: {
+    administratorLogin: 'sqladmin'
+    administratorLoginPassword: adminPassword
+    minimalTlsVersion: '1.2'
+  }
+}
+
+resource db 'Microsoft.Sql/servers/databases@2021-11-01' = {
+  parent: srv
+  name: 'appdb'
+  location: location
+  sku: { name: 'GP_S_Gen5_1', tier: 'GeneralPurpose' }
+  properties: { autoPauseDelay: 60, minCapacity: json('0.5') }
+}</code></pre>
+<pre><code>az deployment group what-if -g rg-dp300 -f main.bicep -p adminPassword="$SENHA"
+az deployment group create  -g rg-dp300 -f main.bicep -p adminPassword="$SENHA"</code></pre>
+<pre><code>az group create -n rg-dp300 -l brazilsouth
+az sql server create -g rg-dp300 -n $SRV -l brazilsouth -u sqladmin -p "$SENHA"
+az sql db create -g rg-dp300 -s $SRV -n appdb --edition GeneralPurpose --family Gen5 \
+   --capacity 2 --compute-model Serverless --auto-pause-delay 60</code></pre>
+<pre><code>New-AzSqlServer -ResourceGroupName rg-dp300 -ServerName $srv -Location brazilsouth `
+   -SqlAdministratorCredential (Get-Credential)
+New-AzSqlDatabase -ResourceGroupName rg-dp300 -ServerName $srv -DatabaseName appdb `
+   -Edition GeneralPurpose -ComputeModel Serverless -ComputeGeneration Gen5 `
+   -VCore 2 -MinimumCapacity 0.5 -AutoPauseDelayInMinutes 60</code></pre>
+  <p><b>Managed Instance:</b> a primeira instância de uma sub-rede é demorada; instâncias seguintes na mesma sub-rede são bem mais rápidas. Planeje a sub-rede delegada antes.</p>
+
+  <h2 id="d4-3">3. Elastic jobs, Azure Automation e alertas</h2>
+  <ul>
+    <li><b>Elastic jobs</b> executam T-SQL em <b>vários bancos</b> do Azure SQL Database (servidores, pools, bancos individuais). Componentes: <b>job agent</b>, <b>job database</b> (Azure SQL Database novo e vazio; S1 ou superior recomendado), <b>target groups</b> e <b>credenciais</b> no escopo do banco. Procedimentos no esquema <code>jobs</code>. Servidores e pools são enumerados em tempo de execução: bancos novos entram sozinhos. Resultado em <code>jobs.job_executions</code>.</li>
+    <li><b>Azure Automation:</b> runbooks de PowerShell ou Python agendados, com identidade gerenciada. Bom para tarefas que passam por vários serviços Azure (escalar, parar, copiar).</li>
+    <li><b>Alertas do Azure Monitor:</b> regra de métrica ou de log, mais um <b>action group</b> (e-mail, SMS, webhook, Functions, Logic Apps, runbook). Fecham o ciclo: alerta de armazenamento aciona um runbook que aumenta o tamanho.</li>
+    <li><b>Janela de manutenção</b> da plataforma (SQL Database e MI): define quando as atualizações planejadas ocorrem.</li>
+  </ul>
+<pre><code>-- no job database
+EXEC jobs.sp_add_target_group N'GrupoPool';
+EXEC jobs.sp_add_target_group_member @target_group_name = N'GrupoPool',
+     @target_type = N'SqlElasticPool', @refresh_credential_name = N'cred_refresh',
+     @server_name = N'srv.database.windows.net', @elastic_pool_name = N'pool1';
+EXEC jobs.sp_add_job @job_name = N'estatisticas', @schedule_interval_type = N'Days', @schedule_interval_count = 1;
+EXEC jobs.sp_add_jobstep @job_name = N'estatisticas', @command = N'EXEC sp_updatestats;',
+     @credential_name = N'cred_job', @target_group_name = N'GrupoPool';
+EXEC jobs.sp_start_job N'estatisticas';</code></pre>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>SQL Server Agent no Azure SQL Database</td><td>Não existe: <b>elastic jobs</b> ou <b>Automation</b></td></tr>
+    <tr><td>Mesmo script em todos os bancos de um pool, incluindo os futuros</td><td>Elastic job com <b>target group</b> apontando para o pool</td></tr>
+    <tr><td>Job database dos elastic jobs</td><td>Banco do <b>Azure SQL Database</b> vazio, S1 ou superior</td></tr>
+    <tr><td>Etapa de PowerShell com credencial de menor privilégio</td><td><b>Proxy</b> do SQL Server Agent</td></tr>
+    <tr><td>Quem recebe o e-mail do alerta do Agent</td><td><b>Operador</b> (e Database Mail)</td></tr>
+    <tr><td>02:00 diário no <code>sp_add_schedule</code></td><td><code>freq_type=4</code>, <code>active_start_time=20000</code></td></tr>
+    <tr><td>Implantação ARM que apaga o que não está no template</td><td>Modo <b>Complete</b> (padrão é Incremental)</td></tr>
+    <tr><td>Ver o impacto antes de implantar</td><td><b>what-if</b></td></tr>
+    <tr><td>Senha em parâmetro Bicep sem aparecer em logs</td><td><code>@secure()</code></td></tr>
+    <tr><td>Alerta de CPU no SQL Database</td><td>Alerta de <b>métrica</b> do Azure Monitor + action group</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D5 ============ -->
+<section data-view="d5" class="col" hidden>
+  <div class="eyebrow">Domínio 5 · 20–25%</div>
+  <h1>Planejar e implementar alta disponibilidade e recuperação de desastres</h1>
+  <p class="lead">Definir a estratégia a partir de RTO e RPO, configurar backup e restauração, e implementar replicação geográfica, grupos de failover, grupos de disponibilidade, instâncias de cluster de failover e log shipping.</p>
+  <div class="bm" data-d="d5"></div>
+
+  <h2 id="d5-1">1. Estratégia de HA e DR</h2>
+  <ul>
+    <li><b>RTO</b> (Recovery Time Objective): tempo máximo tolerado fora do ar. <b>RPO</b> (Recovery Point Objective): perda máxima de dados tolerada, em tempo. Comece por eles, depois escolha a tecnologia e valide com testes de failover.</li>
+    <li><b>HA</b> trata falha local (nó, disco, zona); <b>DR</b> trata a perda de uma região.</li>
+    <li><b>SQL Database e MI:</b> HA nativa. General Purpose usa armazenamento remoto e troca de nó; Business Critical mantém réplicas síncronas locais com leitura em uma delas; Hyperscale usa servidores de página e réplicas. A <b>redundância de zona</b> (zone-redundant) espalha réplicas entre zonas de disponibilidade da região.</li>
+    <li><b>SQL Server em VM:</b> você monta: grupos de disponibilidade, FCI, conjunto de disponibilidade ou zonas, Azure Site Recovery.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Mecanismo</th><th>Cobre</th><th>RPO e RTO (ordem de grandeza)</th></tr>
+    <tr><td>Backup e <b>PITR</b></td><td>Erro humano, corrupção</td><td>RPO de minutos; RTO depende do tamanho (horas)</td></tr>
+    <tr><td><b>Geo-restore</b></td><td>Perda da região, sem réplica pronta</td><td>RPO típico de até 1 hora; RTO de horas</td></tr>
+    <tr><td><b>Geo-replicação ativa</b> e <b>grupo de failover</b></td><td>Perda da região</td><td>RPO de segundos (cerca de 5 s); RTO de segundos a minutos no failover manual</td></tr>
+    <tr><td><b>Zona redundante</b></td><td>Perda de uma zona</td><td>RPO zero, RTO baixo</td></tr>
+  </table></div>
+
+  <h2 id="d5-2">2. Backup e restauração</h2>
+  <ul>
+    <li><b>SQL Database e MI:</b> backups automáticos: completo semanal, diferencial a cada 12 ou 24 horas e de log a cada 5 a 10 minutos. <b>PITR</b>: retenção de 1 a 35 dias (padrão 7). A restauração cria <b>um banco novo</b>, nunca sobrescreve.</li>
+    <li><b>LTR (retenção de longo prazo):</b> semanal, mensal e anual, por até <b>10 anos</b>, em durações ISO 8601 (por exemplo, <code>P12W</code>, <code>P5Y</code>) e semana do ano para o anual.</li>
+    <li><b>Redundância do armazenamento de backup:</b> LRS, ZRS, GRS e GZRS. <b>Geo-restore</b> depende de backup geo-redundante.</li>
+    <li><b>Banco excluído:</b> pode ser restaurado dentro do período de retenção do PITR (portal).</li>
+    <li><b>Managed Instance:</b> backups manuais só <code>COPY_ONLY</code> para URL; restauração nativa a partir de URL.</li>
+    <li><b>SQL Server em VM:</b> <b>Backup automatizado</b> (extensão SQL IaaS Agent, retenção de 1 a 90 dias), <b>Azure Backup</b> para SQL Server em VM, ou <code>BACKUP ... TO URL</code> (Blob).</li>
+  </ul>
+<pre><code>-- credencial por SAS, com o nome igual à URL do contêiner
+CREATE CREDENTIAL [https://conta.blob.core.windows.net/backups]
+  WITH IDENTITY = 'SHARED ACCESS SIGNATURE', SECRET = '&lt;sas-sem-?&gt;';
+
+BACKUP DATABASE appdb TO URL = 'https://conta.blob.core.windows.net/backups/appdb.bak'
+  WITH COMPRESSION, CHECKSUM, STATS = 10;</code></pre>
+<pre><code>az sql db restore -g rg-dp300 -s $SRV -n appdb --dest-name appdb-pitr --time "2026-12-01T10:00:00Z"
+az sql db ltr-policy set -g rg-dp300 -s $SRV -d appdb --weekly-retention P4W --yearly-retention P5Y --week-of-year 1</code></pre>
+<pre><code>Restore-AzSqlDatabase -FromPointInTimeBackup -PointInTime (Get-Date).AddHours(-2) `
+   -ResourceGroupName rg-dp300 -ServerName $srv -TargetDatabaseName appdb-pitr `
+   -ResourceId (Get-AzSqlDatabase -ResourceGroupName rg-dp300 -ServerName $srv -DatabaseName appdb).ResourceId</code></pre>
+
+  <h2 id="d5-3">3. Replicação geográfica, grupos de failover e HA na VM</h2>
+  <ul>
+    <li><b>Geo-replicação ativa:</b> até <b>4 secundários legíveis</b> por banco, assíncrona, em regiões à sua escolha. Failover e failback por banco, <b>manuais</b>.</li>
+    <li><b>Grupo de failover</b> (failover group): agrupa bancos e faz failover em conjunto, com <b>listeners</b> estáveis: leitura e escrita <code>&lt;nome&gt;.database.windows.net</code> e somente leitura <code>&lt;nome&gt;.secondary.database.windows.net</code>. A aplicação não muda a connection string. Política <b>automática</b> usa um período de carência (mínimo de 1 hora) para evitar failover por falha breve. Na MI o grupo cobre a instância e seus bancos de usuário.</li>
+    <li><b>Failover planejado</b> (sincroniza antes, sem perda) versus <b>forçado</b> com perda de dados (<code>--allow-data-loss</code>).</li>
+    <li><b>Grupos de disponibilidade Always On</b> (VM): réplicas síncronas dentro da região (failover automático) e assíncronas entre regiões. Precisam de cluster WSFC e <b>listener</b> via balanceador de carga ou nome de rede distribuído (DNN). <b>Basic availability groups</b> na Standard: um banco por grupo.</li>
+    <li><b>FCI</b> (instância de cluster de failover): protege a <b>instância</b> com armazenamento compartilhado (Azure shared disks, Premium file share ou Storage Spaces Direct). Um único conjunto de dados.</li>
+    <li><b>Log shipping:</b> cópia periódica de backups de log para um servidor de espera; failover manual; simples e barato.</li>
+    <li><b>Link da Managed Instance</b> replica do SQL Server para a MI (DR ou migração).</li>
+  </ul>
+<pre><code>az sql db replica create -g rg-dp300 -s $SRV -n appdb --partner-server $SRV2 --partner-resource-group rg-dp300-dr
+
+az sql failover-group create -n fog-dp300 -g rg-dp300 -s $SRV --partner-server $SRV2 \
+   --partner-resource-group rg-dp300-dr --add-db appdb --failover-policy Manual
+# failover planejado: execute contra o servidor que será o novo primário
+az sql failover-group set-primary -n fog-dp300 -g rg-dp300-dr -s $SRV2</code></pre>
+
+  <h2 id="d5-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Reverter um erro humano de ontem</td><td><b>PITR</b> (cria banco novo)</td></tr>
+    <tr><td>Guardar backups por anos para auditoria</td><td><b>LTR</b> (até 10 anos)</td></tr>
+    <tr><td>Aplicação não pode mudar a connection string no failover</td><td><b>Failover group</b> com listener</td></tr>
+    <tr><td>Failover de vários bancos juntos</td><td><b>Failover group</b> (não geo-replicação por banco)</td></tr>
+    <tr><td>Quantos secundários na geo-replicação ativa</td><td>Até <b>4</b></td></tr>
+    <tr><td>Failover automático em grupos de disponibilidade na VM</td><td>Réplica <b>síncrona</b></td></tr>
+    <tr><td>Proteger a instância inteira com disco compartilhado</td><td><b>FCI</b></td></tr>
+    <tr><td>Backup manual na Managed Instance</td><td>Só <b>COPY_ONLY</b> para URL</td></tr>
+    <tr><td>Cache de disco do SQL Server em VM</td><td><b>ReadOnly</b> em dados, <b>None</b> em log</td></tr>
+    <tr><td>Sobreviver à perda de uma zona, RPO zero</td><td><b>Zona redundante</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d5"></button><span class="spacer"></span><button data-quiz="d5">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Plataforma de dados</option><option value="2" selected>2 · Ambiente seguro</option><option value="3">3 · Monitoramento e desempenho</option><option value="4">4 · Automação de tarefas</option><option value="5">5 · Alta disponibilidade e DR</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer numa assinatura Azure pessoal e no SQL Server local</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para os temas mais cobrados, com Azure CLI, PowerShell e T-SQL. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-dp300</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo, nunca a da empresa, e nenhum dado real. Prefira a <b>oferta gratuita do Azure SQL Database</b> e o <b>SQL Server Developer</b> local. Recursos pagos (geo-replicação, job agent, Managed Instance, VM) cobram por hora: crie, faça o lab e rode <code>az group delete -n rg-dp300 --yes --no-wait</code>.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Plataforma</button>
+    <button class="chipbtn" data-lf="d2">2 · Segurança</button>
+    <button class="chipbtn" data-lf="d3">3 · Desempenho</button>
+    <button class="chipbtn" data-lf="d4">4 · Automação</button>
+    <button class="chipbtn" data-lf="d5">5 · HA e DR</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">Leitura de referência: a documentação de cada serviço citado nas habilidades medidas do guia. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e o que está mudando</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O DP-300 (Administering Microsoft Azure SQL Solutions) leva à certificação <b>Microsoft Certified: Azure Database Administrator Associate</b>. Cobra a administração de Azure SQL Database, Managed Instance e SQL Server em VM, de ponta a ponta.</p>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Público:</b> administradores de banco de dados que gerenciam bancos relacionais no Azure e em ambientes híbridos, e que trabalham com engenheiros de dados, arquitetos e desenvolvedores.</li>
+    <li><b>Domínios e pesos:</b> plataforma de dados 15–20%, ambiente seguro 20–25%, monitoramento e desempenho 20–25%, automação de tarefas 15–20%, alta disponibilidade e DR 20–25%.</li>
+    <li><b>Nota:</b> 700 ou mais, em escala de 1000. <b>Duração:</b> 100 minutos informados na página da prova (confira a sua, que pode incluir tempo de instruções).</li>
+    <li><b>Habilidades medidas</b> atualizadas em <b>27/out/2026</b>. Confira a data antes de agendar: o guia muda.</li>
+    <li><b>Practice assessment</b> oficial (<code>aka.ms/DP300-PA</code>) e vídeo de preparação (<code>aka.ms/DP300-ExamPrep</code>).</li>
+    <li><b>Renovação:</b> a certificação expira em 12 meses; renova com avaliação online gratuita no Microsoft Learn.</li>
+  </ul>
+  <h2>O que está mudando na plataforma</h2>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Situação</th><th>O que fazer</th></tr>
+    <tr><td><b>Database watcher</b></td><td>Aposentadoria em <b>30/abr/2027</b></td><td>Conheça o conceito de coleta centralizada; para monitorar, domine métricas, Log Analytics, Query Store e Extended Events</td></tr>
+    <tr><td><b>Automated Patching</b> (SQL Server em VM)</td><td>Aposentadoria em <b>17/set/2027</b></td><td>Use o <b>Azure Update Manager</b> em ambientes novos</td></tr>
+    <tr><td><b>Azure Data Studio</b></td><td>Aposentado em 28/fev/2026</td><td>Use o <b>Visual Studio Code</b> com a extensão MSSQL ou o SSMS</td></tr>
+  </table></div>
+  <div class="note"><b>Atenção:</b> o guia ainda pode citar recursos em transição. O que vale para a prova é a lista de habilidades medidas; a documentação indica a alternativa atual. Quando houver conflito entre material antigo e a doc, confie na doc.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra T-SQL, parâmetros e comandos do portal, PowerShell e CLI.</li>
+    <li>Faça o practice assessment oficial no dia 10 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e muitas vezes trazem respostas desatualizadas. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-300" target="_blank" rel="noopener">Guia oficial de estudo do DP-300 (Microsoft Learn)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-database-administrator-associate/" target="_blank" rel="noopener">Certificação Azure Database Administrator Associate</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem mistura os três serviços: o que existe no SQL Database, na Managed Instance e na VM.</p>
+  <div class="tbl"><table>
+    <tr><th>Recurso</th><th>SQL Database</th><th>Managed Instance</th><th>SQL em VM</th></tr>
+    <tr><td>SQL Server Agent</td><td>Não</td><td>Sim (sem merge e Queue reader)</td><td>Sim</td></tr>
+    <tr><td>Consulta entre bancos, linked server</td><td>Limitado (consulta elástica)</td><td>Sim</td><td>Sim</td></tr>
+    <tr><td>Restaurar .bak</td><td>Não (BACPAC, DMS)</td><td>Sim, de URL</td><td>Sim</td></tr>
+    <tr><td>Resource Governor</td><td>Não</td><td>Sim</td><td>Sim</td></tr>
+    <tr><td>Ajuste automático</td><td>3 opções</td><td>Só plano</td><td>Query Store + manual</td></tr>
+    <tr><td>Acesso ao sistema operacional</td><td>Não</td><td>Não</td><td>Sim</td></tr>
+  </table></div>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Quase nenhuma mudança, com SQL Agent, sem gerir o SO</td><td><b>Managed Instance</b></td></tr>
+    <tr><td>Pagar por segundo e pausar quando ocioso</td><td><b>Serverless</b> (General Purpose ou Hyperscale)</td></tr>
+    <tr><td>TDE protege o quê</td><td>Dados em <b>repouso</b>; Always Encrypted protege até do DBA</td></tr>
+    <tr><td>Mascaramento é segurança?</td><td>Não é criptografia; é só de exibição</td></tr>
+    <tr><td>Autenticação sem senha no aplicativo</td><td><b>Entra ID</b> com identidade gerenciada</td></tr>
+    <tr><td>Papel RBAC dá acesso aos dados?</td><td>Não: RBAC é plano de gerenciamento</td></tr>
+    <tr><td>Query Store ou DMV para histórico por plano</td><td><b>Query Store</b>; DMVs são estado atual e cache</td></tr>
+    <tr><td>Fragmentação 5–30% e acima de 30%</td><td><b>REORGANIZE</b> e <b>REBUILD</b></td></tr>
+    <tr><td>Agendar T-SQL em vários bancos do Azure SQL</td><td><b>Elastic jobs</b></td></tr>
+    <tr><td>Failover de grupo sem mudar connection string</td><td><b>Failover group</b> (listeners)</td></tr>
+    <tr><td>Backup manual na MI</td><td>Só <b>COPY_ONLY</b> para URL</td></tr>
+    <tr><td>Migração online para MI Business Critical</td><td><b>Link da MI</b></td></tr>
+    <tr><td>Cache de disco em VM com SQL Server</td><td><b>ReadOnly</b> dados, <b>None</b> log</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>instância gerenciada</td><td>managed instance</td></tr>
+    <tr><td>pool elástico, trabalhos elásticos</td><td>elastic pool, elastic jobs</td></tr>
+    <tr><td>grupo de failover, replicação geográfica ativa</td><td>failover group, active geo-replication</td></tr>
+    <tr><td>grupo de disponibilidade, instância de cluster de failover</td><td>availability group, failover cluster instance (FCI)</td></tr>
+    <tr><td>restauração pontual, retenção de longo prazo</td><td>point-in-time restore (PITR), long-term retention (LTR)</td></tr>
+    <tr><td>criptografia de dados transparente</td><td>Transparent Data Encryption (TDE)</td></tr>
+    <tr><td>máscara dinâmica de dados</td><td>dynamic data masking</td></tr>
+    <tr><td>segurança em nível de linha</td><td>row-level security (RLS)</td></tr>
+    <tr><td>repositório de consultas</td><td>Query Store</td></tr>
+    <tr><td>eventos estendidos</td><td>Extended Events</td></tr>
+    <tr><td>Agente do SQL Server</td><td>SQL Server Agent</td></tr>
+    <tr><td>objetivo de tempo e ponto de recuperação</td><td>RTO, RPO</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>1–35 dias</b></td><td>Retenção do PITR (padrão 7)</td></tr>
+    <tr><td class="num"><b>10 anos</b></td><td>Retenção máxima do LTR</td></tr>
+    <tr><td class="num"><b>12 / 24 h</b></td><td>Frequência de backup diferencial no SQL Database</td></tr>
+    <tr><td class="num"><b>5–10 min</b></td><td>Frequência dos backups de log</td></tr>
+    <tr><td class="num"><b>4</b></td><td>Secundários na geo-replicação ativa</td></tr>
+    <tr><td class="num"><b>1 h</b></td><td>Carência mínima do failover automático em grupos de failover</td></tr>
+    <tr><td class="num"><b>3342 / 1433</b></td><td>Portas do endpoint público e privado da Managed Instance</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Prazo para concluir o copy/move de banco entre MIs depois da semeadura</td></tr>
+    <tr><td class="num"><b>128 TB</b></td><td>Tamanho máximo no Hyperscale</td></tr>
+    <tr><td class="num"><b>15 min</b></td><td>Atraso mínimo de auto-pause no serverless General Purpose</td></tr>
+    <tr><td class="num"><b>100.000 vCore s · 32 GB</b></td><td>Oferta gratuita do Azure SQL Database, por mês (dados e backup)</td></tr>
+    <tr><td class="num"><b>1–90 dias</b></td><td>Retenção do backup automatizado em SQL Server em VM</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: no máximo 90 segundos por questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>sem mudar a aplicação</i> → TDE; <i>nem o DBA vê</i> → Always Encrypted; <i>listener</i> → failover group; <i>vários bancos</i> → elastic jobs; <i>volta no tempo</i> → PITR; <i>anos</i> → LTR; <i>regressão de plano</i> → Query Store.</li>
+    <li>Em T-SQL, confira nomes: <code>sp_set_database_firewall_rule</code>, <code>sp_query_store_force_plan</code>, <code>sp_add_schedule</code> (<code>active_start_time</code> em HHMMSS).</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
