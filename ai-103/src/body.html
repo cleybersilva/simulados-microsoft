@@ -1,0 +1,627 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">AI-103</span><span class="sub">Azure AI Apps and Agents Developer · 5 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d2" data-nav="d2"><span>2 · IA generativa e agentes<span class="done" data-done="d2"></span></span><span class="pct">30–35%</span><span class="wbar"><i style="left:75%;width:12.5%"></i></span></a>
+    <a href="#d1" data-nav="d1"><span>1 · Planejar e gerenciar<span class="done" data-done="d1"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:62.5%;width:12.5%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Visão computacional<span class="done" data-done="d3"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:25%;width:12.5%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Texto e fala<span class="done" data-done="d4"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:25%;width:12.5%"></i></span></a>
+    <a href="#d5" data-nav="d5"><span>5 · Extração de informação<span class="done" data-done="d5"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:25%;width:12.5%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–40% do exame. Conteúdo baseado no guia oficial do AI-103 (skills measured as of 16/abr/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Azure AI Apps and Agents Developer Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O AI-103 mede o engenheiro que constrói e opera aplicações e agentes de IA no <b>Microsoft Foundry</b>, com Python: planejar e proteger a solução, aplicações generativas e agentes (o domínio mais pesado), visão, texto e fala, e extração de informação. Comece pelo Domínio 1, que dá o vocabulário e as permissões, e dedique mais tempo ao Domínio 2. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>5</b><span>domínios; IA generativa e agentes pesa mais</span></div>
+    <div class="fact"><b>Python</b><span>linguagem esperada nos trechos de código</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>Os nomes mudaram: o Azure AI Foundry virou <b>Microsoft Foundry</b>, os serviços de IA viraram <b>Foundry Tools</b> e o Azure AI Search aparece como <b>Foundry IQ (Azure AI Search)</b>. As roles ganharam nomes novos (<b>Foundry User</b>, <b>Foundry Project Manager</b>...). O SDK atual é o <b>azure-ai-projects 2.x</b>, incompatível com a 1.x. Veja <a href="#relatos" style="color:var(--accent)">o que mudou</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">-</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 25–30%</div>
+  <h1>Planejar e gerenciar uma solução de IA no Azure</h1>
+  <p class="lead">Escolher modelos e serviços do Foundry, montar recurso e projeto, escolher o tipo de deployment, controlar quota e custo, monitorar, proteger e aplicar IA responsável a modelos e agentes.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Escolher modelos e serviços do Foundry</h2>
+  <ul>
+    <li><b>Nomes atuais:</b> Microsoft Foundry (plataforma), <b>Foundry Tools</b> (antigos Azure AI services: Speech, Language, Translator, Vision, Content Understanding...), <b>Foundry Agent Service</b> e <b>Foundry IQ (Azure AI Search)</b>.</li>
+    <li><b>Modelo por tarefa:</b> tarefas simples e de alto volume (classificação, extração) pedem <b>small language model</b> ou versão mini; raciocínio complexo pede modelo de <b>raciocínio</b> (com esforço ajustável); entrada de imagem ou áudio pede modelo <b>multimodal</b>; geração de imagem e vídeo usa modelos próprios (série gpt-image, Sora 2).</li>
+    <li><b>Embeddings</b> alimentam busca vetorial e RAG: consulta e conteúdo precisam usar o <b>mesmo modelo</b> e as mesmas dimensões.</li>
+    <li><b>Catálogo e instant models:</b> os modelos vendidos diretamente pelo Azure têm disponibilidade por região e por tipo de deployment; o acesso instantâneo (preview) dispensa o deployment em testes.</li>
+    <li>Pergunte sempre: qual a qualidade mínima, a latência, o custo por chamada, o volume e se há restrição de dados.</li>
+  </ul>
+
+  <h2 id="d1-2">2. Retrieval, indexação, memória e ferramentas de agentes</h2>
+  <div class="tbl"><table>
+    <tr><th>Necessidade</th><th>Escolha</th></tr>
+    <tr><td>App tradicional, um índice, baixa latência previsível</td><td><b>Classic search</b> no Foundry IQ (consulta direta ao índice)</td></tr>
+    <tr><td>Várias fontes, perguntas complexas, subconsultas por LLM</td><td><b>Agentic retrieval</b> com uma <b>knowledge base</b> e knowledge sources</td></tr>
+    <tr><td>Arquivos enviados ao agente sem pipeline própria</td><td>Ferramenta <b>File search</b> (vector store gerenciado)</td></tr>
+    <tr><td>Executar código e analisar CSV</td><td><b>Code interpreter</b></td></tr>
+    <tr><td>API própria</td><td><b>Function calling</b>, ferramenta <b>OpenAPI</b> ou servidor <b>MCP</b></td></tr>
+    <tr><td>Mesmas ferramentas em vários agentes, governança central</td><td><b>Toolbox</b> (endpoint MCP gerenciado, com versões)</td></tr>
+    <tr><td>Lembrar fatos entre sessões</td><td>Memória de longo prazo (a conversation só cobre o histórico da conversa)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Indexação:</b> indexers (pull) para fontes suportadas; push de JSON quando não há fonte suportada ou o índice precisa de tempo real. Conteúdo vira JSON no índice.</li>
+    <li><b>Sem vetor não precisa de vetor:</b> LLMs e agentes não exigem vetores; use-os para similaridade semântica.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Recurso, projeto, deployment e CI/CD</h2>
+  <ul>
+    <li><b>Hierarquia:</b> o <b>recurso Foundry</b> (<code>Microsoft.CognitiveServices/accounts</code>) é o limite de administração, segurança e monitoramento; o <b>projeto</b> é o subescopo para organizar o trabalho e o acesso. O endpoint do projeto é <code>https://&lt;recurso&gt;.services.ai.azure.com/api/projects/&lt;projeto&gt;</code>.</li>
+    <li><b>IaC:</b> Bicep (exemplos no repositório foundry-samples, pasta <code>00-basic</code>) cria recurso e projeto. Por CLI ou SDK, a role Foundry User <b>não</b> é atribuída automaticamente; no portal, sim (se você pode atribuir roles).</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Tipo (SKU)</th><th>Processamento</th><th>Cobrança</th><th>Use para</th></tr>
+    <tr><td>Global Standard <code>GlobalStandard</code></td><td>Qualquer região</td><td>Por token</td><td>Ponto de partida: menor preço, maior quota, modelos novos primeiro</td></tr>
+    <tr><td>Data Zone Standard <code>DataZoneStandard</code></td><td>Dentro da zona (US, EU, APAC)</td><td>Por token</td><td>Residência por zona</td></tr>
+    <tr><td>Standard <code>Standard</code></td><td>Dentro da geografia</td><td>Por token</td><td>Residência por geografia, baixo volume</td></tr>
+    <tr><td>Provisioned (Global, Data Zone, Regional)</td><td>Conforme o tipo</td><td>PTU reservado</td><td>Throughput e latência previsíveis</td></tr>
+    <tr><td>Batch (Global, Data Zone)</td><td>Conforme o tipo</td><td>50% de desconto, meta de 24 h</td><td>Grandes volumes assíncronos</td></tr>
+    <tr><td>Developer <code>DeveloperTier</code></td><td>Qualquer região</td><td>Por token</td><td>Só avaliar modelos com fine-tuning (24 h, sem SLA)</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Configurar deployments e agentes</b> por SDK, CLI ou Bicep: nome do deployment, modelo, versão, SKU e capacidade.</li>
+    <li><b>CI/CD:</b> agente de prompt definido em código (<code>create_version</code>), versionado no repositório; infraestrutura em Bicep; credenciais federadas (OIDC) sem segredo; avaliação em nuvem como <b>gate</b>.</li>
+  </ul>
+  <pre><code>az cognitiveservices account deployment create -g rg -n meu-foundry \
+  --deployment-name gpt-5-mini --model-name gpt-5-mini --model-version &lt;versao&gt; \
+  --model-format OpenAI --sku-name GlobalStandard --sku-capacity 50</code></pre>
+
+  <h2 id="d1-4">4. Quotas, escala, limites de taxa e custo</h2>
+  <ul>
+    <li>Quota em <b>tokens por minuto</b> (e requisições) por assinatura, região, modelo e tipo de deployment. Ver quota exige a role <b>Cognitive Services Usages Reader</b> no escopo da <b>assinatura</b>.</li>
+    <li><b>HTTP 429</b> = limite de taxa. No cliente: retry com <b>backoff exponencial e jitter</b>, respeitando <code>Retry-After</code>. Estruturalmente: pedir mais quota, dividir a carga entre deployments ou regiões, trocar para Provisioned (carga constante) ou Batch (sem pressa).</li>
+    <li><b>Custo:</b> modelo menor e mais barato para tarefas simples, prompts enxutos, limite de <code>max_output_tokens</code>, esforço de raciocínio baixo, cache de respostas e Batch para volume. Alertas de orçamento no Cost Management.</li>
+    <li>Cuidado com ferramentas e agentes: cada chamada de ferramenta é custo e latência; limite iterações.</li>
+  </ul>
+
+  <h2 id="d1-5">5. Monitorar modelos, agentes, ingestão e busca</h2>
+  <ul>
+    <li><b>Application Insights</b> conectado ao projeto alimenta o <b>dashboard de monitoramento</b> (latência, tokens, falhas, eventos de segurança) e o <b>tracing</b> de agentes (OpenTelemetry).</li>
+    <li><b>Qualidade:</b> avaliação contínua e em nuvem com evaluators (groundedness, relevance, coherence, segurança); acompanhe regressão e <b>drift</b> comparando rodadas com o mesmo dataset.</li>
+    <li><b>Busca e ingestão:</b> histórico de execução dos <b>indexers</b> (falhas, itens com erro), atualização do índice e métricas de busca; relevância medida com avaliadores de <b>retrieval</b>.</li>
+    <li><b>Eventos de segurança:</b> anotações e bloqueios dos guardrails.</li>
+  </ul>
+
+  <h2 id="d1-6">6. Segurança: identidade, rede privada, chaves e roles</h2>
+  <div class="tbl"><table>
+    <tr><th>Role</th><th>Para quê</th></tr>
+    <tr><td><b>Foundry User</b></td><td>Construir e testar no projeto (menor privilégio de desenvolvedor); chama agentes</td></tr>
+    <tr><td><b>Foundry Agent Consumer</b></td><td>Somente interagir com endpoints de agentes (projeto ou agente)</td></tr>
+    <tr><td><b>Foundry Project Manager</b></td><td>Gerir projetos, <b>publicar agentes</b>, atribuir Foundry User</td></tr>
+    <tr><td><b>Foundry Account Owner</b></td><td>Criar contas e projetos, gerir modelos; não constrói em projetos</td></tr>
+    <tr><td><b>Foundry Owner</b></td><td>Tudo isso mais construir</td></tr>
+    <tr><td><b>Cognitive Services Usages Reader</b></td><td>Ver quota (escopo da assinatura)</td></tr>
+  </table></div>
+  <ul>
+    <li>As roles foram renomeadas (antes Azure AI User, Azure AI Owner...). IDs e permissões não mudaram: no código, use o ID (Foundry User = <code>53ca6127-db72-4b80-b1b0-d745d6d5456d</code>).</li>
+    <li>Não use <b>Azure AI Developer</b> no Foundry: ela é de workspaces do Azure ML e hubs.</li>
+    <li><b>Sem chave:</b> Microsoft Entra com <code>DefaultAzureCredential</code>, identidade gerenciada e role; desabilite a autenticação local (chaves) no recurso. Chave dá acesso total, sem role.</li>
+    <li><b>Rede:</b> private endpoint no recurso e acesso público desabilitado; agentes de prompt têm private networking, hosted agents suportam BYO VNet; recursos próprios (storage, busca, Cosmos DB) pelo <b>standard agent setup</b>, com roles de dados para a identidade do projeto.</li>
+    <li><b>Governança:</b> Azure Policy (por exemplo, negar um SKU de deployment) e identidade dedicada por agente.</li>
+  </ul>
+
+  <h2 id="d1-7">7. IA responsável: guardrails, avaliação, auditoria e governança</h2>
+  <ul>
+    <li><b>Guardrail</b> = conjunto de <b>controles</b>. Cada controle define o <b>risco</b>, os <b>pontos de intervenção</b> e a <b>ação</b>. Pontos: user input, <b>tool call</b> e <b>tool response</b> (só agentes, preview) e output.</li>
+    <li><b>Riscos:</b> Hate, Sexual, Self-harm, Violence (com nível de bloqueio Off, Low, Medium, High), ataques de prompt (usuário e indiretos/XPIA), material protegido (texto e código), PII, groundedness e task adherence (preview) e spotlighting (preview, só modelos).</li>
+    <li><b>Níveis:</b> Low bloqueia só severidade alta; Medium, média e alta; High, baixa, média e alta. Desligar conteúdo em saída exige aprovação.</li>
+    <li><b>Ações:</b> Annotate e Annotate and block em modelos; agentes só <b>Annotate and block</b>.</li>
+    <li><b>Padrão:</b> modelos recebem <code>Microsoft.DefaultV2</code>. O agente com guardrail próprio usa <b>só</b> o dele (substitui o do modelo); sem guardrail, herda o do deployment.</li>
+    <li><b>Groundedness (preview)</b> do filtro de conteúdo será aposentado em 30/abr/2027: use avaliação do Foundry ou validação própria.</li>
+    <li><b>Instrumentação:</b> evaluators de qualidade e de risco e segurança, <b>AI red teaming</b> e ferramentas de explicação.</li>
+    <li><b>Auditoria:</b> traces, metadados de proveniência e fluxos de aprovação. <b>Governança de agentes:</b> modos de supervisão (humano no laço), restrições de execução e controle de acesso a ferramentas (<code>allowed_tools</code>, aprovação).</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Ponto de partida de deployment</td><td><b>Global Standard</b></td></tr>
+    <tr><td>Processar só na UE, por token</td><td><b>Data Zone Standard</b> (EU)</td></tr>
+    <tr><td>Milhões de documentos, sem pressa, desconto</td><td><b>Batch</b> (50%, 24 h)</td></tr>
+    <tr><td>Desenvolvedor constrói agentes</td><td><b>Foundry User</b> (não Azure AI Developer)</td></tr>
+    <tr><td>Só chamar agentes publicados</td><td><b>Foundry Agent Consumer</b></td></tr>
+    <tr><td>Publicar agente</td><td><b>Foundry Project Manager</b> (mínimo)</td></tr>
+    <tr><td>Ver quota</td><td><b>Cognitive Services Usages Reader</b> na assinatura</td></tr>
+    <tr><td>Guardrail do agente x do modelo</td><td>O do <b>agente</b> substitui o do modelo</td></tr>
+    <tr><td>Pontos só de agentes</td><td><b>Tool call</b> e <b>tool response</b></td></tr>
+    <tr><td>HTTP 429</td><td>Backoff com <code>Retry-After</code>; Provisioned para carga constante</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 30–35% · o mais pesado</div>
+  <h1>Implementar IA generativa e agentes</h1>
+  <p class="lead">Do primeiro chamado ao modelo até agentes com ferramentas, memória, multiagente e aprovação humana; avaliação, otimização e observabilidade de tudo isso com o Foundry SDK.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Consumir modelos e conectar a aplicação ao projeto</h2>
+  <ul>
+    <li><b>SDK:</b> Python <code>azure-ai-projects</code> <b>2.x</b> (Foundry projects, nova API; incompatível com a 1.x). C#: <code>Azure.AI.Projects</code>, <code>Azure.AI.Projects.Agents</code>, <code>Azure.AI.Extensions.OpenAI</code> e <code>Azure.Identity</code>. Também há TypeScript e Java.</li>
+    <li><code>AIProjectClient(endpoint, credential)</code> conecta ao projeto; <code>get_openai_client()</code> devolve o cliente OpenAI do projeto. A API principal é a <b>Responses API</b> (<code>responses.create</code>); o parâmetro <code>model</code> é o <b>nome do deployment</b>.</li>
+    <li>Autentique com <code>DefaultAzureCredential</code> (login da CLI no desenvolvimento, identidade gerenciada no Azure) e role Foundry User.</li>
+    <li>Estado de conversa: <code>openai.conversations.create()</code> e <code>conversation=</code> em cada chamada, ou <code>previous_response_id</code>. Streaming com <code>stream=True</code>.</li>
+    <li>Modelos de raciocínio: <code>reasoning={"effort": ...}</code>; os tokens de raciocínio contam em <code>max_output_tokens</code>.</li>
+  </ul>
+  <pre><code>from azure.identity import DefaultAzureCredential
+from azure.ai.projects import AIProjectClient
+
+project = AIProjectClient(
+    endpoint="https://&lt;recurso&gt;.services.ai.azure.com/api/projects/&lt;projeto&gt;",
+    credential=DefaultAzureCredential())
+openai = project.get_openai_client()
+r = openai.responses.create(model="gpt-5-mini", input="Resuma o que é RAG em uma frase.")
+print(r.output_text)</code></pre>
+
+  <h2 id="d2-2">2. RAG, saída estruturada e function calling</h2>
+  <ul>
+    <li><b>RAG:</b> buscar trechos relevantes e injetá-los no prompt. Preferível a fine-tuning para conhecimento que muda. Etapas: ingestão (chunking com overlap, embeddings), recuperação (híbrida, reranking) e geração com instruções de grounding (responder só com o contexto, citar, admitir falta de informação).</li>
+    <li><b>Structured outputs:</b> <code>text={"format": {"type": "json_schema", "name": ..., "schema": ..., "strict": True}}</code> garante aderência ao schema. Strict exige <code>additionalProperties: false</code> e todos os campos em <code>required</code>.</li>
+    <li><b>Function calling:</b> você declara <code>tools</code> com <code>type: "function"</code>, nome, descrição e schema. O modelo devolve um item <code>function_call</code> (com <code>call_id</code> e <code>arguments</code>); <b>sua aplicação</b> executa e devolve um <code>function_call_output</code> com o mesmo <code>call_id</code>.</li>
+  </ul>
+  <pre><code>tools = [{"type": "function", "name": "consultar_pedido", "strict": True,
+          "description": "Consulta o status de um pedido",
+          "parameters": {"type": "object", "additionalProperties": False,
+                         "properties": {"pedido_id": {"type": "string"}}, "required": ["pedido_id"]}}]
+r1 = openai.responses.create(model="gpt-5-mini", input="Onde está o pedido A-123?", tools=tools)
+call = next(i for i in r1.output if i.type == "function_call")
+r2 = openai.responses.create(model="gpt-5-mini", previous_response_id=r1.id, tools=tools,
+    input=[{"type": "function_call_output", "call_id": call.call_id, "output": "{\"status\": \"em transporte\"}"}])</code></pre>
+
+  <h2 id="d2-3">3. Workflows, fluxos com ferramentas e raciocínio em várias etapas</h2>
+  <ul>
+    <li><b>Prompt chaining:</b> a saída de uma etapa alimenta a próxima, com validação entre elas. <b>Roteamento:</b> classificar a entrada e enviar ao prompt ou modelo certo. <b>Paralelização:</b> subtarefas independentes ao mesmo tempo. <b>Avaliador-otimizador:</b> gerar, criticar e refinar.</li>
+    <li><b>Híbrido LLM + regras:</b> decisões determinísticas e auditáveis (limites, elegibilidade) em código; o LLM na linguagem natural.</li>
+    <li><b>Workflows</b> no Agent Service orquestram agentes e etapas; o <b>Microsoft Agent Framework</b> é o framework de código para agentes e fluxos.</li>
+    <li>Defina critérios de parada, limites de iteração e tratamento de erro em cada etapa.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Avaliar modelos e aplicações</h2>
+  <ul>
+    <li><b>Evaluators de qualidade:</b> coherence e fluency (somente <code>response</code> ou <code>query</code>+<code>response</code>), relevance, similarity (com referência). <b>RAG:</b> groundedness (detecta afirmações fora do contexto, isto é, fabricações) e retrieval (relevância dos trechos). <b>Agentes:</b> task adherence, intent resolution, tool call accuracy. <b>Risco e segurança:</b> conteúdo nocivo, ataques; combine com AI red teaming.</li>
+    <li>Evaluators com LLM juiz exigem <code>initialization_parameters</code> com <code>deployment_name</code> e consomem tokens. Escala Likert de 1 a 5, limiar padrão <b>3</b>. Os de escrita avaliam inglês.</li>
+    <li><b>Mapeamento de dados:</b> <code>{{item.campo}}</code> lê o dataset; <code>{{sample.output_text}}</code> lê a resposta gerada por modelo ou agente-alvo.</li>
+    <li>Fluxo: definir <code>testing_criteria</code>, criar a avaliação (<code>evals.create</code>), iniciar a rodada (<code>evals.runs.create</code>), acompanhar até concluir e ler os resultados. Fontes: dataset JSONL, alvo (modelo ou agente), interações ou conversas implantadas e dados sintéticos.</li>
+    <li>Use avaliadores baseados em código (regex, schema) quando a regra é exata; LLM juiz quando é julgamento.</li>
+  </ul>
+  <pre><code>criterios = [{"type": "azure_ai_evaluator", "name": "coherence",
+              "evaluator_name": "builtin.coherence",
+              "initialization_parameters": {"deployment_name": "gpt-5-mini"},
+              "data_mapping": {"query": "{{item.query}}", "response": "{{item.response}}"}}]</code></pre>
+
+  <h2 id="d2-5">5. Construir agentes no Foundry Agent Service</h2>
+  <div class="tbl"><table>
+    <tr><th>Tipo</th><th>Quando usar</th></tr>
+    <tr><td><b>Prompt agent</b></td><td>Instruções, modelo e ferramentas por configuração; sem código nem contêiner; versionado</td></tr>
+    <tr><td><b>Voice-based prompt agent</b></td><td>Voz em tempo real, orquestração gerenciada com Voice Live</td></tr>
+    <tr><td><b>Hosted agent</b></td><td>Seu código e framework (Agent Framework, LangGraph, OpenAI Agents SDK...), com endpoint, escala e identidade dedicada gerenciados</td></tr>
+    <tr><td><b>Responses API direta</b></td><td>Agente efêmero: definição no seu código, sem recurso persistido</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Definição:</b> papel, objetivo, instruções, modelo e ferramentas. Ferramentas bem nomeadas, com descrição e schema precisos, reduzem erros de seleção.</li>
+    <li><b>Ferramentas:</b> file search, code interpreter, web search, Azure AI Search (ou knowledge base), funções, OpenAPI e <b>MCP</b> (<code>allowed_tools</code> e <code>require_approval</code>). Autenticação: chave, Entra (identidade do agente ou do projeto), OAuth passthrough (OBO) ou sem autenticação quando cabível. <b>Toolbox</b> reaproveita o conjunto entre agentes.</li>
+    <li><b>Conversa e memória:</b> <code>conversations</code> mantém o histórico; memória de longo prazo guarda preferências entre sessões.</li>
+    <li><b>Versões e publicação:</b> <code>agents.create_version</code> cria nova versão do mesmo nome; publicar gera endpoint estável (role mínima Foundry Project Manager) e distribuição em Teams e Copilot.</li>
+  </ul>
+  <pre><code>from azure.ai.projects.models import PromptAgentDefinition
+agent = project.agents.create_version(
+    agent_name="suporte",
+    definition=PromptAgentDefinition(model="gpt-5-mini", instructions="Responda em uma frase."))
+oa = project.get_openai_client(agent_name="suporte")
+conv = oa.conversations.create()
+print(oa.responses.create(conversation=conv.id, input="Oi!").output_text)</code></pre>
+
+  <h2 id="d2-6">6. Multiagente, autonomia e aprovação</h2>
+  <ul>
+    <li><b>Padrões de orquestração:</b> sequencial, concorrente, <b>handoff</b> (a conversa passa a outro agente), group chat e agente orquestrador que delega a especialistas. O protocolo <b>A2A</b> permite agentes de plataformas diferentes conversarem (v1.0 em GA).</li>
+    <li><b>Salvaguardas em fluxos autônomos ou semiautônomos:</b> aprovação humana antes de ações irreversíveis, escopo mínimo de ferramentas, limites de chamadas, tokens e tempo, guardrails em tool call e tool response e trilha de auditoria.</li>
+    <li>Identidade: cada agente pode ter identidade Entra própria; acesso a endpoints controlado por RBAC, inclusive no escopo de um agente.</li>
+  </ul>
+
+  <h2 id="d2-7">7. Monitorar, avaliar e analisar erros de agentes</h2>
+  <ul>
+    <li><b>Tracing</b> mostra cada chamada de modelo e de ferramenta; o <b>dashboard</b> mostra latência, tokens e falhas; as <b>avaliações</b> medem qualidade e regressão.</li>
+    <li><b>Análise de erro:</b> partir de traces ou resultados de avaliação, categorizar falhas (ferramenta errada, argumento inválido, 401, alucinação), corrigir a causa e reavaliar com o mesmo dataset.</li>
+    <li>O <b>agent optimizer</b> (preview) sugere melhorias de instruções e ferramentas para agentes salvos.</li>
+  </ul>
+
+  <h2 id="d2-8">8. Otimizar o comportamento de geração</h2>
+  <ul>
+    <li><b>Prompt:</b> papel e objetivo claros, formato de saída, delimitadores, <b>few-shot</b>, restrições e instruções de recusa. Instruções de sistema (ou developer) separam regras de dados do usuário.</li>
+    <li><b>Parâmetros:</b> temperature e top_p (quando o modelo aceita) controlam variação; <code>max_output_tokens</code> limita tamanho e custo; esforço de raciocínio em modelos de raciocínio. Modelos de raciocínio costumam restringir parâmetros de amostragem.</li>
+    <li><b>Reflexão e autocrítica:</b> gerar, criticar segundo rubrica e revisar, com limite de rodadas. <b>Chain of thought:</b> avalie o raciocínio com juiz e rubricas em vez de expor o raciocínio bruto ao usuário.</li>
+    <li><b>Orquestrar vários modelos:</b> roteador por complexidade (mini para o simples, maior para o difícil), fallback entre deployments em 429 e híbrido com motor de regras.</li>
+  </ul>
+
+  <h2 id="d2-9">9. Observabilidade: tracing, tokens, sinais de segurança e latência</h2>
+  <ul>
+    <li><b>Tracing</b> com OpenTelemetry enviado ao Application Insights: spans por etapa (recuperação, reranking, modelo, ferramentas) mostram a <b>decomposição de latência</b>.</li>
+    <li><b>Token analytics:</b> leia <code>usage</code> (tokens de entrada e saída) de cada resposta e registre em spans ou métricas; some por rota, usuário ou agente.</li>
+    <li><b>Sinais de segurança:</b> anotações e bloqueios de guardrails e resultados de avaliadores de risco.</li>
+    <li>Consulte telemetria com KQL no Log Analytics. Cuidado com privacidade ao registrar conteúdo de mensagens.</li>
+  </ul>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>SDK do código atual</td><td><code>azure-ai-projects</code> <b>2.x</b>; a 1.x é incompatível</td></tr>
+    <tr><td>Quem executa a função do function calling</td><td>A <b>aplicação</b>; devolve <code>function_call_output</code> com <code>call_id</code></td></tr>
+    <tr><td>JSON sempre aderente ao schema</td><td><b>Structured outputs</b> com <code>strict</code>, schema fechado</td></tr>
+    <tr><td>Nova chamada a <code>create_version</code> com o mesmo nome</td><td>Cria <b>nova versão</b></td></tr>
+    <tr><td>Histórico multi-turno sem reenviar</td><td><code>conversations</code> ou <code>previous_response_id</code></td></tr>
+    <tr><td>Evaluator LLM</td><td>Precisa de <code>deployment_name</code>; Likert 1 a 5, limiar 3</td></tr>
+    <tr><td>Resposta gerada pelo agente-alvo no mapeamento</td><td><code>{{sample.output_text}}</code></td></tr>
+    <tr><td>Resposta truncada</td><td><code>max_output_tokens</code> (tokens de raciocínio contam)</td></tr>
+    <tr><td>Triagem que passa a conversa ao especialista</td><td><b>Handoff</b></td></tr>
+    <tr><td>Agente entre plataformas</td><td><b>A2A</b></td></tr>
+    <tr><td>Ação irreversível em fluxo autônomo</td><td>Aprovação humana</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 10–15%</div>
+  <h1>Implementar visão computacional</h1>
+  <p class="lead">Gerar e editar imagens e vídeo, interpretar imagens com modelos multimodais e tratar vídeo e conteúdo visual de forma responsável.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Gerar imagens e vídeo</h2>
+  <ul>
+    <li><b>Imagens:</b> modelos da série <b>gpt-image</b> geram e editam imagens a partir de texto (e de imagens de entrada). O DALL-E 3 foi aposentado: questões atuais usam gpt-image. Confirme na página de modelos o nome e a versão disponíveis na sua região.</li>
+    <li><b>Vídeo:</b> <b>Sora 2</b> (preview) gera vídeo a partir de texto ou imagem. A geração é <b>assíncrona</b>: você cria um job, consulta o status e baixa o resultado quando concluir.</li>
+    <li>Prompts de imagem: descreva sujeito, estilo, composição, iluminação e restrições. Para variações controladas, edite a imagem existente em vez de regenerar do zero.</li>
+    <li>Conteúdo gerado passa pelos guardrails do Foundry; considere marcação de proveniência e revisão humana antes de publicar.</li>
+  </ul>
+
+  <h2 id="d3-2">2. Edição e iteração</h2>
+  <ul>
+    <li>A API de edição aceita imagem de entrada e, quando aplicável, máscara para indicar a região a alterar.</li>
+    <li>Iterar em passos pequenos (mudar uma coisa por vez) mantém consistência; guarde o prompt e os parâmetros de cada versão.</li>
+    <li>Defina tamanho, qualidade e formato conforme o uso: qualidade alta custa mais tokens e tempo.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Interpretar imagens com modelos multimodais</h2>
+  <ul>
+    <li>Modelos de chat multimodais aceitam imagem como entrada (URL ou base64 em <code>input_image</code>) junto com texto: legendar, responder perguntas, extrair texto, comparar e descrever gráficos.</li>
+    <li>Para extração com formato fixo, combine imagem + <b>structured outputs</b>.</li>
+    <li>Limites: resolução e quantidade de imagens por requisição afetam tokens e custo; o parâmetro de detalhe (<code>detail</code>) troca precisão por custo.</li>
+    <li>Para documentos com layout (tabelas, formulários), prefira Content Understanding (domínio 5) a um prompt livre.</li>
+  </ul>
+  <pre><code>r = openai.responses.create(model="gpt-5-mini", input=[{"role": "user", "content": [
+    {"type": "input_text", "text": "Descreva o gráfico em duas frases."},
+    {"type": "input_image", "image_url": "https://exemplo.com/grafico.png"}]}])
+print(r.output_text)</code></pre>
+
+  <h2 id="d3-4">4. Vídeo: análise e tratamento</h2>
+  <ul>
+    <li>Análise de vídeo combina extração de quadros ou segmentos com modelo multimodal, ou o analisador de vídeo do Content Understanding (transcrição, segmentos, campos).</li>
+    <li>Vídeo é caro em tokens: amostre quadros, segmente por cena e processe em lote quando o tempo real não for exigido.</li>
+  </ul>
+
+  <h2 id="d3-5">5. Uso responsável de imagem e vídeo</h2>
+  <ul>
+    <li>Avalie riscos: rostos e dados pessoais, direitos autorais, desinformação visual (deepfakes) e vieses.</li>
+    <li>Aplique guardrails na entrada e na saída, registre decisões e mantenha supervisão humana em casos sensíveis.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Geração de imagem atual</td><td>Série <b>gpt-image</b> (DALL-E 3 aposentado)</td></tr>
+    <tr><td>Geração de vídeo</td><td>Sora 2 (preview), fluxo <b>assíncrono</b>: criar, consultar, baixar</td></tr>
+    <tr><td>Alterar só uma região da imagem</td><td>Edição com imagem de entrada e <b>máscara</b></td></tr>
+    <tr><td>Descrever ou perguntar sobre imagem</td><td>Modelo multimodal com <code>input_image</code></td></tr>
+    <tr><td>Reduzir custo de visão</td><td>Menor <code>detail</code>, menos imagens, amostrar quadros de vídeo</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 15–20%</div>
+  <h1>Implementar soluções de texto e fala</h1>
+  <p class="lead">Tradução, análise de texto e linguagem e fala em tempo real: escolher o serviço certo e integrá-lo por SDK ou REST.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Análise de texto e linguagem</h2>
+  <ul>
+    <li><b>Azure Language (Foundry Tools):</b> detecção de idioma, sentimento e opiniões, frases-chave, entidades nomeadas, PII (detecção e redação), resumo e classificação.</li>
+    <li>Para extração com esquema próprio e raciocínio, um LLM com structured outputs costuma ser mais flexível; para tarefas padronizadas e de baixo custo por volume, o serviço dedicado.</li>
+    <li>PII: use a detecção para mascarar dados antes de enviar texto a outros sistemas ou logs.</li>
+  </ul>
+
+  <h2 id="d4-2">2. Tradução</h2>
+  <ul>
+    <li><b>Azure Translator</b> (REST v3.0): <code>POST /translate?api-version=3.0&amp;to=pt</code>, com <code>from</code> opcional (sem ele, detecta o idioma). <code>textType=html</code> preserva marcação.</li>
+    <li>Recursos: dicionário, transliteração, tradução de documentos (lote) e <b>glossário</b> para termos fixos.</li>
+    <li>LLMs também traduzem, com mais controle de tom e contexto, mas sem as garantias de glossário e formato do serviço dedicado.</li>
+  </ul>
+  <pre><code>curl -X POST "https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&amp;to=pt" \
+  -H "Ocp-Apim-Subscription-Key: $TRANSLATOR_KEY" -H "Ocp-Apim-Subscription-Region: $REGIAO" \
+  -H "Content-Type: application/json" -d '[{"Text":"Hello, world"}]'</code></pre>
+
+  <h2 id="d4-3">3. Fala: reconhecimento, síntese e voz em tempo real</h2>
+  <ul>
+    <li><b>Speech to text:</b> reconhecimento em tempo real (<code>recognize_once_async</code> para uma frase; reconhecimento contínuo para fluxos longos), transcrição em lote e fast transcription.</li>
+    <li><b>Text to speech:</b> vozes neurais, SSML para controlar prosódia, pausas, estilo e pronúncia.</li>
+    <li><b>Tradução de fala</b> e fala personalizada (custom speech) para vocabulário de domínio.</li>
+    <li><b>Voice Live:</b> API unificada para agentes de voz em tempo real (reconhecimento, modelo e síntese em um fluxo de baixa latência); base dos voice-based prompt agents.</li>
+    <li>Autenticação: preferir Entra ID/identidade gerenciada; chave do recurso apenas quando necessário.</li>
+  </ul>
+  <pre><code>import azure.cognitiveservices.speech as speechsdk
+cfg = speechsdk.SpeechConfig(subscription=CHAVE, region=REGIAO)
+cfg.speech_recognition_language = "pt-BR"
+rec = speechsdk.SpeechRecognizer(speech_config=cfg)
+print(rec.recognize_once_async().get().text)</code></pre>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Mascarar CPF e e-mail em texto</td><td>Detecção/redação de <b>PII</b> do Azure Language</td></tr>
+    <tr><td>Traduzir preservando HTML</td><td>Translator com <code>textType=html</code></td></tr>
+    <tr><td>Termos de marca sempre iguais</td><td><b>Glossário</b> do Translator</td></tr>
+    <tr><td>Controlar pausa, ênfase e pronúncia</td><td><b>SSML</b></td></tr>
+    <tr><td>Ditado longo contínuo</td><td>Reconhecimento <b>contínuo</b>, não <code>recognize_once</code></td></tr>
+    <tr><td>Agente de voz com baixa latência</td><td><b>Voice Live</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D5 ============ -->
+<section data-view="d5" class="col" hidden>
+  <div class="eyebrow">Domínio 5 · 10–15%</div>
+  <h1>Implementar soluções de extração de informação</h1>
+  <p class="lead">Azure AI Search (Foundry IQ) para recuperação, de busca clássica a recuperação agêntica, e Content Understanding para transformar documentos, imagens, áudio e vídeo em dados estruturados.</p>
+  <div class="bm" data-d="d5"></div>
+
+  <h2 id="d5-1">1. Índice e documentos no Azure AI Search</h2>
+  <ul>
+    <li>Um <b>índice</b> define campos e atributos: <code>searchable</code>, <code>filterable</code>, <code>sortable</code>, <code>facetable</code>, <code>retrievable</code> e a chave. Campos vetoriais têm <code>dimensions</code> e perfil de vetor.</li>
+    <li>Alterar atributos de campo existente normalmente exige <b>recriar o índice</b>; adicionar campo é permitido.</li>
+    <li>Ingestão: push (SDK, você envia os documentos) ou pull (<b>indexador</b> com fonte de dados e agendamento). <b>Skillset</b> adiciona enriquecimento (OCR, divisão, embeddings).</li>
+    <li><b>Vetorização integrada:</b> divisão de texto e geração de embeddings na ingestão e na consulta, sem código próprio.</li>
+  </ul>
+
+  <h2 id="d5-2">2. Consultas: texto, vetor, híbrida e semântica</h2>
+  <ul>
+    <li><b>Texto completo:</b> BM25. <b>Vetorial:</b> similaridade de embeddings (semântica, tolera paráfrases). <b>Híbrida:</b> combina as duas com <b>RRF</b>; costuma ser a melhor base para RAG.</li>
+    <li><b>Semantic ranker:</b> reclassifica os melhores resultados com modelo de linguagem e pode devolver legendas e respostas extraídas. Requer configuração semântica no índice.</li>
+    <li>Filtros (<code>$filter</code>) usam campos <code>filterable</code>; use-os para segurança por documento e escopo.</li>
+  </ul>
+
+  <h2 id="d5-3">3. Recuperação agêntica e Foundry IQ</h2>
+  <ul>
+    <li><b>Knowledge base</b> (agentic retrieval): um LLM planeja a consulta, decompõe perguntas complexas em subconsultas paralelas, executa a busca e devolve resposta unificada com referências. Indicada para perguntas compostas e histórico de conversa.</li>
+    <li><b>Foundry IQ</b> expõe conhecimento a agentes (por exemplo via ferramenta ou MCP) com controle de acesso.</li>
+    <li>Recuperação clássica basta para perguntas simples de uma consulta; use a agêntica quando a pergunta exige planejamento.</li>
+  </ul>
+
+  <h2 id="d5-4">4. Qualidade e operação da recuperação</h2>
+  <ul>
+    <li>Ajuste chunking (tamanho e overlap), campos pesquisáveis, perfis de pontuação e <code>top</code>. Meça com avaliadores de retrieval e groundedness.</li>
+    <li>Autentique com Entra ID (roles Search Index Data Reader/Contributor); evite chaves de administração no aplicativo.</li>
+  </ul>
+
+  <h2 id="d5-5">5. Content Understanding</h2>
+  <ul>
+    <li>Serviço que transforma <b>documentos, imagens, áudio e vídeo</b> em saída estruturada, usando <b>analisadores</b> (analyzers) com esquema de campos. Há analisadores prontos e personalizados.</li>
+    <li>Cada campo extraído traz valor e <b>confiança</b>; use limiares e revisão humana para casos de baixa confiança.</li>
+    <li>Saída em Markdown para RAG e campos para automação. O modo pro oferece raciocínio e referências cruzadas entre fontes.</li>
+    <li>Compare: <b>Content Understanding</b> para extração multimodal com esquema; Azure Language para análise de texto simples; modelo multimodal livre para perguntas ad hoc sobre uma imagem.</li>
+  </ul>
+
+  <h2 id="d5-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Melhor base de recuperação para RAG</td><td>Busca <b>híbrida</b> (texto + vetor, RRF) com semantic ranker</td></tr>
+    <tr><td>Filtrar por campo</td><td>Atributo <code>filterable</code> no índice</td></tr>
+    <tr><td>Mudar atributo de campo existente</td><td>Recriar o índice</td></tr>
+    <tr><td>Pergunta complexa com várias partes</td><td>Recuperação <b>agêntica</b> (knowledge base)</td></tr>
+    <tr><td>Embeddings na ingestão sem código</td><td>Vetorização integrada com skillset</td></tr>
+    <tr><td>Extrair campos de nota fiscal, áudio ou vídeo</td><td><b>Content Understanding</b> com analisador</td></tr>
+    <tr><td>Campo com baixa confiança</td><td>Revisão humana por limiar</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d5"></button><span class="spacer"></span><button data-quiz="d5">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Planejar e gerenciar</option><option value="2" selected>2 · IA generativa e agentes</option><option value="3">3 · Visão computacional</option><option value="4">4 · Texto e fala</option><option value="5">5 · Extração de informação</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema central da prova, com Azure CLI e Python. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-ai103</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo (conta gratuita ou créditos), nunca a da empresa, e nenhum dado real. Modelos do Foundry cobram por token (pouco, nos labs). O que cobra por hora enquanto existir é o <b>Azure AI Search</b> acima do nível gratuito e as implantações provisionadas: crie, faça o lab e rode <code>az group delete -n rg-ai103 --yes --no-wait</code>. Imagem e vídeo (gpt-image, Sora) são os itens mais caros por chamada: gere poucas.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Planejar</button>
+    <button class="chipbtn" data-lf="d2">2 · Agentes</button>
+    <button class="chipbtn" data-lf="d3">3 · Visão</button>
+    <button class="chipbtn" data-lf="d4">4 · Texto e fala</button>
+    <button class="chipbtn" data-lf="d5">5 · Extração</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">Leitura de referência: a documentação do Microsoft Foundry e de cada serviço citado nas skills medidas. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e o que mudou nos nomes</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O AI-103 (Developing AI Apps and Agents on Azure) leva à certificação <b>Microsoft Certified: Azure AI Apps and Agents Developer Associate</b>. O foco é construir aplicações e agentes de IA com o Microsoft Foundry: modelos, agentes, visão, texto e fala e extração de informação.</p>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Proficiência esperada:</b> planejar e gerenciar uma solução de IA no Foundry, implementar IA generativa e agentes, visão computacional, texto e fala e extração de informação, usando SDKs e APIs.</li>
+    <li><b>Linguagem:</b> os exemplos de código são em <b>Python</b>; leia também trechos em C#, CLI e REST.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idioma:</b> se a prova não estiver no seu idioma, dá para pedir <b>30 minutos extras</b>.</li>
+    <li><b>Practice assessment</b> oficial (<code>aka.ms/AI103-PA</code>) e vídeo de preparação (<code>aka.ms/AI103-ExamPrep</code>). Para conhecer a interface da prova, use o sandbox (<code>aka.ms/examdemo</code>).</li>
+    <li><b>Renovação:</b> associate vale 1 ano; renova com avaliação online gratuita no Microsoft Learn.</li>
+  </ul>
+  <h2>Nomes e mudanças que costumam derrubar quem estuda por material antigo</h2>
+  <div class="tbl"><table>
+    <tr><th>Material antigo</th><th>Hoje</th></tr>
+    <tr><td>Azure AI Foundry, Azure AI Studio</td><td><b>Microsoft Foundry</b></td></tr>
+    <tr><td>Azure AI services</td><td><b>Foundry Tools</b></td></tr>
+    <tr><td>Azure AI Search como produto isolado</td><td>Parte do <b>Foundry IQ</b> (recuperação para agentes)</td></tr>
+    <tr><td><code>azure-ai-projects</code> 1.x, Agents API com threads e runs</td><td><code>azure-ai-projects</code> <b>2.x</b>, Responses API e conversations</td></tr>
+    <tr><td>DALL-E 3</td><td>Série <b>gpt-image</b> (DALL-E 3 aposentado)</td></tr>
+    <tr><td>Roles antigas de Azure AI Developer</td><td>Roles do Foundry (Foundry User, Project Manager)</td></tr>
+  </table></div>
+  <div class="note"><b>Confirme na documentação:</b> nomes de modelos, versões, regiões e o status GA ou preview mudam com frequência. Neste material, itens em preview estão marcados como tal; confira a página do recurso antes de agendar.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra SDK, parâmetros e trechos de código Python.</li>
+    <li>Faça o practice assessment oficial perto do fim e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-103" target="_blank" rel="noopener">Guia oficial de estudo do AI-103 (Microsoft Learn)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103/" target="_blank" rel="noopener">Página do exame AI-103 (Microsoft Learn)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem estudou por material antigo ou genérico.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Parâmetro <code>model</code> na Responses API</td><td>Nome do <b>deployment</b>, não do modelo</td></tr>
+    <tr><td>Acesso sem chave a recursos do Foundry</td><td>Entra ID, role <b>Foundry User</b>, <code>DefaultAzureCredential</code></td></tr>
+    <tr><td>Erro 429</td><td>Cota por deployment: <b>backoff</b> exponencial, mais cota ou outro deployment/região</td></tr>
+    <tr><td>Residência de dados na região</td><td>Tipo <b>DataZone</b> ou Standard regional; Global não garante</td></tr>
+    <tr><td>Tráfego previsível, latência estável</td><td><b>Provisioned</b> (PTU)</td></tr>
+    <tr><td>Processar muito volume sem urgência, mais barato</td><td><b>Batch</b></td></tr>
+    <tr><td>Bloquear prompt injection e conteúdo nocivo</td><td><b>Guardrails</b> com controles e pontos de intervenção</td></tr>
+    <tr><td>JSON sempre aderente ao schema</td><td>Structured outputs com <code>strict</code></td></tr>
+    <tr><td>Quem executa a função chamada pelo modelo</td><td>Sua aplicação; devolve <code>function_call_output</code></td></tr>
+    <tr><td>Agente sem código nem contêiner</td><td><b>Prompt agent</b>; com seu framework, <b>hosted agent</b></td></tr>
+    <tr><td>Agentes de plataformas diferentes</td><td>Protocolo <b>A2A</b></td></tr>
+    <tr><td>Ação irreversível em fluxo autônomo</td><td>Aprovação humana (<code>require_approval</code>)</td></tr>
+    <tr><td>Afirmações fora do contexto no RAG</td><td>Evaluator de <b>groundedness</b></td></tr>
+    <tr><td>Melhor recuperação para RAG</td><td>Busca <b>híbrida</b> + semantic ranker</td></tr>
+    <tr><td>Pergunta composta, várias partes</td><td>Recuperação <b>agêntica</b> (knowledge base)</td></tr>
+    <tr><td>Imagem atual / vídeo</td><td>gpt-image / Sora 2 (assíncrono, preview)</td></tr>
+    <tr><td>Mascarar dados pessoais em texto</td><td>PII do Azure Language</td></tr>
+    <tr><td>Termos fixos na tradução</td><td>Glossário do Translator</td></tr>
+    <tr><td>Controle de pausa e pronúncia na fala</td><td>SSML</td></tr>
+    <tr><td>Extrair campos de documento, áudio ou vídeo</td><td>Content Understanding com analisador e confiança</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>implantação, cota, taxa limite</td><td>deployment, quota, rate limit</td></tr>
+    <tr><td>barreiras de proteção, controles</td><td>guardrails, controls</td></tr>
+    <tr><td>saídas estruturadas, chamada de função</td><td>structured outputs, function calling</td></tr>
+    <tr><td>geração aumentada por recuperação</td><td>retrieval-augmented generation (RAG)</td></tr>
+    <tr><td>fundamentação, coerência, fluência</td><td>groundedness, coherence, fluency</td></tr>
+    <tr><td>agente de prompt, agente hospedado</td><td>prompt agent, hosted agent</td></tr>
+    <tr><td>transferência (entre agentes)</td><td>handoff</td></tr>
+    <tr><td>identidade gerenciada</td><td>managed identity</td></tr>
+    <tr><td>classificador semântico</td><td>semantic ranker</td></tr>
+    <tr><td>inserções vetoriais</td><td>embeddings</td></tr>
+    <tr><td>compreensão de conteúdo</td><td>Content Understanding</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>30–35%</b></td><td>Peso do domínio 2 (IA generativa e agentes), o maior</td></tr>
+    <tr><td class="num"><b>3 (de 5)</b></td><td>Limiar padrão dos evaluators de qualidade com LLM juiz</td></tr>
+    <tr><td class="num"><b>429</b></td><td>Código HTTP de limite de taxa ou cota</td></tr>
+    <tr><td class="num"><b>1 ano</b></td><td>Validade da certificação associate</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: no máximo 90 segundos por questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>sem chave</i> → Entra ID; <i>residência de dados</i> → DataZone; <i>JSON garantido</i> → structured outputs strict; <i>fora do contexto</i> → groundedness; <i>várias partes</i> → recuperação agêntica; <i>seu framework</i> → hosted agent.</li>
+    <li>Em código Python, confira nome de parâmetro e método: <code>get_openai_client</code>, <code>create_version</code>, <code>previous_response_id</code>, <code>call_id</code>.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
