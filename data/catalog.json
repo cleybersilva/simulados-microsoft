@@ -1228,7 +1228,147 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-103",
-   "status": "soon"
+   "status": "available",
+   "path": "ai-103/",
+   "storageKey": "ai103-estudo-v1",
+   "exam": "Developing AI Apps and Agents on Azure",
+   "description": "Planejamento e gestão de soluções no Microsoft Foundry, aplicações generativas e agentes (RAG, ferramentas, avaliação, guardrails), visão computacional, análise de texto e fala e extração de informação com Foundry IQ (Azure AI Search) e Content Understanding, com Python.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 14,
+    "simulados": 3,
+    "planDays": 10,
+    "planTasks": 48,
+    "labHours": 9,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Planejar e gerenciar",
+      "questions": 36
+     },
+     {
+      "id": "d2",
+      "name": "IA generativa e agentes",
+      "questions": 44
+     },
+     {
+      "id": "d3",
+      "name": "Visão computacional",
+      "questions": 16
+     },
+     {
+      "id": "d4",
+      "name": "Texto e fala",
+      "questions": 16
+     },
+     {
+      "id": "d5",
+      "name": "Extração de informação",
+      "questions": 16
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 30,
+      "domain": "d0",
+      "cost": "Grátis"
+     },
+     {
+      "id": "l1",
+      "title": "Recurso Foundry, projeto e deployment com Bicep",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Custo baixo (pay-per-token)"
+     },
+     {
+      "id": "l2",
+      "title": "Acesso sem chave: Entra, roles e autenticação local desabilitada",
+      "minutes": 35,
+      "domain": "d1",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l3",
+      "title": "Quota, 429 e backoff",
+      "minutes": 35,
+      "domain": "d1",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l4",
+      "title": "Guardrails: controles, níveis e ataque de prompt",
+      "minutes": 35,
+      "domain": "d1",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l5",
+      "title": "Responses API: saída estruturada e function calling",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l6",
+      "title": "Agente de prompt: versões e conversa",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l7",
+      "title": "Avaliação em nuvem com evaluators",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Custo baixo (modelo juiz)"
+     },
+     {
+      "id": "l8",
+      "title": "Imagem com gpt-image: gerar, editar com máscara e vídeo opcional",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Custo baixo (por imagem); Sora cobra por vídeo (preview)"
+     },
+     {
+      "id": "l9",
+      "title": "Entendimento multimodal: alt-text, QA visual e injeção em imagem",
+      "minutes": 35,
+      "domain": "d3",
+      "cost": "Custo baixo"
+     },
+     {
+      "id": "l10",
+      "title": "Azure Speech: STT, TTS com SSML e tradução de fala",
+      "minutes": 35,
+      "domain": "d4",
+      "cost": "Grátis (Speech F0)"
+     },
+     {
+      "id": "l11",
+      "title": "Extração em JSON com LLM e Translator",
+      "minutes": 35,
+      "domain": "d4",
+      "cost": "Grátis (Translator F0) + custo baixo"
+     },
+     {
+      "id": "l12",
+      "title": "Foundry IQ (Azure AI Search): índice vetorial, busca híbrida e semantic ranker",
+      "minutes": 50,
+      "domain": "d5",
+      "cost": "Grátis (Search Free) + custo baixo de embeddings"
+     },
+     {
+      "id": "l13",
+      "title": "Content Understanding: fatura com campos e Markdown",
+      "minutes": 40,
+      "domain": "d5",
+      "cost": "Custo baixo (por página e tokens)"
+     }
+    ]
+   }
   },
   {
    "code": "AI-200",
