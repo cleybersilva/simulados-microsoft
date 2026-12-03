@@ -1,0 +1,715 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">AZ-700</span><span class="sub">Azure Network Engineer Associate · 5 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Infraestrutura de rede<span class="done" data-done="d1"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:83.3%;width:16.7%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Conectividade híbrida<span class="done" data-done="d2"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Entrega de aplicações<span class="done" data-done="d3"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:50%;width:16.7%"></i></span></a>
+    <a href="#d5" data-nav="d5"><span>5 · Segurança de rede<span class="done" data-done="d5"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:50%;width:16.7%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Acesso privado<span class="done" data-done="d4"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do AZ-700 (skills measured de 27/jul/2026, página atualizada em 30/nov/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Azure Network Engineer Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O AZ-700 cobre redes no Azure de ponta a ponta: infraestrutura (VNets, DNS, roteamento), conectividade híbrida (VPN, ExpressRoute, Virtual WAN), entrega de aplicações, acesso privado e segurança. Comece pelo Domínio 1, o mais pesado, e deixe os labs com gateways e firewall para os dias indicados, porque cobram por hora. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>5</b><span>domínios; infraestrutura de rede pesa mais</span></div>
+    <div class="fact"><b>100 min</b><span>duração informada na página do exame</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>Várias coisas mudaram nos últimos meses: IP público e Load Balancer Basic aposentados, Application Gateway v1 aposentado, VPN Gateway migrando para SKUs AZ, NSG flow logs trocados por flow logs de VNet e sub-redes privadas por padrão em novas VNets. Veja <a href="#relatos" style="color:var(--accent)">o que mudou</a> antes de confiar em material antigo.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">-</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 25–30% · o mais pesado</div>
+  <h1>Infraestrutura de rede</h1>
+  <p class="lead">A base de tudo: planejar endereços e sub-redes, resolver nomes, conectar VNets e controlar rotas, dar saída previsível à internet e monitorar a rede.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Endereçamento IP, sub-redes e IPs públicos</h2>
+  <ul>
+    <li><b>Espaço de endereços:</b> use faixas privadas (RFC 1918) <b>sem sobreposição</b> entre VNets que farão peering, e com as redes on-premises. VNets com espaços sobrepostos não fazem peering e não se conectam bem por VPN.</li>
+    <li>O Azure <b>reserva 5 endereços</b> por sub-rede: rede, gateway padrão, dois do DNS e broadcast. A menor sub-rede é /29 e uma /28 entrega 11 endereços úteis.</li>
+    <li><b>Sub-redes com nome fixo e dedicadas:</b></li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Sub-rede</th><th>Tamanho</th></tr>
+    <tr><td>VPN Gateway e ExpressRoute Gateway</td><td><code>GatewaySubnet</code></td><td>/27 ou maior (recomendado); sem NSG</td></tr>
+    <tr><td>Azure Firewall</td><td><code>AzureFirewallSubnet</code></td><td>/26</td></tr>
+    <tr><td>Azure Firewall (management NIC, forced tunneling, SKU Basic)</td><td><code>AzureFirewallManagementSubnet</code></td><td>/26</td></tr>
+    <tr><td>Azure Bastion (exceto Developer)</td><td><code>AzureBastionSubnet</code></td><td>/26 ou maior</td></tr>
+    <tr><td>Azure Route Server</td><td><code>RouteServerSubnet</code></td><td>/27 ou maior</td></tr>
+    <tr><td>Application Gateway v2</td><td>dedicada, nome livre</td><td>/24 altamente recomendada</td></tr>
+    <tr><td>DNS Private Resolver (cada endpoint)</td><td>dedicada, delegada a <code>Microsoft.Network/dnsResolvers</code></td><td>/28 a /24</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Compartilhada ou dedicada:</b> VMs, private endpoints e integrações regionais podem dividir sub-rede com outros recursos; gateways, firewall, Bastion, Route Server e Application Gateway pedem sub-rede só deles.</li>
+    <li><b>Delegação de sub-rede:</b> autoriza um serviço a injetar recursos e políticas na sub-rede. Exemplos: <code>Microsoft.Web/serverFarms</code> (integração de VNet do App Service), <code>Microsoft.Network/dnsResolvers</code>. Uma sub-rede delegada serve a um único tipo de serviço.</li>
+    <li><b>IP público:</b> o SKU <b>Standard</b> é estático, zone-redundant por padrão onde há zonas e <b>fechado até um NSG permitir</b>. O SKU <b>Basic foi aposentado em 30/09/2025</b>.</li>
+    <li><b>Public IP prefix:</b> bloco contíguo de IPs públicos (/28 = 16, /29 = 8, /30 = 4, /31 = 2). Útil para allowlist de parceiros e para escalar o NAT Gateway.</li>
+    <li><b>Custom IP prefix (BYOIP):</b> traz o seu bloco para o Azure após validação e comissionamento; IPv4 unificado vai de /21 a /24.</li>
+    <li><b>Associações:</b> um IP público pode ir para NIC de VM, frontend de Load Balancer, Application Gateway, Azure Firewall, VPN Gateway, Bastion e NAT Gateway. Private endpoints não têm IP público.</li>
+    <li><b>Saída padrão:</b> desde 31/03/2026, novas VNets usam <b>sub-redes privadas</b> sem default outbound access. Use saída explícita: NAT Gateway (recomendado), IP público na VM ou outbound rules.</li>
+  </ul>
+  <pre><code>az network vnet create -g rg -n vnet-hub --address-prefixes 10.0.0.0/16 \
+  --subnet-name snet-app --subnet-prefixes 10.0.1.0/24
+az network vnet subnet create -g rg --vnet-name vnet-hub -n GatewaySubnet --address-prefixes 10.0.255.0/27
+az network vnet subnet create -g rg --vnet-name vnet-hub -n snet-web --address-prefixes 10.0.2.0/24 \
+  --delegations Microsoft.Web/serverFarms
+az network public-ip create -g rg -n pip-app --sku Standard --allocation-method Static</code></pre>
+  <pre><code>resource vnet 'Microsoft.Network/virtualNetworks@2024-05-01' = {
+  name: 'vnet-hub'
+  location: resourceGroup().location
+  properties: {
+    addressSpace: {
+      addressPrefixes: [
+        '10.0.0.0/16'
+      ]
+    }
+    subnets: [
+      {
+        name: 'GatewaySubnet'
+        properties: {
+          addressPrefix: '10.0.255.0/27'
+        }
+      }
+    ]
+  }
+}</code></pre>
+
+  <h2 id="d1-2">2. Resolução de nomes: Azure DNS, zonas privadas e DNS Private Resolver</h2>
+  <ul>
+    <li><b>DNS padrão da VNet:</b> o resolvedor do Azure, em <code>168.63.129.16</code> (IP virtual da plataforma, também origem dos probes do Load Balancer). Nomes das VMs resolvem dentro da mesma VNet.</li>
+    <li><b>DNS personalizado na VNet:</b> aponte para seus servidores (ou para o inbound endpoint do resolver). Mudança só chega às VMs em execução após <b>reinício ou renovação do DHCP</b>.</li>
+    <li><b>Zona pública:</b> hospeda registros de um domínio na internet. Depois de criar, <b>delegue</b>: registros NS no registrador apontando para os name servers do Azure DNS.</li>
+    <li><b>Alias record:</b> aponta para recurso do Azure (IP público, Front Door, Traffic Manager), acompanha mudanças e funciona no <b>apex</b>, onde CNAME não é permitido.</li>
+    <li><b>Zona privada:</b> resolve nomes só dentro das VNets vinculadas. Cada link pode ter <b>autoregistro</b> (VMs da VNet viram registros) ou ser só de <b>resolução</b>. Uma zona aceita várias VNets de registro, mas cada VNet tem <b>uma única zona de registro</b> (e várias de resolução).</li>
+    <li><b>Split-horizon:</b> mesma zona (ex.: <code>contoso.com</code>) pública e privada, com respostas diferentes por origem.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>DNS Private Resolver</th><th>Para quê</th></tr>
+    <tr><td><b>Inbound endpoint</b></td><td>Recebe consultas de fora (on-premises) e as resolve com a visão da VNet, incluindo zonas privadas. O DNS on-premises encaminha para o IP do endpoint.</td></tr>
+    <tr><td><b>Outbound endpoint</b> + <b>forwarding ruleset</b></td><td>Encaminha domínios específicos (ex.: <code>corp.contoso.com</code>) para DNS on-premises ou de terceiros.</td></tr>
+    <tr><td><b>Ruleset link</b></td><td>Aplica as regras do ruleset às VNets vinculadas (em hub-spoke, vincule cada spoke). Um ruleset aceita até 1000 regras e 500 links de VNet.</td></tr>
+  </table></div>
+  <ul>
+    <li>Cada endpoint exige sub-rede dedicada, <b>delegada a <code>Microsoft.Network/dnsResolvers</code></b>, de /28 a /24. O resolver referencia uma única VNet.</li>
+    <li>Cuidado com <b>loops</b>: uma regra que encaminha para um endpoint que resolve de volta no mesmo resolver.</li>
+  </ul>
+  <pre><code>az network private-dns zone create -g rg -n lab.internal
+az network private-dns link vnet create -g rg -z lab.internal -n link-hub -v vnet-hub -e true   # autoregistro
+az network private-dns link vnet create -g rg -z lab.internal -n link-spoke -v vnet-spoke -e false</code></pre>
+
+  <h2 id="d1-3">3. Conectividade e roteamento entre VNets</h2>
+  <ul>
+    <li><b>VNet peering:</b> conecta VNets pela rede da Microsoft, com baixa latência. Existe peering <b>regional</b> e <b>global</b> (entre regiões). É <b>não transitivo</b>: A-hub e hub-B não implica A-B.</li>
+    <li><b>Opções do peering:</b> <code>Allow virtual network access</code>, <code>Allow forwarded traffic</code> (aceita tráfego que veio de uma NVA), <code>Allow gateway transit</code> (quem tem o gateway) e <code>Use remote gateways</code> (quem usa o gateway do hub). O peering se cria nos dois sentidos.</li>
+    <li><b>Service chaining:</b> spokes com UDRs apontando o prefixo do outro spoke ou <code>0.0.0.0/0</code> para o firewall ou NVA do hub, junto com gateway transit para o on-premises.</li>
+    <li><b>Azure Virtual Network Manager (AVNM):</b> gerencia VNets em escala por <b>network groups</b> (estáticos ou dinâmicos por Policy). Configurações de <b>conectividade</b> (hub-and-spoke, mesh, com direct connectivity entre spokes) e de <b>segurança administrativa</b>: <i>security admin rules</i> são avaliadas <b>antes</b> das regras de NSG e podem negar ou permitir sempre. Nada vale até a configuração ser <b>implantada</b> (deploy) nas regiões.</li>
+    <li><b>Rotas:</b> o Azure cria rotas do sistema (VNet, internet, peering). Você acrescenta <b>UDRs</b> em uma <b>route table</b> associada à sub-rede. Next hop types: Virtual network gateway, Virtual network, Internet, Virtual appliance, None.</li>
+    <li><b>Seleção:</b> primeiro o <b>longest prefix match</b>; para o mesmo prefixo, <b>UDR &gt; BGP &gt; sistema</b>.</li>
+    <li><b>Forced tunneling:</b> rota <code>0.0.0.0/0</code> cujo next hop é o gateway (UDR ou BGP) para enviar a internet ao on-premises. No Azure Firewall exige a <b>management NIC</b>.</li>
+    <li><b>Diagnóstico:</b> <i>effective routes</i> da NIC, <i>next hop</i> do Network Watcher e <i>IP flow verify</i> (para NSG). Em uma NVA, habilite <code>IP forwarding</code> na NIC.</li>
+    <li><b>Azure Route Server:</b> BGP entre NVAs e a VNet, sem UDRs manuais. Sub-rede <code>RouteServerSubnet</code> (/27+), IP público Standard, ASN do Azure <b>65515</b> (a NVA não pode usar ASNs reservados: 65515, 65517 a 65520, 8074, 8075, 12076; só 16 bits). <b>Branch-to-branch</b> troca rotas entre ExpressRoute e VPN S2S (não P2S).</li>
+    <li><b>NAT Gateway:</b> saída por sub-rede, <b>sem conexões de entrada</b>, com precedência sobre Load Balancer, IP da instância e Firewall. Até <b>16 IPs</b> (IPs ou um prefixo /28), idle timeout de 4 min (até 120). SKU <b>Standard</b> é zonal (50 Gbps); <b>StandardV2</b> é zone-redundant (100 Gbps, IPv6, flow logs) e exige IPs StandardV2.</li>
+  </ul>
+  <pre><code>az network vnet peering create -g rg -n hub-to-spoke --vnet-name vnet-hub \
+  --remote-vnet $SPOKE --allow-vnet-access --allow-forwarded-traffic --allow-gateway-transit
+az network vnet peering create -g rg -n spoke-to-hub --vnet-name vnet-spoke \
+  --remote-vnet $HUB --allow-vnet-access --allow-forwarded-traffic --use-remote-gateways
+az network route-table create -g rg -n rt-spoke
+az network route-table route create -g rg --route-table-name rt-spoke -n default-via-fw \
+  --address-prefix 0.0.0.0/0 --next-hop-type VirtualAppliance --next-hop-ip-address 10.0.254.4
+az network vnet subnet update -g rg --vnet-name vnet-spoke -n snet-vm --route-table rt-spoke
+az network watcher show-next-hop -g rg --vm vm1 --source-ip 10.1.1.4 --dest-ip 10.2.1.4</code></pre>
+
+  <h2 id="d1-4">4. Monitoramento de redes</h2>
+  <ul>
+    <li><b>Network Watcher</b> (habilitado por região): <i>IP flow verify</i> (qual regra de NSG permite ou nega), <i>Next hop</i>, <i>Connection troubleshoot</i> e <i>Connection monitor</i> (testes contínuos de latência e perda, com alertas), <i>Packet capture</i> (extensão na VM), <i>Topology</i>, <i>VPN troubleshoot</i> e <i>NSG diagnostics</i>.</li>
+    <li><b>Flow logs:</b> use <b>virtual network flow logs</b>. Os <b>NSG flow logs não aceitam novas criações e retiram em 30/09/2027</b>. Os registros vão para uma conta de armazenamento; <b>Traffic analytics</b> (Log Analytics) agrega por hosts, portas e geografia.</li>
+    <li><b>Azure Monitor Network Insights:</b> visão de topologia, saúde e métricas dos recursos de rede.</li>
+    <li><b>DDoS:</b> a <b>infrastructure protection</b> é gratuita e vale para todo IP público, sem configuração. Camadas pagas: <b>DDoS IP Protection</b> (por IP) e <b>DDoS Network Protection</b> (por plano; inclui DDoS rapid response, cost protection e desconto de WAF). Ambas têm métricas, alertas, relatórios de mitigação e flow logs de mitigação; só a Network Protection cobre IP público Basic.</li>
+    <li><b>Defender for Cloud:</b> o <b>Secure Score</b> lista recomendações de rede; <b>attack path analysis</b> e <b>Cloud Security Explorer</b> são do Defender CSPM e mostram caminhos de ataque e consultas sobre o grafo de recursos.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Sintoma</th><th>Ferramenta</th></tr>
+    <tr><td>Qual regra de NSG bloqueia a porta?</td><td>IP flow verify, effective security rules</td></tr>
+    <tr><td>Por onde vai o pacote para esse destino?</td><td>Next hop, effective routes</td></tr>
+    <tr><td>Latência e perda contínuas até um endpoint</td><td>Connection monitor</td></tr>
+    <tr><td>Análise detalhada de tráfego de uma VM</td><td>Packet capture</td></tr>
+    <tr><td>Quem fala com quem, por país e porta</td><td>Flow logs de VNet + Traffic analytics</td></tr>
+  </table></div>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Sub-rede /28: endereços utilizáveis</td><td><b>11</b> (o Azure reserva 5)</td></tr>
+    <tr><td>Bastion em sub-rede /27 hoje</td><td>Precisa de <b>/26</b> ou maior (AzureBastionSubnet)</td></tr>
+    <tr><td>IP público Basic</td><td><b>Aposentado</b> em 30/09/2025; use Standard</td></tr>
+    <tr><td>VM em nova VNet sem saída para a internet</td><td>Sub-rede privada por padrão: use <b>NAT Gateway</b></td></tr>
+    <tr><td>Uma VNet em duas zonas de autoregistro</td><td>Só <b>uma</b> zona de registro por VNet</td></tr>
+    <tr><td>CNAME no apex</td><td>Não pode: <b>alias record</b></td></tr>
+    <tr><td>Spoke A alcança spoke B pelo hub</td><td>Peering não é transitivo: <b>UDR + firewall/NVA</b></td></tr>
+    <tr><td>Mesmo prefixo em UDR, BGP e sistema</td><td><b>UDR</b> vence; antes, longest prefix</td></tr>
+    <tr><td>Flow logs novos</td><td><b>VNet flow logs</b>; NSG flow logs retiram em 30/09/2027</td></tr>
+    <tr><td>NAT Gateway recebe conexão de fora?</td><td><b>Não</b>; só saída e respostas</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 20–25%</div>
+  <h1>Conectividade híbrida</h1>
+  <p class="lead">Ligar o Azure ao on-premises e a usuários remotos: VPN site a site, ponto a site, ExpressRoute e Virtual WAN. A prova cobra escolha de SKU, tipo de VPN, peerings do ExpressRoute e diagnóstico.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. VPN site a site (S2S)</h2>
+  <ul>
+    <li><b>Peças:</b> virtual network gateway (na <code>GatewaySubnet</code>), <b>local network gateway</b> (IP público ou FQDN do dispositivo e prefixos on-premises, ou ASN e IP de peer BGP) e a <b>conexão</b> com a chave compartilhada.</li>
+    <li><b>Tipos:</b> <b>route-based</b> (padrão, IKEv2, e na maioria dos SKUs também IKEv1; exigido para P2S, BGP, várias conexões) e <b>policy-based</b> (seletores de tráfego estáticos, IKEv1, só no SKU <b>Basic</b>, via PowerShell ou CLI, sem conversão para route-based).</li>
+    <li><b>SKUs (novos gateways usam os AZ):</b></li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>SKU</th><th>Pontos de prova</th></tr>
+    <tr><td><b>Basic</b></td><td>Até 10 túneis, ~100 Mbps, <b>sem BGP</b>, sem RADIUS, sem IPv6, sem zona. Único com policy-based.</td></tr>
+    <tr><td><b>VpnGw1AZ a VpnGw5AZ</b></td><td>Zone-redundant, BGP, até 30 túneis (100 nos VpnGw4AZ e 5AZ). Geração 2: VpnGw2AZ a 5AZ, com throughput maior (5 e 10 Gbps nos dois maiores).</td></tr>
+    <tr><td>VpnGw1 a VpnGw5 (sem AZ)</td><td>Em <b>migração</b> para os SKUs AZ: não use em gateways novos.</td></tr>
+  </table></div>
+  <ul>
+    <li>O IP público do gateway é <b>Standard</b>. Mais de 100 túneis S2S: use <b>Virtual WAN</b>.</li>
+    <li><b>Alta disponibilidade:</b> gateway <b>active-active</b> + dois dispositivos on-premises, duas conexões e <b>BGP</b>; SKUs AZ somam resiliência de zona. O ASN padrão do Azure é <b>65515</b>.</li>
+    <li><b>IPsec/IKE policy personalizada:</b> aplicada na <b>conexão</b>, idêntica nos dois lados (criptografia, integridade, DH group, PFS, lifetimes). Exige route-based e não Basic.</li>
+    <li><b>Diagnóstico:</b> logs de diagnóstico do gateway (<code>GatewayDiagnosticLog</code>, <code>TunnelDiagnosticLog</code>, <code>IKEDiagnosticLog</code>), VPN troubleshoot do Network Watcher, métricas de túnel. Causas clássicas: chave diferente, parâmetros IKE incompatíveis, prefixos errados no local network gateway, NSG ou UDR na GatewaySubnet.</li>
+    <li><b>Extended network for Azure:</b> estende uma sub-rede on-premises ao Azure com túnel VXLAN entre dois appliances Windows Server 2019 (um de cada lado), até 250 IPs e cerca de 700 Mbps. Só para o que não pode trocar de IP.</li>
+  </ul>
+  <pre><code>az network vnet-gateway create -g rg -n gw-hub --vnet vnet-hub --public-ip-addresses pip-gw \
+  --gateway-type Vpn --vpn-type RouteBased --sku VpnGw1AZ --no-wait
+az network local-gateway create -g rg -n lng-onprem --gateway-ip-address 203.0.113.10 \
+  --local-address-prefixes 192.168.0.0/16
+az network vpn-connection create -g rg -n s2s-onprem --vnet-gateway1 gw-hub \
+  --local-gateway2 lng-onprem --shared-key '&lt;chave-forte&gt;'</code></pre>
+
+  <h2 id="d2-2">2. VPN ponto a site (P2S)</h2>
+  <ul>
+    <li>Conexão iniciada pelo cliente, para poucos usuários remotos. Exige gateway <b>route-based</b> e um <b>pool de endereços de clientes</b> que não se sobreponha às redes.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Túnel</th><th>Característica</th></tr>
+    <tr><td><b>OpenVPN</b></td><td>TLS, porta 443 (atravessa firewalls). Windows, macOS, Linux, iOS e Android. Único que aceita autenticação <b>Microsoft Entra ID</b>.</td></tr>
+    <tr><td><b>SSTP</b></td><td>TLS, 443, <b>só Windows</b>. Sem IPv6.</td></tr>
+    <tr><td><b>IKEv2</b></td><td>IPsec padrão; macOS e Windows nativos.</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Autenticação:</b> <b>certificado</b> (você carrega no gateway só a <b>chave pública do certificado raiz</b>; cada cliente tem um certificado derivado), <b>Microsoft Entra ID</b> (OpenVPN + Azure VPN Client; permite Conditional Access e MFA) e <b>RADIUS</b> (NPS e AD, MFA via extensão; o gateway precisa alcançar o servidor; <b>Basic não suporta</b>). Dá para combinar métodos desde que haja um túnel compatível.</li>
+    <li><b>Arquivo de configuração do cliente:</b> o pacote de perfil leva servidor, rotas e protocolo. Mudou pool, protocolo, autenticação ou peerings: <b>baixe e reinstale</b> o perfil.</li>
+    <li><b>Problemas do cliente:</b> certificado de cliente ausente no repositório do usuário ou que não deriva da raiz carregada, pool sobreposto à rede do cliente, perfil desatualizado e sistema operacional sem cliente compatível.</li>
+    <li><b>Always On VPN:</b> user tunnel e device tunnel no Windows. Para o gateway do Azure, configure <b>IKEv2 com autenticação por certificado</b> e distribua o perfil por PowerShell, Configuration Manager ou Intune.</li>
+    <li><b>Azure Network Adapter:</b> recurso do Windows Admin Center que cria uma conexão P2S de um servidor Windows para uma VNet, sem dispositivo VPN nem IP público. Exige VNet existente, internet no servidor e WAC integrado ao Azure.</li>
+  </ul>
+
+  <h2 id="d2-3">3. Azure ExpressRoute</h2>
+  <ul>
+    <li><b>Modelos de conectividade:</b> <b>CloudExchange colocation</b>, <b>point-to-point Ethernet</b>, <b>any-to-any (IPVPN)</b> (o Azure vira mais um site da WAN do provedor) e <b>ExpressRoute Direct</b> (portas duplas de 10, 100 ou 400 Gbps, com MACsec).</li>
+    <li><b>Circuito:</b> identificado pela <b>service key</b>; precisa ser provisionado pelo provedor (status <i>Not provisioned</i> até lá). Larguras via provedor: de 50 Mbps a 10 Gbps.</li>
+    <li><b>SKUs:</b> <b>Local</b> (regiões próximas ao local de peering, sem cobrança de saída, só Unlimited), <b>Standard</b> (a região geopolítica) e <b>Premium</b> (add-on global, mais limites, e necessário para Microsoft 365). <b>Metered para Unlimited</b> pode mudar; o contrário não. Dá para subir Standard para Premium e Local para Standard ou Premium.</li>
+    <li><b>Peerings:</b> <b>Azure private peering</b> (VNets, IPs privados) e <b>Microsoft peering</b> (serviços públicos da Microsoft e Microsoft 365). Um circuito pode ter um ou os dois, cada um com um par de sessões BGP.</li>
+    <li><b>Gateway:</b> <code>GatewaySubnet</code> com gateway ExpressRoute (Standard/ErGw1AZ, High Performance/ErGw2AZ, Ultra Performance/ErGw3AZ, ErGwScale). Coexiste com VPN. Conexão da VNet ao circuito por <i>connection</i>; o <b>weight</b> da conexão influencia o caminho preferido do Azure para o on-premises.</li>
+    <li><b>Global Reach:</b> liga dois circuitos em locais diferentes para tráfego entre sites pela rede da Microsoft.</li>
+    <li><b>FastPath:</b> o tráfego de dados vai direto às VMs, <b>fora do gateway</b>. Exige gateway Ultra Performance, ErGw3AZ ou ErGwScale (mínimo de 10 scale units).</li>
+    <li><b>BFD:</b> detecção rápida de falha de enlace (sem ele, BGP leva até 3 minutos com keepalive 60 s e hold 180 s).</li>
+    <li><b>Criptografia:</b> MACsec nas portas do ExpressRoute Direct; IPsec (VPN S2S) sobre o peering para fim a fim.</li>
+    <li><b>Resiliência e DR:</b> dois circuitos em <b>locais de peering diferentes</b> e, se quiser, VPN S2S de contingência (coexistência). O ExpressRoute é o caminho preferido quando ambos anunciam o mesmo prefixo.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Azure Virtual WAN</h2>
+  <ul>
+    <li>Arquitetura <b>hub-and-spoke gerenciada</b> com hubs por região e trânsito automático. Recursos: Virtual WAN, <b>virtual hub</b>, gateways (S2S, P2S, ExpressRoute) e conexões de VNets.</li>
+    <li><b>SKUs:</b> <b>Basic</b> só tem VPN site a site. <b>Standard</b> traz ExpressRoute, P2S, trânsito VNet a VNet, <b>hubs em malha completa</b> e Azure Firewall no hub.</li>
+    <li><b>Scale units:</b> 1 scale unit de VPN = <b>500 Mbps</b>; 1 de ExpressRoute = <b>2 Gbps</b>; P2S tem tabela própria. Cada scale unit de VPN implanta um gateway active-active.</li>
+    <li><b>Roteamento do hub:</b> route tables (Default e None), associação e propagação. <b>Routing intent</b> com routing policies (tráfego de Internet e tráfego Privado) envia tudo ao firewall ou NVA do hub. Azure Firewall no hub com Firewall Manager forma um <b>secured virtual hub</b>.</li>
+    <li><b>NVA no hub:</b> NVAs de parceiros (SD-WAN) podem ser implantadas dentro do hub.</li>
+    <li>O AVNM pode conectar muitas VNets a um hub do Virtual WAN em escala.</li>
+  </ul>
+  <pre><code>az network vwan create -g rg -n vwan1 -l eastus2 --type Standard
+az network vhub create -g rg -n hub1 --vwan vwan1 --address-prefix 10.100.0.0/24 -l eastus2 --sku Standard
+az network vhub connection create -g rg -n conn-spoke --vhub-name hub1 --remote-vnet vnet-spoke</code></pre>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Novo VPN Gateway com BGP e zonas</td><td>SKU <b>AZ</b> (VpnGw1AZ ou maior); Basic não tem BGP</td></tr>
+    <tr><td>Dispositivo só policy-based</td><td>Gateway <b>Basic</b> policy-based (PowerShell ou CLI)</td></tr>
+    <tr><td>MFA e Conditional Access na P2S</td><td><b>Entra ID</b> + <b>OpenVPN</b> + Azure VPN Client</td></tr>
+    <tr><td>O que vai no gateway na P2S por certificado</td><td>Chave <b>pública</b> da raiz (.cer)</td></tr>
+    <tr><td>P2S: mudou peering ou pool</td><td><b>Baixar de novo</b> o perfil do cliente</td></tr>
+    <tr><td>RADIUS na P2S</td><td>Não suportado no <b>Basic</b></td></tr>
+    <tr><td>Unlimited para Metered no ExpressRoute</td><td><b>Não</b> é possível</td></tr>
+    <tr><td>ExpressRoute para outro continente</td><td><b>Premium</b></td></tr>
+    <tr><td>Microsoft 365 e serviços públicos</td><td><b>Microsoft peering</b> (VNets: private peering)</td></tr>
+    <tr><td>Evitar o gateway no caminho dos dados</td><td><b>FastPath</b> (Ultra, ErGw3AZ ou ErGwScale)</td></tr>
+    <tr><td>Dois datacenters pela rede da Microsoft</td><td><b>Global Reach</b></td></tr>
+    <tr><td>Virtual WAN com ER, P2S e Firewall no hub</td><td><b>Standard</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 15–20%</div>
+  <h1>Entrega de aplicações</h1>
+  <p class="lead">Escolher e configurar o serviço certo para distribuir tráfego: Load Balancer (camada 4), Traffic Manager (DNS), Application Gateway (camada 7 regional) e Front Door (camada 7 global).</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Azure Load Balancer e Traffic Manager</h2>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Camada e escopo</th><th>Use quando</th></tr>
+    <tr><td><b>Load Balancer</b></td><td>L4 (TCP/UDP), regional</td><td>Alto desempenho e baixa latência dentro de VNets, qualquer protocolo</td></tr>
+    <tr><td><b>Application Gateway</b></td><td>L7 (HTTP/S), regional</td><td>Roteamento por URL e host, TLS, WAF</td></tr>
+    <tr><td><b>Traffic Manager</b></td><td>DNS, global</td><td>Direcionar por DNS entre endpoints de qualquer região ou externos</td></tr>
+    <tr><td><b>Front Door</b></td><td>L7, global, anycast</td><td>Entrada global, cache, aceleração, WAF</td></tr>
+  </table></div>
+  <ul>
+    <li><b>SKUs:</b> <b>Standard</b> (zonas, SLA 99,99%, seguro por padrão, outbound rules, HA ports no interno, probes TCP/HTTP/HTTPS) e <b>Gateway</b> (NVAs). O <b>Basic foi aposentado em 30/09/2025</b>. IP público de um Standard LB precisa ser Standard.</li>
+    <li><b>Tipo:</b> <b>público</b> (IP público no frontend) ou <b>interno</b> (IP privado de uma sub-rede). <b>Tier:</b> regional ou <b>global (cross-region)</b>: IP anycast na frente de balanceadores públicos regionais.</li>
+    <li><b>Regras de balanceamento:</b> frontend, porta, pool, probe e <b>distribuição</b> (padrão 5-tupla; Client IP = 2-tupla; Client IP e protocolo = 3-tupla), timeout de idle (padrão 4 min), floating IP e TCP reset.</li>
+    <li><b>Health probe:</b> TCP, HTTP ou HTTPS; origem em <code>168.63.129.16</code> (service tag <code>AzureLoadBalancer</code>); o NSG precisa permitir.</li>
+    <li><b>Inbound NAT rules:</b> mapeiam uma porta do frontend para uma VM específica (SSH, RDP). <b>Outbound rules:</b> NAT de saída declarativo, com mais IPs e portas SNAT por instância; o <b>NAT Gateway</b> é a opção recomendada para saída em escala.</li>
+    <li><b>Gateway Load Balancer:</b> insere NVAs de forma transparente (service chaining), com encapsulamento VXLAN; é encadeado ao frontend de um Standard LB.</li>
+    <li><b>Traffic Manager:</b> resolve nomes, <b>não é proxy</b>. Métodos: <b>Priority</b> (failover), <b>Weighted</b>, <b>Performance</b> (menor latência), <b>Geographic</b>, <b>MultiValue</b> e <b>Subnet</b>. Endpoints Azure, externos ou aninhados; o monitoramento de endpoints decide a saúde.</li>
+  </ul>
+  <pre><code>az network lb create -g rg -n lb-web --sku Standard --frontend-ip-name fe \
+  --public-ip-address pip-lb --backend-pool-name bp
+az network lb probe create -g rg --lb-name lb-web -n hp-http --protocol Http --port 80 --path /
+az network lb rule create -g rg --lb-name lb-web -n http --protocol Tcp --frontend-port 80 \
+  --backend-port 80 --frontend-ip-name fe --backend-pool-name bp --probe-name hp-http \
+  --disable-outbound-snat true
+az network lb outbound-rule create -g rg --lb-name lb-web -n saida --frontend-ip-configs fe \
+  --protocol All --idle-timeout 15 --outbound-ports 10000 --address-pool bp
+az network lb inbound-nat-rule create -g rg --lb-name lb-web -n ssh-vm1 --protocol Tcp \
+  --frontend-port 50001 --backend-port 22 --frontend-ip-name fe</code></pre>
+
+  <h2 id="d3-2">2. Azure Application Gateway</h2>
+  <ul>
+    <li><b>SKUs:</b> <b>Standard_v2</b> e <b>WAF_v2</b> (autoscaling, zone redundancy, VIP estático, rewrite, Key Vault, mTLS, Private Link, AGIC). A <b>v1 foi aposentada em 28/04/2026</b>. Existe também um SKU <b>Basic</b> de v2, ainda em preview, com limites baixos.</li>
+    <li><b>Capacidade:</b> autoscaling (instâncias mínima e máxima) ou capacidade fixa para cargas previsíveis.</li>
+    <li><b>Sub-rede:</b> dedicada, <b>/24 recomendada</b> para o v2. O NSG precisa permitir <b>TCP 65200-65535 de GatewayManager</b> (v2), o tráfego dos clientes e <code>AzureLoadBalancer</code>.</li>
+    <li><b>Frontend:</b> IP público, privado ou ambos (modo privado-only existe em v2).</li>
+    <li><b>Listeners:</b> <b>Basic</b> (qualquer host) ou <b>multi-site</b> (nome de host, curinga), HTTP ou HTTPS, com certificado.</li>
+    <li><b>Regras de roteamento:</b> <b>basic</b> (um pool) ou <b>path-based</b> (mapa de URL para pools e configurações). Também há <b>redirecionamento</b> (HTTP para HTTPS) e prioridade obrigatória no v2.</li>
+    <li><b>Backend pool:</b> IPs, FQDNs, VMs, VMSS ou App Service. <b>HTTP settings (backend settings):</b> protocolo e porta, cookie affinity, connection draining, timeout, override de host.</li>
+    <li><b>Health probes:</b> o padrão chama a raiz do host; use <b>probe personalizado</b> (protocolo, host, caminho, intervalo, critérios de status). Todos unhealthy: o cliente recebe <b>502</b>.</li>
+    <li><b>TLS:</b> <b>terminação</b> no listener; <b>end-to-end TLS</b> com backend settings em HTTPS e certificado raiz confiável; certificados do Key Vault com identidade gerenciada.</li>
+    <li><b>Rewrite rule sets:</b> condições e ações para cabeçalhos de requisição e resposta e URL (v2), associados a uma regra de roteamento.</li>
+  </ul>
+  <pre><code>az network application-gateway create -g rg -n agw-lab --sku Standard_v2 --capacity 1 \
+  --vnet-name vnet-spoke --subnet snet-agw --public-ip-address pip-agw \
+  --frontend-port 80 --http-settings-port 80 --http-settings-protocol Http \
+  --servers 10.1.2.4 10.1.2.5 --priority 100
+az network application-gateway probe create -g rg --gateway-name agw-lab -n probe-saude \
+  --protocol Http --host 127.0.0.1 --path /saude --interval 30 --timeout 30 --threshold 3
+az network application-gateway show-backend-health -g rg -n agw-lab</code></pre>
+
+  <h2 id="d3-3">3. Azure Front Door</h2>
+  <ul>
+    <li><b>Tiers:</b> <b>Standard</b> e <b>Premium</b>. Só o <b>Premium</b> tem <b>Private Link para a origem</b>, regras gerenciadas do WAF e proteção contra bots; o Standard aceita custom rules do WAF. <b>Front Door (classic) retira em 31/03/2027</b>; não cria mais perfis nem domínios novos. De Standard para Premium há upgrade; o inverso, só recriando.</li>
+    <li><b>Estrutura:</b> perfil, <b>endpoint</b> (hostname <code>azurefd.net</code>), <b>origin group</b> (health probe, balanceamento por latência, prioridade e peso) e <b>origens</b>, ligados por <b>rotas</b> (padrões de URL, protocolos, rule sets).</li>
+    <li><b>Traffic acceleration:</b> entrada anycast na borda da Microsoft e conexões otimizadas até a origem.</li>
+    <li><b>TLS:</b> certificado gerenciado ou próprio (BYOC) no domínio; <b>end-to-end TLS</b> com <i>forwarding protocol</i> HTTPS para a origem. O host header enviado precisa corresponder à origem (ex.: App Service).</li>
+    <li><b>Cache:</b> configurado na rota ou em regras: comportamento de query string (ignorar, usar, ignorar específicas), compressão (gzip e Brotli), duração. Purge de conteúdo.</li>
+    <li><b>Rules engine (rule sets):</b> condições e ações: <b>URL redirect</b>, <b>URL rewrite</b>, cabeçalhos, override de rota e cache.</li>
+    <li><b>Proteger a origem:</b> Private Link (Premium; a origem aprova o private endpoint) ou, nos outros casos, service tag <code>AzureFrontDoor.Backend</code> e verificação do cabeçalho <code>X-Azure-FDID</code>.</li>
+  </ul>
+  <pre><code>az afd profile create -g rg --profile-name fd-lab --sku Standard_AzureFrontDoor
+az afd endpoint create -g rg --profile-name fd-lab --endpoint-name ep-lab --enabled-state Enabled
+az afd origin-group create -g rg --profile-name fd-lab --origin-group-name og-lab \
+  --probe-request-type GET --probe-protocol Https --probe-interval-in-seconds 60 --probe-path / \
+  --sample-size 4 --successful-samples-required 3 --additional-latency-in-milliseconds 50
+az afd origin create -g rg --profile-name fd-lab --origin-group-name og-lab --origin-name o1 \
+  --host-name app.azurewebsites.net --origin-host-header app.azurewebsites.net \
+  --priority 1 --weight 1000 --enabled-state Enabled --http-port 80 --https-port 443
+az afd route create -g rg --profile-name fd-lab --endpoint-name ep-lab --route-name r1 \
+  --origin-group og-lab --supported-protocols Http Https --link-to-default-domain Enabled \
+  --forwarding-protocol HttpsOnly --https-redirect Enabled</code></pre>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Balanceador interno ou público?</td><td>Frontend com IP <b>privado</b> = interno</td></tr>
+    <tr><td>Standard LB não responde, probes falhando</td><td>NSG bloqueando <code>168.63.129.16</code>; Standard é <b>fechado</b> por padrão</td></tr>
+    <tr><td>SSH por porta diferente para cada VM</td><td><b>Inbound NAT rules</b></td></tr>
+    <tr><td>Exaustão de SNAT</td><td>Mais IPs nas outbound rules ou <b>NAT Gateway</b></td></tr>
+    <tr><td>Um IP anycast na frente de LBs em duas regiões</td><td><b>Cross-region</b> Load Balancer</td></tr>
+    <tr><td>NVA transparente na frente do LB</td><td><b>Gateway Load Balancer</b></td></tr>
+    <tr><td>Menor latência por DNS</td><td>Traffic Manager <b>Performance</b></td></tr>
+    <tr><td>502 no Application Gateway</td><td>Backends unhealthy: <b>probe</b> personalizado, NSG, porta</td></tr>
+    <tr><td>NSG novo derrubou o App Gateway v2</td><td>Liberar <b>65200-65535</b> de GatewayManager</td></tr>
+    <tr><td>Dois sites, um IP</td><td>Listener <b>multi-site</b></td></tr>
+    <tr><td>Private Link até a origem do Front Door</td><td>Só <b>Premium</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 10–15%</div>
+  <h1>Acesso privado a serviços do Azure</h1>
+  <p class="lead">Tirar o tráfego para PaaS da internet pública: private endpoints e Private Link (com o DNS certo) e service endpoints com suas políticas.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Private Link, private endpoints e DNS</h2>
+  <ul>
+    <li><b>Private endpoint:</b> NIC com <b>IP privado</b> da sua sub-rede, ligada por Private Link a <b>uma instância</b> de um serviço (Storage, SQL, Key Vault, App Service e outros), ou a um Private Link service. O tráfego fica na rede da Microsoft e é alcançável por peering, VPN e ExpressRoute.</li>
+    <li><b>Planejamento:</b> um endpoint por <b>sub-recurso (group ID)</b>: <code>blob</code>, <code>file</code>, <code>queue</code>, <code>table</code>, <code>web</code>, <code>dfs</code>. Escolha a sub-rede e a região (o endpoint pode estar em região diferente do recurso).</li>
+    <li><b>Aprovação:</b> conexões entre assinaturas ou tenants (ou sem permissão no recurso) ficam <i>Pending</i> até o dono aprovar. Estados: Pending, Approved, Rejected, Disconnected.</li>
+    <li><b>Network policies:</b> propriedade da sub-rede que faz NSGs, UDRs e ASGs valerem para o tráfego do endpoint.</li>
+    <li><b>Fechar o acesso público:</b> o endpoint não desliga o endpoint público. Desabilite o acesso à rede pública ou negue no firewall do serviço.</li>
+    <li><b>DNS é o ponto crítico:</b> o nome público do serviço passa a ser um CNAME para <code>privatelink...</code>. Crie a <b>zona privada</b> do serviço, <b>vincule à VNet</b> e crie o registro (DNS zone group). Sem isso o nome continua resolvendo para o IP público.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Serviço</th><th>Zona privada</th></tr>
+    <tr><td>Storage Blob</td><td><code>privatelink.blob.core.windows.net</code></td></tr>
+    <tr><td>Azure SQL Database</td><td><code>privatelink.database.windows.net</code></td></tr>
+    <tr><td>Key Vault</td><td><code>privatelink.vaultcore.azure.net</code></td></tr>
+  </table></div>
+  <ul>
+    <li><b>On-premises:</b> precisa de conectividade (VPN ou ExpressRoute) <b>e</b> de DNS: encaminhador condicional para um resolvedor na VNet (inbound endpoint do <b>DNS Private Resolver</b>, ou um encaminhador em VM).</li>
+    <li><b>Private Link service:</b> expõe o <b>seu</b> serviço, que roda atrás de um <b>Standard Load Balancer</b>, para consumidores em outras VNets, assinaturas e tenants. Usa <b>IPs de NAT</b> de uma sub-rede do provedor e aceita aprovação manual ou automática.</li>
+  </ul>
+  <pre><code>az network private-endpoint create -g rg -n pe-blob --vnet-name vnet-hub --subnet snet-pe \
+  --private-connection-resource-id $STID --group-id blob --connection-name conn-blob
+az network private-dns zone create -g rg -n privatelink.blob.core.windows.net
+az network private-dns link vnet create -g rg -z privatelink.blob.core.windows.net \
+  -n link-hub -v vnet-hub -e false
+az network private-endpoint dns-zone-group create -g rg --endpoint-name pe-blob -n zg \
+  --private-dns-zone privatelink.blob.core.windows.net --zone-name blob
+az storage account update -g rg -n $ST --public-network-access Disabled</code></pre>
+
+  <h2 id="d4-2">2. Service endpoints e service endpoint policies</h2>
+  <ul>
+    <li><b>Service endpoint:</b> habilitado na <b>sub-rede</b> para um tipo de serviço (ex.: <code>Microsoft.Storage</code>). O tráfego segue pelo backbone e o serviço passa a enxergar a <b>identidade da sub-rede</b>; o serviço então aceita a sub-rede por uma regra de VNet. Sem custo e sem mudança de DNS.</li>
+    <li><b>Limites:</b> o serviço mantém <b>IP público</b>; <b>não atende on-premises</b> (use regras de IP ou private endpoint); vale para o serviço inteiro da região (ou pares), não para uma instância.</li>
+    <li><b>Efeito colateral:</b> a origem vista pelo serviço passa a ser o endereço privado; regras de IP baseadas nos IPs públicos das VMs deixam de casar.</li>
+    <li><b>Service endpoint policies:</b> restringem o service endpoint a recursos específicos (contas de armazenamento permitidas), reduzindo exfiltração.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th></th><th>Service endpoint</th><th>Private endpoint</th></tr>
+    <tr><td>Endereço do serviço</td><td>IP público</td><td>IP privado na sua VNet</td></tr>
+    <tr><td>Acesso on-premises</td><td>Não</td><td>Sim (VPN, ExpressRoute)</td></tr>
+    <tr><td>Granularidade</td><td>Serviço da região (policy afunila)</td><td>Instância específica</td></tr>
+    <tr><td>DNS</td><td>Sem mudança</td><td>Zona privada necessária</td></tr>
+    <tr><td>Custo</td><td>Sem custo</td><td>Por hora e por dado</td></tr>
+  </table></div>
+  <pre><code>az network vnet subnet update -g rg --vnet-name vnet-hub -n snet-app --service-endpoints Microsoft.Storage
+az storage account network-rule add -g rg --account-name $ST --vnet-name vnet-hub --subnet snet-app
+az storage account update -g rg -n $ST --default-action Deny</code></pre>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Private endpoint criado e nome ainda resolve para IP público</td><td>Falta a <b>zona privada</b> vinculada à VNet (ou o zone group)</td></tr>
+    <tr><td>Group ID do Blob</td><td><code>blob</code> (um endpoint por sub-recurso)</td></tr>
+    <tr><td>Endpoint em outra assinatura: Pending</td><td>O dono do recurso <b>aprova</b></td></tr>
+    <tr><td>Endpoint já impede acesso público?</td><td><b>Não</b>: desabilite o acesso público</td></tr>
+    <tr><td>Clientes on-premises e service endpoint</td><td><b>Não funciona</b>; use private endpoint ou regra de IP</td></tr>
+    <tr><td>Publicar meu serviço por IP privado a terceiros</td><td><b>Private Link service</b> atrás de Standard LB</td></tr>
+    <tr><td>Restringir service endpoint a certas contas</td><td><b>Service endpoint policy</b></td></tr>
+    <tr><td>Zona do Azure SQL</td><td><code>privatelink.database.windows.net</code></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D5 ============ -->
+<section data-view="d5" class="col" hidden>
+  <div class="eyebrow">Domínio 5 · 15–20%</div>
+  <h1>Segurança de rede</h1>
+  <p class="lead">Controlar o tráfego: NSG e ASG, flow logs e acesso administrativo com Bastion, Azure Firewall e Firewall Manager, e Web Application Firewall.</p>
+  <div class="bm" data-d="d5"></div>
+
+  <h2 id="d5-1">1. NSG, ASG, flow logs e administração remota</h2>
+  <ul>
+    <li><b>NSG:</b> lista de regras (origem, destino, porta, protocolo, ação, <b>prioridade</b> de 100 a 4096). Menor número primeiro; a <b>primeira correspondência encerra</b> a avaliação. Associação à <b>sub-rede</b> e/ou à <b>NIC</b>.</li>
+    <li><b>Ordem:</b> entrada: sub-rede e depois NIC; saída: NIC e depois sub-rede. O tráfego precisa passar nos dois.</li>
+    <li><b>Regras padrão:</b> AllowVnetInBound (65000), AllowAzureLoadBalancerInBound (65001), DenyAllInBound (65500) e as de saída equivalentes. Não se removem; sobreponha com prioridade menor.</li>
+    <li><b>Service tags</b> (Storage, AzureLoadBalancer, GatewayManager...) e <b>ASGs</b>: o ASG agrupa NICs por função (configuração de IP da NIC) e serve de origem ou destino nas regras, sem listar IPs.</li>
+    <li><b>Verificação:</b> <b>IP flow verify</b> (<code>az network watcher test-ip-flow</code>) diz se o pacote é permitido ou negado e por qual regra; <i>effective security rules</i> consolidam as regras da NIC.</li>
+    <li><b>Flow logs de VNet:</b> registram fluxos (5-tupla, direção, decisão, bytes e pacotes) em conta de armazenamento, com Traffic analytics opcional. Interprete por origem, destino, porta e decisão. NSG flow logs retiram em 30/09/2027.</li>
+    <li><b>Administração remota:</b> VMs <b>sem IP público</b> e <b>Azure Bastion</b> (RDP e SSH pelo portal em TLS 443). O NSG da VM permite 22 e 3389 vindos da <code>AzureBastionSubnet</code>. SKUs: <b>Developer</b> (compartilhado, sem sub-rede dedicada), <b>Basic</b>, <b>Standard</b> (host scaling, native client, shareable link) e <b>Premium</b> (<b>session recording</b>, private-only). IP público do Bastion: Standard, estático.</li>
+    <li><b>AVNM</b> aplica security admin rules em escala (domínio 1).</li>
+  </ul>
+  <pre><code>az network asg create -g rg -n asg-web
+az network asg create -g rg -n asg-db
+az network nsg rule create -g rg --nsg-name nsg-app -n web-to-db --priority 100 \
+  --access Allow --direction Inbound --protocol Tcp --source-asgs asg-web \
+  --destination-asgs asg-db --destination-port-ranges 1433 --source-port-ranges '*'
+az network watcher test-ip-flow -g rg --vm vm-web2 --direction Inbound --protocol TCP \
+  --local 10.1.2.5:1433 --remote 10.1.2.4:50000</code></pre>
+
+  <h2 id="d5-2">2. Azure Firewall e Firewall Manager</h2>
+  <div class="tbl"><table>
+    <tr><th>SKU</th><th>Pontos de prova</th></tr>
+    <tr><td><b>Basic</b></td><td>Até 250 Mbps; ambientes pequenos e médios; threat intelligence só em alerta; exige management NIC.</td></tr>
+    <tr><td><b>Standard</b></td><td>Até 30 Gbps; FQDN em regras de rede, DNS proxy, web categories, threat intelligence com bloqueio.</td></tr>
+    <tr><td><b>Premium</b></td><td>Até 100 Gbps; inspeção TLS de saída, <b>IDPS</b>, filtragem de URL completa.</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Implantação:</b> <code>AzureFirewallSubnet</code> /26, IP público Standard, e <b>UDR 0.0.0.0/0</b> nos spokes para o IP privado do firewall. Sem UDR o tráfego não passa por ele. Zonas de disponibilidade melhoram a resiliência.</li>
+    <li><b>Regras:</b> <b>DNAT</b> (entrada), <b>rede</b> (IP, porta, protocolo, FQDN com DNS proxy) e <b>aplicação</b> (FQDN, FQDN tags, web categories; HTTP, HTTPS e MSSQL). Processamento: DNAT, depois rede, depois aplicação; dentro do tipo, pela prioridade da coleção. Com política, as coleções ficam em <b>rule collection groups</b>.</li>
+    <li><b>SNAT:</b> por padrão faz SNAT para destinos públicos e não para faixas RFC 1918 (ajustável).</li>
+    <li><b>Forced tunneling:</b> firewall criado com <b>management NIC</b> (sub-rede <code>AzureFirewallManagementSubnet</code> /26 e IP público próprios); a rota padrão da sub-rede de dados pode seguir para o on-premises.</li>
+    <li><b>Firewall Manager:</b> políticas centrais com <b>hierarquia</b> (política base herdada por filhas), para vários firewalls, regiões e assinaturas; também gerencia <b>secured virtual hubs</b>, onde o Azure Firewall fica dentro do hub do Virtual WAN e as <i>routing policies</i> enviam o tráfego a ele.</li>
+  </ul>
+  <pre><code>$pol  = New-AzFirewallPolicy -Name fwpol-lab -ResourceGroupName $rg -Location $loc -SkuTier Standard
+$rule = New-AzFirewallPolicyApplicationRule -Name allow-ms -SourceAddress '10.1.0.0/16' `
+          -Protocol 'https:443' -TargetFqdn 'www.microsoft.com'
+$coll = New-AzFirewallPolicyFilterRuleCollection -Name app-allow -Priority 200 -ActionType Allow -Rule $rule
+New-AzFirewallPolicyRuleCollectionGroup -Name rcg-lab -Priority 200 -RuleCollection $coll -FirewallPolicyObject $pol
+$fw = New-AzFirewall -Name fw-lab -ResourceGroupName $rg -Location $loc -VirtualNetwork $hub `
+        -PublicIpAddress $pip -FirewallPolicyId $pol.Id -SkuName AZFW_VNet -SkuTier Standard</code></pre>
+
+  <h2 id="d5-3">3. Web Application Firewall (WAF)</h2>
+  <ul>
+    <li><b>Onde roda:</b> no <b>Application Gateway</b> (WAF_v2, regional) e no <b>Front Door</b> (Premium para regras gerenciadas, global). Protege contra OWASP Top 10: SQL injection, XSS, execução remota, entre outros.</li>
+    <li><b>WAF policy:</b> recurso à parte com configurações, regras gerenciadas, custom rules e exclusões. No Application Gateway pode ser associada ao <b>gateway</b>, ao <b>listener</b> (por site) ou à <b>regra de caminho</b> (por URI). No Front Door, uma <b>security policy</b> vincula a WAF policy aos domínios.</li>
+    <li><b>Modos:</b> <b>Detection</b> (só registra) e <b>Prevention</b> (bloqueia). Prática: começar em Detection, ajustar falsos positivos e só então Prevention. No Front Door a policy nasce em Detection com o Default Rule Set.</li>
+    <li><b>Rule sets:</b> o <b>Default Rule Set (DRS)</b> gerenciado (e o CRS em versões antigas) mais o conjunto de <b>bot protection</b>. Dá para ligar e desligar regras, mudar ação (Allow, Block, Log, Redirect, Anomaly score) e criar <b>exclusion lists</b> para atributos (cabeçalhos, cookies, argumentos). Ao trocar a versão do rule set, reaplique ajustes.</li>
+    <li><b>Custom rules:</b> condições por IP, geografia, cabeçalho, método; avaliadas antes das gerenciadas; também servem para <b>rate limiting</b> no Front Door.</li>
+  </ul>
+
+  <h2 id="d5-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Deny 200 e Allow 300 na mesma porta</td><td><b>Deny</b>: menor prioridade vence</td></tr>
+    <tr><td>Ordem NSG de entrada</td><td><b>Sub-rede</b>, depois NIC</td></tr>
+    <tr><td>Regra sem listar IPs que mudam</td><td><b>ASG</b> como origem/destino</td></tr>
+    <tr><td>Qual regra bloqueia a porta?</td><td><b>IP flow verify</b></td></tr>
+    <tr><td>NSG da VM com Bastion</td><td>22 e 3389 da <b>AzureBastionSubnet</b></td></tr>
+    <tr><td>Gravar sessões do Bastion</td><td><b>Premium</b></td></tr>
+    <tr><td>TLS inspection e IDPS</td><td>Azure Firewall <b>Premium</b></td></tr>
+    <tr><td>Firewall de 250 Mbps barato</td><td><b>Basic</b></td></tr>
+    <tr><td>Ordem das regras do firewall</td><td>DNAT, rede, aplicação</td></tr>
+    <tr><td>FQDN em regra de rede</td><td>Precisa de <b>DNS proxy</b></td></tr>
+    <tr><td>Forced tunneling no firewall</td><td><b>Management NIC</b> (AzureFirewallManagementSubnet)</td></tr>
+    <tr><td>Nova WAF policy em produção</td><td>Começar em <b>Detection</b></td></tr>
+    <tr><td>Bot protection no Front Door</td><td>Só <b>Premium</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d5"></button><span class="spacer"></span><button data-quiz="d5">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1" selected>1 · Infraestrutura de rede</option><option value="2">2 · Conectividade híbrida</option><option value="3">3 · Entrega de aplicações</option><option value="4">4 · Acesso privado</option><option value="5">5 · Segurança de rede</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema da prova, com Azure CLI, PowerShell e Bicep. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-az700</code>; apague ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo (conta gratuita ou créditos), nunca a da empresa, e nenhum dado real. <b>VPN Gateway, Virtual WAN, Application Gateway, NAT Gateway e Azure Firewall cobram por hora enquanto existirem</b>: crie, faça o lab, confira e apague na hora (cada lab traz o comando de limpeza). No fim do dia, rode <code>az group delete -n rg-az700 --yes --no-wait</code>.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Infraestrutura</button>
+    <button class="chipbtn" data-lf="d2">2 · Híbrida</button>
+    <button class="chipbtn" data-lf="d3">3 · Aplicações</button>
+    <button class="chipbtn" data-lf="d4">4 · Privado</button>
+    <button class="chipbtn" data-lf="d5">5 · Segurança</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">O guia do AZ-700 lista a documentação de cada serviço (Azure DNS, VPN, ExpressRoute, Virtual WAN, Route Server, Load Balancer, Application Gateway, Front Door, Traffic Manager, NAT Gateway, Firewall, WAF, Private Link e Monitor). A leitura de referência aqui é a página de visão geral de cada um. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e o que mudou</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O AZ-700 (Designing and Implementing Microsoft Azure Networking Solutions) leva à certificação <b>Microsoft Certified: Azure Network Engineer Associate</b>. O foco é planejar, implementar e gerenciar soluções de rede no Azure: infraestrutura central, conectividade híbrida, entrega de aplicações, acesso privado e segurança de rede.</p>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Skills measured:</b> versão de <b>27/jul/2026</b>. Pesos: infraestrutura central 25–30%, conectividade 20–25%, entrega de aplicações 15–20%, acesso privado 10–15%, segurança de rede 15–20%. A página do guia foi atualizada em 30/nov/2026.</li>
+    <li><b>Público:</b> especialista em planejar, implementar e gerenciar redes no Azure; responsável por desempenho, resiliência, escala e segurança, por monitorar a rede e resolver problemas de conectividade. Espera-se experiência com computação, armazenamento e rede no Azure e noções de resolução de nomes, protocolos e endereçamento.</li>
+    <li><b>Duração:</b> a página do exame informa <b>100 minutos</b>; a prova é supervisionada e pode ter componentes interativos.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado. Os itens do guia ilustram como cada habilidade é avaliada, e tópicos relacionados podem aparecer.</li>
+    <li><b>Idiomas:</b> inglês, alemão, espanhol, francês, italiano, japonês, coreano, português (Brasil) e chinês (simplificado e tradicional). Versões traduzidas chegam cerca de oito semanas depois da atualização em inglês; se a prova não estiver no seu idioma, dá para pedir <b>30 minutos extras</b>.</li>
+    <li><b>Practice assessment</b> oficial no AI Skills Navigator (<code>aka.ms/AZ700-PA</code>); o legado em <code>aka.ms/AZ700-LearnPA</code> não é mais atualizado. Vídeo de preparação em <code>aka.ms/AZ700-ExamPrep</code>.</li>
+    <li><b>Renovação:</b> a certificação expira em 12 meses e se renova com avaliação online gratuita no Microsoft Learn. Reprovou: nova tentativa após 24 horas; as seguintes seguem a política de retake.</li>
+    <li><b>Agendamento:</b> a Microsoft recomenda registrar o exame com uma conta pessoal (MSA), não a corporativa.</li>
+  </ul>
+  <h2>O que mudou recentemente</h2>
+  <div class="tbl"><table>
+    <tr><th>Tema</th><th>Situação atual</th></tr>
+    <tr><td>IP público SKU Basic</td><td>Aposentado em 30/09/2025: use Standard</td></tr>
+    <tr><td>Load Balancer SKU Basic</td><td>Aposentado: use Standard</td></tr>
+    <tr><td>Application Gateway v1</td><td>Aposentado em 28/04/2026: use v2 (Standard_v2 ou WAF_v2)</td></tr>
+    <tr><td>VPN Gateway</td><td>SKUs VpnGw1 a VpnGw5 sem AZ em migração; novos gateways usam SKUs AZ</td></tr>
+    <tr><td>Saída padrão da internet</td><td>Desde 31/03/2026, novas VNets usam sub-redes privadas; use NAT Gateway ou outra saída explícita</td></tr>
+    <tr><td>NSG flow logs</td><td>Sem novas criações; aposentados em 30/09/2027; use virtual network flow logs</td></tr>
+    <tr><td>Azure Front Door (classic) e CDN Standard from Microsoft (classic)</td><td>Classic retira em 31/03/2027 e o CDN em 30/09/2027; migre para Front Door Standard ou Premium</td></tr>
+    <tr><td>NAT Gateway</td><td>SKU StandardV2: zone-redundant, 100 Gbps, IPv6 e flow logs</td></tr>
+  </table></div>
+  <div class="note"><b>Mudanças no guia de jul/2026:</b> o log de alterações marca como <b>minor</b> os blocos de endereçamento IP e de monitoramento, e como <b>minor</b> também o bloco de NSG; os demais ficaram sem mudança. Confira a lista de habilidades antes de agendar.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra escolha de SKU, nomes de sub-rede, comandos e diagnóstico.</li>
+    <li>Faça o practice assessment oficial no dia 9 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700" target="_blank" rel="noopener">Guia oficial de estudo do AZ-700 (Microsoft Learn)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-network-engineer-associate/" target="_blank" rel="noopener">Página da certificação Azure Network Engineer Associate (Microsoft Learn)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem estudou por material antigo ou genérico.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Sub-rede do Bastion, Firewall, Gateway</td><td><code>AzureBastionSubnet</code> /26, <code>AzureFirewallSubnet</code> /26, <code>GatewaySubnet</code> /27</td></tr>
+    <tr><td>Endereços úteis em sub-rede /28</td><td><b>11</b> (5 reservados)</td></tr>
+    <tr><td>IP público e Load Balancer Basic</td><td><b>Aposentados</b>: Standard</td></tr>
+    <tr><td>Saída da internet em VNet nova</td><td><b>NAT Gateway</b> (sub-redes privadas por padrão)</td></tr>
+    <tr><td>Resolver nomes do on-premises para zona privada</td><td><b>Inbound endpoint</b> do DNS Private Resolver</td></tr>
+    <tr><td>Resolver o DNS on-premises a partir do Azure</td><td><b>Outbound endpoint</b> + forwarding ruleset</td></tr>
+    <tr><td>Zonas privadas de registro por VNet</td><td>Só <b>uma</b></td></tr>
+    <tr><td>Spoke a spoke pelo hub</td><td>Peering não é transitivo: <b>UDR</b> + firewall</td></tr>
+    <tr><td>Peering para usar gateway do hub</td><td>Hub: <b>Allow gateway transit</b>; spoke: <b>Use remote gateways</b></td></tr>
+    <tr><td>Prioridade de rotas</td><td>Longest prefix; depois <b>UDR &gt; BGP &gt; sistema</b></td></tr>
+    <tr><td>Rotas dinâmicas de NVA sem UDR</td><td><b>Route Server</b> (<code>RouteServerSubnet</code> /27)</td></tr>
+    <tr><td>Flow logs</td><td><b>VNet flow logs</b>; NSG flow logs aposentam em 30/09/2027</td></tr>
+    <tr><td>DDoS com rapid response e cost protection</td><td><b>Network Protection</b> (IP Protection não tem)</td></tr>
+    <tr><td>VPN Gateway novo</td><td>SKU <b>AZ</b>, route-based; Basic sem BGP</td></tr>
+    <tr><td>Policy-based</td><td>Só <b>Basic</b>, PowerShell ou CLI</td></tr>
+    <tr><td>P2S com MFA</td><td><b>Entra ID</b> + <b>OpenVPN</b></td></tr>
+    <tr><td>P2S: mudou algo na rede</td><td>Baixar o <b>perfil do cliente</b> de novo</td></tr>
+    <tr><td>ExpressRoute global</td><td><b>Premium</b>; Unlimited não volta para Metered</td></tr>
+    <tr><td>ExpressRoute: VNets e Microsoft 365</td><td>Private peering e Microsoft peering</td></tr>
+    <tr><td>ExpressRoute sem passar pelo gateway</td><td><b>FastPath</b></td></tr>
+    <tr><td>Virtual WAN com ER, P2S e firewall</td><td><b>Standard</b>; routing intent</td></tr>
+    <tr><td>Load Balancer Standard sem resposta</td><td>NSG e probe de <code>168.63.129.16</code></td></tr>
+    <tr><td>Application Gateway com 502</td><td>Probe personalizado, NSG, <b>65200-65535</b> de GatewayManager</td></tr>
+    <tr><td>Front Door com Private Link e WAF gerenciado</td><td>Só <b>Premium</b></td></tr>
+    <tr><td>Private endpoint resolve para IP público</td><td>Zona <code>privatelink</code> vinculada e zone group</td></tr>
+    <tr><td>Service endpoint e on-premises</td><td><b>Não</b> atende</td></tr>
+    <tr><td>NSG: prioridade e ordem</td><td>Menor número vence; entrada: sub-rede e depois NIC</td></tr>
+    <tr><td>Firewall com TLS e IDPS</td><td><b>Premium</b>; Basic até 250 Mbps</td></tr>
+    <tr><td>Ordem de regras do firewall</td><td>DNAT, rede, aplicação</td></tr>
+    <tr><td>WAF novo em produção</td><td><b>Detection</b>, depois Prevention</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>rede virtual, emparelhamento de rede virtual</td><td>virtual network (VNet), VNet peering</td></tr>
+    <tr><td>grupo de segurança de rede, grupo de segurança de aplicativo</td><td>network security group (NSG), application security group (ASG)</td></tr>
+    <tr><td>rota definida pelo usuário, tabela de rotas</td><td>user-defined route (UDR), route table</td></tr>
+    <tr><td>gateway de rede virtual, gateway de rede local</td><td>virtual network gateway, local network gateway</td></tr>
+    <tr><td>ponto a site, site a site</td><td>point-to-site (P2S), site-to-site (S2S)</td></tr>
+    <tr><td>circuito, emparelhamento privado</td><td>ExpressRoute circuit, private peering</td></tr>
+    <tr><td>hub virtual, WAN virtual</td><td>virtual hub, Virtual WAN</td></tr>
+    <tr><td>balanceador de carga, regras de entrada NAT</td><td>load balancer, inbound NAT rules</td></tr>
+    <tr><td>ponto de extremidade privado, ponto de extremidade de serviço</td><td>private endpoint, service endpoint</td></tr>
+    <tr><td>firewall de aplicativo Web</td><td>Web Application Firewall (WAF)</td></tr>
+    <tr><td>túnel forçado</td><td>forced tunneling</td></tr>
+    <tr><td>resolvedor privado de DNS</td><td>DNS Private Resolver</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>100 min</b></td><td>Duração informada na página do exame</td></tr>
+    <tr><td class="num"><b>5</b></td><td>Endereços reservados por sub-rede do Azure</td></tr>
+    <tr><td class="num"><b>/27 · /26 · /26</b></td><td>GatewaySubnet · AzureFirewallSubnet · AzureBastionSubnet</td></tr>
+    <tr><td class="num"><b>/24</b></td><td>Sub-rede recomendada do Application Gateway v2</td></tr>
+    <tr><td class="num"><b>168.63.129.16</b></td><td>IP virtual do DNS do Azure e dos probes do Load Balancer</td></tr>
+    <tr><td class="num"><b>65515</b></td><td>ASN padrão do Azure (VPN Gateway e Route Server)</td></tr>
+    <tr><td class="num"><b>16</b></td><td>IPs públicos máximos por NAT Gateway; /28 de prefixo = 16 endereços</td></tr>
+    <tr><td class="num"><b>50 / 100 Gbps</b></td><td>NAT Gateway Standard / StandardV2</td></tr>
+    <tr><td class="num"><b>250 Mbps · 30 · 100 Gbps</b></td><td>Azure Firewall Basic · Standard · Premium</td></tr>
+    <tr><td class="num"><b>500 Mbps · 2 Gbps</b></td><td>1 scale unit de VPN · de ExpressRoute no Virtual WAN</td></tr>
+    <tr><td class="num"><b>65200–65535</b></td><td>Portas de GatewayManager que o Application Gateway v2 exige</td></tr>
+    <tr><td class="num"><b>4 min</b></td><td>Idle timeout padrão do Load Balancer e do NAT Gateway</td></tr>
+    <tr><td class="num"><b>30/09/2027</b></td><td>Aposentadoria dos NSG flow logs</td></tr>
+    <tr><td class="num"><b>31/03/2027</b></td><td>Aposentadoria do Front Door (classic)</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: no máximo 90 segundos por questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>camada 4</i> → Load Balancer; <i>URL, host, WAF regional</i> → Application Gateway; <i>global, borda, cache</i> → Front Door; <i>DNS</i> → Traffic Manager; <i>sem IP público, saída previsível</i> → NAT Gateway; <i>instância específica por IP privado</i> → private endpoint; <i>BGP com NVA</i> → Route Server.</li>
+    <li>Em questões de SKU, descarte o que foi aposentado (Basic de IP e LB, App Gateway v1, VPN sem AZ).</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
