@@ -2702,7 +2702,145 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-300",
-   "status": "soon"
+   "status": "available",
+   "path": "gh-300/",
+   "storageKey": "gh300-estudo-v1",
+   "exam": "GitHub Copilot",
+   "description": "Uso responsável de IA, recursos do Copilot no IDE, na CLI e no github.com (chat, modos ask, edit, agent e plan, MCP, code review, instruções e prompt files), dados e arquitetura, engenharia de prompts, produtividade, testes e privacidade com exclusão de conteúdo.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 13,
+    "simulados": 3,
+    "planDays": 10,
+    "planTasks": 44,
+    "labHours": 9,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Uso responsável",
+      "questions": 26
+     },
+     {
+      "id": "d2",
+      "name": "Recursos do Copilot",
+      "questions": 38
+     },
+     {
+      "id": "d3",
+      "name": "Dados e arquitetura",
+      "questions": 19
+     },
+     {
+      "id": "d4",
+      "name": "Prompts e contexto",
+      "questions": 19
+     },
+     {
+      "id": "d5",
+      "name": "Produtividade",
+      "questions": 13
+     },
+     {
+      "id": "d6",
+      "name": "Privacidade e salvaguardas",
+      "questions": 13
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 30,
+      "domain": "d0",
+      "cost": "Grátis (Copilot Free)"
+     },
+     {
+      "id": "l1",
+      "title": "Sugestões inline, chat e ask mode",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Grátis (Copilot Free)"
+     },
+     {
+      "id": "l2",
+      "title": "Plan mode, agent mode e edit mode",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Grátis (Copilot Free), sujeito à franquia mensal; se um modo não aparecer, é limite do plano ou política"
+     },
+     {
+      "id": "l3",
+      "title": "Prompts: zero-shot, few-shot, contexto e histórico",
+      "minutes": 40,
+      "domain": "d4",
+      "cost": "Grátis (Copilot Free)"
+     },
+     {
+      "id": "l4",
+      "title": "Instruções personalizadas e prompt files",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Grátis (Copilot Free); instruções da organização exigem Business ou Enterprise e só são descritas aqui"
+     },
+     {
+      "id": "l5",
+      "title": "Copilot CLI: instalar, planejar, programar e retomar",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Grátis (Copilot Free, sujeito à franquia); <code>/delegate</code> usa o cloud agent e exige plano pago, por isso é só leitura"
+     },
+     {
+      "id": "l6",
+      "title": "Copilot no github.com: chat, Spaces e resumo de PR",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Grátis para chat e Spaces (Copilot Free); resumo de pull request não está disponível no Copilot Free (exige plano pago)"
+     },
+     {
+      "id": "l7",
+      "title": "Copilot code review e instruções de revisão",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Plano pago (Copilot Pro, Pro+, Business ou Enterprise). Alternativa gratuita: <b>Review selection</b> no VS Code com Copilot Free"
+     },
+     {
+      "id": "l8",
+      "title": "Testes unitários, casos de borda e asserções",
+      "minutes": 45,
+      "domain": "d5",
+      "cost": "Grátis (Copilot Free)"
+     },
+     {
+      "id": "l9",
+      "title": "Validar código gerado antes de aceitar",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Grátis (Copilot Free; CodeQL em repositório público é gratuito)"
+     },
+     {
+      "id": "l10",
+      "title": "MCP no agent mode e subagents",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Grátis (Copilot Free) para configurar e testar; MCP em organizações Business e Enterprise depende da política"
+     },
+     {
+      "id": "l11",
+      "title": "Filtro de código público, referências e solução de problemas",
+      "minutes": 35,
+      "domain": "d6",
+      "cost": "Grátis (Copilot Free)"
+     },
+     {
+      "id": "l12",
+      "title": "Administração: exclusão de conteúdo, políticas, audit log e API",
+      "minutes": 50,
+      "domain": "d6",
+      "cost": "Exige Copilot Business ou Enterprise numa organização em que você seja owner (assinatura paga por seat). Sem isso, leia o roteiro e a documentação; não é preciso comprar nada para estudar"
+     }
+    ]
+   }
   },
   {
    "code": "GH-600",

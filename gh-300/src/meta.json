@@ -1,0 +1,8 @@
+{
+  "code": "GH-300",
+  "title": "GitHub Copilot",
+  "exam": "GitHub Copilot",
+  "description": "Uso responsável de IA, recursos do Copilot no IDE, na CLI e no github.com (chat, modos ask, edit, agent e plan, MCP, code review, instruções e prompt files), dados e arquitetura, engenharia de prompts, produtividade, testes e privacidade com exclusão de conteúdo.",
+  "guideUpdated": "2026-08-07",
+  "published": true
+}
