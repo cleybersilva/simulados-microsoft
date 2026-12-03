@@ -1,0 +1,8 @@
+{
+  "code": "AZ-802",
+  "title": "Windows Server Administrator Associate",
+  "exam": "Administering Windows Server",
+  "description": "Administração do Windows Server em ambientes locais, na nuvem e híbridos: AD DS e Group Policy, gerenciamento remoto e Azure Arc, Hyper-V e VMs no Azure, DNS e DHCP, Azure Files e File Sync, segurança do sistema e do AD, monitoramento e troubleshooting.",
+  "guideUpdated": "2026-10-19",
+  "published": true
+}

@@ -1,0 +1,642 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">AZ-802</span><span class="sub">Windows Server Administrator Associate · 7 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · AD DS e Group Policy<span class="done" data-done="d1"></span></span><span class="pct">20–25%</span><span class="wbar"><i style="left:66.7%;width:16.7%"></i></span></a>
+    <a href="#d5" data-nav="d5"><span>5 · Armazenamento e arquivos<span class="done" data-done="d5"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:50%;width:16.7%"></i></span></a>
+    <a href="#d7" data-nav="d7"><span>7 · Monitoramento e troubleshooting<span class="done" data-done="d7"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:50%;width:16.7%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Gerenciamento híbrido<span class="done" data-done="d2"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Máquinas virtuais<span class="done" data-done="d3"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Rede híbrida<span class="done" data-done="d4"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+    <a href="#d6" data-nav="d6"><span>6 · Segurança<span class="done" data-done="d6"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do AZ-802 (atualizado em 19/out/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Windows Server Administrator Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O AZ-802 (Administering Windows Server) substitui o AZ-800 e o AZ-801, aposentados em 30/set/2026, e cobre a administração do Windows Server em ambientes locais, na nuvem e híbridos. Comece por AD DS e Group Policy, o domínio mais pesado, e vá para armazenamento e monitoramento. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>7</b><span>domínios; AD DS e Group Policy pesa mais</span></div>
+    <div class="fact"><b>120 min</b><span>duração; a prova só existe em inglês</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>Quem vem do AZ-800 e do AZ-801 já conhece boa parte do conteúdo, mas a prova é única e mistura Windows Server 2025, Azure Arc, Azure Files e Azure Monitor. Monte o <b>laboratório local no Hyper-V</b> (Lab 0) e use a avaliação de 180 dias. Veja <a href="#relatos" style="color:var(--accent)">o que muda em relação ao AZ-800 e ao AZ-801</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 20–25% · o mais pesado</div>
+  <h1>AD DS e Group Policy</h1>
+  <p class="lead">Implantar e manter florestas, domínios e controladores de domínio (locais e no Azure), conhecer as funções FSMO, sites, replicação e relações de confiança, gerenciar contas de usuário, computador e de serviço, e controlar tudo com Group Policy.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Controladores de domínio: instalar, RODC e AD DS no Azure</h2>
+  <ul>
+    <li><b>Floresta, domínio e DC:</b> a floresta é o limite de segurança; o domínio é o limite de replicação de dados do domínio e de política de senha padrão. Uma nova floresta é criada com <code>Install-ADDSForest</code>; um DC adicional, com <code>Install-ADDSDomainController</code>.</li>
+    <li><b>Pré-requisitos:</b> IP fixo, nome definido e DNS funcionando. A senha do <b>DSRM</b> (Directory Services Restore Mode) é definida na promoção e serve para o modo de restauração.</li>
+    <li><b>Nível funcional:</b> define quais recursos do AD ficam disponíveis. Só sobe depois que todos os DCs estão no nível mínimo, e a <b>Lixeira do AD</b>, uma vez habilitada, não pode ser desabilitada.</li>
+    <li><b>RODC</b> (controlador de domínio somente leitura): para filiais com segurança física fraca. Não guarda senhas por padrão; a <b>Password Replication Policy</b> define quais contas podem ter senha em cache. Um administrador local do RODC pode ser delegado sem ser admin do domínio.</li>
+    <li><b>AD DS no Azure:</b> coloque DCs em VMs numa rede virtual com <b>IP privado estático</b>, disco de dados separado para o banco do AD (sem cache de gravação) e <b>DNS da rede virtual</b> apontando para os DCs. Em geral, em um conjunto de disponibilidade ou em zonas.</li>
+    <li><b>Server Core</b> reduz superfície de ataque e é a forma recomendada para DCs; administre por WAC, RSAT ou PowerShell remoto.</li>
+  </ul>
+  <pre><code>Install-WindowsFeature AD-Domain-Services, DNS -IncludeManagementTools
+Install-ADDSForest -DomainName 'lab.local' -InstallDns
+Install-ADDSDomainController -DomainName 'lab.local' -InstallDns -Credential (Get-Credential)</code></pre>
+
+  <h2 id="d1-2">2. Funções FSMO</h2>
+  <ul>
+    <li>São <b>cinco</b>: <b>Schema master</b> e <b>Domain naming master</b> (uma por floresta); <b>PDC emulator</b>, <b>RID master</b> e <b>Infrastructure master</b> (uma por domínio).</li>
+    <li><b>PDC emulator:</b> fonte de tempo do domínio, trata bloqueios e mudanças de senha urgentes e é consultado primeiro em falhas de autenticação. O PDC do domínio raiz deve ter uma fonte de tempo externa confiável.</li>
+    <li><b>RID master:</b> distribui blocos de RIDs aos DCs. <b>Infrastructure master:</b> atualiza referências a objetos de outros domínios; numa floresta com vários domínios, não deve ficar num DC que seja catálogo global, a menos que todos os DCs sejam GC.</li>
+    <li><b>Transferir</b> (com os dois DCs no ar): <code>Move-ADDirectoryServerOperationMasterRole</code> ou <code>ntdsutil</code>. <b>Tomar</b> (seize): só quando o DC dono foi perdido para sempre; o DC antigo nunca volta à rede sem ser reinstalado.</li>
+    <li>Consulta rápida: <code>netdom query fsmo</code>.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Sites, relações de confiança e replicação</h2>
+  <ul>
+    <li><b>Sites e sub-redes</b> modelam a topologia física: o cliente usa a sub-rede para achar o DC do próprio site. <b>Site links</b> têm custo, intervalo (padrão de 180 minutos, mínimo de 15) e agenda.</li>
+    <li><b>KCC</b> gera a topologia de replicação automaticamente. Dentro de um site, a replicação é notificada; entre sites, é agendada e compactada.</li>
+    <li><b>Catálogo global:</b> guarda um subconjunto de atributos de todos os domínios; necessário para logon de usuário em floresta multidomínio. <b>Cache de associação a grupo universal</b> reduz a dependência do GC em filiais.</li>
+    <li><b>Relações de confiança:</b> externa e de floresta, uni ou bidirecionais, transitivas ou não. A de floresta exige nível funcional adequado e DNS resolvendo os dois lados (encaminhador condicional ou zona stub). <b>Autenticação seletiva</b> limita quem usa os recursos do outro lado.</li>
+    <li><b>Diagnóstico:</b> <code>repadmin /replsummary</code>, <code>/showrepl</code> e <code>/syncall</code>; <code>dcdiag</code>; o evento de erro 1722 costuma ser RPC ou DNS.</li>
+  </ul>
+
+  <h2 id="d1-4">4. Usuários, grupos, computadores e contas de serviço</h2>
+  <ul>
+    <li><b>Escopos de grupo:</b> domain local, global e universal. Regra clássica AGDLP: contas em grupos globais, globais em locais de domínio, permissões nos locais.</li>
+    <li><b>Active Directory Administrative Center</b> e módulo <code>ActiveDirectory</code> (<code>New-ADUser</code>, <code>Set-ADUser</code>, <code>Get-ADGroupMember</code>) para administração em massa.</li>
+    <li><b>gMSA:</b> senha gerida pelo AD (rotação automática, sem senha conhecida), usada em vários servidores. Exige a <b>chave raiz do KDS</b> (<code>Add-KdsRootKey</code>) e um grupo em <code>PrincipalsAllowedToRetrieveManagedPassword</code>.</li>
+    <li><b>dMSA</b> (delegated managed service account, novo no Windows Server 2025): amarra a credencial à identidade da máquina e permite <b>migrar</b> uma conta de serviço tradicional, reduzindo o roubo de credenciais.</li>
+    <li><b>Lixeira do AD:</b> restaura objetos apagados com todos os atributos, usando <code>Restore-ADObject</code>.</li>
+    <li><b>Delegação de controle:</b> use o assistente na OU para dar só o necessário (por exemplo, redefinir senhas).</li>
+  </ul>
+
+  <h2 id="d1-5">5. Group Policy e Group Policy Preferences</h2>
+  <ul>
+    <li><b>Ordem LSDOU:</b> local, site, domínio, OU. A última aplicada vence; a OU mais próxima do objeto tem a última palavra. <b>Enforced</b> impede que GPOs filhas sobrescrevam; <b>Block Inheritance</b> bloqueia a herança (mas não vence Enforced).</li>
+    <li><b>Escopo:</b> <b>security filtering</b> (precisa de Read e Apply), <b>WMI filter</b> e <b>item-level targeting</b> nas preferências.</li>
+    <li><b>Políticas</b> são impostas e a configuração some quando a GPO sai do escopo; <b>preferências</b> (GPP) configuram, mas o usuário pode alterar, e o valor permanece.</li>
+    <li><b>Processamento em loopback</b> (Replace ou Merge) aplica as configurações de usuário conforme o computador, típico de quiosque e RDS.</li>
+    <li><b>SYSVOL</b> e o <b>Central Store</b> de modelos administrativos: a pasta SYSVOL é replicada por DFSR; o Central Store evita cópias de ADMX em cada estação.</li>
+    <li><b>Diagnóstico:</b> <code>gpupdate /force</code>, <code>gpresult /r</code> ou <code>/h</code>, e o Resultant Set of Policy.</li>
+  </ul>
+  <pre><code>New-GPO -Name 'Lab-Servidores' | New-GPLink -Target 'OU=Lab,DC=lab,DC=local'
+Set-GPPermission -Name 'Lab-Servidores' -TargetName 'srv-grp' -TargetType Group -PermissionLevel GpoApply
+gpresult /h C:\gp.html</code></pre>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Quantas funções FSMO existem e quantas por floresta</td><td><b>Cinco</b>; duas por floresta, três por domínio</td></tr>
+    <tr><td>DC antigo perdido para sempre</td><td><b>Seize</b> das funções; nunca religar o antigo</td></tr>
+    <tr><td>Quem corrige o relógio do domínio</td><td><b>PDC emulator</b> do domínio raiz</td></tr>
+    <tr><td>Senhas em filial com segurança física fraca</td><td><b>RODC</b> com Password Replication Policy</td></tr>
+    <tr><td>gMSA não funciona</td><td>Falta a chave raiz do KDS ou o computador não está no grupo permitido</td></tr>
+    <tr><td>Desfazer a Lixeira do AD</td><td>Não existe: depois de habilitada, <b>não pode ser desabilitada</b></td></tr>
+    <tr><td>Block Inheritance contra Enforced</td><td><b>Enforced</b> vence</td></tr>
+    <tr><td>Filtro de segurança da GPO que não aplica</td><td>Falta <b>Read</b> para o computador ou grupo, além de Apply</td></tr>
+    <tr><td>Política de senha por grupo</td><td><b>PSO</b> aplicada a usuário ou grupo global, não a OU</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 10–15%</div>
+  <h1>Gerenciamento híbrido do Windows Server</h1>
+  <p class="lead">Administrar servidores à distância (Windows Admin Center, PowerShell remoto, SSH, RDP), conectá-los ao Azure com o Azure Arc e manter atualizações, configuração e automação, incluindo o hotpatch do Windows Server 2025.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Windows Admin Center</h2>
+  <ul>
+    <li>Console web para gerenciar servidores, clusters, hiperconvergência e PCs. Pode ser instalado num <b>servidor de gateway</b> (acesso de várias pessoas) ou no próprio PC (modo desktop).</li>
+    <li>Em vez de instalar agentes, usa <b>PowerShell remoto e WMI</b> para falar com os servidores gerenciados.</li>
+    <li><b>Extensões e ferramentas:</b> arquivos, eventos, Hyper-V, certificados, firewall, atualizações, Storage Replica e outras. A extensão de integração com o Azure registra o gateway e habilita recursos híbridos.</li>
+    <li><b>No portal do Azure:</b> o Windows Admin Center para VMs do Azure e servidores Arc permite gerenciar sem abrir portas de entrada, mas depende de permissões e de uma rede que alcance o recurso.</li>
+    <li>Controle de acesso: usuários do gateway e administradores; para delegar sem dar admin, combine com <b>JEA</b>.</li>
+  </ul>
+
+  <h2 id="d2-2">2. PowerShell remoto, JEA, SSH e Área de Trabalho Remota</h2>
+  <ul>
+    <li><b>PowerShell Remoting</b> usa WinRM (HTTP 5985, HTTPS 5986) e vem habilitado por padrão no Windows Server. <code>Enter-PSSession</code> é interativo; <code>Invoke-Command</code> roda em vários servidores.</li>
+    <li><b>Second hop:</b> as credenciais não passam do segundo servidor adiante com Kerberos comum. Soluções: <b>delegação restrita baseada em recurso</b> (configurada no servidor de destino, não funciona para contas em Protected Users), CredSSP (menos seguro) ou passar credenciais por <code>-Credential</code> dentro do bloco.</li>
+    <li><b>JEA</b> (Just Enough Administration): endpoint com conta virtual e <b>capacidades de função</b> (<code>.psrc</code>) que expõem só cmdlets, parâmetros e valores permitidos; a configuração de sessão (<code>.pssc</code>) mapeia grupos para funções.</li>
+    <li><b>OpenSSH:</b> no Windows Server 2025 o servidor SSH vem <b>instalado por padrão</b> (serviço <code>sshd</code>, porta 22), mas precisa ser iniciado. Habilita PowerShell por SSH e acesso sem WinRM.</li>
+    <li><b>RDP:</b> habilite em Propriedades do Sistema ou por GPO; use o grupo <b>Remote Desktop Users</b> e <b>NLA</b>. Prefira um host de salto a expor a porta 3389 na internet.</li>
+  </ul>
+
+  <h2 id="d2-3">3. Azure Arc para servidores</h2>
+  <ul>
+    <li>O <b>Azure Connected Machine agent</b> projeta servidores locais e de outras nuvens como recursos do Azure (<code>Microsoft.HybridCompute/machines</code>). Conecte com <code>azcmagent connect</code> (interativo ou por <b>service principal</b> para escala).</li>
+    <li><b>Providers exigidos:</b> <code>Microsoft.HybridCompute</code>, <code>Microsoft.GuestConfiguration</code> e <code>Microsoft.HybridConnectivity</code>. Rede de saída pela porta 443; o agente <b>não</b> recebe conexões de entrada.</li>
+    <li>Comandos: <code>azcmagent show</code>, <code>check</code> (testa a conectividade), <code>disconnect</code>. Logs do agente em <code>C:\ProgramData\AzureConnectedMachineAgent\Log</code> e das extensões em <code>C:\ProgramData\GuestConfig\ext_mgr_logs</code>.</li>
+    <li><b>Extensões de VM</b> (Azure Monitor Agent, Custom Script, Defender, machine configuration) são instaladas pelo Arc. <b>Machine Configuration</b> audita (e pode impor) configurações dentro do servidor com políticas do Azure Policy.</li>
+    <li><b>Identidade gerenciada:</b> o servidor Arc recebe uma identidade atribuída pelo sistema para acessar recursos do Azure sem segredo.</li>
+  </ul>
+  <pre><code>azcmagent connect --resource-group rg-az802 --tenant-id &lt;tenant&gt; --subscription-id &lt;sub&gt; --location eastus2
+azcmagent show
+azcmagent check --location eastus2</code></pre>
+
+  <h2 id="d2-4">4. Atualizações, hotpatch e Azure Automation</h2>
+  <ul>
+    <li><b>Azure Update Manager:</b> avalia e instala atualizações em VMs do Azure e servidores Arc, com <b>avaliação periódica</b>, instalação imediata ou <b>agendada</b> por configuração de manutenção. Substitui o Update Management da Automation.</li>
+    <li><b>Hotpatch:</b> aplica correções de segurança na memória, sem reiniciar, em ciclos trimestrais (três meses com hotpatch e um mês-base com reinício). Para servidores conectados ao Arc, está disponível no <b>Windows Server 2025 Standard e Datacenter</b>, sem custo extra; exige VBS habilitado.</li>
+    <li><b>Azure Automation:</b> runbooks (PowerShell e Python) em nuvem ou em um <b>Hybrid Runbook Worker</b>, que executa no servidor local ou em VM e é instalado por extensão. Autenticação com <b>identidade gerenciada</b>.</li>
+    <li><b>Solução de problemas de atualização:</b> logs do Windows Update (<code>Get-WindowsUpdateLog</code>), serviço <code>wuauserv</code>, falta de conectividade ou de espaço, e o histórico no Update Manager.</li>
+  </ul>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Porta de saída do agente do Arc</td><td><b>443</b>; sem conexões de entrada</td></tr>
+    <tr><td>Providers do Arc para servidores</td><td>HybridCompute, GuestConfiguration e <b>HybridConnectivity</b></td></tr>
+    <tr><td>Second hop com Protected Users</td><td>Delegação baseada em recurso <b>não funciona</b></td></tr>
+    <tr><td>Hotpatch sem reinício todo mês?</td><td><b>Não</b>: um mês por trimestre é de base, com reinício</td></tr>
+    <tr><td>Hotpatch no Arc no Windows Server 2025</td><td>Standard e Datacenter, sem custo extra</td></tr>
+    <tr><td>WAC se conecta como</td><td>PowerShell remoto e WMI, sem agente</td></tr>
+    <tr><td>Delegar só reiniciar um serviço</td><td><b>JEA</b> com capacidade de função</td></tr>
+    <tr><td>Hybrid Runbook Worker instalado como</td><td><b>Extensão</b> no servidor Arc ou VM</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 10–15%</div>
+  <h1>Máquinas virtuais e contêineres de computação</h1>
+  <p class="lead">Hyper-V no host e no convidado (aninhado, memória, GPU, serviços de integração), checkpoints, discos virtuais, clusters e Hyper-V Replica, redes virtuais e VMs do Azure com Windows Server.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Hyper-V: host e convidado</h2>
+  <ul>
+    <li><b>Geração 2:</b> UEFI, Secure Boot, boot por SCSI e rede; é a escolha para convidados modernos. Geração 1 mantém BIOS e dispositivos legados.</li>
+    <li><b>Virtualização aninhada:</b> Hyper-V dentro de VM, com <code>Set-VMProcessor -ExposeVirtualizationExtensions $true</code> (VM desligada). Para rede nas VMs aninhadas, habilite <b>MAC address spoofing</b>.</li>
+    <li><b>Memória dinâmica:</b> define inicial, mínima e máxima.</li>
+    <li><b>Serviços de integração:</b> sincronização de tempo, shutdown, heartbeat, VSS e cópia de arquivos de convidado. <b>PowerShell Direct</b> executa comandos na VM <b>sem rede</b>, a partir do host.</li>
+    <li><b>Enhanced Session Mode</b> redireciona áudio, área de transferência e unidades locais; <b>GPU</b> por partitioning (GPU-P) ou Discrete Device Assignment (DDA).</li>
+  </ul>
+
+  <h2 id="d3-2">2. Checkpoints, discos virtuais, cluster e Replica</h2>
+  <ul>
+    <li><b>Checkpoint de produção</b> usa VSS dentro do convidado (consistente com aplicações) e não guarda a memória; o <b>padrão</b> captura o estado completo, incluindo a memória, e não é recomendado para produção.</li>
+    <li><b>VHDX:</b> até 64 TB, resistente a falhas de energia, redimensionável online no SCSI. Tipos: fixo, dinâmico e diferencial. Cmdlets: <code>New-VHD</code>, <code>Resize-VHD</code>, <code>Convert-VHD</code>.</li>
+    <li><b>Failover Clustering:</b> VMs altamente disponíveis em nós compartilhando armazenamento (CSV). Quorum de testemunha em nuvem ou compartilhamento ajuda em dois nós.</li>
+    <li><b>Hyper-V Replica:</b> replicação assíncrona de VMs para outro host, com <b>failover de teste</b>, planejado e não planejado. É recuperação de desastre, não alta disponibilidade.</li>
+    <li><b>Live migration</b> move VM em execução; exige autenticação configurada (CredSSP ou Kerberos com delegação) e rede de migração.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Switches virtuais e NICs</h2>
+  <ul>
+    <li><b>Tipos de switch:</b> <b>externo</b> (liga a placa física), <b>interno</b> (host e VMs) e <b>privado</b> (só entre VMs). Um NAT liga o switch interno à rede externa.</li>
+    <li><b>Switch Embedded Teaming (SET)</b> no vSwitch substitui o NIC Teaming do convidado para o host; dentro do convidado, o teaming exige <code>AllowTeaming</code> na NIC virtual.</li>
+    <li><b>VLAN</b> por porta, <b>QoS</b> de largura de banda, <b>SR-IOV</b> para menor latência e <b>MAC address spoofing</b> quando o convidado atua como roteador ou aninha Hyper-V.</li>
+    <li><b>Rede aninhada:</b> o host precisa do <b>MAC spoofing</b> na NIC da VM de nível 1.</li>
+  </ul>
+
+  <h2 id="d3-4">4. VMs do Azure com Windows Server</h2>
+  <ul>
+    <li><b>Disponibilidade:</b> conjunto de disponibilidade (domínios de falha e atualização), <b>zonas de disponibilidade</b> (maior SLA) e VM Scale Sets.</li>
+    <li><b>Redimensionar:</b> muda o tamanho e reinicia a VM; se o tamanho não estiver no cluster atual, é preciso <b>desalocar</b>. <b>Discos:</b> Standard HDD, Standard SSD, Premium SSD e Ultra; anexe novo disco e inicialize no convidado.</li>
+    <li><b>Acesso sem IP público:</b> <b>Azure Bastion</b> (a SKU <b>Developer</b> é gratuita e atende uma VM por vez) e <b>acesso just-in-time</b> (recurso do Defender for Servers Plan 2), que abre a porta no NSG por tempo limitado.</li>
+    <li><b>NSG</b> avalia por prioridade (menor número primeiro); a NIC e a sub-rede podem ter NSG. <b>IP privado estático</b> é definido na NIC no Azure, com o convidado em DHCP.</li>
+    <li><b>Azure Disk Encryption</b> usa BitLocker no convidado e tem <b>aposentadoria em 15/09/2028</b>; a criptografia no host e a de disco com chave gerenciada são as alternativas.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Rodar um comando na VM sem rede</td><td><b>PowerShell Direct</b></td></tr>
+    <tr><td>Habilitar virtualização aninhada</td><td><code>ExposeVirtualizationExtensions</code> com a VM <b>desligada</b></td></tr>
+    <tr><td>Checkpoint seguro para produção</td><td>De <b>produção</b> (VSS), não o padrão</td></tr>
+    <tr><td>Hyper-V Replica serve para</td><td>Recuperação de desastre, assíncrona</td></tr>
+    <tr><td>Switch só entre VMs</td><td><b>Privado</b>; interno inclui o host</td></tr>
+    <tr><td>Bastion sem custo para uma VM</td><td>SKU <b>Developer</b></td></tr>
+    <tr><td>Abrir RDP por tempo limitado</td><td><b>Just-in-time</b> (Defender for Servers Plan 2)</td></tr>
+    <tr><td>IP privado fixo de VM no Azure</td><td>Estático na <b>NIC</b>; convidado em DHCP</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 10–15%</div>
+  <h1>Rede local e híbrida</h1>
+  <p class="lead">DNS integrado ao AD e híbrido com o Azure, políticas e DNSSEC, DHCP com failover e o endereçamento de IP de servidores locais e de VMs do Azure.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. DNS e Active Directory</h2>
+  <ul>
+    <li><b>Zonas integradas ao AD</b> replicam com o AD. Escopo de replicação: <b>floresta</b> (partição ForestDnsZones), <b>domínio</b> (DomainDnsZones) ou todos os DCs do domínio (legado). Atualizações dinâmicas seguras exigem zona integrada.</li>
+    <li><b>Registros SRV</b> do serviço Netlogon (<code>_ldap._tcp.dc._msdcs</code>) permitem localizar DCs; <code>nltest /dsregdns</code> força o registro. Falha de localização costuma ser DNS, não rede.</li>
+    <li><b>Aging e scavenging:</b> removem registros dinâmicos vencidos; precisam estar habilitados na zona e no servidor.</li>
+    <li><b>Encaminhadores</b> (forwarders), <b>encaminhadores condicionais</b> (por domínio), <b>zonas stub</b> e <b>root hints</b> controlam a resolução externa. A zona de pesquisa reversa mapeia IP para nome.</li>
+    <li><code>dnscmd</code>, <code>Resolve-DnsName</code> e o módulo <code>DnsServer</code> são as ferramentas de administração e teste.</li>
+  </ul>
+
+  <h2 id="d4-2">2. DNS híbrido, políticas e DNSSEC</h2>
+  <ul>
+    <li><b>Azure DNS Private Resolver:</b> <b>endpoint de entrada</b> (inbound) recebe consultas do DNS local; <b>endpoint de saída</b> (outbound) com <b>ruleset de encaminhamento</b> envia domínios selecionados ao DNS local. O endereço 168.63.129.16 só responde dentro da rede virtual.</li>
+    <li>Alternativa clássica: <b>DNS personalizado da rede virtual</b> apontando para DCs em VMs. Depois da mudança, as VMs só aplicam o novo DNS ao <b>renovar o lease ou reiniciar</b>.</li>
+    <li><b>DNS policies</b> (Windows Server 2016 em diante): respostas por sub-rede de cliente, hora ou tipo de consulta, <b>split-brain</b> com <i>zone scopes</i>, balanceamento geográfico e <b>filtragem</b> (ação DENY). Cmdlets: <code>Add-DnsServerClientSubnet</code>, <code>Add-DnsServerZoneScope</code>, <code>Add-DnsServerQueryResolutionPolicy</code>.</li>
+    <li><b>DNSSEC:</b> assina a zona (<code>Invoke-DnsServerZoneSign</code>) para provar autenticidade das respostas; os clientes validam por regra da <b>NRPT</b>. DNSSEC não criptografa nem bloqueia domínios.</li>
+  </ul>
+
+  <h2 id="d4-3">3. DHCP e endereçamento IP</h2>
+  <ul>
+    <li><b>Autorização no AD:</b> um servidor DHCP de domínio só atende depois de autorizado (<code>Add-DhcpServerInDC</code>), protegendo contra servidores não autorizados.</li>
+    <li><b>Escopos, exclusões, reservas e opções</b> (gateway, DNS). A reserva liga MAC a IP dentro do escopo; a exclusão só retira o endereço da distribuição.</li>
+    <li><b>Failover do DHCP:</b> <b>load balance</b> (50:50 por padrão) ou <b>hot standby</b> (um ativo, outro de reserva com percentual do escopo). Os dois servidores precisam ter a função e comunicar-se.</li>
+    <li><b>DHCP relay</b> (IP helper) no roteador leva as requisições entre sub-redes; sem ele, clientes remotos caem em APIPA (169.254.x.x).</li>
+    <li><b>No Azure,</b> o IP privado estático é definido na NIC e o convidado fica em DHCP; o Azure reserva cinco endereços em cada sub-rede. IPAM e a administração de múltiplos servidores DHCP e DNS ajudam em ambientes maiores.</li>
+  </ul>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Zona replicada a todos os DCs com DNS da floresta</td><td>Escopo de <b>floresta</b></td></tr>
+    <tr><td>Registros antigos de máquinas desligadas</td><td><b>Aging</b> na zona e <b>scavenging</b> no servidor</td></tr>
+    <tr><td>DNS local resolver zona privada do Azure</td><td>Encaminhador condicional para o endpoint de <b>entrada</b> do Private Resolver</td></tr>
+    <tr><td>VM do Azure resolver nomes locais sem alterar cada VM</td><td>Endpoint de <b>saída</b> e ruleset de encaminhamento</td></tr>
+    <tr><td>Resposta diferente conforme a sub-rede do cliente</td><td><b>DNS policy</b> com zone scopes</td></tr>
+    <tr><td>DNSSEC garante</td><td><b>Autenticidade</b>, não sigilo nem bloqueio</td></tr>
+    <tr><td>DHCP instalado e escopo ativo, mas sem atender</td><td>Falta <b>autorizar</b> no AD</td></tr>
+    <tr><td>Servidor ocioso que só entra se o principal falhar</td><td><b>Hot standby</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D5 ============ -->
+<section data-view="d5" class="col" hidden>
+  <div class="eyebrow">Domínio 5 · 15–20%</div>
+  <h1>Armazenamento e serviços de arquivos</h1>
+  <p class="lead">Azure Files e Azure File Sync, compartilhamentos do Windows (SMB, FSRM, DFS, SMB over QUIC), Storage Spaces, Storage Replica, Deduplicação, ReFS e NTFS, iSCSI e BitLocker.</p>
+  <div class="bm" data-d="d5"></div>
+
+  <h2 id="d5-1">1. Azure Files</h2>
+  <ul>
+    <li>Compartilhamentos <b>SMB</b> (e NFS) totalmente gerenciados na conta de armazenamento. Camadas: premium (SSD), transaction optimized, hot e cool.</li>
+    <li><b>Porta 445</b> precisa estar liberada para montar por SMB; muitas operadoras e redes a bloqueiam. Alternativas: VPN, ExpressRoute ou <b>SMB over QUIC</b> (porta 443).</li>
+    <li><b>Identidade:</b> acesso por chave da conta ou por <b>autenticação baseada em identidade</b>: AD DS local, Microsoft Entra Domain Services ou Microsoft Entra Kerberos. Com AD DS, a conta de armazenamento é ingressada no domínio e as permissões usam ACLs NTFS e RBAC de compartilhamento.</li>
+    <li><b>Migração:</b> Robocopy (SMB), Azure File Sync, Azure Storage Mover e AzCopy. Preserve ACLs com os parâmetros certos do Robocopy.</li>
+    <li><b>Snapshots</b> de compartilhamento para versões anteriores e <b>namespaces DFS</b> para unificar caminhos.</li>
+  </ul>
+
+  <h2 id="d5-2">2. Azure File Sync</h2>
+  <ul>
+    <li>Sincroniza um servidor Windows com um compartilhamento do Azure Files. Componentes: <b>Storage Sync Service</b>, <b>grupo de sincronização</b>, <b>cloud endpoint</b> (compartilhamento do Azure Files) e <b>server endpoint</b> (pasta no servidor).</li>
+    <li>O servidor precisa do <b>agente</b> do Azure File Sync e ser <b>registrado</b> (<code>Register-AzStorageSyncServer</code>). O volume do server endpoint deve ser <b>NTFS</b>.</li>
+    <li><b>Cloud tiering:</b> arquivos pouco usados viram ponteiros (tiered) e o conteúdo vai para a nuvem; políticas por <b>espaço livre do volume</b> e por <b>data</b>. Recuperação por acesso ou com <code>Invoke-StorageSyncFileRecall</code>.</li>
+    <li>Vários servidores no mesmo grupo permitem <b>cache local de filiais</b> e substituem o DFS-R em muitos cenários. Monitore pelo portal, pelo log de eventos do agente e pelo Azure Monitor.</li>
+  </ul>
+
+  <h2 id="d5-3">3. Compartilhamentos do Windows, FSRM, DFS e SMB</h2>
+  <ul>
+    <li><b>Permissões efetivas:</b> a mais restritiva entre a do compartilhamento e a do NTFS. <b>Enumeração baseada em acesso</b> (ABE) esconde pastas sem permissão.</li>
+    <li><b>FSRM:</b> cotas (rígidas e flexíveis), <b>file screens</b>, relatórios e classificação de arquivos.</li>
+    <li><b>DFS Namespaces</b> publica um caminho único (<code>\\domínio\namespace</code>) apontando para vários alvos; <b>DFS Replication</b> replica pastas entre servidores. O SYSVOL usa DFSR.</li>
+    <li><b>SMB:</b> assinatura, criptografia (<code>Set-SmbShare -EncryptData</code>) e, no Windows Server 2025, <b>assinatura SMB exigida por padrão</b> em conexões de saída. <b>SMB over QUIC</b> permite acesso seguro sobre a internet pela porta 443 e está nas edições Standard e Datacenter.</li>
+    <li><b>Robocopy</b> copia com ACLs e é a base de muitas migrações.</li>
+  </ul>
+
+  <h2 id="d5-4">4. Storage Spaces, Storage Replica, Deduplicação e desempenho</h2>
+  <ul>
+    <li><b>Storage Spaces:</b> pool de discos, <b>discos virtuais</b> com resiliência simples, espelho ou paridade, provisionamento fixo ou <i>thin</i>. <b>Storage Spaces Direct</b> (S2D) constrói armazenamento hiperconvergente com discos locais de <b>2 a 16 servidores</b>, na edição <b>Datacenter</b>.</li>
+    <li><b>Storage Replica:</b> replicação em nível de bloco, síncrona ou assíncrona, entre servidores, volumes ou clusters; na edição Standard, volumes de até <b>2 TB</b>.</li>
+    <li><b>Data Deduplication:</b> economiza espaço em volumes de dados; não funciona em volume de boot e, por padrão, ignora arquivos recentes (idade mínima). Perfis: padrão, Hyper-V e backup.</li>
+    <li><b>SMB Direct</b> (RDMA) reduz CPU e latência; <b>Storage QoS</b> controla IOPS por VM ou grupo.</li>
+  </ul>
+
+  <h2 id="d5-5">5. NTFS, ReFS, iSCSI e BitLocker</h2>
+  <ul>
+    <li><b>ReFS:</b> resiliente a corrupção e voltado a grandes volumes e Hyper-V; <b>não</b> serve para boot, não tem cotas de disco nem redução de volume. <b>NTFS</b> mantém compatibilidade total.</li>
+    <li><b>iSCSI Target Server:</b> expõe discos virtuais por rede IP; o iniciador conecta-se pelo IQN. Em produção, use rede dedicada.</li>
+    <li><b>BitLocker:</b> criptografa volumes; o de dados aceita senha e <b>protetor de senha de recuperação</b>, com <b>backup no AD</b> (<code>Backup-BitLockerKeyToAD</code>). A chave de recuperação deve ser guardada antes de precisar.</li>
+    <li><b>Disk Management</b> e <code>Diskpart</code> para partições, GPT e MBR; o módulo <code>Storage</code> automatiza (<code>Initialize-Disk</code>, <code>New-Partition</code>, <code>Format-Volume</code>).</li>
+  </ul>
+
+  <h2 id="d5-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Montar Azure Files em rede com porta bloqueada</td><td>VPN ou <b>SMB over QUIC</b> (443); a 445 é a padrão</td></tr>
+    <tr><td>Volume do server endpoint do Azure File Sync</td><td><b>NTFS</b> (ReFS não)</td></tr>
+    <tr><td>Cloud endpoint do Azure File Sync</td><td>Compartilhamento do <b>Azure Files</b></td></tr>
+    <tr><td>S2D: edição e número de servidores</td><td><b>Datacenter</b>; de 2 a 16</td></tr>
+    <tr><td>Storage Replica na edição Standard</td><td>Volumes de até <b>2 TB</b></td></tr>
+    <tr><td>ReFS não faz</td><td>Boot, cotas de disco e redução</td></tr>
+    <tr><td>Deduplicação em volume de boot</td><td>Não suportada</td></tr>
+    <tr><td>Permissão efetiva em compartilhamento</td><td>A <b>mais restritiva</b> entre share e NTFS</td></tr>
+    <tr><td>Windows Server 2025 e assinatura SMB</td><td>Exigida por padrão nas conexões de <b>saída</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d5"></button><span class="spacer"></span><button data-quiz="d5">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D6 ============ -->
+<section data-view="d6" class="col" hidden>
+  <div class="eyebrow">Domínio 6 · 10–15%</div>
+  <h1>Proteger o Windows Server e o Active Directory</h1>
+  <p class="lead">Mitigações de exploração, controle de aplicativos, proteção de credenciais, baseline com OSConfig, senha do administrador local com LAPS, Defender, firewall, e o endurecimento do AD: senhas, contas privilegiadas, controladores de domínio e protocolos antigos.</p>
+  <div class="bm" data-d="d6"></div>
+
+  <h2 id="d6-1">1. Exploit protection, App Control, Credential Guard e SmartScreen</h2>
+  <ul>
+    <li><b>Exploit protection:</b> mitigações (DEP, ASLR, CFG) por sistema e por programa. Exporte a configuração em <b>XML</b> e distribua por GPO; teste em <b>modo de auditoria</b> antes de impor.</li>
+    <li><b>App Control for Business</b> (antigo WDAC) define quais binários e scripts podem executar. Implante primeiro em <b>modo de auditoria</b>, revise os eventos de CodeIntegrity e depois imponha, com exceções por assinante, hash ou caminho.</li>
+    <li><b>Credential Guard</b> isola hashes NTLM e TGTs do Kerberos com <b>virtualization-based security</b>. No Windows Server 2025 vem <b>habilitado por padrão</b> em sistemas ingressados no domínio que <b>não</b> são DCs, atendem aos requisitos de hardware e não têm bloqueio UEFI.</li>
+    <li><b>Microsoft Defender SmartScreen</b> avisa sobre aplicativos e arquivos desconhecidos; a política do Explorador de Arquivos tem <b>Warn</b> e <b>Warn and prevent bypass</b>.</li>
+  </ul>
+
+  <h2 id="d6-2">2. OSConfig, Windows LAPS, Defender e firewall</h2>
+  <ul>
+    <li><b>OSConfig</b> (módulo <code>Microsoft.OSConfig</code>, Windows Server 2025) aplica o <b>baseline de segurança</b> com controle de desvio (drift control). Cenários por função: <code>SecurityBaseline/WindowsServer/2025/MemberServer</code>, <code>DomainController</code> e <code>WorkgroupMember</code>.</li>
+    <li><b>Windows LAPS:</b> troca automática e backup da senha do administrador local no <b>AD</b> ou no Microsoft Entra. Prepare com <code>Update-LapsADSchema</code> e <code>Set-LapsADComputerSelfPermission</code>; leia com <code>Get-LapsADPassword</code>. Padrões: 14 caracteres, troca a cada 30 dias, complexidade 4.</li>
+    <li><b>Microsoft Defender for Servers</b> (Defender for Cloud) cobre VMs do Azure e servidores Arc; o <b>Plan 2</b> inclui acesso just-in-time e ingestão gratuita de 500 MB por dia de dados elegíveis.</li>
+    <li><b>Windows Firewall com segurança avançada:</b> regras de entrada, saída e de <b>segurança de conexão</b> (IPsec). Perfis: domínio, privado e público. <code>New-NetFirewallRule</code> e <code>New-NetIPsecRule</code> automatizam.</li>
+  </ul>
+
+  <h2 id="d6-3">3. Senhas, contas privilegiadas, DCs e protocolos</h2>
+  <ul>
+    <li><b>Fine-grained password policy (PSO):</b> aplica-se a usuários ou grupos <b>globais</b> de segurança, não a OUs; a de menor precedência vence. <b>Microsoft Entra Password Protection</b> usa um agente nos DCs e um proxy para bloquear senhas fracas no AD local; comece em modo de auditoria.</li>
+    <li><b>Protected Users:</b> sem NTLM, sem DES e RC4 no Kerberos, sem delegação, sem credenciais em cache, TGT de 4 horas não renovável.</li>
+    <li><b>AdminSDHolder e SDProp:</b> a ACL de contas protegidas é restaurada periodicamente (a cada 60 minutos por padrão). Marque contas privilegiadas como <b>sensitive and cannot be delegated</b>.</li>
+    <li><b>Endurecer DCs:</b> Server Core, restringir <code>Allow log on locally</code> e logon por RDS por GPO na OU Domain Controllers, sem e-mail nem navegação, administração de estações dedicadas. <b>Delegação de controle</b> por OU para tarefas como redefinir senha.</li>
+    <li><b>NTLM:</b> ative a auditoria, analise e só então restrinja com exceções. O <b>Kerberos</b> é o preferido; o KDC do Windows Server 2025 não emite TGTs com RC4.</li>
+  </ul>
+
+  <h2 id="d6-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Aplicar mitigações iguais em muitos servidores</td><td>Exportar o <b>XML</b> do exploit protection e usar GPO</td></tr>
+    <tr><td>App Control sem derrubar aplicativos</td><td>Primeiro <b>modo de auditoria</b></td></tr>
+    <tr><td>Credential Guard por padrão no 2025</td><td>Membros de domínio que não são <b>DCs</b>, com requisitos atendidos</td></tr>
+    <tr><td>LAPS não grava a senha</td><td>Falta atualizar o esquema ou dar permissão ao computador</td></tr>
+    <tr><td>LAPS padrão</td><td>14 caracteres, 30 dias</td></tr>
+    <tr><td>PSO se aplica a</td><td>Usuário ou grupo <b>global</b>, não OU</td></tr>
+    <tr><td>Permissão manual em Domain Admins que volta ao normal</td><td><b>SDProp</b> e AdminSDHolder</td></tr>
+    <tr><td>Restringir NTLM sem quebrar aplicativos</td><td><b>Auditar</b> primeiro</td></tr>
+    <tr><td>Just-in-time</td><td>Recurso do Defender for Servers <b>Plan 2</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d6"></button><span class="spacer"></span><button data-quiz="d6">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D7 ============ -->
+<section data-view="d7" class="col" hidden>
+  <div class="eyebrow">Domínio 7 · 15–20%</div>
+  <h1>Monitoramento e troubleshooting</h1>
+  <p class="lead">Medir desempenho e registrar eventos no servidor, monitorar com o Azure Monitor (agente, DCR, VM insights e alertas), diagnosticar problemas comuns e recuperar ou reparar o Active Directory.</p>
+  <div class="bm" data-d="d7"></div>
+
+  <h2 id="d7-1">1. Desempenho, eventos e System Insights</h2>
+  <ul>
+    <li><b>Performance Monitor</b> e <b>Data Collector Sets</b> gravam contadores; <code>logman</code> cria e controla coletas, <code>typeperf</code> mostra contadores no console. Estabeleça uma <b>linha de base</b> antes do problema.</li>
+    <li><b>Contadores clássicos:</b> <code>\Processor(_Total)\% Processor Time</code>, <code>\Memory\Available MBytes</code>, <code>\PhysicalDisk\Avg. Disk Queue Length</code> e <code>\Network Interface\Bytes Total/sec</code>.</li>
+    <li><b>Eventos:</b> <code>wevtutil</code> e <code>Get-WinEvent</code> consultam logs e filtram por nível ou ID; a <b>assinatura de eventos</b> centraliza logs em um coletor.</li>
+    <li><b>System Insights:</b> previsão local com machine learning (capacidade de CPU, de rede, de volumes e de total de armazenamento). Disponível pelo WAC e por PowerShell (<code>Get-InsightsCapability</code>).</li>
+    <li><b>Windows Admin Center</b> mostra desempenho, eventos e processos de servidores de forma centralizada.</li>
+  </ul>
+
+  <h2 id="d7-2">2. Azure Monitor para servidores</h2>
+  <ul>
+    <li><b>Azure Monitor Agent (AMA)</b> coleta dados de VMs do Azure e de servidores Arc. O que coletar e para onde enviar é definido por <b>regras de coleta de dados (DCR)</b>, associadas aos servidores.</li>
+    <li><b>VM insights</b> oferece desempenho, mapa de dependências e integridade, exige um workspace do Log Analytics e o AMA.</li>
+    <li><b>Alertas:</b> de métrica (rápidos, quase em tempo real) e de pesquisa de logs (KQL, para consultas agregadas), com <b>grupos de ação</b> (e-mail, SMS, runbook, webhook).</li>
+    <li><b>Log Analytics:</b> consultas em KQL sobre as tabelas coletadas (<code>Perf</code>, <code>Event</code>, <code>Heartbeat</code>). Custos dependem do volume ingerido e da retenção.</li>
+  </ul>
+
+  <h2 id="d7-3">3. Troubleshooting geral</h2>
+  <ul>
+    <li><b>Serviço de hora:</b> o Kerberos tolera até <b>5 minutos</b> de diferença. <code>w32tm /query /status</code>, <code>/monitor</code> e <code>/resync</code>; a hierarquia do domínio termina no PDC emulator.</li>
+    <li><b>Canal seguro quebrado</b> (senha da conta de computador fora de sincronia): <code>Test-ComputerSecureChannel -Repair</code>, <code>nltest /sc_verify</code> ou reingressar.</li>
+    <li><b>Atualizações:</b> serviço <code>wuauserv</code>, espaço em disco, conectividade e o histórico no Update Manager. <b>Extensões do Arc:</b> logs em <code>C:\ProgramData\GuestConfig\ext_mgr_logs</code> e o resultado de <code>azcmagent check</code>.</li>
+    <li><b>Disco e rede:</b> fila de disco alta aponta para armazenamento; <code>Test-NetConnection</code> verifica portas; no Azure, a regra do NSG e o <b>IP flow verify</b> mostram bloqueios.</li>
+    <li><b>Azure Disk Encryption:</b> falhas costumam vir de conectividade com o Key Vault e de permissões.</li>
+  </ul>
+
+  <h2 id="d7-4">4. Recuperação e troubleshooting do AD</h2>
+  <ul>
+    <li><b>Falhas de replicação:</b> <code>repadmin /replsummary</code>, <code>/showrepl</code>; o erro <b>1722</b> (servidor RPC indisponível) costuma ser DNS, firewall ou o serviço fora do ar. <code>dcdiag</code> testa DNS, Netlogon e funções.</li>
+    <li><b>SYSVOL e DFSR:</b> a sincronização forçada autoritativa ou não autoritativa resolve divergências; <code>dfsrmig /getglobalstate</code> mostra a migração para DFSR.</li>
+    <li><b>Recuperação:</b> a <b>Lixeira do AD</b> restaura objetos apagados com atributos; o <b>DSRM</b> (<code>bcdedit /set safeboot dsrepair</code>) permite restauração autoritativa a partir de backup; a recuperação de <b>floresta</b> segue o guia oficial e exige planejar tombstone lifetime e backups.</li>
+    <li><b>Kerberos:</b> verifique hora, SPN duplicados (<code>setspn -X</code>), DNS e <code>klist</code>.</li>
+    <li><b>Contas de serviço:</b> a gMSA sem a chave do KDS e permissão não recupera a senha; a falha aparece no evento do <b>Directory Service</b> e do Kerberos.</li>
+  </ul>
+
+  <h2 id="d7-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Previsão de capacidade local</td><td><b>System Insights</b></td></tr>
+    <tr><td>O que define o que o AMA coleta</td><td><b>DCR</b> associada ao servidor</td></tr>
+    <tr><td>Alerta para consulta agregada de logs</td><td>Alerta de <b>pesquisa de logs</b> (KQL)</td></tr>
+    <tr><td>Tolerância de hora no Kerberos</td><td><b>5 minutos</b></td></tr>
+    <tr><td>Erro de replicação 1722</td><td>RPC indisponível: DNS, firewall ou serviço</td></tr>
+    <tr><td>Restaurar objeto apagado com atributos</td><td><b>Lixeira do AD</b></td></tr>
+    <tr><td>Servidor ingressado que perdeu a confiança do domínio</td><td><code>Test-ComputerSecureChannel -Repair</code></td></tr>
+    <tr><td>Logs das extensões do Arc</td><td><code>C:\ProgramData\GuestConfig\ext_mgr_logs</code></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d7"></button><span class="spacer"></span><button data-quiz="d7">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame. A prova real é em inglês; aqui os enunciados estão em português para estudo.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1" selected>1 · AD DS e Group Policy</option><option value="2">2 · Gerenciamento híbrido</option><option value="3">3 · Máquinas virtuais</option><option value="4">4 · Rede híbrida</option><option value="5">5 · Armazenamento e arquivos</option><option value="6">6 · Segurança</option><option value="7">7 · Monitoramento e troubleshooting</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer no Hyper-V local e numa assinatura Azure pessoal</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema da prova, com PowerShell e Azure CLI. O núcleo roda em VMs do Windows Server com a <b>avaliação de 180 dias</b> no Hyper-V local, sem custo; a parte híbrida (Arc, Azure Files, VM do Azure) usa o Azure com custo baixo. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-az802</code>; apague ao fim</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo, nunca a da empresa, e nenhum dado real. Os labs locais precisam de um PC com virtualização, cerca de 16 GB de RAM e 100 GB livres. No Azure, a VM, o Arc, o Log Analytics e o Storage cobram enquanto existirem: crie, faça o lab e rode <code>azcmagent disconnect</code> e <code>az group delete -n rg-az802 --yes --no-wait</code> ao final.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · AD DS</button>
+    <button class="chipbtn" data-lf="d2">2 · Híbrido</button>
+    <button class="chipbtn" data-lf="d3">3 · VMs</button>
+    <button class="chipbtn" data-lf="d4">4 · Rede</button>
+    <button class="chipbtn" data-lf="d5">5 · Armazenamento</button>
+    <button class="chipbtn" data-lf="d6">6 · Segurança</button>
+    <button class="chipbtn" data-lf="d7">7 · Monitoramento</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">O guia do AZ-802 aponta para os caminhos de aprendizagem do Microsoft Learn. Por isso a leitura de referência aqui é a documentação de cada serviço citado nas habilidades medidas. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e o que muda em relação ao AZ-800 e ao AZ-801</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O AZ-802 (Administering Windows Server) leva à certificação <b>Microsoft Certified: Windows Server Administrator Associate</b> e substitui o AZ-800 e o AZ-801, aposentados em 30/set/2026. Cobre a administração do Windows Server, inclusive o Windows Server 2025, em ambientes locais, na nuvem e híbridos.</p>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Duração e idioma:</b> 120 minutos; disponível somente em <b>inglês</b>. Nota mínima: <b>700</b> (escala de 1 a 1.000).</li>
+    <li><b>Público:</b> administradores de Windows Server que gerenciam cargas locais, em VMs do Azure e híbridas, com PowerShell, Windows Admin Center e ferramentas do Azure.</li>
+    <li><b>Domínios e pesos:</b> AD DS e Group Policy (20–25%), gerenciamento híbrido (10–15%), máquinas virtuais (10–15%), rede local e híbrida (10–15%), armazenamento e serviços de arquivos (15–20%), segurança (10–15%) e monitoramento e troubleshooting (15–20%).</li>
+    <li><b>Practice assessment:</b> o guia aponta para <code>aka.ms/AZ802-PA</code>. A página da certificação, porém, informa que a avaliação de prática <b>ainda não está disponível</b>; confira antes de planejar o dia 9.</li>
+    <li><b>Renovação:</b> associate expira em 1 ano; renova com avaliação online gratuita no Microsoft Learn.</li>
+    <li><b>Atualização do guia:</b> o guia oficial exibe a data 19/out/2026. Confira o guia antes de agendar.</li>
+  </ul>
+  <h2>O que muda para quem estudou AZ-800 e AZ-801</h2>
+  <div class="tbl"><table>
+    <tr><th>Antes (AZ-800 e AZ-801)</th><th>Agora (AZ-802)</th></tr>
+    <tr><td>Duas provas, uma para identidade e rede, outra para continuidade e segurança</td><td>Uma só prova de <b>120 minutos</b> e uma só certificação associate</td></tr>
+    <tr><td>Foco no Windows Server 2022 e anteriores</td><td>Inclui recursos do <b>Windows Server 2025</b>: hotpatch com Arc, OSConfig, SMB over QUIC e assinatura SMB por padrão, dMSA, OpenSSH instalado</td></tr>
+    <tr><td>Azure como extensão do ambiente local</td><td><b>Azure Arc</b>, Update Manager, Azure Monitor, Azure Files e File Sync de forma central</td></tr>
+  </table></div>
+  <div class="note"><b>Atenção:</b> a prova é só em inglês; leia termos como <i>failover</i>, <i>replication scope</i>, <i>drift control</i> e <i>just-in-time</i> no original. O material em português daqui serve para entender o conteúdo; o vocabulário da prova é o inglês.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Monte o laboratório (Lab 0) e faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra comandos, cmdlets e cenários de troubleshooting.</li>
+    <li>Use o sandbox oficial do exame (<code>aka.ms/examdemo</code>) para conhecer a interface.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame e, numa prova nova, costumam reciclar questões do AZ-800 e do AZ-801. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802" target="_blank" rel="noopener">Guia oficial de estudo do AZ-802 (Microsoft Learn, atualizado em 19/out/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/windows-server-administrator-associate/" target="_blank" rel="noopener">Certificação Windows Server Administrator Associate (Microsoft Learn)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/windows-server/get-started/whats-new-windows-server-2025" target="_blank" rel="noopener">Novidades do Windows Server 2025 (Microsoft Learn)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem estudou por material do AZ-800, do AZ-801 ou genérico.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Quantas funções FSMO e quantas por floresta</td><td><b>Cinco</b>; <b>duas</b> por floresta (schema e domain naming)</td></tr>
+    <tr><td>DC perdido para sempre</td><td><b>Seize</b>; o antigo nunca volta à rede</td></tr>
+    <tr><td>Senhas em filial insegura</td><td><b>RODC</b> + Password Replication Policy</td></tr>
+    <tr><td>Conta de serviço sem senha conhecida</td><td><b>gMSA</b> (precisa da chave raiz do KDS)</td></tr>
+    <tr><td>Política de senha por grupo</td><td><b>PSO</b> para usuário ou grupo global</td></tr>
+    <tr><td>Enforced contra Block Inheritance</td><td><b>Enforced</b> vence</td></tr>
+    <tr><td>Porta de saída do agente do Arc</td><td><b>443</b>; nada de entrada</td></tr>
+    <tr><td>Second hop sem CredSSP</td><td>Delegação baseada em recurso (não vale para Protected Users)</td></tr>
+    <tr><td>Hotpatch no Arc no Windows Server 2025</td><td>Standard e Datacenter, sem custo extra</td></tr>
+    <tr><td>Rodar comando na VM sem rede</td><td><b>PowerShell Direct</b></td></tr>
+    <tr><td>Checkpoint seguro em produção</td><td>De <b>produção</b>, não o padrão</td></tr>
+    <tr><td>Hyper-V Replica</td><td>Recuperação de desastre assíncrona</td></tr>
+    <tr><td>Bastion gratuito para uma VM</td><td>SKU <b>Developer</b></td></tr>
+    <tr><td>Abrir porta por tempo limitado</td><td><b>JIT</b> (Defender for Servers Plan 2)</td></tr>
+    <tr><td>DNS local resolve zona privada do Azure</td><td>Conditional forwarder para o endpoint de <b>entrada</b> do Private Resolver</td></tr>
+    <tr><td>Respostas diferentes por sub-rede</td><td><b>DNS policy</b> com zone scopes</td></tr>
+    <tr><td>DHCP sem atender</td><td>Falta <b>autorizar</b> no AD</td></tr>
+    <tr><td>Servidor DHCP de reserva ocioso</td><td><b>Hot standby</b></td></tr>
+    <tr><td>Volume do Azure File Sync</td><td><b>NTFS</b></td></tr>
+    <tr><td>S2D e Storage Replica Standard</td><td>S2D: <b>Datacenter</b>, 2 a 16; SR Standard: até <b>2 TB</b></td></tr>
+    <tr><td>ReFS não faz</td><td>Boot, cotas de disco e redução</td></tr>
+    <tr><td>Credential Guard por padrão no 2025</td><td>Membros de domínio que <b>não</b> são DCs</td></tr>
+    <tr><td>LAPS padrão</td><td>14 caracteres, 30 dias; precisa de esquema e permissão</td></tr>
+    <tr><td>Permissão manual em Domain Admins que volta</td><td><b>SDProp</b> (AdminSDHolder, 60 min)</td></tr>
+    <tr><td>Restringir NTLM sem quebrar</td><td><b>Auditar</b> primeiro</td></tr>
+    <tr><td>Quem define o que o AMA coleta</td><td><b>DCR</b></td></tr>
+    <tr><td>Tolerância de hora do Kerberos</td><td><b>5 minutos</b></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>A prova é em inglês. Estes são os termos em português deste material e o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Em português</th><th>Termo original</th></tr>
+    <tr><td>controlador de domínio somente leitura</td><td>read-only domain controller (RODC)</td></tr>
+    <tr><td>funções de operação única</td><td>FSMO roles (flexible single master operations)</td></tr>
+    <tr><td>catálogo global</td><td>global catalog</td></tr>
+    <tr><td>conta de serviço gerenciada de grupo</td><td>group Managed Service Account (gMSA)</td></tr>
+    <tr><td>política de senha refinada</td><td>fine-grained password policy (PSO)</td></tr>
+    <tr><td>preferências de política de grupo</td><td>Group Policy Preferences (GPP)</td></tr>
+    <tr><td>controle de desvio</td><td>drift control</td></tr>
+    <tr><td>acesso just-in-time</td><td>just-in-time (JIT) access</td></tr>
+    <tr><td>regra de coleta de dados</td><td>data collection rule (DCR)</td></tr>
+    <tr><td>camadas na nuvem</td><td>cloud tiering</td></tr>
+    <tr><td>ponto de extremidade do servidor</td><td>server endpoint</td></tr>
+    <tr><td>modo de restauração dos serviços de diretório</td><td>Directory Services Restore Mode (DSRM)</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>120 min</b></td><td>Duração da prova</td></tr>
+    <tr><td class="num"><b>5 · 2 · 3</b></td><td>Funções FSMO: total, por floresta, por domínio</td></tr>
+    <tr><td class="num"><b>180 dias</b></td><td>Avaliação do Windows Server; ativar online em até 10 dias</td></tr>
+    <tr><td class="num"><b>14 · 30</b></td><td>Windows LAPS: caracteres e dias padrão</td></tr>
+    <tr><td class="num"><b>5 min</b></td><td>Diferença de hora tolerada pelo Kerberos</td></tr>
+    <tr><td class="num"><b>2–16</b></td><td>Servidores no Storage Spaces Direct (Datacenter)</td></tr>
+    <tr><td class="num"><b>2 TB</b></td><td>Volume do Storage Replica na edição Standard</td></tr>
+    <tr><td class="num"><b>445 · 443</b></td><td>Portas do SMB e do SMB over QUIC</td></tr>
+    <tr><td class="num"><b>5985 · 5986</b></td><td>WinRM HTTP e HTTPS</td></tr>
+    <tr><td class="num"><b>4 h</b></td><td>Duração do TGT para Protected Users, não renovável</td></tr>
+    <tr><td class="num"><b>60 min</b></td><td>Intervalo padrão do SDProp</td></tr>
+    <tr><td class="num"><b>15/09/2028</b></td><td>Aposentadoria do Azure Disk Encryption</td></tr>
+    <tr><td class="num"><b>30/09/2026</b></td><td>Aposentadoria do AZ-800 e do AZ-801</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>) e confira o status do practice assessment.</li>
+    <li>Primeira passada: no máximo 90 segundos por questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>sem rede</i> → PowerShell Direct; <i>sem reiniciar</i> → hotpatch; <i>filial insegura</i> → RODC; <i>por tempo limitado</i> → JIT; <i>sem senha conhecida</i> → gMSA; <i>só auditar</i> → modo de auditoria.</li>
+    <li>Em cmdlets, confira o verbo e o substantivo: <code>Add-DhcpServerInDC</code>, <code>Move-ADDirectoryServerOperationMasterRole</code>, <code>Invoke-DnsServerZoneSign</code>.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
