@@ -1439,7 +1439,147 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-300",
-   "status": "soon"
+   "status": "available",
+   "path": "dp-300/",
+   "storageKey": "dp300-estudo-v1",
+   "exam": "Administering Microsoft Azure SQL Solutions",
+   "description": "Administração de bancos Azure SQL e SQL Server: implantação, escala e migração, segurança e conformidade, monitoramento e ajuste de desempenho, automação de tarefas e alta disponibilidade com recuperação de desastres.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 14,
+    "simulados": 3,
+    "planDays": 10,
+    "planTasks": 45,
+    "labHours": 11,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Plataforma de dados",
+      "questions": 22
+     },
+     {
+      "id": "d2",
+      "name": "Ambiente seguro",
+      "questions": 28
+     },
+     {
+      "id": "d3",
+      "name": "Monitoramento e desempenho",
+      "questions": 28
+     },
+     {
+      "id": "d4",
+      "name": "Automação de tarefas",
+      "questions": 22
+     },
+     {
+      "id": "d5",
+      "name": "Alta disponibilidade e DR",
+      "questions": 28
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 40,
+      "domain": "d0",
+      "cost": "Grátis (SQL Server Developer é gratuito para desenvolvimento e teste)"
+     },
+     {
+      "id": "l1",
+      "title": "Azure SQL Database com a oferta gratuita e serverless",
+      "minutes": 30,
+      "domain": "d1",
+      "cost": "Grátis (oferta gratuita: 100.000 vCore segundos e 32 GB por mês, por banco)"
+     },
+     {
+      "id": "l2",
+      "title": "Particionamento por data e compressão de dados",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Grátis (usa o banco do Lab 1)"
+     },
+     {
+      "id": "l3",
+      "title": "Migração offline com BACPAC",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Grátis (usa a oferta gratuita para o segundo banco)"
+     },
+     {
+      "id": "l4",
+      "title": "Administrador Entra, usuários e menor privilégio",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Grátis (usa o banco do Lab 1)"
+     },
+     {
+      "id": "l5",
+      "title": "Firewall, TDE e auditoria",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Custo baixo (conta de armazenamento para os logs de auditoria)"
+     },
+     {
+      "id": "l6",
+      "title": "Máscara de dados, RLS, classificação e ledger",
+      "minutes": 50,
+      "domain": "d2",
+      "cost": "Grátis (usa o banco do Lab 1)"
+     },
+     {
+      "id": "l7",
+      "title": "Query Store, plano ruim, bloqueio e DMVs",
+      "minutes": 50,
+      "domain": "d3",
+      "cost": "Grátis (usa o banco do Lab 1)"
+     },
+     {
+      "id": "l8",
+      "title": "Índices, estatísticas, Extended Events e ajuste automático",
+      "minutes": 50,
+      "domain": "d3",
+      "cost": "Grátis (usa o banco do Lab 1)"
+     },
+     {
+      "id": "l9",
+      "title": "SQL Server Agent: job, agendamento, alerta e troubleshooting",
+      "minutes": 45,
+      "domain": "d4",
+      "cost": "Ambiente de desenvolvedor (SQL Server Developer local, com o Agent)"
+     },
+     {
+      "id": "l10",
+      "title": "Implantação com Bicep, what-if e equivalentes em CLI e PowerShell",
+      "minutes": 45,
+      "domain": "d4",
+      "cost": "Custo baixo (banco serverless com pausa automática, apagado ao fim)"
+     },
+     {
+      "id": "l11",
+      "title": "Elastic jobs em vários bancos",
+      "minutes": 60,
+      "domain": "d4",
+      "cost": "Custo baixo (job database S1, dois bancos Basic e o agente, por poucas horas)"
+     },
+     {
+      "id": "l12",
+      "title": "Backups: PITR, retenção de longo prazo e backup para URL",
+      "minutes": 60,
+      "domain": "d5",
+      "cost": "Custo baixo (conta de armazenamento e um banco restaurado temporário)"
+     },
+     {
+      "id": "l13",
+      "title": "Active geo-replication e failover group",
+      "minutes": 60,
+      "domain": "d5",
+      "cost": "Custo baixo (um servidor e um banco Basic em outra região, apagados no fim)"
+     }
+    ]
+   }
   },
   {
    "code": "DP-600",
