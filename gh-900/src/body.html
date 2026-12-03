@@ -1,0 +1,643 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">GH-900</span><span class="sub">GitHub Foundations · 7 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 7 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 7 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Git e GitHub: fundamentos<span class="done" data-done="d1"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:83.3%;width:16.7%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Repositórios<span class="done" data-done="d2"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Colaboração<span class="done" data-done="d3"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Práticas modernas<span class="done" data-done="d4"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+    <a href="#d6" data-nav="d6"><span>6 · Segurança e administração<span class="done" data-done="d6"></span></span><span class="pct">10–15%</span><span class="wbar"><i style="left:33.3%;width:16.7%"></i></span></a>
+    <a href="#d5" data-nav="d5"><span>5 · Projetos<span class="done" data-done="d5"></span></span><span class="pct">5–10%</span><span class="wbar"><i style="left:16.7%;width:16.7%"></i></span></a>
+    <a href="#d7" data-nav="d7"><span>7 · Comunidade<span class="done" data-done="d7"></span></span><span class="pct">5–10%</span><span class="wbar"><i style="left:16.7%;width:16.7%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–30% do exame. Conteúdo baseado no guia oficial do GH-900 (skills at a glance de jan/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">GitHub Foundations</div>
+  <h1>Plano de 7 dias</h1>
+  <p class="lead">Cerca de 1 a 2 horas por dia. O GH-900 é a porta de entrada das certificações do GitHub e cobre Git e GitHub, repositórios, colaboração, Actions, Copilot e Codespaces, Projects, segurança e administração e a comunidade open source. A prova é conceitual: escolher o recurso certo para cada cenário. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>100 min</b><span>de prova, segundo a página da certificação</span></div>
+    <div class="fact"><b>7</b><span>domínios; Git e GitHub: fundamentos pesa mais</span></div>
+    <div class="fact"><b>Sem renovação</b><span>a página oficial diz que esta certificação não precisa renovar</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>O guia mudou bastante em janeiro de 2026 (objetivos novos, removidos e reescritos). Aprenda as diferenças entre recursos parecidos: <b>fork x template x clone</b>, <b>issue x discussion</b>, <b>Codespaces x github.dev</b>, <b>branch protection x ruleset</b>, <b>fetch x pull</b>. Veja <a href="#relatos" style="color:var(--accent)">o formato e o que mudou</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 25–30% · o mais pesado</div>
+  <h1>Git e GitHub: fundamentos</h1>
+  <p class="lead">O que é controle de versão, a diferença entre Git e GitHub, os conceitos e comandos básicos, os tipos de conta e plano, o GitHub Flow, o Markdown e as ferramentas Desktop e Mobile.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Controle de versão, Git e GitHub</h2>
+  <ul>
+    <li><b>Controle de versão</b> registra cada mudança nos arquivos (quem, quando, por quê), permite voltar a estados anteriores e trabalhar em paralelo sem sobrescrever o trabalho dos outros.</li>
+    <li><b>Git</b> é o sistema de controle de versão <b>distribuído</b>: cada clone tem o histórico completo, então commits, branches e logs funcionam <b>offline</b>.</li>
+    <li><b>GitHub</b> é a plataforma que <b>hospeda</b> repositórios Git e acrescenta colaboração: issues, pull requests, Actions, Projects, Pages, Codespaces, Copilot e controles de segurança. O Git funciona sem o GitHub.</li>
+    <li><b>Conceitos:</b> <b>repositório</b> (arquivos mais histórico), <b>commit</b> (instantâneo com hash, autor, data e mensagem), <b>branch</b> (linha de desenvolvimento, um ponteiro para um commit), <b>merge</b> (une branches), <b>remote</b> (cópia em outro lugar, como <code>origin</code>), <b>clone</b> (cópia local de um remoto), <b>staging area</b> (o que entra no próximo commit).</li>
+  </ul>
+
+  <h2 id="d1-2">2. Comandos Git do dia a dia</h2>
+  <div class="tbl"><table>
+    <tr><th>Objetivo</th><th>Comando</th></tr>
+    <tr><td>Criar um repositório local</td><td><code>git init</code></td></tr>
+    <tr><td>Copiar um repositório remoto</td><td><code>git clone &lt;url&gt;</code></td></tr>
+    <tr><td>Ver o estado dos arquivos</td><td><code>git status</code></td></tr>
+    <tr><td>Colocar na área de staging</td><td><code>git add arquivo</code> ou <code>git add .</code></td></tr>
+    <tr><td>Gravar o commit</td><td><code>git commit -m "mensagem"</code></td></tr>
+    <tr><td>Ver diferenças (diretório x staging; staging x último commit)</td><td><code>git diff</code> ; <code>git diff --staged</code></td></tr>
+    <tr><td>Histórico resumido</td><td><code>git log --oneline</code></td></tr>
+    <tr><td>Criar e trocar de branch</td><td><code>git switch -c nome</code> (ou <code>git checkout -b nome</code>)</td></tr>
+    <tr><td>Registrar e enviar</td><td><code>git remote add origin &lt;url&gt;</code> ; <code>git push -u origin main</code></td></tr>
+    <tr><td>Baixar sem integrar</td><td><code>git fetch</code></td></tr>
+    <tr><td>Baixar e integrar</td><td><code>git pull</code> (= fetch + merge ou rebase)</td></tr>
+    <tr><td>Guardar mudanças temporariamente</td><td><code>git stash</code> ; <code>git stash pop</code></td></tr>
+    <tr><td>Corrigir o último commit (não publicado)</td><td><code>git commit --amend</code></td></tr>
+    <tr><td>Desfazer um commit já publicado sem reescrever a história</td><td><code>git revert &lt;hash&gt;</code></td></tr>
+  </table></div>
+  <ul>
+    <li><b>Identidade:</b> <code>git config --global user.name "Nome"</code> e <code>user.email</code>. Não existe <code>git login</code>.</li>
+    <li><b>Conflito de merge:</b> ocorre quando mudanças concorrentes tocam as mesmas linhas. Edite os marcadores <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, rode <code>git add</code> e conclua com <code>git commit</code>.</li>
+    <li><b><code>.gitignore</code></b> lista o que o Git não deve rastrear. Arquivo já rastreado precisa sair do índice com <code>git rm --cached</code>.</li>
+    <li><b><code>reset --hard</code> e <code>push --force</code></b> reescrevem histórico e são perigosos em branches compartilhadas; <code>revert</code> é a opção segura.</li>
+  </ul>
+  <pre><code>git init -b main
+git add . &amp;&amp; git commit -m "primeiro commit"
+git remote add origin https://github.com/usuario/projeto.git
+git push -u origin main
+git switch -c feature/busca
+git fetch origin &amp;&amp; git diff main origin/main</code></pre>
+
+  <h2 id="d1-3">3. Contas, organizações, planos e enterprise</h2>
+  <ul>
+    <li><b>Três tipos de conta:</b> <b>pessoal</b> (você entra com ela, é sua identidade), <b>organização</b> (conta compartilhada com membros, equipes e papéis; ninguém faz login "na organização") e <b>enterprise</b> (gerenciamento central de políticas e faturamento de várias organizações).</li>
+    <li><b>Contas gerenciadas</b> (managed user accounts) são criadas por uma enterprise (EMU) e ficam restritas a ela.</li>
+    <li><b>Planos pessoais:</b> <b>GitHub Free</b> (repositórios públicos e privados ilimitados; privados com conjunto de recursos limitado) e <b>GitHub Pro</b> (conjunto completo nos privados, mais cotas).</li>
+    <li><b>Planos de organização:</b> <b>Free</b>, <b>Team</b> (recursos avançados em repositórios privados: proteção de branch, code owners, revisores obrigatórios) e <b>Enterprise</b>.</li>
+    <li><b>GitHub Enterprise</b> tem duas formas de implantação: <b>Enterprise Cloud</b> (hospedado pelo GitHub) e <b>Enterprise Server</b> (autohospedado). SAML SSO, SCIM, repositórios <i>internal</i> e rulesets em nível de organização são recursos do Enterprise.</li>
+    <li><b>Outside collaborator:</b> acessa repositórios específicos de uma organização sem ser membro.</li>
+    <li>Preços e cotas mudam: confira a página oficial de planos antes de decidir por um plano.</li>
+  </ul>
+
+  <h2 id="d1-4">4. GitHub Flow, Markdown, Desktop e Mobile</h2>
+  <ul>
+    <li><b>GitHub Flow</b> é um fluxo leve, baseado em branches: (1) criar uma branch, (2) fazer mudanças e commits, (3) abrir um pull request, (4) revisar e iterar, (5) fazer merge, (6) apagar a branch. A branch padrão fica sempre estável. Serve a qualquer conteúdo, não só a código, e pode ser feito pela web, linha de comando, GitHub CLI ou GitHub Desktop.</li>
+    <li><b>Markdown</b> no GitHub (GitHub Flavored Markdown): <code># Título</code>, <code>**negrito**</code>, <code>`código`</code>, blocos com três crases, <code>&gt;</code> citação, listas, <code>- [ ]</code> e <code>- [x]</code> para tarefas, tabelas, <code>@usuario</code> (menção), <code>#42</code> (referência a issue ou PR), <code>&lt;details&gt;</code> para seções recolhíveis.</li>
+    <li><b>GitHub Desktop:</b> aplicativo gráfico para clonar, criar branches, commitar, publicar e abrir pull requests sem terminal.</li>
+    <li><b>GitHub Mobile:</b> triagem de notificações, resposta a issues, revisão e merge de pull requests pelo celular; também serve como segundo fator de autenticação.</li>
+    <li><b>GitHub CLI</b> (<code>gh</code>): issues, pull requests, Actions, Codespaces e API pelo terminal. É diferente do Git.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Git e GitHub são o mesmo produto?</td><td><b>Não.</b> Git é o VCS; GitHub hospeda e adiciona colaboração</td></tr>
+    <tr><td>Baixar mudanças sem tocar nos seus arquivos</td><td><code>git fetch</code>; <code>git pull</code> = fetch + integração</td></tr>
+    <tr><td>Desfazer commit já publicado</td><td><code>git revert</code>, não <code>reset --hard</code> com force push</td></tr>
+    <tr><td>Corrigir só a mensagem do último commit local</td><td><code>git commit --amend</code></td></tr>
+    <tr><td>Identificar o autor dos commits</td><td><code>git config user.name</code> e <code>user.email</code> (não existe <code>git login</code>)</td></tr>
+    <tr><td>Primeira etapa do GitHub Flow</td><td>Criar uma <b>branch</b></td></tr>
+    <tr><td>Fazer login em uma organização?</td><td>Não: você entra com a conta pessoal</td></tr>
+    <tr><td>Quem pode usar o GitHub Flow</td><td>Qualquer pessoa, não só quem programa</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 10–15%</div>
+  <h1>Repositórios</h1>
+  <p class="lead">Estrutura e arquivos-chave de um repositório, criação com templates e branches, gerenciamento de arquivos, insights, estrelas, feature preview e boas práticas de manutenção.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Estrutura e arquivos-chave</h2>
+  <div class="tbl"><table>
+    <tr><th>Arquivo</th><th>Para que serve</th><th>Onde pode ficar</th></tr>
+    <tr><td><code>README.md</code></td><td>Apresenta o projeto na página inicial</td><td><code>.github/</code>, raiz ou <code>docs/</code> (nessa ordem de precedência)</td></tr>
+    <tr><td><code>LICENSE</code></td><td>Define como terceiros podem usar, modificar e redistribuir</td><td>Raiz</td></tr>
+    <tr><td><code>CONTRIBUTING.md</code></td><td>Como contribuir (estilo, processo, revisão)</td><td><code>.github/</code>, raiz ou <code>docs/</code></td></tr>
+    <tr><td><code>CODE_OF_CONDUCT.md</code></td><td>Regras de convivência da comunidade</td><td><code>.github/</code>, raiz ou <code>docs/</code></td></tr>
+    <tr><td><code>SECURITY.md</code></td><td>Política de segurança: como relatar vulnerabilidades</td><td><code>.github/</code>, raiz ou <code>docs/</code></td></tr>
+    <tr><td><code>CODEOWNERS</code></td><td>Responsáveis por caminhos; solicitados como revisores de PRs</td><td><code>.github/</code>, raiz ou <code>docs/</code> (o primeiro encontrado vale; por branch)</td></tr>
+  </table></div>
+  <ul>
+    <li>Um repositório público chamado <code>.github</code> na conta ou organização guarda <b>arquivos padrão de community health</b> (CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, templates), usados por repositórios que não tenham o próprio arquivo.</li>
+    <li>Um repositório público com o <b>mesmo nome do seu usuário</b> e um README na raiz mostra esse README no seu <b>perfil</b>.</li>
+    <li><b>Visibilidade:</b> <i>public</i> (todos veem), <i>private</i> (só pessoas autorizadas) e <i>internal</i> (membros da enterprise).</li>
+  </ul>
+
+  <h2 id="d2-2">2. Criar e organizar: templates, branches e arquivos</h2>
+  <ul>
+    <li><b>Template repository:</b> marque o repositório como template e use <i>Use this template</i> para gerar novos com a mesma estrutura e histórico limpo. <b>Não é fork:</b> não fica vinculado ao original.</li>
+    <li><b>Fork:</b> cópia na sua conta que mantém o vínculo com o <i>upstream</i>, usada para propor mudanças sem acesso de escrita.</li>
+    <li><b>Branches:</b> a branch padrão é a base dos pull requests; crie branches curtas e descritivas para cada mudança.</li>
+    <li><b>Arquivos pela web:</b> <i>Add file</i> &gt; <i>Create new file</i> ou <i>Upload files</i>; é possível commitar direto numa branch ou numa nova branch com PR. Sem permissão de escrita, o GitHub cria um <b>fork</b> e guia o PR.</li>
+    <li><b>Arquivar</b> o repositório o torna somente leitura (reversível); <b>excluir</b> remove de vez.</li>
+  </ul>
+
+  <h2 id="d2-3">3. Insights, estrelas, previews, dependências e boas práticas</h2>
+  <ul>
+    <li><b>Insights</b> do repositório: Pulse, Contributors, Community Standards, Traffic (visitas e clones), Commits, Code frequency, Dependency graph, Network e Forks. A disponibilidade depende do plano e da visibilidade.</li>
+    <li><b>Estrela (star)</b> salva o repositório nos seus favoritos e demonstra interesse. Não cria cópia nem dá acesso. <b>Watch</b> controla notificações.</li>
+    <li><b>Feature preview:</b> no menu da conta, ativa recursos em public preview antes do lançamento geral; podem mudar e não têm SLA.</li>
+    <li><b>Dependency graph:</b> lê manifestos e lockfiles e lista dependências diretas e transitivas; é a base dos Dependabot alerts.</li>
+    <li><b>Topics</b> classificam o repositório por assunto e ajudam na descoberta.</li>
+    <li><b>Boas práticas:</b> README claro, licença, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, templates de issue e PR, CODEOWNERS e proteção da branch padrão.</li>
+  </ul>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>README em <code>docs/</code>, raiz e <code>.github/</code></td><td>Aparece o de <b><code>.github/</code></b></td></tr>
+    <tr><td>Arquivos padrão para todos os repositórios da organização</td><td>Repositório público chamado <b><code>.github</code></b></td></tr>
+    <tr><td>Template x fork</td><td>Template: histórico limpo, sem vínculo. Fork: vínculo com o upstream</td></tr>
+    <tr><td>Relatar vulnerabilidade com responsabilidade</td><td><code>SECURITY.md</code>, nunca issue pública</td></tr>
+    <tr><td>Revisores automáticos por pasta</td><td><code>CODEOWNERS</code></td></tr>
+    <tr><td>Quantas visitas e clones teve?</td><td>Insights &gt; <b>Traffic</b></td></tr>
+    <tr><td>Estrela dá acesso de escrita?</td><td>Não</td></tr>
+    <tr><td>Perfil com apresentação personalizada</td><td>Repositório público com o <b>mesmo nome do usuário</b> + README</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 10–15%</div>
+  <h1>Colaboração</h1>
+  <p class="lead">As ferramentas para trabalhar em equipe: issues, pull requests e discussions, vínculos entre eles, templates, filtros, atribuições, notificações, Gists, Wikis e GitHub Pages.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Issues, pull requests e discussions</h2>
+  <div class="tbl"><table>
+    <tr><th>Recurso</th><th>Use para</th></tr>
+    <tr><td><b>Issue</b></td><td>Rastrear bugs, tarefas e ideias, com assignees, labels, milestones e projects</td></tr>
+    <tr><td><b>Pull request</b></td><td>Propor a integração de uma branch em outra, com diff, comentários, revisões e checagens</td></tr>
+    <tr><td><b>Discussion</b></td><td>Conversas abertas (perguntas e respostas, ideias, anúncios) que não são trabalho rastreável; Q&amp;A permite marcar a melhor resposta</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Revisão de PR:</b> três tipos de revisão: <i>Comment</i>, <i>Approve</i> e <i>Request changes</i>. Branch protection pode exigir aprovações.</li>
+    <li><b>Métodos de merge:</b> <i>Create a merge commit</i> (mantém todos os commits e cria um commit de merge), <i>Squash and merge</i> (um único commit) e <i>Rebase and merge</i> (reaplica os commits linearmente).</li>
+    <li>Uma discussion pode ser convertida em issue quando vira trabalho concreto.</li>
+    <li>Quem não tem permissão de escrita contribui por <b>fork</b> e pull request.</li>
+  </ul>
+
+  <h2 id="d3-2">2. Vínculos, templates, filtros e atribuições</h2>
+  <ul>
+    <li><b>Vincular PR e issue:</b> palavras-chave na descrição do PR (ou em commit): <code>close</code>, <code>closes</code>, <code>closed</code>, <code>fix</code>, <code>fixes</code>, <code>fixed</code>, <code>resolve</code>, <code>resolves</code>, <code>resolved</code>, seguidas de <code>#n</code>. A issue fecha quando o PR é mesclado na <b>branch padrão</b>; em outras branches as palavras-chave são ignoradas. Também dá para vincular manualmente pela barra lateral (até 10 issues por PR).</li>
+    <li><b>Templates:</b> modelos de issue (Markdown ou issue forms em YAML) em <code>.github/ISSUE_TEMPLATE/</code> e modelo de PR em <code>pull_request_template.md</code>.</li>
+    <li><b>Filtros e busca:</b> qualificadores como <code>is:open</code>, <code>is:pr</code>, <code>assignee:@me</code>, <code>label:bug</code>, <code>author:usuario</code>.</li>
+    <li><b>Assignee</b> é a pessoa responsável; <b>reviewer</b> é quem avalia um PR. <b>Labels</b> classificam; <b>milestones</b> agrupam para um marco.</li>
+  </ul>
+  <pre><code># descrição de PR
+Corrige o timeout no login.
+
+Closes #15</code></pre>
+
+  <h2 id="d3-3">3. Notificações</h2>
+  <ul>
+    <li>Notificações chegam à <b>caixa de entrada</b> do GitHub (web e Mobile) e, conforme a configuração, por <b>e-mail</b>.</li>
+    <li>Você é notificado ao ser <b>mencionado</b> (<code>@usuario</code>), ao ser atribuído, ao ser pedido para revisar e ao participar ou assinar uma conversa.</li>
+    <li>Em <b>Watch</b> de um repositório, escolha entre participação e menções, toda a atividade, ignorar ou personalizado. Estrela <b>não</b> controla notificações.</li>
+  </ul>
+
+  <h2 id="d3-4">4. Gists, Wikis e GitHub Pages</h2>
+  <ul>
+    <li><b>Gist:</b> repositório Git leve para compartilhar trechos. Pode ser <b>público</b> ou <b>secreto</b>. Gist secreto <b>não é privado</b>: quem tiver a URL vê, mas não aparece em buscas.</li>
+    <li><b>Wiki:</b> documentação longa, em páginas, dentro do repositório (também um repositório Git). Por padrão, só quem tem acesso de escrita edita. Para ser indexada por buscadores é preciso configuração específica; para isso, Pages costuma ser melhor.</li>
+    <li><b>GitHub Pages:</b> hospeda <b>site estático</b> (HTML, CSS, JavaScript) a partir de um repositório, com build opcional. <b>Site de usuário ou organização</b>: repositório <code>&lt;dono&gt;.github.io</code>, endereço <code>https://&lt;dono&gt;.github.io</code> (um por conta). <b>Site de projeto</b>: <code>https://&lt;dono&gt;.github.io/&lt;repositório&gt;</code> (um por repositório). Aceita domínio próprio.</li>
+    <li>Disponibilidade por plano: wikis e Pages em repositórios públicos no Free; em privados, nos planos pagos.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Fechar a issue automaticamente ao fazer merge</td><td><code>Closes #n</code> no PR para a <b>branch padrão</b></td></tr>
+    <tr><td><code>See #15</code> ou <code>Related to #15</code></td><td>Só referenciam; <b>não fecham</b></td></tr>
+    <tr><td>PR para <code>release/1.2</code> com <code>Fixes #8</code></td><td>Não fecha: a palavra-chave só vale para a branch padrão</td></tr>
+    <tr><td>Pergunta aberta, sem tarefa definida</td><td><b>Discussion</b>, não issue</td></tr>
+    <tr><td>Um commit só ao integrar o PR</td><td><b>Squash and merge</b></td></tr>
+    <tr><td>Gist secreto é privado?</td><td>Não: qualquer pessoa com a URL vê</td></tr>
+    <tr><td>Site de usuário no GitHub Pages</td><td>Repositório <code>&lt;dono&gt;.github.io</code></td></tr>
+    <tr><td>Mencionar uma pessoa x referenciar uma issue</td><td><code>@usuario</code> x <code>#42</code></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 10–15%</div>
+  <h1>Práticas modernas de desenvolvimento</h1>
+  <p class="lead">Automação com GitHub Actions, assistência de IA com o GitHub Copilot (agentes, modelos, planos) e ambientes na nuvem com Codespaces, dev containers e github.dev.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. GitHub Actions</h2>
+  <ul>
+    <li><b>Actions</b> é a plataforma de <b>CI/CD</b> e automação do GitHub. Um <b>workflow</b> é um arquivo <b>YAML</b> em <code>.github/workflows/</code>.</li>
+    <li><b>Componentes:</b> <b>evento</b> dispara o workflow (<code>push</code>, <code>pull_request</code>, <code>issues</code>, <code>schedule</code> com cron em UTC, <code>workflow_dispatch</code> manual); <b>job</b> é um conjunto de steps no mesmo <b>runner</b>; <b>step</b> executa um comando (<code>run</code>) ou uma <b>action</b> reutilizável (<code>uses</code>).</li>
+    <li>Jobs rodam em paralelo por padrão; <code>needs</code> cria dependência. <b>Matrix</b> repete um job com combinações de variáveis.</li>
+    <li><b>Runners:</b> hospedados pelo GitHub (Linux, Windows, macOS) ou <b>self-hosted</b> (sua infraestrutura). Em repositórios públicos, runners padrão hospedados são gratuitos; em privados, há uma cota incluída conforme o plano.</li>
+    <li><b>Secrets</b> guardam credenciais cifradas (repositório, ambiente ou organização) e entram no workflow por <code>${{ secrets.NOME }}</code>. Nunca escreva credenciais no YAML.</li>
+    <li>Actions prontas podem ser encontradas no <b>GitHub Marketplace</b>.</li>
+  </ul>
+  <pre><code>name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "teste aqui"</code></pre>
+
+  <h2 id="d4-2">2. GitHub Copilot: recursos, agentes e modelos</h2>
+  <ul>
+    <li><b>Copilot</b> é um assistente de IA integrado ao GitHub e às IDEs. Capacidades: <b>sugestões em linha</b> enquanto você digita, <b>Copilot Chat</b> (perguntas, explicações, edições), <b>revisão de código</b> e resumos de PR, e recursos <b>agênticos</b>.</li>
+    <li><b>Agent mode:</b> você descreve o objetivo e o Copilot trabalha em várias etapas no IDE (pesquisa o repositório, edita arquivos, executa ferramentas). Você revisa e aprova.</li>
+    <li><b>Copilot na nuvem (cloud agent, antes chamado de coding agent):</b> você delega uma tarefa (por exemplo, atribuindo uma issue) e ele trabalha de forma assíncrona e devolve um <b>pull request</b> para revisão. Agentes de terceiros também aparecem na documentação (em public preview).</li>
+    <li><b>Multi-modelo:</b> é possível escolher entre modelos de diferentes provedores no seletor de modelos do Chat; a lista varia conforme plano e políticas do administrador, e os planos gratuitos usam seleção automática. Não decore nomes de modelos: mudam com frequência.</li>
+    <li><b>Customização:</b> instruções do repositório e pessoais, prompt files e <b>MCP</b> (Model Context Protocol) para conectar ferramentas externas.</li>
+    <li>O Copilot sugere, <b>você é responsável</b> por revisar, testar e aprovar.</li>
+  </ul>
+
+  <h2 id="d4-3">3. Planos do Copilot</h2>
+  <div class="tbl"><table>
+    <tr><th>Plano</th><th>Para quem</th></tr>
+    <tr><td><b>Copilot Free</b></td><td>Pessoa individual; acesso limitado, sem custo (não vale para quem recebe Copilot por organização)</td></tr>
+    <tr><td><b>Copilot Student</b></td><td>Estudantes verificados; gratuito</td></tr>
+    <tr><td><b>Copilot Pro</b>, <b>Pro+</b> e <b>Max</b></td><td>Planos individuais pagos, com mais cota de uso e acesso a mais modelos conforme o plano</td></tr>
+    <tr><td><b>Copilot Business</b></td><td>Organizações e empresas: gerenciamento central de acesso e políticas</td></tr>
+    <tr><td><b>Copilot Enterprise</b></td><td>Empresas no GitHub Enterprise Cloud; inclui o Business mais recursos de nível enterprise</td></tr>
+  </table></div>
+  <ul>
+    <li>O guia da prova fala em "Individuals, Business e Enterprise". A documentação atual lista também os planos Free, Student, Pro+ e Max e uma opção de acesso para empresas elegíveis; trate os individuais como um grupo.</li>
+    <li>O uso passou a ser medido em <b>créditos de IA</b> (AI credits) na documentação atual. Valores, cotas e preços mudam: <b>não decore números</b>, consulte a página de planos.</li>
+    <li>Em organizações, o administrador atribui assentos e define <b>políticas</b> (recursos e modelos disponíveis, exclusão de conteúdo, sugestões que coincidem com código público).</li>
+  </ul>
+
+  <h2 id="d4-4">4. Codespaces, dev containers e github.dev</h2>
+  <ul>
+    <li><b>Codespace:</b> ambiente de desenvolvimento na nuvem, em um <b>container Docker</b> numa <b>VM</b> hospedada pelo GitHub, sempre <b>Linux</b>. Acesso pelo navegador, VS Code ou GitHub CLI. Pode ser criado a partir de uma branch, commit, PR ou template.</li>
+    <li><b>Dev container:</b> configuração em <code>.devcontainer/devcontainer.json</code> (ou <code>.devcontainer.json</code> na raiz), geralmente com um Dockerfile. Define imagem, <b>features</b>, extensões e portas. Várias configurações ficam em subpastas <code>.devcontainer/nome/devcontainer.json</code> e a pessoa escolhe ao criar. Sem configuração, vale a imagem padrão.</li>
+    <li><b>Personalização individual:</b> <b>dotfiles</b> e <b>Settings Sync</b>, não o devcontainer (que é para o que todos precisam).</li>
+    <li><b>Cobrança:</b> contas pessoais têm cota mensal gratuita de computação e armazenamento (no Free: 120 horas-núcleo e 15 GB-mês, segundo a documentação consultada). Máquina de 2 núcleos consome 2 horas-núcleo por hora. Sem forma de pagamento, o uso é bloqueado ao esgotar a cota. Organizações e enterprises <b>não</b> têm cota gratuita.</li>
+    <li><b>github.dev</b> (VS Code for the Web): abre com a tecla <code>.</code> no repositório (ou trocando github.com por github.dev). É <b>gratuito</b>, instantâneo e <b>sem computação</b>: sem terminal, sem executar nem depurar código, só um subconjunto de extensões. Codespaces tem VM dedicada, terminal e quase todas as extensões do VS Code.</li>
+  </ul>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Onde ficam os workflows</td><td><code>.github/workflows/</code>, YAML</td></tr>
+    <tr><td>Rodar jobs na própria rede</td><td><b>Self-hosted runner</b></td></tr>
+    <tr><td>Credencial em workflow</td><td><b>Secret</b> + <code>secrets.NOME</code></td></tr>
+    <tr><td>Rodar toda noite</td><td><code>on: schedule</code> (cron, UTC)</td></tr>
+    <tr><td>Delegar issue e receber PR</td><td>Copilot na nuvem (cloud agent)</td></tr>
+    <tr><td>Edição em vários passos dentro do IDE</td><td><b>Agent mode</b></td></tr>
+    <tr><td>Gestão central de Copilot em empresa</td><td>Copilot <b>Business</b> ou <b>Enterprise</b> (políticas pelo admin)</td></tr>
+    <tr><td>Editor web sem terminal, instantâneo</td><td><b>github.dev</b> (tecla <code>.</code>)</td></tr>
+    <tr><td>Ambiente com VM, terminal e extensões</td><td><b>Codespaces</b></td></tr>
+    <tr><td>Padronizar ferramentas do time no codespace</td><td><code>.devcontainer/devcontainer.json</code></td></tr>
+    <tr><td>Cota gratuita de Codespaces</td><td>Só em <b>contas pessoais</b>, não em organização</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D5 ============ -->
+<section data-view="d5" class="col" hidden>
+  <div class="eyebrow">Domínio 5 · 5–10%</div>
+  <h1>Gerenciar projetos com o GitHub</h1>
+  <p class="lead">GitHub Projects (tabela, board e roadmap), campos, workflows internos e insights, além de labels, milestones, saved replies e assignees.</p>
+  <div class="bm" data-d="d5"></div>
+
+  <h2 id="d5-1">1. GitHub Projects e layouts</h2>
+  <ul>
+    <li><b>Projects</b> é uma ferramenta flexível de planejamento integrada a issues e pull requests, no nível de <b>usuário ou organização</b>. A integração é <b>bidirecional</b>: mudar o assignee no project atualiza a issue.</li>
+    <li><b>Três layouts por view:</b> <b>Table</b> (planilha com filtros, grupos e ordenação), <b>Board</b> (kanban em colunas por um campo, como Status) e <b>Roadmap</b> (linha do tempo com campos de data e iteração). Cada view tem o seu layout e pode ser salva e compartilhada.</li>
+    <li>Itens: issues, pull requests e <b>draft issues</b>.</li>
+    <li><b>Campos personalizados:</b> texto, número, data, single select e <b>iteração</b>, além dos campos nativos. A documentação consultada fala em até 50 campos por project.</li>
+    <li><b>Templates de project</b> reaproveitam views, campos e workflows na organização. <b>Status updates</b> comunicam o andamento (por exemplo, On track ou At risk).</li>
+  </ul>
+
+  <h2 id="d5-2">2. Labels, milestones, workflows e automações</h2>
+  <ul>
+    <li><b>Labels</b> classificam issues e PRs (bug, documentação, melhoria). <b>Milestones</b> agrupam trabalho para um marco com data e mostram a porcentagem concluída.</li>
+    <li><b>Workflows internos (built-in):</b> atualizam o Status conforme eventos. Por padrão, ao iniciar, itens fechados e PRs mesclados vão para <b>Done</b>. Também há arquivamento automático e inclusão automática de itens de um repositório por filtro.</li>
+    <li>Para ir além: API GraphQL e GitHub Actions.</li>
+  </ul>
+
+  <h2 id="d5-3">3. Saved replies, assignees e insights</h2>
+  <ul>
+    <li><b>Saved replies</b> guardam respostas frequentes para inserir em comentários de issues e PRs.</li>
+    <li><b>Assignees</b> são os responsáveis por um item; <b>reviewers</b> avaliam PRs.</li>
+    <li><b>Insights do project:</b> gráficos <b>atuais</b> (por exemplo, itens por assignee) e <b>históricos</b> (ao longo do tempo). O gráfico <b>burn up</b> padrão mostra o trabalho concluído e o que resta. Não rastreia itens arquivados ou apagados.</li>
+  </ul>
+
+  <h2 id="d5-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Kanban com arrastar e soltar</td><td>Layout <b>Board</b></td></tr>
+    <tr><td>Linha do tempo com datas</td><td>Layout <b>Roadmap</b></td></tr>
+    <tr><td>Fechar a issue move o item para Done sem trabalho manual</td><td><b>Workflow interno</b> do project</td></tr>
+    <tr><td>Agrupar para uma versão com data alvo</td><td><b>Milestone</b> (label classifica, não agrupa para marco)</td></tr>
+    <tr><td>Resposta repetitiva</td><td><b>Saved reply</b></td></tr>
+    <tr><td>Gráfico burn up</td><td>Insights do project, eixo X em <b>tempo</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d5"></button><span class="spacer"></span><button data-quiz="d5">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D6 ============ -->
+<section data-view="d6" class="col" hidden>
+  <div class="eyebrow">Domínio 6 · 10–15%</div>
+  <h1>Privacidade, segurança e administração</h1>
+  <p class="lead">Proteger a conta (2FA e passkeys), permissões e papéis, Enterprise Managed Users e políticas do Copilot, visibilidade, regras de proteção de branch e administração de organizações e equipes.</p>
+  <div class="bm" data-d="d6"></div>
+
+  <h2 id="d6-1">1. 2FA e passkeys</h2>
+  <ul>
+    <li><b>2FA</b> adiciona um segundo fator além da senha: app autenticador (<b>TOTP</b>), <b>SMS</b>, <b>chave de segurança</b> (FIDO2, Touch ID, Windows Hello; tecnologia <b>WebAuthn</b>) e <b>GitHub Mobile</b>.</li>
+    <li><b>Recovery codes:</b> baixe e guarde. Se perder o segundo fator e os métodos de recuperação, o suporte do GitHub <b>não consegue</b> restaurar a conta.</li>
+    <li><b>Passkey:</b> par de chaves criptográficas guardado em um autenticador que você controla (celular, Windows Hello, chave FIDO2, gerenciador de senhas). Entra sem senha e <b>atende ao mesmo tempo senha e 2FA</b>. É ligada ao domínio, por isso é <b>resistente a phishing</b>. Mantenha um 2FA de reserva para evitar bloqueio.</li>
+    <li>Passkeys podem ser <b>sincronizadas</b> entre dispositivos ou <b>presas ao dispositivo</b> (device-bound).</li>
+    <li><b>Organização</b> pode <b>exigir 2FA</b> de membros, billing managers e colaboradores externos.</li>
+  </ul>
+
+  <h2 id="d6-2">2. Permissões e papéis</h2>
+  <ul>
+    <li><b>Papéis de repositório</b> (menor para maior acesso): <b>Read</b> (ler e discutir), <b>Triage</b> (gerenciar issues e PRs sem escrita), <b>Moderate</b>, <b>Write</b> (enviar código), <b>Maintain</b> (gerenciar o repositório sem ações sensíveis ou destrutivas) e <b>Admin</b> (acesso total, incluindo excluir e gerenciar segurança). Papéis personalizados exigem Enterprise Cloud.</li>
+    <li><b>Papéis de organização:</b> <b>owner</b> (acesso administrativo total; tenha pelo menos duas pessoas), <b>member</b> (padrão, não administrativo), <b>moderator</b>, <b>billing manager</b> (só faturamento), <b>security manager</b> (alertas e recursos de segurança em toda a organização, com leitura em todos os repositórios) e <b>GitHub App manager</b>.</li>
+    <li><b>Outside collaborator:</b> acesso a repositórios específicos sem ser membro. <b>Base permissions</b> definem o acesso mínimo de todos os membros aos repositórios.</li>
+    <li>Princípio do <b>menor privilégio</b>: dê o menor papel que cumpre a função.</li>
+  </ul>
+
+  <h2 id="d6-3">3. Enterprise Managed Users e políticas do Copilot</h2>
+  <ul>
+    <li><b>EMU:</b> a empresa gerencia o ciclo de vida e a autenticação das contas a partir do <b>provedor de identidade</b> (IdP). O IdP <b>provisiona</b> (SCIM) e <b>autentica</b> (SAML ou OIDC) os usuários; a empresa controla nome de usuário, perfil, participação em organizações e acesso.</li>
+    <li><b>Restrições:</b> contas gerenciadas <b>não criam conteúdo público</b> nem colaboram fora da enterprise. Codespaces não está disponível para repositórios de contas gerenciadas.</li>
+    <li>EMU não é a melhor solução para todo cliente: a documentação mostra como escolher o tipo de enterprise.</li>
+    <li><b>Políticas do Copilot:</b> organizações e enterprises definem quem tem acesso, quais recursos e modelos ficam disponíveis, exclusão de conteúdo e auditoria. Em organização dentro de enterprise, o dono da enterprise pode fixar o plano.</li>
+  </ul>
+
+  <h2 id="d6-4">4. Visibilidade e proteção de branch</h2>
+  <ul>
+    <li><b>Visibilidade:</b> <b>public</b>, <b>private</b> e <b>internal</b> (enterprise). Mudar a visibilidade altera quem vê o código e quais recursos do plano estão disponíveis.</li>
+    <li><b>Branch protection rule:</b> exige antes do merge: <b>revisões de PR</b>, <b>status checks</b>, resolução de conversas, commits assinados, histórico linear, merge queue, deployments bem-sucedidos. Por padrão <b>bloqueia force push e exclusão</b> da branch. Por padrão, não vale para administradores, a menos que você marque a opção.</li>
+    <li>Pode exigir aprovação de <b>code owners</b> (arquivo CODEOWNERS).</li>
+    <li><b>Rulesets:</b> lista nomeada de regras para branches, tags e pushes. Diferente da proteção clássica, <b>várias regras podem se sobrepor</b> (layering), há estados de aplicação (como modo de avaliação) e <b>lista de bypass</b> explícita. Disponíveis em repositórios públicos no Free e em privados nos planos pagos.</li>
+  </ul>
+
+  <h2 id="d6-5">5. Configurações de organização, equipes e papéis</h2>
+  <ul>
+    <li><b>Organização:</b> conta compartilhada com membros, <b>equipes</b> (teams, com hierarquia), repositórios, projects e configurações. Cada pessoa entra com a conta pessoal.</li>
+    <li><b>Equipes</b> recebem permissão por repositório; membros herdam. Podem ser mencionadas com <code>@org/equipe</code>. O <b>team maintainer</b> gerencia a equipe.</li>
+    <li>Apenas <b>owners</b> e <b>security managers</b> gerenciam as configurações da organização e o acesso a dados sensíveis.</li>
+    <li>Configurações incluem 2FA obrigatório, permissões base, criação de repositórios, políticas de Actions e de Copilot e faturamento.</li>
+  </ul>
+
+  <h2 id="d6-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Passkey e 2FA</td><td>Passkey atende <b>senha e 2FA</b> em um passo; mantenha 2FA de reserva</td></tr>
+    <tr><td>Perdi 2FA e recovery codes</td><td>O suporte <b>não</b> restaura a conta</td></tr>
+    <tr><td>Gerenciar issues e PRs sem enviar código</td><td><b>Triage</b></td></tr>
+    <tr><td>Administrar o repositório sem excluí-lo</td><td><b>Maintain</b></td></tr>
+    <tr><td>Só faturamento</td><td><b>Billing manager</b></td></tr>
+    <tr><td>Ver alertas de segurança de toda a organização, menor acesso</td><td><b>Security manager</b></td></tr>
+    <tr><td>IdP controla ciclo de vida e autenticação das contas</td><td><b>EMU</b> (SAML ou OIDC + SCIM)</td></tr>
+    <tr><td>Proteção de branch clássica e administradores</td><td>Por padrão <b>não</b> se aplica a eles</td></tr>
+    <tr><td>Regras sobrepostas na mesma branch</td><td><b>Rulesets</b> (a proteção clássica aplica uma regra por vez)</td></tr>
+    <tr><td>Visível a todos da enterprise, não ao público</td><td><b>Internal</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d6"></button><span class="spacer"></span><button data-quiz="d6">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D7 ============ -->
+<section data-view="d7" class="col" hidden>
+  <div class="eyebrow">Domínio 7 · 5–10%</div>
+  <h1>A comunidade do GitHub</h1>
+  <p class="lead">Benefícios do open source, GitHub Sponsors, seguir pessoas e organizações, GitHub Marketplace, InnerSource e quando usar forks, templates e repositórios descobríveis.</p>
+  <div class="bm" data-d="d7"></div>
+
+  <h2 id="d7-1">1. Open source e GitHub Sponsors</h2>
+  <ul>
+    <li><b>Open source:</b> código aberto a uso, estudo, modificação e contribuição. Benefícios: colaboração ampla, revisão por muitos olhos, aprendizado, reputação e reaproveitamento.</li>
+    <li>Como o GitHub apoia: issues, pull requests, discussions, Actions, Pages, <b>Sponsors</b>, topics e busca. Para começar, procure projetos e tarefas adequadas a iniciantes, leia README e <b>CONTRIBUTING</b> e proponha mudanças pequenas.</li>
+    <li><b>GitHub Sponsors:</b> patrocínio de mantenedores e organizações com valores únicos ou mensais e níveis (tiers). Segundo a página oficial, patrocínios de contas pessoais não têm taxa do GitHub Sponsors; para contas de organização há taxa. Confira o valor atual na documentação.</li>
+  </ul>
+
+  <h2 id="d7-2">2. Seguir e GitHub Marketplace</h2>
+  <ul>
+    <li><b>Seguir (follow)</b> pessoas e organizações mostra a atividade delas no seu feed. Estrela salva repositórios; watch controla notificações.</li>
+    <li><b>GitHub Marketplace:</b> reúne <b>GitHub Actions</b> e <b>apps</b> de terceiros, gratuitos e pagos, para estender seus fluxos. Qualquer pessoa pode publicar uma action; parceiros verificados aparecem como verified creators.</li>
+  </ul>
+
+  <h2 id="d7-3">3. InnerSource, forks, templates e descoberta</h2>
+  <ul>
+    <li><b>InnerSource:</b> aplicar práticas do open source (colaboração aberta, pull requests, documentação) <b>dentro</b> da empresa, tipicamente com repositórios internal. O código não precisa ser público.</li>
+    <li><b>Fork:</b> contribuir de volta ou manter uma variante, com vínculo ao upstream. <b>Template:</b> iniciar projetos novos com a mesma estrutura, sem vínculo. <b>Clone:</b> cópia local.</li>
+    <li><b>Descoberta:</b> topics, README claro, licença e boa documentação tornam o repositório encontrável e fácil de adotar.</li>
+  </ul>
+
+  <h2 id="d7-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Apoiar financeiramente um mantenedor</td><td><b>GitHub Sponsors</b></td></tr>
+    <tr><td>Acompanhar a atividade de uma pessoa</td><td><b>Follow</b>, não estrela</td></tr>
+    <tr><td>Encontrar actions e apps de terceiros</td><td><b>GitHub Marketplace</b></td></tr>
+    <tr><td>Contribuir sem acesso de escrita</td><td><b>Fork</b> + pull request</td></tr>
+    <tr><td>Práticas de open source dentro da empresa</td><td><b>InnerSource</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d7"></button><span class="spacer"></span><button data-quiz="d7">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1" selected>1 · Git e GitHub: fundamentos</option><option value="2">2 · Repositórios</option><option value="3">3 · Colaboração</option><option value="4">4 · Práticas modernas</option><option value="5">5 · Projetos</option><option value="6">6 · Segurança e administração</option><option value="7">7 · Comunidade</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer com uma conta GitHub gratuita</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Exercícios para os temas principais da prova, com Git, GitHub CLI e a interface web. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 repositório</b><span>tudo em <code>gh900-lab</code>, público</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0. Use uma conta pessoal (plano <b>GitHub Free</b>), nunca a da empresa, e nenhum dado real. Todos os labs usam repositório <b>público</b>, que mantém Actions, Pages, rulesets e wiki dentro do plano gratuito. O único recurso com cota é o <b>Codespaces</b> (Lab 5): apague o codespace ao terminar. Para remover tudo no fim: <code>gh auth refresh -s delete_repo</code> e <code>gh repo delete SEU-USUARIO/gh900-lab --yes</code>.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Git e GitHub</button>
+    <button class="chipbtn" data-lf="d2">2 · Repositórios</button>
+    <button class="chipbtn" data-lf="d3">3 · Colaboração</button>
+    <button class="chipbtn" data-lf="d4">4 · Práticas modernas</button>
+    <button class="chipbtn" data-lf="d5">5 · Projetos</button>
+    <button class="chipbtn" data-lf="d6">6 · Segurança</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial (Microsoft Learn e GitHub Docs). Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos na documentação</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">O guia do GH-900 recomenda a trilha GitHub Foundations (Partes 1 e 2) no Microsoft Learn e a documentação do GitHub por assunto. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página da certificação</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O GH-900 (GitHub Foundations) valida o entendimento dos temas, produtos e conceitos básicos de colaborar, contribuir e trabalhar no GitHub. Segundo o guia, serve a quem não programa, a desenvolvedores e a qualquer pessoa usuária do GitHub.</p>
+  <h2>O que a documentação oficial diz</h2>
+  <ul>
+    <li><b>Domínios e pesos:</b> Git e GitHub: fundamentos (25–30%), repositórios (10–15%), colaboração (10–15%), práticas modernas (10–15%), projetos (5–10%), privacidade, segurança e administração (10–15%) e comunidade (5–10%).</li>
+    <li><b>Duração:</b> a página da certificação informa <b>100 minutos</b> para a avaliação.</li>
+    <li><b>Nota:</b> 700 ou mais (escala de 1000). A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Formato:</b> prova com supervisão (proctored), que pode ter componentes interativos. O sandbox do exame (<code>aka.ms/examdemo</code>) mostra a interface.</li>
+    <li><b>Idiomas:</b> inglês, espanhol, português do Brasil, coreano e japonês. Se a prova não estiver no seu idioma, dá para pedir 30 minutos extras.</li>
+    <li><b>Reprova:</b> pode refazer 24 horas depois da primeira tentativa; as demais esperas seguem a política de retake.</li>
+    <li><b>Renovação:</b> a página oficial informa que o GitHub Foundations <b>não exige renovação</b> e segue a política do Microsoft para exames fundamentals, sem recertificação.</li>
+    <li><b>Practice assessment</b> oficial disponível na página da certificação.</li>
+    <li><b>Preço:</b> varia por país ou região onde a prova é feita; consulte a página de agendamento.</li>
+  </ul>
+  <div class="note"><b>O que mudou em janeiro de 2026:</b> segundo o log de mudanças do guia, o exame mudou significativamente (objetivos novos, removidos, movidos entre grupos e todos reescritos). Entraram, por exemplo, agentes e Agent Mode do Copilot, suporte a múltiplos modelos, Enterprise Managed Users, políticas do Copilot por organização, passkeys, github.dev e InnerSource. Material antigo pode estar defasado.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: ver o recurso funcionando fixa muito mais que ler.</li>
+    <li>Faça o practice assessment oficial no dia 7 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame. Confira qualquer resposta na documentação oficial. Recursos como Copilot e planos mudam rápido: confira a página atual antes de decorar nomes e valores.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900" target="_blank" rel="noopener">Guia oficial de estudo do GH-900 (Microsoft Learn, skills de jan/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/" target="_blank" rel="noopener">Página da certificação GitHub Foundations</a></li>
+    <li><a style="color:var(--accent)" href="https://docs.github.com/en" target="_blank" rel="noopener">GitHub Docs</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um par de recursos parecidos que a prova gosta de confundir.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Git x GitHub</td><td>VCS distribuído x plataforma que hospeda e colabora</td></tr>
+    <tr><td><code>git fetch</code> x <code>git pull</code></td><td>Baixa sem integrar x baixa e integra</td></tr>
+    <tr><td>Desfazer commit publicado</td><td><code>git revert</code></td></tr>
+    <tr><td>Primeira etapa do GitHub Flow</td><td>Criar uma <b>branch</b></td></tr>
+    <tr><td>Conta onde se faz login</td><td>Pessoal (organização é compartilhada, sem login)</td></tr>
+    <tr><td>Vários times, equipes e papéis</td><td><b>Organização</b>; várias organizações: <b>enterprise</b></td></tr>
+    <tr><td>README entre <code>.github</code>, raiz e <code>docs</code></td><td><code>.github</code> primeiro</td></tr>
+    <tr><td>Arquivos padrão para a organização inteira</td><td>Repositório público <code>.github</code></td></tr>
+    <tr><td>Template x fork</td><td>Sem vínculo, histórico limpo x vínculo com upstream</td></tr>
+    <tr><td>Revisores automáticos por caminho</td><td><code>CODEOWNERS</code></td></tr>
+    <tr><td>Pergunta aberta x trabalho rastreável</td><td>Discussion x Issue</td></tr>
+    <tr><td>Fechar issue ao mesclar</td><td><code>Closes #n</code> no PR para a branch padrão</td></tr>
+    <tr><td>Um commit só no merge</td><td>Squash and merge</td></tr>
+    <tr><td>Gist secreto</td><td>Não é privado</td></tr>
+    <tr><td>Site de usuário no Pages</td><td><code>&lt;dono&gt;.github.io</code></td></tr>
+    <tr><td>Workflows do Actions</td><td><code>.github/workflows/</code> (YAML)</td></tr>
+    <tr><td>Delegar issue e receber PR</td><td>Copilot na nuvem (cloud agent)</td></tr>
+    <tr><td>Edição multietapa no IDE</td><td>Agent mode</td></tr>
+    <tr><td>Codespaces x github.dev</td><td>VM com terminal x editor leve sem computação</td></tr>
+    <tr><td>Padronizar o ambiente do time</td><td><code>.devcontainer/devcontainer.json</code></td></tr>
+    <tr><td>Kanban x linha do tempo no Projects</td><td>Board x Roadmap</td></tr>
+    <tr><td>Passkey</td><td>Atende senha e 2FA; resistente a phishing</td></tr>
+    <tr><td>Triage x Write x Maintain x Admin</td><td>Gerencia issues e PRs x envia código x administra sem ações destrutivas x tudo</td></tr>
+    <tr><td>Contas criadas e controladas pelo IdP</td><td>Enterprise Managed Users</td></tr>
+    <tr><td>Branch protection x ruleset</td><td>Uma regra por vez, admins fora por padrão x regras sobrepostas, bypass explícito</td></tr>
+    <tr><td>Apoiar um mantenedor</td><td>GitHub Sponsors</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>repositório, ramificação</td><td>repository, branch</td></tr>
+    <tr><td>solicitação de pull, problema</td><td>pull request, issue</td></tr>
+    <tr><td>bifurcação</td><td>fork</td></tr>
+    <tr><td>fluxo de trabalho</td><td>workflow</td></tr>
+    <tr><td>executor</td><td>runner</td></tr>
+    <tr><td>área de preparação</td><td>staging area</td></tr>
+    <tr><td>proprietários do código</td><td>code owners</td></tr>
+    <tr><td>regras de proteção de branch</td><td>branch protection rules</td></tr>
+    <tr><td>autenticação de dois fatores</td><td>two-factor authentication (2FA)</td></tr>
+    <tr><td>usuários gerenciados da empresa</td><td>Enterprise Managed Users (EMU)</td></tr>
+    <tr><td>contêiner de desenvolvimento</td><td>dev container</td></tr>
+    <tr><td>colaborador externo</td><td>outside collaborator</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>100 min</b></td><td>Duração segundo a página da certificação</td></tr>
+    <tr><td class="num"><b>25–30%</b></td><td>Peso do domínio Git e GitHub: fundamentos</td></tr>
+    <tr><td class="num"><b>10</b></td><td>Máximo de issues vinculadas a um PR (e de PRs a uma issue) segundo a documentação</td></tr>
+    <tr><td class="num"><b>24 h</b></td><td>Espera mínima para refazer a prova após a primeira reprovação</td></tr>
+    <tr><td class="num"><b>120 h-núcleo / 15 GB-mês</b></td><td>Cota gratuita mensal de Codespaces no GitHub Free pessoal, segundo a documentação consultada</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Procure a palavra decisiva: <i>sem permissão de escrita</i> → fork; <i>estrutura reutilizável</i> → template; <i>pergunta aberta</i> → discussion; <i>tarefa rastreável</i> → issue; <i>automatizar a cada PR</i> → Actions; <i>menor acesso</i> → papel de menor privilégio; <i>sem servidor, no navegador</i> → github.dev ou Codespaces.</li>
+    <li>Planos e Copilot mudam: se a questão citar números ou preços, desconfie e volte ao conceito.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>

@@ -1,0 +1,7 @@
+{
+ "code": "AZ-305",
+ "title": "Azure Solutions Architect Expert",
+ "exam": "Designing Microsoft Azure Infrastructure Solutions",
+ "description": "Design de soluções no Azure: identidade, governança e monitoramento, armazenamento e integração de dados, continuidade de negócios (backup, DR e alta disponibilidade) e infraestrutura (computação, aplicações, migração e redes).",
+ "guideUpdated": "2026-04-17",
+  "published": true }
