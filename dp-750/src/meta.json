@@ -1,0 +1,8 @@
+{
+  "code": "DP-750",
+  "title": "Azure Databricks Data Engineer Associate",
+  "exam": "Implementing Data Engineering Solutions Using Azure Databricks",
+  "description": "Configurar o ambiente Azure Databricks (compute e objetos do Unity Catalog), proteger e governar dados, preparar e processar dados (Auto Loader, streaming, Lakeflow Spark Declarative Pipelines) e implantar e manter pipelines com Lakeflow Jobs, bundles e monitoramento.",
+  "guideUpdated": "2027-01-14",
+  "published": true
+}

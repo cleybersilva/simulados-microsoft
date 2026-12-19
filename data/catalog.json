@@ -2587,7 +2587,135 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-750",
-   "status": "soon"
+   "status": "available",
+   "path": "dp-750/",
+   "storageKey": "dp750-estudo-v1",
+   "exam": "Implementing Data Engineering Solutions Using Azure Databricks",
+   "description": "Configurar o ambiente Azure Databricks (compute e objetos do Unity Catalog), proteger e governar dados, preparar e processar dados (Auto Loader, streaming, Lakeflow Spark Declarative Pipelines) e implantar e manter pipelines com Lakeflow Jobs, bundles e monitoramento.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 13,
+    "simulados": 3,
+    "planDays": 10,
+    "planTasks": 51,
+    "labHours": 11,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Ambiente Databricks",
+      "questions": 22
+     },
+     {
+      "id": "d2",
+      "name": "Segurança e governança",
+      "questions": 22
+     },
+     {
+      "id": "d3",
+      "name": "Preparar e processar dados",
+      "questions": 42
+     },
+     {
+      "id": "d4",
+      "name": "Pipelines e workloads",
+      "questions": 42
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação do laboratório",
+      "minutes": 40,
+      "domain": "d0",
+      "cost": "Trial de 14 dias (Premium) + custo da assinatura Azure"
+     },
+     {
+      "id": "l1",
+      "title": "Compute: modo Standard, autoscaling, auto-termination e bibliotecas",
+      "minutes": 35,
+      "domain": "d1",
+      "cost": "Custo baixo (VMs pequenas por poucos minutos)"
+     },
+     {
+      "id": "l2",
+      "title": "Unity Catalog: catálogo, schema, volume, tabelas e views",
+      "minutes": 45,
+      "domain": "d1",
+      "cost": "Custo baixo (serverless ou warehouse pequeno)"
+     },
+     {
+      "id": "l3",
+      "title": "Privilégios, row filter, column mask e ABAC",
+      "minutes": 55,
+      "domain": "d2",
+      "cost": "Custo baixo (serverless)"
+     },
+     {
+      "id": "l4",
+      "title": "Segredos do Key Vault, service principal, linhagem e auditoria",
+      "minutes": 55,
+      "domain": "d2",
+      "cost": "Custo baixo (Key Vault)"
+     },
+     {
+      "id": "l5",
+      "title": "Ingestão em batch: CTAS, COPY INTO idempotente e liquid clustering",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Custo baixo (serverless)"
+     },
+     {
+      "id": "l6",
+      "title": "Auto Loader, schema evolution, trigger availableNow e MERGE em foreachBatch",
+      "minutes": 60,
+      "domain": "d3",
+      "cost": "Custo baixo (serverless)"
+     },
+     {
+      "id": "l7",
+      "title": "Pipeline declarativo: expectations e AUTO CDC com SCD tipo 2",
+      "minutes": 60,
+      "domain": "d3",
+      "cost": "Custo baixo (pipeline serverless; exige plano Premium)"
+     },
+     {
+      "id": "l8",
+      "title": "Lakeflow Jobs: dependências, Run if, retries, trigger, alerta e repair",
+      "minutes": 50,
+      "domain": "d4",
+      "cost": "Custo baixo (serverless)"
+     },
+     {
+      "id": "l9",
+      "title": "Declarative Automation Bundles: validate, deploy, run e destroy",
+      "minutes": 60,
+      "domain": "d4",
+      "cost": "Custo baixo (serverless)"
+     },
+     {
+      "id": "l10",
+      "title": "Desempenho: skew, broadcast, small files, OPTIMIZE e VACUUM",
+      "minutes": 60,
+      "domain": "d4",
+      "cost": "Custo baixo (cluster clássico pequeno por pouco tempo)"
+     },
+     {
+      "id": "l11",
+      "title": "Log streaming para o Log Analytics e alerta no Azure Monitor",
+      "minutes": 40,
+      "domain": "d4",
+      "cost": "Custo baixo (Log Analytics; exige plano Premium)"
+     },
+     {
+      "id": "l12",
+      "title": "Delta Sharing (OpenSharing): share, recipient e consumo",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Custo baixo"
+     }
+    ]
+   }
   },
   {
    "code": "DP-800",
