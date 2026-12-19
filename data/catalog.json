@@ -2734,7 +2734,137 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-800",
-   "status": "soon"
+   "status": "available",
+   "path": "dp-800/",
+   "storageKey": "dp800-estudo-v1",
+   "exam": "Developing AI-Enabled Database Solutions",
+   "description": "Projetar e desenvolver objetos e T-SQL avançado, proteger, otimizar e implantar bancos com SQL Database Projects e Data API builder, e implementar IA no banco: modelos externos, embeddings, tipo vector, busca híbrida e RAG com sp_invoke_external_rest_endpoint.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 14,
+    "simulados": 3,
+    "planDays": 10,
+    "planTasks": 43,
+    "labHours": 11,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Projetar e desenvolver",
+      "questions": 46
+     },
+     {
+      "id": "d2",
+      "name": "Proteger, otimizar e implantar",
+      "questions": 46
+     },
+     {
+      "id": "d3",
+      "name": "Implementar recursos de IA",
+      "questions": 36
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação: Azure SQL Database grátis, ferramentas e Azure OpenAI",
+      "minutes": 40,
+      "domain": "d0",
+      "cost": "Grátis (oferta do Azure SQL Database) + centavos de tokens do Azure OpenAI"
+     },
+     {
+      "id": "l1",
+      "title": "Objetos de banco: sequence, constraints, temporal, ledger e partição",
+      "minutes": 45,
+      "domain": "d1",
+      "cost": "Grátis (banco gratuito)"
+     },
+     {
+      "id": "l2",
+      "title": "JSON nativo, regex e fuzzy matching",
+      "minutes": 45,
+      "domain": "d1",
+      "cost": "Grátis (banco gratuito)"
+     },
+     {
+      "id": "l3",
+      "title": "Programabilidade: função, procedure, trigger, CTE, janela e grafo",
+      "minutes": 50,
+      "domain": "d1",
+      "cost": "Grátis (banco gratuito)"
+     },
+     {
+      "id": "l4",
+      "title": "Máscara de dados, Row-Level Security e permissões",
+      "minutes": 40,
+      "domain": "d2",
+      "cost": "Grátis (banco gratuito)"
+     },
+     {
+      "id": "l5",
+      "title": "Auditoria no Log Analytics e acesso sem senha com identidade",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Custo baixo (Log Analytics e identidade gerenciada)"
+     },
+     {
+      "id": "l6",
+      "title": "Query Store, plano, bloqueio e deadlock",
+      "minutes": 55,
+      "domain": "d2",
+      "cost": "Grátis (banco gratuito)"
+     },
+     {
+      "id": "l7",
+      "title": "SQL Database Project SDK-style, sqlpackage, drift e pipeline",
+      "minutes": 55,
+      "domain": "d2",
+      "cost": "Grátis (segundo banco gratuito e GitHub)"
+     },
+     {
+      "id": "l8",
+      "title": "Data API builder, REST, GraphQL, cache e SQL MCP Server com Copilot",
+      "minutes": 60,
+      "domain": "d2",
+      "cost": "Grátis (local)"
+     },
+     {
+      "id": "l9",
+      "title": "Modelo externo, AI_GENERATE_EMBEDDINGS e AI_GENERATE_CHUNKS",
+      "minutes": 50,
+      "domain": "d3",
+      "cost": "Custo muito baixo (tokens de embeddings)"
+     },
+     {
+      "id": "l10",
+      "title": "Manter embeddings atualizados com Change Tracking",
+      "minutes": 35,
+      "domain": "d2",
+      "cost": "Custo muito baixo (tokens de embeddings)"
+     },
+     {
+      "id": "l11",
+      "title": "Tipo vector, VECTOR_DISTANCE, índice DiskANN e VECTOR_SEARCH",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Custo muito baixo (tokens de embeddings)"
+     },
+     {
+      "id": "l12",
+      "title": "Busca híbrida: full-text, vetor e Reciprocal Rank Fusion",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Custo muito baixo (tokens de embeddings)"
+     },
+     {
+      "id": "l13",
+      "title": "RAG ponta a ponta com sp_invoke_external_rest_endpoint",
+      "minutes": 45,
+      "domain": "d3",
+      "cost": "Custo baixo (tokens do modelo de chat)"
+     }
+    ]
+   }
   },
   {
    "code": "PL-300",

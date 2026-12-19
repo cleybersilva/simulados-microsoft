@@ -2,6 +2,12 @@
 
 Formato baseado em Keep a Changelog. Versões semânticas.
 
+## [2.2.0] - 2026-12-19 · Trilha de engenharia de dados
+
+### Adicionado
+- Simulados DP-700 (Microsoft Fabric), DP-750 (Azure Databricks) e DP-800 (SQL com IA): 128 questões cada, plano de 10 dias e 41 labs no total. DP-750 e DP-800 seguem os guias que passam a valer em 14/01/2027.
+- Registro dos simulados publicados desde a 2.1.0: AB-900, AI-103, AI-300, AI-500, AI-901, AZ-104, AZ-305, AZ-400, AZ-700, AZ-802, DP-300, DP-600, DP-900, GH-300, GH-900, PL-300, PL-900, SC-200, SC-300, SC-900.
+
 ## [2.1.0] - 2026-12-01 · Simulados para todo o catálogo
 
 ### Adicionado

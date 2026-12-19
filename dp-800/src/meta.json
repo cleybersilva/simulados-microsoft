@@ -1,0 +1,8 @@
+{
+  "code": "DP-800",
+  "title": "SQL AI Developer Associate",
+  "exam": "Developing AI-Enabled Database Solutions",
+  "description": "Projetar e desenvolver objetos e T-SQL avançado, proteger, otimizar e implantar bancos com SQL Database Projects e Data API builder, e implementar IA no banco: modelos externos, embeddings, tipo vector, busca híbrida e RAG com sp_invoke_external_rest_endpoint.",
+  "guideUpdated": "2027-01-14",
+  "published": true
+}
