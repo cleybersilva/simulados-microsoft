@@ -2438,7 +2438,137 @@
    "expert": false,
    "prerequisite": false,
    "guide": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-700",
-   "status": "soon"
+   "status": "available",
+   "path": "dp-700/",
+   "storageKey": "dp700-estudo-v1",
+   "exam": "Implementing Data Engineering Solutions Using Microsoft Fabric",
+   "description": "Implementar e gerenciar a solução de analytics (workspaces, Git, deployment pipelines, segurança e orquestração), ingerir e transformar dados em lote e em streaming (pipelines, PySpark, T-SQL, KQL, Eventstream) e monitorar e otimizar o ambiente.",
+   "simulados": 3,
+   "stats": {
+    "questions": 128,
+    "labs": 14,
+    "simulados": 3,
+    "planDays": 10,
+    "planTasks": 54,
+    "labHours": 12,
+    "domains": [
+     {
+      "id": "d1",
+      "name": "Implementar e gerenciar",
+      "questions": 38
+     },
+     {
+      "id": "d2",
+      "name": "Ingerir e transformar",
+      "questions": 45
+     },
+     {
+      "id": "d3",
+      "name": "Monitorar e otimizar",
+      "questions": 45
+     }
+    ],
+    "labList": [
+     {
+      "id": "l0",
+      "title": "Preparação: trial do Fabric, workspace e controle de capacidade",
+      "minutes": 30,
+      "domain": "d0",
+      "cost": "Trial de 60 dias (ou capacidade F paga com pausa)"
+     },
+     {
+      "id": "l1",
+      "title": "Configurações do workspace: Spark, Environment, domain e OneLake",
+      "minutes": 40,
+      "domain": "d1",
+      "cost": "Trial de 60 dias"
+     },
+     {
+      "id": "l2",
+      "title": "Git integration e deployment pipeline com regra de lakehouse padrão",
+      "minutes": 60,
+      "domain": "d1",
+      "cost": "Trial de 60 dias + GitHub Free"
+     },
+     {
+      "id": "l3",
+      "title": "Segurança no warehouse: roles, RLS, CLS, DENY e máscara dinâmica",
+      "minutes": 50,
+      "domain": "d1",
+      "cost": "Trial de 60 dias + uma segunda conta de teste"
+     },
+     {
+      "id": "l4",
+      "title": "OneLake security, endosso e audit log",
+      "minutes": 45,
+      "domain": "d1",
+      "cost": "Trial de 60 dias (labels exigem admin e Purview)"
+     },
+     {
+      "id": "l5",
+      "title": "Orquestração: pipeline com parâmetros, notebook, schedule e evento",
+      "minutes": 60,
+      "domain": "d1",
+      "cost": "Trial de 60 dias"
+     },
+     {
+      "id": "l6",
+      "title": "Carga incremental com watermark, MERGE e dimensão SCD tipo 2",
+      "minutes": 60,
+      "domain": "d2",
+      "cost": "Trial de 60 dias"
+     },
+     {
+      "id": "l7",
+      "title": "Shortcuts e mirroring",
+      "minutes": 50,
+      "domain": "d2",
+      "cost": "Trial de 60 dias (mirroring opcional exige um Azure SQL Database)"
+     },
+     {
+      "id": "l8",
+      "title": "Copy activity e Copy job com carga incremental",
+      "minutes": 55,
+      "domain": "d2",
+      "cost": "Trial de 60 dias"
+     },
+     {
+      "id": "l9",
+      "title": "Transformações em PySpark, SQL e KQL: duplicados, nulos e dados tardios",
+      "minutes": 55,
+      "domain": "d2",
+      "cost": "Trial de 60 dias"
+     },
+     {
+      "id": "l10",
+      "title": "Eventstream, Eventhouse e KQL",
+      "minutes": 60,
+      "domain": "d2",
+      "cost": "Trial de 60 dias (consome capacidade enquanto ativo)"
+     },
+     {
+      "id": "l11",
+      "title": "Spark Structured Streaming com watermark e janelas",
+      "minutes": 45,
+      "domain": "d2",
+      "cost": "Trial de 60 dias"
+     },
+     {
+      "id": "l12",
+      "title": "Monitoramento, alertas e diagnóstico de erros",
+      "minutes": 60,
+      "domain": "d3",
+      "cost": "Trial de 60 dias (workspace monitoring consome capacidade)"
+     },
+     {
+      "id": "l13",
+      "title": "Otimização de lakehouse, warehouse, Eventhouse e Spark",
+      "minutes": 60,
+      "domain": "d3",
+      "cost": "Trial de 60 dias"
+     }
+    ]
+   }
   },
   {
    "code": "DP-750",

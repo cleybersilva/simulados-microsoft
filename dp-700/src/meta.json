@@ -1,0 +1,8 @@
+{
+  "code": "DP-700",
+  "title": "Fabric Data Engineer Associate",
+  "exam": "Implementing Data Engineering Solutions Using Microsoft Fabric",
+  "description": "Implementar e gerenciar a solução de analytics (workspaces, Git, deployment pipelines, segurança e orquestração), ingerir e transformar dados em lote e em streaming (pipelines, PySpark, T-SQL, KQL, Eventstream) e monitorar e otimizar o ambiente.",
+  "guideUpdated": "2026-10-19",
+  "published": true
+}
