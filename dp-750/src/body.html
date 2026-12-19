@@ -1,0 +1,628 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">DP-750</span><span class="sub">Azure Databricks Data Engineer · 4 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d3" data-nav="d3"><span>3 · Preparar e processar dados<span class="done" data-done="d3"></span></span><span class="pct">30–35%</span><span class="wbar"><i style="left:75%;width:12.5%"></i></span></a>
+    <a href="#d4" data-nav="d4"><span>4 · Pipelines e workloads<span class="done" data-done="d4"></span></span><span class="pct">30–35%</span><span class="wbar"><i style="left:75%;width:12.5%"></i></span></a>
+    <a href="#d1" data-nav="d1"><span>1 · Ambiente Databricks<span class="done" data-done="d1"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:37.5%;width:12.5%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Segurança e governança<span class="done" data-done="d2"></span></span><span class="pct">15–20%</span><span class="wbar"><i style="left:37.5%;width:12.5%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–40% do exame. Conteúdo baseado no guia oficial do DP-750 (skills measured as of 14/jan/2027, página atualizada em 15/dez/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-750" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Azure Databricks Data Engineer Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O DP-750 cobre engenharia de dados no Azure Databricks: compute e Unity Catalog, segurança e governança, ingestão e transformação com SQL e Python, pipelines declarativos, jobs e bundles. Os domínios 3 e 4 somam cerca de 60 a 70% da prova, então ganham mais dias. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>4</b><span>domínios; dois deles pesam 30–35%</span></div>
+    <div class="fact"><b>SQL + Python</b><span>linguagens esperadas nos trechos de código</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>A Databricks renomeou vários produtos e a documentação já usa os nomes novos: <b>Lakeflow Spark Declarative Pipelines</b> (antes Delta Live Tables), <b>Lakeflow Jobs</b> (antes Workflows), <b>Declarative Automation Bundles</b> (antes Asset Bundles), <b>Genie One</b> (antes Databricks One) e <b>OpenSharing</b> (a documentação de Delta Sharing). Reconheça os dois nomes. Veja <a href="#relatos" style="color:var(--accent)">a tabela de nomes</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 15–20%</div>
+  <h1>Ambiente Azure Databricks</h1>
+  <p class="lead">Escolher e configurar o compute certo para cada workload e organizar os objetos do Unity Catalog: catálogos, schemas, volumes, tabelas, views, materialized views e foreign catalogs.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Escolher o tipo de compute</h2>
+  <div class="tbl"><table>
+    <tr><th>Tipo</th><th>Quando usar</th></tr>
+    <tr><td><b>Job compute</b> (classic)</td><td>Workload agendado ou operacional: o cluster nasce na execução do job e termina ao final. Preferir runtime <b>LTS</b>.</td></tr>
+    <tr><td><b>All-purpose</b> (classic)</td><td>Trabalho interativo em notebooks. Custo maior por DBU; configure auto-termination.</td></tr>
+    <tr><td><b>Serverless</b> (notebooks, jobs, pipelines)</td><td>Sem escolher VM nem dimensionar; início rápido, gerenciado pela Databricks. Disponível por padrão na maioria dos workspaces com Unity Catalog.</td></tr>
+    <tr><td><b>SQL warehouse</b></td><td>SQL e BI com concorrência: dashboards, consultas ad hoc, materialized views e streaming tables criadas em Databricks SQL.</td></tr>
+    <tr><td><b>Pool de instâncias</b></td><td>Não é compute: mantém VMs ociosas para clusters iniciarem mais rápido.</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Modos de acesso (compute clássico):</b> <b>Standard</b> (antigo shared; recomendado, com isolamento entre usuários e Unity Catalog) e <b>Dedicated</b> (antigo single user; use só quando o Standard não suporta o workload, como Runtime ML e GPU). <i>No isolation shared</i> é legado.</li>
+    <li>Um cluster <b>multi-node</b> precisa de pelo menos um worker para rodar Spark; <b>single node</b> roda Spark localmente no driver e serve a cargas pequenas e não distribuídas.</li>
+  </ul>
+
+  <h2 id="d1-2">2. Desempenho e recursos do compute</h2>
+  <ul>
+    <li><b>Autoscaling:</b> mínimo e máximo de workers. Multi-node não escala a zero workers (use single node). Para streaming, o autoscaling clássico reduz mal: prefira pipelines declarativos com <i>enhanced autoscaling</i>.</li>
+    <li><b>Auto-termination:</b> minutos de inatividade após o último comando. Compute terminado e não fixado (pinned) é excluído automaticamente 30 dias depois.</li>
+    <li><b>Tipo de nó:</b> famílias otimizadas para memória ou CPU; o driver pode ter tipo diferente do worker. Não use pool de spot como driver.</li>
+    <li><b>Pools:</b> instâncias ociosas prontas reduzem o tempo de start; instâncias ociosas não geram DBU, só o custo da VM.</li>
+    <li><b>Photon:</b> mecanismo vetorizado que acelera SQL e DataFrames; habilitado por padrão em Databricks Runtime 9.1 LTS ou superior.</li>
+    <li><b>Runtime:</b> all-purpose usa a versão mais recente; job compute operacional usa <b>LTS</b>; machine learning usa o runtime <b>ML</b> (somente modo Dedicated).</li>
+    <li><b>Compute policies</b> limitam as opções de criação; quem não tem o direito <i>Unrestricted cluster creation</i> só cria compute por política.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Bibliotecas e permissões de compute</h2>
+  <ul>
+    <li><b>Escopo de compute:</b> instalada no cluster, vale para todos os notebooks e jobs conectados. <b>Escopo de notebook:</b> <code>%pip install</code>, vale só para a sessão.</li>
+    <li>Origens: PyPI, Maven, CRAN, workspace files, <b>volumes do Unity Catalog</b> ou storage em nuvem. No DBR 13.3 LTS ou superior com Unity Catalog e modo Standard, a recomendação é guardar wheels e JARs em <b>volumes</b> (<code>READ VOLUME</code> + <code>USE CATALOG</code> + <code>USE SCHEMA</code>). Evite o DBFS: qualquer usuário do workspace pode alterar os arquivos.</li>
+    <li>Com DBR 15.0 ou superior é possível gerenciar dependências Python com <code>requirements.txt</code>.</li>
+    <li><b>Permissões no compute:</b> <code>CAN ATTACH TO</code> (anexar e ver métricas), <code>CAN RESTART</code> (também iniciar, reiniciar e terminar) e <code>CAN MANAGE</code> (editar configuração e permissões).</li>
+  </ul>
+  <pre><code>databricks clusters create --json '{
+  "cluster_name": "etl-dev", "spark_version": "&lt;versão-LTS&gt;", "node_type_id": "&lt;nó&gt;",
+  "autoscale": {"min_workers": 1, "max_workers": 4},
+  "autotermination_minutes": 30, "data_security_mode": "USER_ISOLATION"}'</code></pre>
+
+  <h2 id="d1-4">4. Catálogos, schemas e volumes</h2>
+  <ul>
+    <li><b>Hierarquia:</b> metastore, catálogo, schema, objetos (tabelas, views, volumes, funções, modelos). Referência por <code>catálogo.schema.objeto</code>.</li>
+    <li><b>Convenção de nomes:</b> reflita isolamento e ambiente (ex.: <code>dev_vendas</code>, <code>prod_vendas</code>), com catálogos vinculados a workspaces (<i>workspace-catalog binding</i>) quando é preciso restringir. Dados para compartilhamento externo ficam em schemas ou catálogos próprios, entregues por shares.</li>
+    <li><b>Catálogo:</b> <code>CREATE CATALOG nome MANAGED LOCATION 'abfss://...'</code> define onde ficam os dados gerenciados (exige external location). <b>Schema:</b> <code>CREATE SCHEMA cat.sch</code>.</li>
+    <li><b>Volumes</b> governam <b>arquivos</b> (não tabulares), acessados por <code>/Volumes/&lt;cat&gt;/&lt;sch&gt;/&lt;vol&gt;/...</code>. Gerenciados ou externos.</li>
+    <li>A cadeia de acesso a storage: <b>storage credential</b> (access connector com managed identity) + caminho = <b>external location</b>.</li>
+  </ul>
+  <pre><code>CREATE CATALOG IF NOT EXISTS prod_vendas MANAGED LOCATION 'abfss://dados@conta.dfs.core.windows.net/prod_vendas';
+CREATE SCHEMA IF NOT EXISTS prod_vendas.bronze;
+CREATE VOLUME IF NOT EXISTS prod_vendas.bronze.landing;</code></pre>
+
+  <h2 id="d1-5">5. Tabelas, views e materialized views; DDL gerenciado e externo</h2>
+  <div class="tbl"><table>
+    <tr><th>Objeto</th><th>Característica</th></tr>
+    <tr><td>Tabela <b>gerenciada</b></td><td>Padrão recomendado. O Unity Catalog controla local e ciclo de vida; <code>DROP</code> remove os dados (<code>UNDROP</code> por tempo limitado). Recebe otimização preditiva (habilitada por padrão).</td></tr>
+    <tr><td>Tabela <b>externa</b></td><td><code>LOCATION</code> em uma external location. <code>DROP</code> remove só os metadados; os arquivos ficam.</td></tr>
+    <tr><td><b>View</b></td><td>Consulta salva, reexecutada a cada leitura. Serve para expor subconjunto de colunas.</td></tr>
+    <tr><td><b>Materialized view</b></td><td>Resultado pré-computado, atualizado por refresh (incremental quando possível).</td></tr>
+    <tr><td><b>Streaming table</b></td><td>Ingestão e transformação incrementais de dados append.</td></tr>
+  </table></div>
+  <pre><code>CREATE TABLE silver.clientes (id INT, nome STRING);
+CREATE TABLE silver.externa (id INT) LOCATION 'abfss://raw@conta.dfs.core.windows.net/externa';
+ALTER TABLE silver.clientes ADD COLUMNS (cidade STRING);
+COMMENT ON TABLE silver.clientes IS 'Cadastro de clientes';
+CREATE MATERIALIZED VIEW silver.mv_cidade AS SELECT cidade, count(*) AS total FROM silver.clientes GROUP BY cidade;
+UNDROP TABLE silver.clientes;</code></pre>
+
+  <h2 id="d1-6">6. Foreign catalogs e Genie One</h2>
+  <ul>
+    <li><b>Query federation (Lakehouse Federation):</b> consulta bancos externos sem copiar dados. Crie uma <code>CONNECTION</code> e depois um <b>foreign catalog</b>: <code>CREATE FOREIGN CATALOG x USING CONNECTION c OPTIONS (database 'db')</code>. É leitura, governada pelo Unity Catalog.</li>
+    <li><b>Genie One</b> (antigo Databricks One) é a interface simples para usuários de negócio fazerem perguntas em linguagem natural. Admins podem definir <b>instruções de workspace</b> que valem para todas as conversas. As respostas respeitam os privilégios, row filters e column masks do usuário.</li>
+    <li>Descrições de tabelas e colunas no Unity Catalog e as instruções dos Genie Agents melhoram a descoberta e a precisão das respostas.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Modo de acesso recomendado para compute compartilhado</td><td><b>Standard</b>; Dedicated só se o Standard não atende (ML, GPU)</td></tr>
+    <tr><td>Job agendado em cluster sempre ligado</td><td><b>Job compute</b> ou serverless</td></tr>
+    <tr><td>Multi-node escala a zero workers?</td><td><b>Não</b>; use single node</td></tr>
+    <tr><td>Onde guardar bibliotecas (DBR 13.3+ com UC)</td><td><b>Volumes</b>, nunca o DBFS</td></tr>
+    <tr><td><code>DROP</code> em tabela externa</td><td>Remove só os metadados; os arquivos ficam</td></tr>
+    <tr><td>Resultado pré-calculado e atualizado por refresh</td><td><b>Materialized view</b></td></tr>
+    <tr><td>Consultar banco externo sem copiar</td><td><code>CONNECTION</code> + <b>foreign catalog</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 15–20%</div>
+  <h1>Segurança e governança no Unity Catalog</h1>
+  <p class="lead">Privilégios, filtros de linha e máscaras de coluna, ABAC por tags, segredos e identidades, linhagem, retenção, auditoria e compartilhamento seguro com Delta Sharing.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Privilégios no Unity Catalog</h2>
+  <ul>
+    <li><b>Principals:</b> usuários, <b>service principals</b> e grupos (prefira grupos de conta). <code>GRANT</code> e <code>REVOKE</code> operam sobre securables.</li>
+    <li>Para ler uma tabela: <code>USE CATALOG</code> + <code>USE SCHEMA</code> + <code>SELECT</code>. Para gravar: <code>MODIFY</code>. Para volumes: <code>READ VOLUME</code> e <code>WRITE VOLUME</code>. Para criar objetos: <code>CREATE TABLE</code>, <code>CREATE SCHEMA</code> etc.</li>
+    <li><b>Herança:</b> um grant em catálogo ou schema vale para os objetos filhos, inclusive os futuros. <code>MANAGE</code> e a propriedade (owner) permitem administrar o objeto.</li>
+    <li>Automação roda como <b>service principal</b> com o mínimo de grants, nunca com conta pessoal.</li>
+  </ul>
+  <pre><code>GRANT USE CATALOG ON CATALOG prod TO analistas;
+GRANT USE SCHEMA, SELECT ON SCHEMA prod.vendas TO analistas;
+SHOW GRANTS ON TABLE prod.vendas.pedidos;
+REVOKE SELECT ON SCHEMA prod.vendas FROM analistas;</code></pre>
+
+  <h2 id="d2-2">2. Row filters, column masks e ABAC</h2>
+  <ul>
+    <li><b>Row filter:</b> função booleana ligada à tabela; linhas com falso ficam ocultas. <code>ALTER TABLE t SET ROW FILTER f ON (coluna)</code>.</li>
+    <li><b>Column mask:</b> função que devolve o valor original ou mascarado. <code>ALTER TABLE t ALTER COLUMN c SET MASK f</code>. Use <code>is_account_group_member('grupo')</code> para decidir por grupo.</li>
+    <li><b>Acesso por coluna:</b> o Unity Catalog não concede privilégio por coluna; use column mask ou uma view com as colunas permitidas.</li>
+    <li><b>ABAC:</b> as <b>governed tags</b> marcam tabelas e colunas, e uma <code>POLICY</code> no catálogo, schema ou tabela se aplica a tudo que tiver a tag. Cria-se com <code>MANAGE</code> no objeto e <code>EXECUTE</code> na UDF. Políticas também podem ser <code>GRANT</code> e <code>DENY</code> (algumas em Beta). A política usa <code>has_tag</code> e <code>has_tag_value</code>; até 6 <code>MATCH COLUMNS</code> em row filter e 3 em column mask.</li>
+  </ul>
+  <pre><code>ALTER TABLE vendas SET ROW FILTER f_regiao ON (regiao);
+ALTER TABLE vendas ALTER COLUMN cpf SET MASK m_cpf;
+
+CREATE POLICY mask_ssn ON SCHEMA prod.clientes
+  COLUMN MASK ssn_to_last_nr
+  TO us_analysts EXCEPT admins
+  FOR TABLES
+  MATCH COLUMNS has_tag_value('pii', 'ssn') AS ssn
+  ON COLUMN ssn
+  USING COLUMNS (4);</code></pre>
+
+  <h2 id="d2-3">3. Segredos, service principals e managed identities</h2>
+  <ul>
+    <li><b>Segredos:</b> secret scope do workspace (inclusive <b>Key Vault-backed</b>, em que o valor fica no Key Vault) ou segredos no Unity Catalog (<code>catalogo.schema.segredo</code>, geridos pela Databricks ou apoiados no Key Vault). Leitura: <code>dbutils.secrets.get(scope, key)</code>; a saída do notebook mostra <code>[REDACTED]</code>.</li>
+    <li><b>Service principal:</b> identidade de automação. Autenticação por <b>OAuth M2M</b> (client ID e secret). Dê a ele apenas os grants necessários e use como <i>run as</i> de jobs.</li>
+    <li><b>Managed identity:</b> um <i>access connector for Azure Databricks</i> (managed identity) vira uma <b>storage credential</b>; a identidade precisa de uma role de dados no storage (ex.: <code>Storage Blob Data Contributor</code>). Depois cria-se a <b>external location</b>. Também há <b>service credentials</b> para serviços como o Event Hubs.</li>
+  </ul>
+
+  <h2 id="d2-4">4. Metadados, linhagem e retenção</h2>
+  <ul>
+    <li><b>Descoberta:</b> <code>COMMENT ON TABLE</code>, <code>ALTER COLUMN ... COMMENT</code> e tags melhoram a busca. O Catalog Explorer pode sugerir descrições geradas por IA.</li>
+    <li><b>Linhagem:</b> aba <i>Lineage</i> do Catalog Explorer (tabelas e colunas, notebooks, jobs, dashboards) e system tables <code>system.access.table_lineage</code> e <code>column_lineage</code> (janela móvel de 395 dias). Colunas só têm linhagem se origem e destino forem referenciados por nome de tabela.</li>
+    <li><b>Retenção:</b> <code>VACUUM</code> remove arquivos antigos (padrão de 7 dias; propriedade <code>delta.deletedFileRetentionDuration</code>); o log de transações guarda 30 dias por padrão (<code>delta.logRetentionDuration</code>). Para exclusão física (privacidade): <code>DELETE</code>, depois <code>VACUUM</code> após a retenção.</li>
+  </ul>
+
+  <h2 id="d2-5">5. Auditoria</h2>
+  <ul>
+    <li><b>System table</b> <code>system.access.audit</code> (Public Preview): eventos do workspace e da conta, consultável por SQL.</li>
+    <li><b>Diagnostic settings do Azure Monitor</b> (plano Premium) enviam logs do workspace para Log Analytics, Storage ou Event Hubs. Não cobrem tudo e não trazem eventos de nível de conta.</li>
+    <li>Combine com <code>SHOW GRANTS</code> (estado atual) e linhagem para investigar acessos.</li>
+  </ul>
+  <pre><code>SELECT event_time, user_identity.email, service_name, action_name
+FROM system.access.audit
+WHERE event_date &gt;= current_date() - 7 ORDER BY event_time DESC;</code></pre>
+
+  <h2 id="d2-6">6. Delta Sharing (OpenSharing)</h2>
+  <ul>
+    <li>A documentação atual chama a plataforma de <b>OpenSharing</b>; o guia da prova ainda diz Delta Sharing.</li>
+    <li><b>Databricks-to-Databricks:</b> o recipient tem workspace com Unity Catalog em outro metastore; sem tokens. <b>Open sharing (Databricks-to-Open):</b> qualquer plataforma, via link de ativação e arquivo de credencial.</li>
+    <li>Fluxo: <code>CREATE SHARE</code>, <code>ALTER SHARE ... ADD TABLE</code>, <code>CREATE RECIPIENT</code>, <code>GRANT SELECT ON SHARE ... TO RECIPIENT</code>. O recipient só lê. Exige <code>CREATE SHARE</code> e <code>CREATE RECIPIENT</code> no metastore, e você precisa de permissão sobre os ativos compartilhados.</li>
+    <li>Estratégia segura: compartilhe só o necessário (views ou schemas dedicados), revogue quando acabar e audite.</li>
+  </ul>
+  <pre><code>CREATE SHARE s1;
+ALTER SHARE s1 ADD TABLE prod.vendas.pedidos;
+CREATE RECIPIENT parceiro;
+GRANT SELECT ON SHARE s1 TO RECIPIENT parceiro;</code></pre>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Só <code>SELECT</code> na tabela e dá erro</td><td>Faltam <code>USE CATALOG</code> e <code>USE SCHEMA</code></td></tr>
+    <tr><td>Ocultar linhas por região</td><td><b>Row filter</b>; para valores de coluna, <b>column mask</b></td></tr>
+    <tr><td>Mesma máscara em centenas de tabelas</td><td><b>ABAC</b> com governed tags e <code>CREATE POLICY</code></td></tr>
+    <tr><td>Chave primária e estrangeira do Unity Catalog</td><td>Informativas, <b>não impostas</b></td></tr>
+    <tr><td>Segredo sem cópia na Databricks</td><td>Key Vault-backed</td></tr>
+    <tr><td>Acesso ao ADLS sem segredo</td><td>Access connector (<b>managed identity</b>) em storage credential</td></tr>
+    <tr><td>Quem acessou a tabela?</td><td><code>system.access.audit</code></td></tr>
+    <tr><td>Parceiro sem Databricks</td><td>Open sharing com credencial</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 30–35%</div>
+  <h1>Preparar e processar dados</h1>
+  <p class="lead">Modelagem no Unity Catalog, ingestão em batch e streaming (Lakeflow Connect, COPY INTO, Auto Loader, Event Hubs, CDC), limpeza, transformação, carga e qualidade de dados.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Modelagem: formato, partição, SCD, clustering e tipo de tabela</h2>
+  <ul>
+    <li><b>Formato:</b> <b>Delta</b> é o padrão (ACID, time travel, <code>MERGE</code>). Parquet, CSV e JSON são formatos de entrega; Iceberg é suportado (tabelas Iceberg gerenciadas e leitura). Use CSV e JSON na entrada, Delta nas camadas de análise.</li>
+    <li><b>Carga:</b> batch para latência de horas; streaming para latência baixa. <code>trigger(availableNow=True)</code> entrega incremental com custo de batch.</li>
+    <li><b>Particionamento:</b> evite em tabelas pequenas (muitos arquivos pequenos) e em colunas de alta cardinalidade. Hoje a recomendação é <b>liquid clustering</b>.</li>
+    <li><b>Liquid clustering:</b> <code>CLUSTER BY (c1, c2)</code>, até 4 chaves, troca de chaves sem reescrever a tabela; não combina com partição nem <code>ZORDER</code>. <code>OPTIMIZE</code> clusteriza; existe liquid clustering <b>automático</b> (com otimização preditiva). Z-order: <code>OPTIMIZE t ZORDER BY (c)</code>.</li>
+    <li><b>SCD:</b> tipo 1 sobrescreve (sem histórico); tipo 2 guarda uma linha por versão com vigência (<code>__START_AT</code>/<code>__END_AT</code>). <b>Granularidade:</b> o que uma linha representa (item de pedido, pedido, dia). <b>Histórico temporal:</b> SCD2, time travel (<code>VERSION AS OF</code>, <code>TIMESTAMP AS OF</code>) e Change Data Feed.</li>
+    <li><b>Gerenciada vs externa:</b> gerenciada por padrão; externa quando os arquivos precisam viver fora do controle do catálogo.</li>
+  </ul>
+  <pre><code>CREATE TABLE prod.vendas.eventos (id BIGINT, dt DATE, cliente_id INT) CLUSTER BY (dt, cliente_id);
+ALTER TABLE prod.vendas.eventos CLUSTER BY (cliente_id);
+SELECT * FROM prod.vendas.eventos VERSION AS OF 12;</code></pre>
+
+  <h2 id="d3-2">2. Ingestão em batch: Lakeflow Connect, notebooks e SQL</h2>
+  <ul>
+    <li><b>Ferramenta:</b> <b>Lakeflow Connect</b> (conectores gerenciados e incrementais para SaaS e bancos), <b>notebooks</b> (lógica customizada, APIs) e <b>Azure Data Factory</b> (orquestração e cópia de muitas fontes).</li>
+    <li><code>CREATE TABLE ... AS SELECT</code> (CTAS) cria e popula; <code>CREATE OR REPLACE TABLE ... AS SELECT</code> troca conteúdo e schema de forma atômica, preservando o histórico Delta.</li>
+    <li><b>COPY INTO:</b> idempotente e retentável, pula arquivos já carregados; bom para milhares de arquivos. Para escala e descoberta contínua use Auto Loader.</li>
+    <li><code>read_files()</code> lê arquivos de um caminho em SQL.</li>
+  </ul>
+  <pre><code>COPY INTO bronze.pedidos FROM '/Volumes/prod/raw/pedidos'
+FILEFORMAT = CSV FORMAT_OPTIONS ('header' = 'true') COPY_OPTIONS ('mergeSchema' = 'true');
+CREATE OR REPLACE TABLE silver.resumo AS SELECT cliente_id, sum(valor) AS total FROM bronze.pedidos GROUP BY cliente_id;</code></pre>
+
+  <h2 id="d3-3">3. Auto Loader, Structured Streaming e Event Hubs</h2>
+  <ul>
+    <li><b>Auto Loader:</b> <code>format("cloudFiles")</code> com <code>cloudFiles.format</code> e <code>cloudFiles.schemaLocation</code> (inferência e evolução). Descobre só arquivos novos.</li>
+    <li><b>Evolução de schema</b> (<code>cloudFiles.schemaEvolutionMode</code>): <code>addNewColumns</code> (padrão sem schema: falha, atualiza o schema e retoma no restart), <code>rescue</code> (nunca evolui; dados extras em <code>_rescued_data</code>), <code>failOnNewColumns</code>, <code>none</code>. Com schema fornecido, o padrão é <code>none</code>.</li>
+    <li><b>Streaming:</b> <code>readStream</code>, <code>writeStream</code>, <code>checkpointLocation</code> (exactly-once com Delta), triggers <code>availableNow</code> e <code>processingTime</code>, <code>foreachBatch</code> para <code>MERGE</code> e <code>withWatermark</code> para estado.</li>
+    <li><b>Event Hubs:</b> endpoint compatível com Kafka, <code>kafka.bootstrap.servers=&lt;ns&gt;.servicebus.windows.net:9093</code>, <code>subscribe</code> = nome do event hub, <code>SASL_SSL</code>. Autenticação por OAuth com Entra ID (segredo em secret scope) ou, no DBR 16.1 ou superior, <b>service credential</b> do Unity Catalog (<code>databricks.serviceCredential</code>), recomendada em compute compartilhado e serverless.</li>
+  </ul>
+  <pre><code>df = (spark.readStream.format("cloudFiles")
+      .option("cloudFiles.format", "json")
+      .option("cloudFiles.schemaLocation", "/Volumes/prod/ctl/schemas/ev")
+      .load("/Volumes/prod/raw/ev"))
+(df.writeStream.option("checkpointLocation", "/Volumes/prod/ctl/chk/ev")
+   .trigger(availableNow=True).toTable("prod.bronze.ev"))</code></pre>
+
+  <h2 id="d3-4">4. CDC e pipelines declarativos (Lakeflow Spark Declarative Pipelines)</h2>
+  <ul>
+    <li><b>Delta Change Data Feed:</b> <code>delta.enableChangeDataFeed = true</code>; leitura com <code>readChangeFeed</code> e <code>startingVersion</code>; colunas <code>_change_type</code> (<code>insert</code>, <code>update_preimage</code>, <code>update_postimage</code>, <code>delete</code>), <code>_commit_version</code> e <code>_commit_timestamp</code>.</li>
+    <li><b>Pipelines declarativos:</b> módulo Python <code>pyspark.pipelines</code> (<code>from pyspark import pipelines as dp</code>, antes <code>dlt</code>); datasets <code>@dp.table</code> (streaming table), <code>@dp.materialized_view</code>; SQL <code>CREATE OR REFRESH STREAMING TABLE</code> e <code>CREATE MATERIALIZED VIEW</code>. Requer plano Premium.</li>
+    <li><b>AUTO CDC</b> (antes <code>apply_changes</code>): <code>dp.create_auto_cdc_flow(target, source, keys, sequence_by, apply_as_deletes, stored_as_scd_type)</code> ou <code>CREATE FLOW ... AS AUTO CDC INTO ... KEYS ... SEQUENCE BY ... STORED AS SCD TYPE 1 | 2</code>. O alvo é declarado antes; em SCD2 ele inclui <code>__START_AT</code> e <code>__END_AT</code>. Eventos fora de ordem são tratados pela coluna de sequência.</li>
+    <li>Streaming table: ingestão incremental de dados que só crescem. Materialized view: agregações que podem mudar.</li>
+  </ul>
+  <pre><code>CREATE OR REFRESH STREAMING TABLE bronze AS SELECT * FROM STREAM read_files('/Volumes/prod/raw/cdc', format =&gt; 'json');
+CREATE OR REFRESH STREAMING TABLE clientes;
+CREATE FLOW f AS AUTO CDC INTO clientes FROM STREAM(bronze)
+  KEYS (id) APPLY AS DELETE WHEN op = 'DELETE' SEQUENCE BY seq
+  COLUMNS * EXCEPT (op, seq) STORED AS SCD TYPE 2;</code></pre>
+
+  <h2 id="d3-5">5. Limpar e transformar</h2>
+  <ul>
+    <li><b>Perfil dos dados:</b> <code>df.summary()</code>, <code>dbutils.data.summarize(df)</code> e a aba Data Profile dos resultados.</li>
+    <li><b>Tipos:</b> <code>DECIMAL(p,s)</code> para dinheiro, <code>DATE</code> e <code>TIMESTAMP</code> para datas, nunca <code>DOUBLE</code> para valores monetários.</li>
+    <li><b>Duplicados:</b> <code>dropDuplicates([chaves])</code> ou <code>ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ... DESC)</code> com <code>QUALIFY</code>. <b>Nulos:</b> <code>COUNT(col)</code> ignora nulos, <code>COUNT(*)</code> não; <code>coalesce</code>, <code>fillna</code>, <code>dropna</code>.</li>
+    <li><b>Filtrar e agregar:</b> <code>WHERE</code> (antes) e <code>HAVING</code> (depois da agregação).</li>
+    <li><b>Joins e conjuntos:</b> <code>INNER</code>, <code>LEFT</code>, <code>LEFT ANTI</code> (sem correspondência), <code>LEFT SEMI</code>; <code>UNION</code> (remove duplicatas), <code>UNION ALL</code>, <code>INTERSECT</code>, <code>EXCEPT</code>; <code>unionByName</code> alinha por nome.</li>
+    <li><b>Formato:</b> <code>PIVOT</code> (linhas para colunas), <code>UNPIVOT</code> ou <code>stack</code> (colunas para linhas); desnormalizar é juntar dimensões à fato.</li>
+  </ul>
+
+  <h2 id="d3-6">6. Carga, constraints e schema enforcement</h2>
+  <ul>
+    <li><b>Carga:</b> <code>INSERT INTO</code> / <code>mode("append")</code> acrescenta; <code>INSERT OVERWRITE</code> / <code>mode("overwrite")</code> substitui; <code>MERGE INTO</code> faz upsert (<code>WHEN MATCHED</code>, <code>WHEN NOT MATCHED</code>, <code>WHEN NOT MATCHED BY SOURCE</code>). No <code>MERGE</code>, cada linha de destino só pode casar com uma linha de origem: deduplique a origem.</li>
+    <li><b>Constraints:</b> <code>NOT NULL</code> e <code>CHECK</code> são impostas na gravação; <code>PRIMARY KEY</code> e <code>FOREIGN KEY</code> são informativas. Validações de cardinalidade (unicidade) e faixa viram <code>CHECK</code>, consultas de verificação ou expectations.</li>
+    <li><b>Schema enforcement:</b> o Delta rejeita colunas ou tipos diferentes. Evolua com <code>mergeSchema</code> (acrescenta colunas), <code>ALTER TABLE ADD COLUMNS</code> ou <code>overwriteSchema</code> (com sobrescrita total). No Auto Loader, o drift é tratado por <code>schemaEvolutionMode</code> e <code>_rescued_data</code>.</li>
+  </ul>
+  <pre><code>MERGE INTO silver.clientes t USING atualizacoes s ON t.id = s.id
+WHEN MATCHED THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *;
+ALTER TABLE silver.pedidos ALTER COLUMN pedido_id SET NOT NULL;
+ALTER TABLE silver.pedidos ADD CONSTRAINT qtd_positiva CHECK (quantidade &gt; 0);</code></pre>
+
+  <h2 id="d3-7">7. Expectations nos pipelines declarativos</h2>
+  <div class="tbl"><table>
+    <tr><th>Ação</th><th>Python</th><th>SQL</th><th>Efeito</th></tr>
+    <tr><td>Reter (padrão)</td><td><code>@dp.expect</code></td><td><code>EXPECT (cond)</code></td><td>Mantém o registro e conta violações</td></tr>
+    <tr><td>Descartar</td><td><code>@dp.expect_or_drop</code></td><td><code>ON VIOLATION DROP ROW</code></td><td>Remove o registro; contagem nas métricas</td></tr>
+    <tr><td>Falhar</td><td><code>@dp.expect_or_fail</code></td><td><code>ON VIOLATION FAIL UPDATE</code></td><td>Interrompe a atualização com rollback</td></tr>
+  </table></div>
+  <ul>
+    <li>Grupos: <code>expect_all</code>, <code>expect_all_or_drop</code>, <code>expect_all_or_fail</code> (dicionário nome para condição).</li>
+    <li>A condição é SQL booleano: sem funções Python, chamadas externas ou subconsultas em outras tabelas. O nome é único por dataset.</li>
+    <li>Métricas na UI do pipeline e no <b>event log</b>; com <code>FAIL UPDATE</code> não há métricas da falha. Valem para streaming tables, materialized views e views.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Substituir partição e Z-order</td><td><b>Liquid clustering</b> (<code>CLUSTER BY</code>, até 4 chaves)</td></tr>
+    <tr><td>Rodar <code>COPY INTO</code> duas vezes</td><td>Não duplica (idempotente)</td></tr>
+    <tr><td>Auto Loader com coluna nova (<code>addNewColumns</code>)</td><td>Falha uma vez, atualiza o schema e segue no restart</td></tr>
+    <tr><td>Não falhar nem evoluir, guardar o resto</td><td><code>rescue</code> e <code>_rescued_data</code></td></tr>
+    <tr><td>Event Hubs por Kafka</td><td>Porta <b>9093</b>, <code>subscribe</code> = event hub, <code>SASL_SSL</code></td></tr>
+    <tr><td><code>MERGE</code> com chave duplicada na origem</td><td>Erro: deduplicar antes</td></tr>
+    <tr><td>Filtro sobre agregado</td><td><code>HAVING</code></td></tr>
+    <tr><td>Clientes sem pedido</td><td><code>LEFT ANTI JOIN</code></td></tr>
+    <tr><td>Rejeitar na gravação</td><td><code>NOT NULL</code> e <code>CHECK</code> (PK e FK não impõem)</td></tr>
+    <tr><td>Descartar registros inválidos num pipeline</td><td><code>expect_or_drop</code> / <code>DROP ROW</code></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section data-view="d4" class="col" hidden>
+  <div class="eyebrow">Domínio 4 · 30–35%</div>
+  <h1>Implantar e manter pipelines e workloads</h1>
+  <p class="lead">Desenho de pipelines, Lakeflow Jobs, ciclo de desenvolvimento com Git, testes e bundles, e monitoramento, troubleshooting e otimização de Spark, Delta e custos.</p>
+  <div class="bm" data-d="d4"></div>
+
+  <h2 id="d4-1">1. Desenhar pipelines: notebook ou pipeline declarativo</h2>
+  <ul>
+    <li><b>Ordem de operações:</b> bronze, silver, gold; cada etapa depende da anterior. Em jobs isso é <code>depends_on</code>; em pipelines declarativos a ordem sai das dependências entre datasets.</li>
+    <li><b>Pipeline declarativo:</b> transformações declarativas, expectations, AUTO CDC, gestão de checkpoints e retries automáticos. <b>Notebook:</b> lógica imperativa, chamadas externas, efeitos colaterais, decisões em Python. Dentro de um dataset declarativo não use <code>collect()</code>, <code>count()</code>, <code>save()</code> nem gravações.</li>
+    <li><b>Execução do pipeline:</b> <i>triggered</i> (processa e para, bom para latência de horas) ou <i>continuous</i>. Atualizações iniciadas por Jobs, API ou em pipelines contínuos têm retry e restart automáticos; o Run now da interface é orientado à depuração e não faz retry.</li>
+    <li><b>Tratamento de erro:</b> relance a exceção para a tarefa falhar (engolir o erro deixa o job verde com dado incompleto); retries com intervalo; <code>Run if</code> (<code>All succeeded</code>, <code>At least one succeeded</code>, <code>None failed</code>, <code>All done</code>, <code>At least one failed</code>, <code>All failed</code>); tarefa <code>If/else</code> e <i>task values</i> (<code>dbutils.jobs.taskValues</code>).</li>
+    <li><b>Precedência em notebooks:</b> prefira tarefas separadas com dependências a uma cadeia de <code>dbutils.notebook.run</code>: cada etapa fica visível e reexecutável.</li>
+  </ul>
+  <pre><code>from pyspark import pipelines as dp
+
+@dp.table
+@dp.expect_or_drop("preco_ok", "preco &gt;= 0")
+def pedidos_silver():
+    return spark.readStream.table("bronze_pedidos")</code></pre>
+
+  <h2 id="d4-2">2. Lakeflow Jobs: triggers, agenda, alertas e restart</h2>
+  <ul>
+    <li><b>Job:</b> tarefas (notebook, script, SQL, pipeline, dbt, JAR, run job, if/else, for each), compute, dependências, parâmetros, concorrência máxima.</li>
+    <li><b>Triggers:</b> <b>Scheduled</b> (Quartz cron com fuso, ex.: <code>0 30 2 * * ?</code>), <b>Table update</b>, <b>File arrival</b> (volume ou external location do Unity Catalog), <b>Continuous</b>, e Model update e Job completion (Beta); ou manual e API. Por padrão só uma execução do job fica ativa.</li>
+    <li><b>Alertas:</b> notificações por e-mail, Slack, Teams e webhooks para início, sucesso, falha, duração acima do limiar e backlog de streaming.</li>
+    <li><b>Restart automático:</b> <b>retries</b> por tarefa (padrão: sem retry; se houver timeout, ele vale por tentativa); jobs contínuos reiniciam com backoff exponencial; serverless auto-otimiza retries.</li>
+  </ul>
+  <pre><code>databricks jobs create --json '{"name":"etl","tasks":[
+ {"task_key":"bronze","notebook_task":{"notebook_path":"/Workspace/proj/bronze"}},
+ {"task_key":"silver","depends_on":[{"task_key":"bronze"}],"max_retries":2,"min_retry_interval_millis":60000,
+  "notebook_task":{"notebook_path":"/Workspace/proj/silver"}}],
+ "schedule":{"quartz_cron_expression":"0 30 2 * * ?","timezone_id":"America/Sao_Paulo"}}'</code></pre>
+
+  <h2 id="d4-3">3. Git, branches, PRs e testes</h2>
+  <ul>
+    <li><b>Git folders:</b> branch de feature a partir da principal, trabalho em Git folder pessoal, commit e push, <b>pull request</b> e revisão, merge. Conflitos: resolva escolhendo ou combinando as mudanças e faça commit; nunca force o push. Produção roda código versionado e promovido.</li>
+    <li><b>Estratégia de testes:</b> <b>unitários</b> (funções puras com DataFrames pequenos, rápidos, em CI), <b>integração</b> (componentes juntos em dev), <b>end-to-end</b> (pipeline completo em staging com dados de amostra) e <b>UAT</b> (aceite por usuários de negócio).</li>
+    <li>Mantenha a lógica de negócio em funções testáveis, separada da orquestração.</li>
+  </ul>
+
+  <h2 id="d4-4">4. Declarative Automation Bundles e Databricks CLI</h2>
+  <ul>
+    <li>Antigos <b>Databricks Asset Bundles</b>: projeto como código em YAML (<code>databricks.yml</code>) com <code>bundle</code>, <code>variables</code>, <code>resources</code> (jobs, pipelines, dashboards...) e <code>targets</code> (dev, prod). Exigem Databricks CLI 0.218.0 ou superior.</li>
+    <li><code>databricks bundle init</code>, <code>validate</code>, <code>deploy -t &lt;target&gt;</code>, <code>run -t &lt;target&gt; &lt;recurso&gt;</code>, <code>destroy</code>. A identidade do bundle é nome, target e quem implanta.</li>
+    <li><b>Modo development:</b> prefixo <code>[dev usuário]</code> e schedules e triggers pausados. <b>Modo production:</b> validações mais estritas.</li>
+    <li><b>CI/CD:</b> autenticação com service principal por OAuth M2M (<code>DATABRICKS_HOST</code>, <code>DATABRICKS_CLIENT_ID</code>, <code>DATABRICKS_CLIENT_SECRET</code>).</li>
+    <li><b>REST APIs:</b> sem a CLI, é possível criar e atualizar os mesmos recursos pelas APIs (Jobs, Pipelines, Workspace), por exemplo <code>POST /api/2.2/jobs/create</code>.</li>
+  </ul>
+  <pre><code>bundle:
+  name: dp750_etl
+targets:
+  dev:
+    mode: development
+    default: true
+resources:
+  jobs:
+    etl_diario:
+      name: etl_diario
+      tasks:
+        - task_key: resumo
+          notebook_task:
+            notebook_path: ./src/resumo.py</code></pre>
+
+  <h2 id="d4-5">5. Custo, falhas de jobs e consumo</h2>
+  <ul>
+    <li><b>Custo:</b> system table <code>system.billing.usage</code> (DBUs por SKU, job, cluster, tags). Reduza com job compute ou serverless no lugar de all-purpose ligado, auto-termination, autoscaling, dimensionamento correto e pools.</li>
+    <li><b>Repair run:</b> reexecuta só as tarefas que falharam ou foram puladas e as dependentes, mesmo com outras ainda rodando. Só em jobs com <b>2 ou mais tarefas</b>; em tarefa única, <b>Run now</b>. A tarefa recomeça do início, então precisa ser idempotente. O grafo de tarefas não pode mudar entre a execução e o repair.</li>
+    <li><b>Restart, stop e cancel:</b> pipelines têm atualização normal e <i>full refresh</i>; jobs têm cancelar run, repair e Run now.</li>
+  </ul>
+
+  <h2 id="d4-6">6. Troubleshooting de Spark: DAG, Spark UI e query profile</h2>
+  <div class="tbl"><table>
+    <tr><th>Sintoma</th><th>Onde ver</th><th>Correção comum</th></tr>
+    <tr><td><b>Skew</b>: uma tarefa muito mais lenta e com muito mais dados</td><td>Spark UI, Stages: máximo vs mediana das tarefas</td><td>AQE (skew join), salting, broadcast, melhorar a chave</td></tr>
+    <tr><td><b>Spill</b>: Spill (memory/disk) alto</td><td>Spark UI, Stages</td><td>Mais partições de shuffle, mais memória por tarefa, filtrar antes do shuffle</td></tr>
+    <tr><td><b>Shuffle</b> enorme em join com tabela pequena</td><td>DAG e <code>explain()</code></td><td><b>Broadcast join</b> (<code>broadcast(dim)</code>)</td></tr>
+    <tr><td>DataFrame caro reutilizado</td><td>Tempo repetido nas ações</td><td><code>cache()</code> / <code>persist()</code> e <code>unpersist()</code></td></tr>
+    <tr><td>SQL lento em warehouse</td><td><b>Query profile</b>: tempo e linhas por operador</td><td>Reescrever, filtrar cedo, clusterizar</td></tr>
+  </table></div>
+  <ul>
+    <li>Siga o Spark UI pela linha do tempo de jobs, o stage mais longo e a busca por skew ou spill. Serverless não tem Spark UI; use o query profile.</li>
+    <li>Reinício do cluster resolve problemas de memória do driver só como paliativo: ache o gargalo.</li>
+  </ul>
+
+  <h2 id="d4-7">7. Otimizar Delta, log streaming e alertas</h2>
+  <ul>
+    <li><b>OPTIMIZE:</b> compacta arquivos pequenos (e aplica o clustering). Em tabelas gerenciadas do Unity Catalog, a <b>otimização preditiva</b> (padrão) executa manutenção automática.</li>
+    <li><b>VACUUM:</b> remove arquivos não referenciados após a retenção (padrão 7 dias, <code>RETAIN 168 HOURS</code>); não use menos que 7 dias. Depois dele, o time travel além do limite se perde. <code>DRY RUN</code> lista o que seria removido.</li>
+    <li><b>Log streaming:</b> diagnostic settings do recurso Azure Databricks (Premium) enviam logs ao <b>Log Analytics</b>; consulte com KQL. Eventos de conta e alguns serviços ficam só em <code>system.access.audit</code>.</li>
+    <li><b>Alertas no Azure Monitor:</b> <i>log search alert rule</i> sobre consulta KQL, com <b>action group</b> (e-mail, SMS, webhook). Complementa as notificações nativas dos jobs.</li>
+  </ul>
+  <pre><code>OPTIMIZE prod.vendas.eventos;
+VACUUM prod.vendas.eventos DRY RUN;
+VACUUM prod.vendas.eventos RETAIN 168 HOURS;
+DESCRIBE DETAIL prod.vendas.eventos;</code></pre>
+
+  <h2 id="d4-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Tarefa que sempre roda ao final</td><td><code>Run if</code> <b>All done</b></td></tr>
+    <tr><td>Notebook com <code>try/except</code> que engole o erro</td><td>Job verde com dado faltando: <b>relançar</b> a exceção</td></tr>
+    <tr><td>Disparar quando chegam arquivos / tabela muda</td><td><b>File arrival</b> / <b>Table update</b></td></tr>
+    <tr><td>Cron do Jobs</td><td>Quartz com segundos e fuso</td></tr>
+    <tr><td>Repair run em job de uma tarefa</td><td>Não existe: <b>Run now</b></td></tr>
+    <tr><td>Asset Bundles</td><td>Hoje <b>Declarative Automation Bundles</b></td></tr>
+    <tr><td>Modo development do bundle</td><td>Prefixo <code>[dev ...]</code> e agenda <b>pausada</b></td></tr>
+    <tr><td>Uma tarefa muito mais lenta que a mediana</td><td><b>Skew</b></td></tr>
+    <tr><td>Muitos arquivos pequenos</td><td><code>OPTIMIZE</code>; <code>VACUUM</code> não compacta</td></tr>
+    <tr><td>Retenção mínima segura do VACUUM</td><td><b>7 dias</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d4"></button><span class="spacer"></span><button data-quiz="d4">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Ambiente Databricks</option><option value="2">2 · Segurança e governança</option><option value="3" selected>3 · Preparar e processar dados</option><option value="4">4 · Pipelines e workloads</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer em um workspace Azure Databricks de estudo</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema da prova, com SQL, PySpark e a Databricks CLI. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-dp750</code>; encerre os clusters ao fim de cada dia</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo, nunca a da empresa, e nenhum dado real. O trial do Azure Databricks (Premium, 14 dias) cobre DBUs; clusters clássicos, storage e Log Analytics geram custo Azure enquanto existirem. Prefira <b>serverless</b>, use <b>auto-termination</b> de poucos minutos e, no fim, apague o catálogo (<code>DROP CATALOG dev_dp750 CASCADE</code>), os shares e o grupo de recursos: <code>az group delete -n rg-dp750 --yes --no-wait</code>.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Ambiente</button>
+    <button class="chipbtn" data-lf="d2">2 · Segurança</button>
+    <button class="chipbtn" data-lf="d3">3 · Dados</button>
+    <button class="chipbtn" data-lf="d4">4 · Pipelines</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">A leitura de referência é a documentação do Azure Databricks no Microsoft Learn (e do Azure Monitor para os logs). Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e nomes novos da Databricks</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O DP-750 (Implementing Data Engineering Solutions Using Azure Databricks) leva à certificação <b>Microsoft Certified: Azure Databricks Data Engineer Associate</b>. O foco é preparar, processar, implantar e manter pipelines no Azure Databricks com governança do Unity Catalog.</p>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Público:</b> expertise em integrar e modelar dados, construir e implantar pipelines otimizados e solucionar problemas em Azure Databricks, com qualidade e governança no Unity Catalog; ingere e transforma com <b>SQL e Python</b>, conhece Git e, de forma familiar, Microsoft Entra, Azure Data Factory e Azure Monitor.</li>
+    <li><b>Domínios e pesos:</b> ambiente Azure Databricks (15–20%), segurança e governança do Unity Catalog (15–20%), preparar e processar dados (30–35%), implantar e manter pipelines e workloads (30–35%).</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; preview só se for muito usado.</li>
+    <li><b>Idioma:</b> se a prova não estiver no seu idioma, dá para pedir <b>30 minutos extras</b>. Versões traduzidas chegam cerca de oito semanas depois de cada atualização em inglês.</li>
+    <li><b>Practice assessment</b> oficial no AI Skills Navigator (<code>aka.ms/DP750-PA</code>) e sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li><b>Renovação:</b> associate expira em 1 ano; renova com avaliação online gratuita no Microsoft Learn.</li>
+    <li><b>Versão do guia:</b> a página traz as skills "as of" 14 de janeiro de 2027, com mudança mínima em duas áreas (criar e organizar objetos no Unity Catalog, e modelagem de dados) em relação à versão anterior.</li>
+  </ul>
+  <h2>Nomes que a Databricks mudou</h2>
+  <div class="tbl"><table>
+    <tr><th>Nome antigo (ainda comum)</th><th>Nome atual na documentação</th></tr>
+    <tr><td>Delta Live Tables, DLT, <code>import dlt</code></td><td><b>Lakeflow Spark Declarative Pipelines</b>, <code>from pyspark import pipelines as dp</code></td></tr>
+    <tr><td><code>apply_changes</code></td><td><code>create_auto_cdc_flow</code> / <code>AUTO CDC INTO</code></td></tr>
+    <tr><td>Databricks Workflows, Jobs</td><td><b>Lakeflow Jobs</b></td></tr>
+    <tr><td>Databricks Asset Bundles (DABs)</td><td><b>Declarative Automation Bundles</b></td></tr>
+    <tr><td>Databricks One</td><td><b>Genie One</b></td></tr>
+    <tr><td>Delta Sharing</td><td>Documentado como <b>OpenSharing</b> (protocolos Databricks-to-Databricks e Databricks-to-Open)</td></tr>
+    <tr><td>Repos</td><td><b>Git folders</b></td></tr>
+    <tr><td>Shared / single user (modos de acesso)</td><td><b>Standard</b> / <b>Dedicated</b></td></tr>
+  </table></div>
+  <div class="note"><b>Atenção:</b> o guia lista "Lakeflow Spark Declarative Pipelines", "Declarative Automation Bundles" e "Genie One" com os nomes novos, mas ainda fala em "Delta Sharing". Reconheça os dois nomes.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra sintaxe de SQL, PySpark e CLI.</li>
+    <li>Faça o practice assessment oficial no dia 10 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-750" target="_blank" rel="noopener">Guia oficial de estudo do DP-750 (Microsoft Learn, atualizado em 15/dez/2026)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/azure/databricks/" target="_blank" rel="noopener">Documentação do Azure Databricks (Microsoft Learn)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem estuda por material antigo de Databricks.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Compute para job agendado</td><td><b>Job compute</b> ou serverless; runtime <b>LTS</b></td></tr>
+    <tr><td>Modo de acesso recomendado</td><td><b>Standard</b>; Dedicated para ML e GPU</td></tr>
+    <tr><td>Bibliotecas no DBR 13.3+ com Unity Catalog</td><td><b>Volumes</b> (<code>READ VOLUME</code>)</td></tr>
+    <tr><td>Catálogo com armazenamento próprio</td><td><code>CREATE CATALOG ... MANAGED LOCATION</code></td></tr>
+    <tr><td>Consultar banco externo sem copiar</td><td><code>CONNECTION</code> + <b>foreign catalog</b></td></tr>
+    <tr><td>Ler tabela: privilégios</td><td><code>USE CATALOG</code> + <code>USE SCHEMA</code> + <code>SELECT</code></td></tr>
+    <tr><td>Máscara em colunas com tag, em muitas tabelas</td><td><b>ABAC</b>: <code>CREATE POLICY</code> + governed tags</td></tr>
+    <tr><td>Acesso a storage sem segredo</td><td>Access connector (managed identity) + storage credential</td></tr>
+    <tr><td>Auditoria por SQL</td><td><code>system.access.audit</code></td></tr>
+    <tr><td>Substitui partição e Z-order</td><td><b>Liquid clustering</b></td></tr>
+    <tr><td>Carga incremental barata</td><td>Auto Loader com <code>availableNow</code></td></tr>
+    <tr><td>Evolução de schema padrão do Auto Loader</td><td><code>addNewColumns</code>: falha, atualiza e retoma no restart</td></tr>
+    <tr><td>Event Hubs como Kafka</td><td>Porta <b>9093</b>, <code>SASL_SSL</code></td></tr>
+    <tr><td>Histórico SCD tipo 2</td><td><code>AUTO CDC ... STORED AS SCD TYPE 2</code></td></tr>
+    <tr><td>Ação das expectations</td><td>Reter (padrão), <code>DROP ROW</code>, <code>FAIL UPDATE</code></td></tr>
+    <tr><td>Constraints impostas</td><td><code>NOT NULL</code> e <code>CHECK</code> (PK e FK não)</td></tr>
+    <tr><td>Disparo por chegada de arquivo</td><td>Trigger <b>File arrival</b></td></tr>
+    <tr><td>Repair run</td><td>Só em jobs com 2+ tarefas</td></tr>
+    <tr><td>Skew</td><td>Máximo muito acima da mediana: AQE, salting, broadcast</td></tr>
+    <tr><td>Arquivos pequenos</td><td><code>OPTIMIZE</code>; <code>VACUUM</code> padrão 7 dias</td></tr>
+    <tr><td>Logs no Log Analytics</td><td>Diagnostic settings (Premium) + alerta KQL</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>computação sem servidor</td><td>serverless compute</td></tr>
+    <tr><td>modo de acesso</td><td>access mode</td></tr>
+    <tr><td>filtro de linha, máscara de coluna</td><td>row filter, column mask</td></tr>
+    <tr><td>controle de acesso baseado em atributo</td><td>attribute-based access control (ABAC)</td></tr>
+    <tr><td>linhagem de dados</td><td>data lineage</td></tr>
+    <tr><td>dimensão que muda lentamente</td><td>slowly changing dimension (SCD)</td></tr>
+    <tr><td>feed de dados de alteração</td><td>Change Data Feed</td></tr>
+    <tr><td>expectativas do pipeline</td><td>pipeline expectations</td></tr>
+    <tr><td>reparar execução</td><td>repair run</td></tr>
+    <tr><td>pacotes de automação declarativa</td><td>Declarative Automation Bundles</td></tr>
+    <tr><td>otimização preditiva</td><td>predictive optimization</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>7 dias</b></td><td>Retenção padrão do <code>VACUUM</code> (168 horas); mínimo recomendado</td></tr>
+    <tr><td class="num"><b>30 dias</b></td><td>Retenção padrão do log de transações; exclusão automática de compute terminado e não fixado</td></tr>
+    <tr><td class="num"><b>4</b></td><td>Máximo de chaves de liquid clustering</td></tr>
+    <tr><td class="num"><b>9093</b></td><td>Porta do endpoint Kafka do Event Hubs</td></tr>
+    <tr><td class="num"><b>395 dias</b></td><td>Janela móvel das system tables de linhagem</td></tr>
+    <tr><td class="num"><b>6 / 3</b></td><td>Máximo de <code>MATCH COLUMNS</code> em row filter / column mask do ABAC</td></tr>
+    <tr><td class="num"><b>0.218.0</b></td><td>Versão mínima da CLI para bundles</td></tr>
+    <tr><td class="num"><b>14 dias</b></td><td>Duração do trial Premium do Azure Databricks</td></tr>
+    <tr><td class="num"><b>9.1 LTS</b></td><td>Runtime a partir do qual o Photon vem habilitado por padrão</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: no máximo 90 segundos por questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>sem senha</i> → managed identity ou service principal; <i>incremental de arquivos</i> → Auto Loader; <i>histórico de mudanças</i> → SCD tipo 2; <i>regra em muitas tabelas</i> → ABAC; <i>só as tarefas que falharam</i> → repair run; <i>uma tarefa lenta</i> → skew.</li>
+    <li>Em código, confira sintaxe: <code>CLUSTER BY</code> depois do nome da tabela, <code>ON VIOLATION DROP ROW</code>, <code>checkpointLocation</code>, <code>cloudFiles.schemaLocation</code>.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
