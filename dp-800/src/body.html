@@ -1,0 +1,567 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">DP-800</span><span class="sub">SQL AI Developer Associate · 3 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Projetar e desenvolver<span class="done" data-done="d1"></span></span><span class="pct">35–40%</span><span class="wbar"><i style="left:87.5%;width:12.5%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Proteger, otimizar e implantar<span class="done" data-done="d2"></span></span><span class="pct">35–40%</span><span class="wbar"><i style="left:87.5%;width:12.5%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Recursos de IA<span class="done" data-done="d3"></span></span><span class="pct">25–30%</span><span class="wbar"><i style="left:62.5%;width:12.5%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–40% do exame. Conteúdo baseado no guia oficial do DP-800 (skills measured as of 14/jan/2027, página atualizada em 15/dez/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-800" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: SQL AI Developer Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O DP-800 (Developing AI-Enabled Database Solutions) cobra T-SQL moderno, segurança, desempenho, CI/CD com SQL database projects, Data API builder e, por fim, IA dentro do banco: modelos externos, embeddings, tipo <code>vector</code>, busca híbrida e RAG. Os domínios 1 e 2 pesam 35–40% cada, então ocupam seis dos dez dias. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>3</b><span>domínios; projeto e segurança pesam mais</span></div>
+    <div class="fact"><b>T-SQL</b><span>linguagem dos trechos; também JSON de DAB e YAML</span></div>
+    <div class="fact"><b>120 min</b><span>tempo informado na página da certificação</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>O guia traz a data <b>14/jan/2027</b>, uma versão <b>futura</b> em relação a dez/2026, e a página da certificação diz que a prova em inglês será atualizada nessa data. Estude pelo guia atual e <b>confira a data antes de agendar</b>. Vários recursos cobrados são novos e mudam de status: o tipo e o índice <code>vector</code> são GA no Azure SQL Database e <i>preview</i> no SQL Server 2025, e o CES está em <i>preview</i>. Veja <a href="#relatos" style="color:var(--accent)">Sobre a prova</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 35–40%</div>
+  <h1>Projetar e desenvolver soluções de banco de dados</h1>
+  <p class="lead">Escolher o tipo de tabela e os tipos de dados certos, escrever objetos programáveis, dominar o T-SQL moderno (JSON, expressões regulares, similaridade de texto, janelas, grafos) e usar ferramentas de IA como o GitHub Copilot e servidores MCP com segurança.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Tabelas, tipos de dados e tabelas especializadas</h2>
+  <ul>
+    <li><b>Tipos:</b> use <code>decimal</code> para dinheiro, <code>datetime2</code> ou <code>datetimeoffset</code> (este guarda o fuso) em vez de <code>datetime</code>, <code>nvarchar</code> para texto Unicode, <code>uniqueidentifier</code> com <code>NEWSEQUENTIALID()</code> quando precisar de GUID em chave clusterizada. <code>timestamp</code> é <code>rowversion</code>, um contador binário, não uma data.</li>
+    <li><b>Constraints:</b> <code>PRIMARY KEY</code>, <code>UNIQUE</code> (aceita um único NULL), <code>CHECK</code>, <code>DEFAULT</code>, <code>FOREIGN KEY</code> com <code>ON DELETE CASCADE</code>. Para unicidade ignorando NULLs, use <b>índice único filtrado</b> (<code>WHERE col IS NOT NULL</code>).</li>
+    <li><b>SEQUENCE:</b> objeto independente (<code>NEXT VALUE FOR</code>), pode ser compartilhado por tabelas e consultado antes do insert. <code>IDENTITY</code> pertence a uma tabela.</li>
+    <li><b>Columnstore:</b> clusterizado para análise e agregação sobre muitas linhas (compressão e modo batch); B-tree para busca pontual e OLTP.</li>
+    <li><b>Particionamento:</b> função e esquema de partição por faixa (data). <code>SWITCH</code> e <code>TRUNCATE</code> de partição removem dados antigos com pouco log. Índices <b>vetoriais</b> não podem ser particionados.</li>
+    <li><b>Colunas JSON:</b> tipo nativo <code>json</code> (GA no SQL Server 2025 e no Azure SQL Database) e <code>CREATE JSON INDEX</code> (exige chave primária clusterizada; os caminhos do <code>FOR</code> não podem se sobrepor; serve a <code>JSON_CONTAINS</code>).</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Tabela</th><th>Quando usar</th><th>Detalhe que cai na prova</th></tr>
+    <tr><td><b>In-memory</b> (<code>MEMORY_OPTIMIZED = ON</code>)</td><td>Alta taxa de transações, sessões, staging</td><td><code>SCHEMA_AND_DATA</code> é durável (log em disco); <code>SCHEMA_ONLY</code> perde os dados no restart</td></tr>
+    <tr><td><b>Temporal</b> (<code>SYSTEM_VERSIONING</code>)</td><td>Histórico e consulta em ponto no tempo</td><td><code>PERIOD FOR SYSTEM_TIME</code>, <code>FOR SYSTEM_TIME AS OF</code>; dobra o armazenamento</td></tr>
+    <tr><td><b>Externa</b> (<code>CREATE EXTERNAL TABLE</code>)</td><td>Consultar Parquet/CSV no data lake sem importar</td><td>Precisa de <code>DATA_SOURCE</code> e <code>FILE_FORMAT</code>; em geral somente leitura</td></tr>
+    <tr><td><b>Ledger</b> (<code>LEDGER = ON</code>)</td><td>Provar que dados não foram adulterados</td><td>Append-only ou atualizável; digests verificados por <code>sys.sp_verify_database_ledger</code></td></tr>
+    <tr><td><b>Grafo</b> (<code>AS NODE</code> / <code>AS EDGE</code>)</td><td>Relacionamentos muitos-para-muitos e travessias</td><td>Consulta com <code>MATCH</code>; <code>$node_id</code>, <code>$from_id</code>, <code>$to_id</code></td></tr>
+  </table></div>
+  <pre><code>CREATE TABLE dbo.Funcionario (
+  Id int NOT NULL PRIMARY KEY,
+  Nome nvarchar(100) NOT NULL,
+  SysIni datetime2 GENERATED ALWAYS AS ROW START NOT NULL,
+  SysFim datetime2 GENERATED ALWAYS AS ROW END NOT NULL,
+  PERIOD FOR SYSTEM_TIME (SysIni, SysFim)
+) WITH (SYSTEM_VERSIONING = ON);
+
+SELECT * FROM dbo.Funcionario FOR SYSTEM_TIME AS OF '2026-01-01' WHERE Id = 1;</code></pre>
+
+  <h2 id="d1-2">2. Objetos programáveis: views, funções, procedures e triggers</h2>
+  <ul>
+    <li><b>View indexada:</b> <code>WITH SCHEMABINDING</code>, nomes de duas partes e primeiro índice <b>clusterizado e único</b>. Materializa agregações.</li>
+    <li><b>Funções:</b> a <b>TVF inline</b> (um <code>RETURN (SELECT ...)</code>) é expandida no plano, como uma view parametrizada. A TVF de várias instruções usa tabela de retorno que o otimizador enxerga pouco. UDFs escalares podem ser incorporadas ao plano a partir da compatibilidade 150.</li>
+    <li><b>Procedures:</b> <code>SET NOCOUNT ON</code>, parâmetros tipados, <code>TRY...CATCH</code>. <code>SET XACT_ABORT ON</code> faz um erro de execução reverter a transação inteira. Dentro do <code>CATCH</code>, <code>THROW;</code> sem argumentos relança o erro original; <code>RAISERROR</code> exige mensagem.</li>
+    <li><b>Acesso por procedure:</b> com <b>encadeamento de propriedade</b> (mesmo dono), o usuário só precisa de <code>EXECUTE</code> na procedure, sem permissão nas tabelas.</li>
+    <li><b>SQL dinâmico seguro:</b> <code>sp_executesql</code> com parâmetros e <code>QUOTENAME</code> para identificadores. Concatenar entrada do usuário abre injeção de SQL.</li>
+    <li><b>Triggers:</b> disparam por <b>instrução</b>, não por linha; use <code>inserted</code> e <code>deleted</code> como conjuntos. <code>AFTER</code> (tabelas), <code>INSTEAD OF</code> (também em views, para permitir DML em views com várias tabelas) e <b>DDL</b> (<code>ON DATABASE</code>, usa <code>EVENTDATA()</code>).</li>
+  </ul>
+  <pre><code>CREATE TRIGGER dbo.tr_Preco ON dbo.Produto AFTER UPDATE AS
+BEGIN
+  SET NOCOUNT ON;
+  INSERT dbo.PrecoLog (ProdutoId, Antigo, Novo)
+  SELECT i.Id, d.Preco, i.Preco
+  FROM inserted i JOIN deleted d ON d.Id = i.Id
+  WHERE i.Preco &lt;&gt; d.Preco;
+END;</code></pre>
+
+  <h2 id="d1-3">3. T-SQL avançado: JSON, regex, fuzzy matching, janelas e grafos</h2>
+  <ul>
+    <li><b>CTE:</b> recursiva = âncora + <code>UNION ALL</code> + parte recursiva. O limite padrão é <b>100</b> níveis (<code>OPTION (MAXRECURSION n)</code>; 0 = sem limite).</li>
+    <li><b>Janelas:</b> <code>ROW_NUMBER</code> nunca repete; <code>RANK</code> e <code>DENSE_RANK</code> repetem em empates. Sem frame explícito, o padrão é <code>RANGE UNBOUNDED PRECEDING</code> (empates somados juntos, mais lento): prefira <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>.</li>
+    <li><b>JSON:</b> <code>JSON_VALUE</code> (escalar), <code>JSON_QUERY</code> (fragmento), <code>OPENJSON ... WITH</code> (linhas tipadas), <code>FOR JSON PATH</code> (com <code>WITHOUT_ARRAY_WRAPPER</code>, <code>ROOT</code>, <code>INCLUDE_NULL_VALUES</code>).</li>
+    <li><b>Construtores:</b> <code>JSON_OBJECT('k': v ...)</code> (padrão <code>NULL ON NULL</code>; <code>ABSENT ON NULL</code> omite a chave), <code>JSON_ARRAY</code>, <code>JSON_ARRAYAGG(expr ORDER BY ...)</code> (padrão <code>ABSENT ON NULL</code>) e <code>JSON_OBJECTAGG</code>. <code>JSON_CONTAINS(alvo, valor, caminho, search_mode)</code>: 0 compara por igualdade e 1 usa semântica de <code>LIKE</code>.</li>
+    <li><b>Expressões regulares</b> (RE2; <code>REGEXP_LIKE</code>, <code>REGEXP_MATCHES</code> e <code>REGEXP_SPLIT_TO_TABLE</code> exigem compatibilidade <b>170</b>): <code>REGEXP_LIKE</code> (booleana, usa índice só com prefixo ancorado em <code>^</code>), <code>REGEXP_REPLACE</code>, <code>REGEXP_SUBSTR</code>, <code>REGEXP_INSTR</code>, <code>REGEXP_COUNT</code>, e as funções de tabela <code>REGEXP_MATCHES</code> e <code>REGEXP_SPLIT_TO_TABLE</code> (use <code>CROSS APPLY</code>). Flags: <code>c</code> (padrão, diferencia maiúsculas), <code>i</code>, <code>s</code>, <code>m</code>. O argumento <code>group</code> escolhe o grupo de captura.</li>
+    <li><b>Similaridade de texto:</b> <code>EDIT_DISTANCE</code> (número de edições; acima de <code>max_distance</code> devolve <code>max + 1</code>; não aceita <code>(max)</code>), <code>EDIT_DISTANCE_SIMILARITY</code> (inteiro 0 a 100) e <code>JARO_WINKLER_DISTANCE</code> (favorece prefixos em comum). Em SQL Server 2025, a disponibilidade geral das três depende da atualização cumulativa instalada.</li>
+    <li><b>Grafos:</b> <code>MATCH(a-(e)-&gt;b)</code> no <code>WHERE</code>; <code>SHORTEST_PATH</code> para travessias de tamanho variável.</li>
+    <li><b>Subconsulta correlacionada</b> referencia colunas da consulta externa (<code>EXISTS</code> é o uso clássico).</li>
+  </ul>
+  <pre><code>SELECT p.Id, JSON_ARRAYAGG(i.Nome ORDER BY i.Nome) AS itens
+FROM dbo.Pedido p JOIN dbo.Item i ON i.PedidoId = p.Id
+GROUP BY p.Id;
+
+SELECT m.match_value
+FROM dbo.Texto t CROSS APPLY REGEXP_MATCHES(t.Conteudo, '[0-9]{7}-[0-9]{2}') AS m;</code></pre>
+
+  <h2 id="d1-4">4. Ferramentas de IA: Copilot, instruções e MCP</h2>
+  <ul>
+    <li><b>Segurança primeiro:</b> prompts e esquema podem ir para modelos na nuvem; use contas de <b>privilégio mínimo</b> e somente leitura, revise <code>GRANT</code> e SQL dinâmico gerados e nunca cole credenciais.</li>
+    <li><b>GitHub Copilot:</b> no SSMS 22 ou superior (workload de IA do instalador) e na extensão MSSQL do VS Code ("Chat with this database"). No Fabric, o Copilot exige configuração do tenant e capacidade.</li>
+    <li><b>Instruções do repositório:</b> <code>.github/copilot-instructions.md</code> vale para todas as conversas. <b>Prompt files</b> (<code>.github/prompts/*.prompt.md</code>) são prompts reutilizáveis invocados pelo usuário.</li>
+    <li><b>MCP no VS Code:</b> <code>.vscode/mcp.json</code> com <code>"servers"</code> (<code>type</code> <code>http</code> e <code>url</code>, ou stdio). As ferramentas só são usadas no <b>modo agente</b>.</li>
+    <li><b>Opções de servidor:</b> <b>SQL MCP Server</b> (Data API builder: ferramentas DML sobre entidades configuradas, sem NL2SQL e sem DDL), servidor MCP do Fabric (data agent) e Azure MCP Server.</li>
+  </ul>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Único mas aceita vários NULL</td><td>Índice único <b>filtrado</b> (<code>WHERE col IS NOT NULL</code>)</td></tr>
+    <tr><td>Número compartilhado entre tabelas</td><td><code>SEQUENCE</code>, não <code>IDENTITY</code></td></tr>
+    <tr><td>Provar que dados não foram adulterados</td><td><b>Ledger</b> (temporal só guarda histórico)</td></tr>
+    <tr><td>Trigger: valores novos e antigos</td><td><code>inserted</code> e <code>deleted</code>; dispara <b>por instrução</b></td></tr>
+    <tr><td>Relançar o erro no <code>CATCH</code></td><td><code>THROW;</code> sem argumentos</td></tr>
+    <tr><td>Padrão de <code>JSON_OBJECT</code> com NULL</td><td><code>NULL ON NULL</code> (<code>JSON_ARRAYAGG</code> é o contrário)</td></tr>
+    <tr><td><code>REGEXP_LIKE</code> falha em banco antigo</td><td>Compatibilidade <b>170</b></td></tr>
+    <tr><td><code>REGEXP_LIKE</code> usando seek</td><td>Padrão ancorado com <code>^</code> e prefixo literal</td></tr>
+    <tr><td><code>EDIT_DISTANCE_SIMILARITY</code></td><td>Inteiro de <b>0 a 100</b></td></tr>
+    <tr><td>Limite de recursão da CTE</td><td><b>100</b>; <code>MAXRECURSION</code> altera</td></tr>
+    <tr><td>Instruções fixas do Copilot no repositório</td><td><code>.github/copilot-instructions.md</code></td></tr>
+    <tr><td>Registrar servidor MCP no VS Code</td><td><code>.vscode/mcp.json</code> em <code>servers</code>, modo agente</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 35–40%</div>
+  <h1>Proteger, otimizar e implantar soluções de banco de dados</h1>
+  <p class="lead">Criptografia, máscara, RLS, permissões, acesso sem senha e auditoria; desempenho com Query Store, planos, isolamento e deadlocks; CI/CD com SQL database projects; e a integração com o Azure: Data API builder, monitoramento e captura de mudanças.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Segurança dos dados: criptografia, máscara, RLS, permissões e auditoria</h2>
+  <div class="tbl"><table>
+    <tr><th>Recurso</th><th>O que faz</th><th>O que não faz</th></tr>
+    <tr><td><b>Always Encrypted</b></td><td>Criptografa no <b>driver do cliente</b>; o servidor nunca vê texto claro nem as chaves. Determinística permite igualdade, <code>JOIN</code> e <code>GROUP BY</code>; aleatória é mais forte e não permite. Enclaves seguros ampliam as operações.</td><td>Exige <code>Column Encryption Setting=Enabled</code> na conexão e acesso à chave mestra de coluna (ex.: Key Vault)</td></tr>
+    <tr><td><b>Criptografia em nível de coluna</b></td><td><code>ENCRYPTBYKEY</code> / <code>DECRYPTBYKEY</code> com chave simétrica aberta (<code>OPEN SYMMETRIC KEY</code>)</td><td>As chaves ficam acessíveis ao servidor, então não protege contra o DBA</td></tr>
+    <tr><td><b>TDE</b></td><td>Criptografia em repouso do arquivo</td><td>Não protege dados em uso nem controla quem lê</td></tr>
+    <tr><td><b>Dynamic Data Masking</b></td><td>Funções <code>default()</code>, <code>email()</code>, <code>random()</code>, <code>partial(p,"XXX",s)</code>; quem tem <code>UNMASK</code> vê os valores</td><td>Não criptografa; usuário com consulta ad hoc pode inferir valores por filtros</td></tr>
+    <tr><td><b>Row-Level Security</b></td><td><code>CREATE SECURITY POLICY</code> com <b>FILTER</b> (leitura) e <b>BLOCK</b> (<code>AFTER INSERT/UPDATE</code>, <code>BEFORE UPDATE/DELETE</code>); o predicado é uma TVF inline com <code>SCHEMABINDING</code></td><td>Filtro sozinho não impede gravar linha de outro dono</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Permissões:</b> <code>GRANT</code>, <code>DENY</code>, <code>REVOKE</code>. <code>DENY</code> sempre vence <code>GRANT</code>, inclusive o herdado por role. Conceda em nível de <b>schema</b> (<code>GRANT SELECT ON SCHEMA::rel</code>) para cobrir objetos futuros e use roles de banco no lugar de <code>db_owner</code>.</li>
+    <li><b>Sem senha:</b> autenticação <b>Microsoft Entra</b>; para aplicações, identidade gerenciada: <code>CREATE USER [identidade] FROM EXTERNAL PROVIDER</code> e <code>ALTER ROLE db_datareader ADD MEMBER [identidade]</code>. Connection string com <code>Authentication=Active Directory Managed Identity</code> (ou <code>Default</code>), sem segredo.</li>
+    <li><b>Auditoria no Azure SQL Database:</b> destinos <b>Blob Storage, Log Analytics ou Event Hubs</b>, no servidor ou no banco. Arquivos <code>.xel</code> são lidos com <code>sys.fn_get_audit_file</code> (permissão <code>VIEW DATABASE SECURITY AUDIT</code>). O campo <code>statement</code> pode conter valores sensíveis e é truncado em 4.000 caracteres. <b>Falhas de login com Entra ID não aparecem</b> na auditoria do SQL. No SQL Server: <code>CREATE SERVER AUDIT</code> + <code>SERVER AUDIT SPECIFICATION</code> / <code>DATABASE AUDIT SPECIFICATION</code>.</li>
+    <li><b>Ledger e auditoria</b> respondem a perguntas diferentes: ledger prova que a linha não foi alterada; auditoria registra quem fez o quê.</li>
+  </ul>
+  <pre><code>CREATE SECURITY POLICY seg.PoliticaVendas
+  ADD FILTER PREDICATE seg.fn_vendedor(Vendedor) ON dbo.Vendas,
+  ADD BLOCK  PREDICATE seg.fn_vendedor(Vendedor) ON dbo.Vendas AFTER INSERT
+  WITH (STATE = ON);</code></pre>
+
+  <h2 id="d2-2">2. Segurança de endpoints: modelos, REST, GraphQL e MCP</h2>
+  <ul>
+    <li><b>Credencial para modelos e REST:</b> <code>CREATE DATABASE SCOPED CREDENTIAL</code> cujo <b>nome é uma URL</b> (protocolo e host iguais aos da chamada, caminho igual ou mais genérico, sem query string). Requer <b>master key</b> no banco. Identidades: <code>Managed Identity</code> (<code>SECRET = '{"resourceid":"https://cognitiveservices.azure.com"}'</code>), <code>HTTPEndpointHeaders</code>, <code>HTTPEndpointQueryString</code>, <code>Shared Access Signature</code>.</li>
+    <li><b>Azure SQL Database com Azure OpenAI:</b> habilite a identidade gerenciada do servidor e dê a role <b>Cognitive Services OpenAI User</b> no recurso Azure OpenAI. O recurso precisa de <b>subdomínio personalizado</b>. Prefira identidade gerenciada a chave de API.</li>
+    <li><b>Permissões:</b> <code>EXECUTE ANY EXTERNAL ENDPOINT</code> e <code>REFERENCES</code> na credencial para <code>sp_invoke_external_rest_endpoint</code>; <code>CREATE EXTERNAL MODEL</code> ou <code>ALTER ANY EXTERNAL MODEL</code> para criar o modelo; <code>EXECUTE ON EXTERNAL MODEL</code> para usá-lo. A procedure pode enviar dados para fora: conceda com cautela.</li>
+    <li><b>Data API builder em produção:</b> <code>host.mode = production</code>, <code>runtime.graphql.allow-introspection = false</code>, autenticação <b>EntraId</b> (<code>jwt.audience</code> e <code>issuer</code> obrigatórios) e roles por entidade. O provedor <code>Simulator</code> só funciona em <i>development</i>.</li>
+    <li><b>Permissões por entidade:</b> <code>actions</code> (<code>create</code>, <code>read</code>, <code>update</code>, <code>delete</code>, <code>*</code>, <code>execute</code> para procedures), <code>fields.include/exclude</code> para colunas e <code>policy.database</code> (ex.: <code>@item.IsPublic eq true</code>) para linhas. O papel vem do cabeçalho <code>X-MS-API-ROLE</code>.</li>
+    <li><b>MCP:</b> ferramentas e permissões do agente seguem as roles do servidor; use contas somente leitura e reveja as chamadas, pois agentes podem tentar operações que um humano não tentaria.</li>
+  </ul>
+  <pre><code>CREATE DATABASE SCOPED CREDENTIAL [https://meu-recurso.openai.azure.com/]
+  WITH IDENTITY = 'Managed Identity',
+       SECRET = '{"resourceid":"https://cognitiveservices.azure.com"}';</code></pre>
+
+  <h2 id="d2-3">3. Desempenho: configuração, isolamento, planos, Query Store e deadlocks</h2>
+  <ul>
+    <li><b>Camadas vCore:</b> General Purpose (armazenamento remoto, 5 a 10 ms), Business Critical (SSD local, 1 a 2 ms, réplica de leitura incluída), Hyperscale (até 128 TB). Serverless pausa quando ocioso (GP); a oferta gratuita é serverless.</li>
+    <li><b>Configurações:</b> MAXDOP padrão <b>8</b> (<code>ALTER DATABASE SCOPED CONFIGURATION SET MAXDOP</code> ou <code>OPTION (MAXDOP n)</code>); <code>OPTIMIZE_FOR_AD_HOC_WORKLOADS</code> reduz lixo no cache de planos. Novos bancos usam compatibilidade <b>170</b>, mas bancos antigos não sobem sozinhos.</li>
+    <li><b>Processamento inteligente:</b> 150 (batch em rowstore, incorporação de UDF escalar), 160 (<b>PSP</b>, feedback de cardinalidade), 170 (plano de parâmetro opcional).</li>
+    <li><b>Ajuste automático:</b> <code>FORCE_LAST_GOOD_PLAN</code> (ligado por padrão), <code>CREATE_INDEX</code> e <code>DROP_INDEX</code> (desligados por padrão), com validação e reversão automática.</li>
+    <li><b>Query Store</b> guarda consultas, planos e estatísticas (<code>sys.query_store_query</code>, <code>_plan</code>, <code>_runtime_stats</code>); permite <b>forçar plano</b> (<code>sp_query_store_force_plan</code>). <b>Query Performance Insight</b> mostra o top de consultas no portal. Compare plano estimado e real e procure <i>key lookup</i>, <i>scan</i> e índice ausente.</li>
+    <li><b>Isolamento:</b> <code>READ COMMITTED</code> (padrão); com <code>READ_COMMITTED_SNAPSHOT ON</code> (padrão no Azure SQL Database) leitores não bloqueiam escritores. <code>SNAPSHOT</code> exige <code>ALLOW_SNAPSHOT_ISOLATION ON</code>. <code>NOLOCK</code> permite leitura suja. <code>SERIALIZABLE</code> bloqueia mais.</li>
+    <li><b>Bloqueio e deadlock:</b> <code>sys.dm_exec_requests.blocking_session_id</code> e <code>sys.dm_tran_locks</code> mostram o bloqueio. No deadlock o SQL Server escolhe uma vítima e devolve o erro <b>1205</b>: o aplicativo deve repetir; acessar objetos na mesma ordem e transações curtas previnem.</li>
+  </ul>
+  <pre><code>ALTER DATABASE CURRENT SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON, CREATE_INDEX = ON, DROP_INDEX = OFF);
+EXEC sys.sp_query_store_force_plan @query_id = 12, @plan_id = 34;</code></pre>
+
+  <h2 id="d2-4">4. CI/CD com SQL database projects</h2>
+  <ul>
+    <li><b>Projeto:</b> cada objeto é um arquivo <code>.sql</code> com o <b>estado desejado</b>; a compilação valida referências e sintaxe contra a <b>plataforma alvo</b> e gera o <b>.dacpac</b>. Prefira o formato <b>SDK-style</b> (<code>Microsoft.Build.Sql</code>): .NET 8+, multiplataforma, globbing padrão e referências NuGet. O formato original é do SSDT/.NET Framework. Crie com <code>dotnet new sqlproj</code> e compile com <code>dotnet build</code>.</li>
+    <li><b>sqlpackage:</b> <code>Publish</code> (aplica), <code>Script</code> (gera o T-SQL, <code>/DeployScriptPath</code>), <code>DeployReport</code> (XML com <code>Create</code>, <code>Alter</code>, <code>Drop</code>, <code>TableDataMotion</code>), <code>Extract</code> (banco para arquivos), <code>Export/Import</code> (<code>.bacpac</code>, com dados).</li>
+    <li><b>Drift:</b> mudanças feitas direto no banco. Detecte com <b>schema compare</b> (arquivo <code>.scmp</code>) ou <code>Extract</code> + <code>git status</code>. O próximo deploy pode <b>remover</b> o que o projeto não conhece.</li>
+    <li><b>Dados de referência:</b> um script de <b>pré</b> e um de <b>pós-implantação</b> por projeto (<code>PreDeploy</code>, <code>PostDeploy</code> no <code>.sqlproj</code>, removidos de <code>Build</code>). Rodam em todo deploy: escreva com <b><code>MERGE</code></b> (idempotente). <code>:r</code> inclui vários arquivos.</li>
+    <li><b>Git:</b> versione os <code>.sql</code> e o <code>.sqlproj</code>; ignore <code>bin/</code>, <code>obj/</code> e <code>.dacpac</code>. Branches <code>feature/*</code>, PR com diff por objeto, validação de build (<b>Build validation</b> no Azure DevOps; check obrigatório no GitHub). Conflitos: mescle <code>main</code> na branch, resolva no arquivo e recompile.</li>
+    <li><b>Testes:</b> build (sintaxe e referências), <b>unitários</b> (pré-teste, teste, pós-teste; condições como contagem de linhas, valor escalar, schema esperado) e <b>integração</b> (cenário ponta a ponta em banco implantado).</li>
+    <li><b>Pipeline:</b> estágios <b>Build</b> (gera o artefato uma vez) e <b>Deploy</b> (mesmo <code>.dacpac</code> em dev, homologação e produção). GitHub: <code>azure/sql-action</code> e <code>azure/login</code> com <b>OIDC</b> (client ID, tenant ID, subscription ID; sem segredo). Azure DevOps: <code>SqlAzureDacpacDeployment</code>. <b>Segredos</b> em secrets do repositório ou do ambiente. Controles: branch policies, <code>environment</code> com aprovação, code owners.</li>
+  </ul>
+  <pre><code>dotnet new sqlproj -n LojaDb
+dotnet build LojaDb.sqlproj -o out
+sqlpackage /Action:DeployReport /SourceFile:out/LojaDb.dacpac /TargetConnectionString:"..." /OutputPath:report.xml
+sqlpackage /Action:Publish /SourceFile:out/LojaDb.dacpac /TargetConnectionString:"..."</code></pre>
+
+  <h2 id="d2-5">5. Data API builder: REST, GraphQL, cache e MCP</h2>
+  <ul>
+    <li><b>Arquivo <code>dab-config.json</code>:</b> <code>data-source</code> (<code>database-type</code>, <code>connection-string</code> com <code>@env('VAR')</code> ou Key Vault), <code>runtime</code> (<code>rest</code> em <code>/api</code>, <code>graphql</code> em <code>/graphql</code>, <code>mcp</code> em <code>/mcp</code>, <code>host.mode</code>, <code>cache</code>, <code>pagination</code>) e <code>entities</code>.</li>
+    <li><b>CLI:</b> <code>dab init</code>, <code>dab add Entidade --source dbo.Tabela --source.type table --permissions "anonymous:read" --description "..."</code>, <code>dab start</code> (<code>--mcp-stdio</code> para stdio), <code>dab configure</code>.</li>
+    <li><b>Entidade:</b> <code>source</code> (<code>object</code>, <code>type</code> = <code>table</code>, <code>view</code> ou <code>stored-procedure</code>), <code>permissions</code>, <code>relationships</code> (<code>cardinality</code> <code>one</code>/<code>many</code>, <code>target.entity</code>), <code>rest</code> (<code>path</code>, <code>methods</code>), <code>graphql</code> (<code>type</code>, <code>operation</code>), <code>cache</code> e <code>fields</code> com <code>description</code> (importante para agentes).</li>
+    <li><b>REST:</b> <code>/api/Entidade</code>, <code>/api/Entidade/Id/123</code>; opções <code>$filter</code>, <code>$select</code>, <code>$orderby</code>, <code>$first</code>, <code>$after</code>. <b>GraphQL:</b> <code>first</code>, <code>after</code>, <code>filter</code>, <code>orderBy</code>, retorno com <code>items</code>, <code>hasNextPage</code>, <code>endCursor</code>; procedures viram <code>executeNome</code>.</li>
+    <li><b>Cache:</b> exige <code>runtime.cache.enabled</code> <b>e</b> <code>cache.enabled</code> na entidade; <code>ttl-seconds</code> da entidade substitui o global; <code>level</code> <code>L1</code> (memória) ou <code>L1L2</code> (padrão, com cache distribuído).</li>
+    <li><b>SQL MCP Server:</b> protocolo MCP via HTTP (<code>/mcp</code>) e stdio. Sete ferramentas de DML: <code>describe_entities</code>, <code>create_record</code>, <code>read_records</code>, <code>update_record</code>, <code>delete_record</code>, <code>execute_entity</code>, <code>aggregate_records</code> (2.0 ou superior). Sem NL2SQL e sem DDL; usa RBAC, cache de <code>read_records</code>, OpenTelemetry e health checks.</li>
+    <li><b>Implantação:</b> um arquivo por ambiente (<code>dab start --config dab-config.production.json</code>); nunca versione connection string; introspecção desligada em produção; <code>azure-key-vault</code> para segredos.</li>
+  </ul>
+  <pre><code>dab init --database-type mssql --connection-string "@env('DATABASE_CONNECTION_STRING')" --host-mode development
+dab add Produto --source dbo.Produto --source.type table --permissions "anonymous:read"
+dab start</code></pre>
+
+  <h2 id="d2-6">6. Integração com o Azure: monitoramento e captura de mudanças</h2>
+  <ul>
+    <li><b>Observabilidade:</b> Azure Monitor (métricas), <b>diagnostic settings</b> e <b>Log Analytics</b> (KQL) para o banco, e <b>Application Insights</b> (OpenTelemetry) para a aplicação que o consome.</li>
+    <li><b>Change Tracking:</b> <code>ALTER DATABASE ... SET CHANGE_TRACKING = ON</code> e <code>ALTER TABLE ... ENABLE CHANGE_TRACKING</code> (exige chave primária). <code>CHANGETABLE(CHANGES t, @versao)</code> devolve a <b>chave e a operação</b> (I, U, D), não os valores antigos; <code>CHANGE_TRACKING_CURRENT_VERSION()</code> marca onde parou.</li>
+    <li><b>CDC:</b> captura os <b>valores</b> das colunas em tabelas de mudança; no SQL Server depende do <b>SQL Server Agent</b>; ideal para alto volume.</li>
+    <li><b>Azure Functions:</b> o <b>trigger do SQL</b> usa <b>Change Tracking</b> (habilitado no banco e na tabela). Também há o binding de entrada e de saída do SQL.</li>
+    <li><b>Logic Apps:</b> conectores para reagir a mudanças e orquestrar fluxos sem código.</li>
+    <li><b>Change Event Streaming (CES):</b> envia eventos de mudança como <b>CloudEvents</b> para Azure Event Hubs ou Fabric Eventstream; em <i>preview</i> no SQL Server 2025, Azure SQL e Fabric no momento da conferência. Use os procedimentos <code>change_event_stream</code>; os antigos <code>event_stream</code> e <code>change_feed</code> estão obsoletos.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Preciso de...</th><th>Use</th></tr>
+    <tr><td>Saber quais linhas mudaram, com baixo custo</td><td>Change Tracking</td></tr>
+    <tr><td>Valores antes e depois de cada alteração</td><td>CDC (ou tabela temporal)</td></tr>
+    <tr><td>Reagir por código serverless</td><td>Azure Functions com trigger do SQL</td></tr>
+    <tr><td>Publicar mudanças em tempo quase real num barramento</td><td>CES para Event Hubs ou Eventstream</td></tr>
+  </table></div>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Servidor nunca vê o texto claro</td><td><b>Always Encrypted</b> (cifra no driver)</td></tr>
+    <tr><td>Igualdade em coluna cifrada</td><td>Criptografia <b>determinística</b></td></tr>
+    <tr><td>Máscara protege como criptografia?</td><td><b>Não</b>; só muda a saída para quem não tem <code>UNMASK</code></td></tr>
+    <tr><td>RLS impedir gravar linha alheia</td><td><b>BLOCK PREDICATE</b> além do filtro</td></tr>
+    <tr><td><code>DENY</code> contra <code>GRANT</code></td><td><code>DENY</code> vence</td></tr>
+    <tr><td>Falha de login Entra no Azure SQL</td><td>Está no <b>Entra ID</b>, não na auditoria do SQL</td></tr>
+    <tr><td>Nome da credencial para REST e modelo</td><td>A <b>URL</b> (sem query string)</td></tr>
+    <tr><td>Role para o servidor SQL chamar Azure OpenAI</td><td><b>Cognitive Services OpenAI User</b></td></tr>
+    <tr><td>Padrão de MAXDOP no Azure SQL</td><td><b>8</b></td></tr>
+    <tr><td>Ajuste automático ligado por padrão</td><td><code>FORCE_LAST_GOOD_PLAN</code> (índices desligados)</td></tr>
+    <tr><td>Isolamento <code>SNAPSHOT</code></td><td>Precisa de <code>ALLOW_SNAPSHOT_ISOLATION ON</code></td></tr>
+    <tr><td>Erro 1205</td><td>Deadlock: <b>repita</b> a transação</td></tr>
+    <tr><td>Artefato do SQL database project</td><td><code>.dacpac</code> (o <code>.bacpac</code> leva dados)</td></tr>
+    <tr><td>Revisar o deploy sem aplicar</td><td><code>/Action:Script</code> ou <code>DeployReport</code></td></tr>
+    <tr><td>Dados de referência no deploy</td><td>Pós-implantação com <b>MERGE</b></td></tr>
+    <tr><td>Cache do DAB</td><td>Global <b>e</b> por entidade</td></tr>
+    <tr><td>Procedure no DAB</td><td><code>source.type = stored-procedure</code> e ação <code>execute</code></td></tr>
+    <tr><td>Trigger do Functions para SQL</td><td>Usa <b>Change Tracking</b></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 25–30%</div>
+  <h1>Implementar recursos de IA em soluções de banco de dados</h1>
+  <p class="lead">Registrar modelos externos, gerar embeddings e chunks, manter os vetores atualizados, escolher entre busca textual, vetorial e híbrida, usar o tipo <code>vector</code> com índices DiskANN e montar RAG chamando um modelo de chat direto do T-SQL.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Modelos externos e embeddings</h2>
+  <ul>
+    <li><b>Avaliar o modelo:</b> modalidades e idioma, tamanho de entrada (<b>tokens</b>), dimensões do vetor, custo e disponibilidade. Os tokens limitam a entrada e definem o custo.</li>
+    <li><b><code>CREATE EXTERNAL MODEL</code>:</b> <code>LOCATION</code> (HTTPS), <code>API_FORMAT</code> (<code>Azure OpenAI</code>, <code>OpenAI</code>, <code>Ollama</code>, <code>ONNX Runtime</code>), <code>MODEL_TYPE = EMBEDDINGS</code> (único tipo hoje), <code>MODEL</code>, <code>CREDENTIAL</code> e <code>PARAMETERS</code> (JSON, por exemplo <code>{"dimensions":725}</code> ou <code>{"sql_rest_options":{"retry_count":3}}</code>). Gerencie com <code>ALTER EXTERNAL MODEL</code>, <code>DROP EXTERNAL MODEL</code> e a visão <code>sys.external_models</code>.</li>
+    <li><b>Azure OpenAI:</b> <code>https://{recurso}.openai.azure.com/openai/deployments/{deployment}/embeddings?api-version=...</code>. A credencial tem como nome a URL do recurso; com identidade gerenciada, o servidor SQL precisa da role <b>Cognitive Services OpenAI User</b>.</li>
+    <li><b>Permissões:</b> <code>CREATE EXTERNAL MODEL</code> ou <code>ALTER ANY EXTERNAL MODEL</code> para criar; <code>EXECUTE ON EXTERNAL MODEL::nome</code> para usar.</li>
+    <li><b>Habilitação:</b> o REST externo (<code>external rest endpoint enabled</code>) vem ligado no Azure SQL Database e no Fabric; no <b>SQL Server 2025</b> vem desligado: <code>sp_configure 'external rest endpoint enabled', 1; RECONFIGURE WITH OVERRIDE;</code>.</li>
+    <li><b>Gerar:</b> <code>AI_GENERATE_EMBEDDINGS(texto USE MODEL modelo [PARAMETERS json])</code> devolve o vetor como array JSON, atribuído a uma coluna ou variável <code>VECTOR(n)</code>. <code>PARAMETERS</code> sobrescreve os parâmetros do modelo na chamada. Com dimensões diferentes das da coluna, a conversão falha (erro 42204).</li>
+  </ul>
+  <pre><code>CREATE EXTERNAL MODEL ModeloEmb WITH (
+  LOCATION   = 'https://meu-recurso.openai.azure.com/openai/deployments/emb/embeddings?api-version=2024-02-01',
+  API_FORMAT = 'Azure OpenAI',
+  MODEL_TYPE = EMBEDDINGS,
+  MODEL      = 'text-embedding-3-small',
+  CREDENTIAL = [https://meu-recurso.openai.azure.com/]);
+
+UPDATE dbo.Docs SET Emb = AI_GENERATE_EMBEDDINGS(Texto USE MODEL ModeloEmb) WHERE Emb IS NULL;</code></pre>
+
+  <h2 id="d3-2">2. O que embutir, chunking e manutenção dos embeddings</h2>
+  <ul>
+    <li><b>Quais colunas:</b> texto com significado (título, descrição, categoria em texto). Exclua identificadores e números sem semântica; metadados para filtro ficam em colunas próprias. Vetores podem ficar na mesma tabela ou em uma tabela separada, ligada pela chave.</li>
+    <li><b>Chunking:</b> textos longos excedem o limite de tokens e diluem o significado. Divida em pedaços que equilibrem <b>contexto e precisão</b>, com sobreposição quando necessário. <code>AI_GENERATE_CHUNKS(SOURCE, CHUNK_TYPE = FIXED, CHUNK_SIZE, OVERLAP, ENABLE_CHUNK_SET_ID)</code> é uma função de tabela (<code>CROSS APPLY</code>, compatibilidade <b>170</b>) que devolve <code>chunk</code>, <code>chunk_order</code>, <code>chunk_offset</code>, <code>chunk_length</code> e <code>chunk_set_id</code>. <b>CHUNK_SIZE é em caracteres</b> e <b>OVERLAP é porcentagem</b> (0 a 50).</li>
+    <li><b>Manter atualizado:</b></li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Método</th><th>Quando</th><th>Observação</th></tr>
+    <tr><td><b>Trigger de tabela</b></td><td>Poucas mudanças e latência não crítica</td><td>Síncrono: aumenta a latência da transação e pode falhar com limite do modelo</td></tr>
+    <tr><td><b>Change Tracking</b> + lote</td><td>Regerar só as linhas alteradas, em segundo plano</td><td>Guarda chave e operação; use <code>TRACK_COLUMNS_UPDATED</code> para reagir só ao texto</td></tr>
+    <tr><td><b>CDC</b></td><td>Alto volume e necessidade dos valores</td><td>No SQL Server exige SQL Server Agent</td></tr>
+    <tr><td><b>Azure Functions</b> (trigger do SQL)</td><td>Reação por evento com código serverless</td><td>Usa Change Tracking</td></tr>
+    <tr><td><b>Logic Apps</b> / <b>CES</b></td><td>Fluxos sem código / eventos para Event Hubs</td><td>CES em preview</td></tr>
+    <tr><td><b>Microsoft Foundry</b></td><td>Hospedar e gerenciar o modelo</td><td>É o lado do modelo, não da captura</td></tr>
+  </table></div>
+
+  <h2 id="d3-3">3. O tipo vector e as funções de distância</h2>
+  <ul>
+    <li><b>Tipo:</b> <code>VECTOR(n [, base_type])</code>. Padrão <b>float32</b>, até <b>1.998</b> dimensões; <b>float16</b> até <b>3.996</b> (GA no Azure SQL Database, <i>preview</i> no SQL Server 2025 com <code>PREVIEW_FEATURES</code>). Os valores aparecem como array JSON. Dimensão errada gera erro 42204 e valor inválido, 13670.</li>
+    <li><b><code>VECTOR_DISTANCE(metric, v1, v2)</code>:</b> busca <b>exata</b> (kNN), nunca usa índice. Métricas: <code>cosine</code> (0 a 2), <code>euclidean</code> e <code>dot</code> (devolve o produto escalar <b>negativo</b>, para que menor seja mais parecido).</li>
+    <li><b><code>VECTOR_NORMALIZE(v, 'norm1' | 'norm2' | 'norminf')</code></b> e <b><code>VECTORPROPERTY(v, 'Dimensions' | 'BaseType')</code></b>.</li>
+    <li>Com vetores normalizados, <code>dot</code> e <code>cosine</code> ordenam igual. Escolha a métrica que o modelo recomenda e use a <b>mesma</b> no índice e na consulta.</li>
+  </ul>
+  <pre><code>DECLARE @q VECTOR(1536) = AI_GENERATE_EMBEDDINGS(N'proteger dados pessoais' USE MODEL ModeloEmb);
+SELECT TOP (5) Id, Titulo, VECTOR_DISTANCE('cosine', Emb, @q) AS dist
+FROM dbo.Docs ORDER BY dist;</code></pre>
+
+  <h2 id="d3-4">4. Índice vetorial, VECTOR_SEARCH e ANN versus kNN</h2>
+  <ul>
+    <li><b><code>CREATE VECTOR INDEX nome ON tabela(coluna) WITH (METRIC = 'cosine', TYPE = 'DiskANN')</code>.</b> Só <b>DiskANN</b> é suportado. GA no Azure SQL Database e no Fabric; <i>preview</i> no SQL Server 2025 (<code>PREVIEW_FEATURES = ON</code>). Exige pelo menos <b>100</b> linhas com vetor não nulo e uma tabela base.</li>
+    <li><b>Restrições:</b> não pode ser particionado nem replicado; <code>TRUNCATE TABLE</code> não é permitido; não é implantado por <code>.dacpac</code> (BACPAC funciona em versões recentes do DacFx). Veja o índice em <code>sys.vector_indexes</code> e o monitoramento em <code>sys.dm_db_vector_indexes</code>.</li>
+    <li><b>Versões do índice:</b> a mais recente aceita DML, <b>filtragem iterativa</b> (o <code>WHERE</code> é aplicado durante a busca) e deixa o otimizador escolher ANN ou kNN. As anteriores só filtram depois (pós-filtro), são somente leitura e estão obsoletas: recrie o índice.</li>
+    <li><b><code>VECTOR_SEARCH</code>:</b> <code>SELECT TOP (n) WITH APPROXIMATE ... FROM VECTOR_SEARCH(TABLE = t AS x, COLUMN = c, SIMILAR_TO = @q, METRIC = 'cosine') AS r ORDER BY r.distance</code>. Só ordem crescente. Usa o índice se <b>coluna e métrica coincidem</b>; senão emite aviso e faz kNN. A sintaxe antiga com <code>TOP_N</code> está obsoleta. Não pode ficar em corpo de view.</li>
+    <li><b>ANN × kNN:</b> ANN troca um pouco de recall por velocidade e escala; kNN é exato. Para poucas dezenas de milhares de vetores a busca exata costuma bastar. Avalie recall e latência antes de escolher.</li>
+  </ul>
+  <pre><code>CREATE VECTOR INDEX ix_docs_emb ON dbo.Docs (Emb) WITH (METRIC = 'cosine', TYPE = 'DiskANN');
+
+SELECT TOP (5) WITH APPROXIMATE d.Id, d.Titulo, r.distance
+FROM VECTOR_SEARCH(TABLE = dbo.Docs AS d, COLUMN = Emb, SIMILAR_TO = @q, METRIC = 'cosine') AS r
+WHERE d.Categoria = N'seguranca'
+ORDER BY r.distance;</code></pre>
+
+  <h2 id="d3-5">5. Busca híbrida, RRF e avaliação</h2>
+  <ul>
+    <li><b>Qual busca:</b> <b>full-text</b> (léxica, BM25) para termos exatos, códigos e nomes; <b>vetorial</b> para significado e paráfrases; <b>híbrida</b> quando a consulta mistura os dois.</li>
+    <li><b>Full-text no T-SQL:</b> índice com <code>CREATE FULLTEXT INDEX</code>; <code>FREETEXTTABLE</code> e <code>CONTAINSTABLE</code> devolvem <code>[KEY]</code> e <code>[RANK]</code>.</li>
+    <li><b>Reciprocal Rank Fusion:</b> score = <code>1/(k + posição_texto) + 1/(k + posição_vetor)</code>, com <b>k = 60</b> comum. Usa só <b>posições</b>, então não normaliza pontuações de escalas diferentes. Posições 1 e 3: 1/61 + 1/63 = 0,0323.</li>
+    <li><b>Montagem:</b> um CTE por ramo com <code>ROW_NUMBER() OVER (ORDER BY ...)</code>, depois <code>FULL OUTER JOIN</code> (para não perder quem aparece em um ramo só) e soma com <code>COALESCE</code>.</li>
+    <li><b>Ajustes:</b> candidatos por ramo (topN, cerca de 50), k, pesos por ramo e <b>filtros antes</b> da busca. <b>Avaliação:</b> precisão, recall e <b>MRR</b> (posição do primeiro resultado relevante) sobre perguntas conhecidas.</li>
+  </ul>
+
+  <h2 id="d3-6">6. RAG com sp_invoke_external_rest_endpoint</h2>
+  <ul>
+    <li><b>Fluxo:</b> recuperar (vetorial ou híbrida) &rarr; converter as linhas em JSON (<code>FOR JSON PATH</code>) &rarr; montar o prompt (mensagens <b>system</b> e <b>user</b>, com o contexto) &rarr; chamar o modelo &rarr; extrair a resposta.</li>
+    <li><b>Procedure:</b> <code>@url</code>, <code>@payload</code>, <code>@headers</code> (JSON plano), <code>@method</code> (padrão <code>POST</code>), <code>@timeout</code> (padrão <b>30</b> s, de 1 a <b>230</b>), <code>@credential</code>, <code>@response</code> (<code>OUTPUT</code>) e <code>@retry_count</code> (0 a 10). Retorna <b>0</b> para respostas 2xx e o <b>código HTTP</b> nos demais casos (429, 401, 403...).</li>
+    <li><b>Resposta:</b> envelope com <code>$.response.status.http.code</code> e o corpo em <code>$.result</code>. Em chat completions: <code>JSON_VALUE(@response, '$.result.choices[0].message.content')</code>; em embeddings: <code>$.result.data[0].embedding</code>.</li>
+    <li><b>Limites e disponibilidade:</b> payload de até 100 MB; conexões simultâneas limitadas a <b>15%</b> das worker threads, com teto de <b>175</b> (erros 10928 e 10936); habilitada por padrão no Azure SQL Database e desabilitada por padrão no SQL Server 2025 e no Managed Instance. Permissões: <code>EXECUTE ANY EXTERNAL ENDPOINT</code> e <code>REFERENCES</code> na credencial.</li>
+    <li><b>Boas práticas:</b> <code>temperature</code> baixa (0,3 a 0,5) para respostas factuais, instrução de sistema para usar só o contexto, enviar poucos trechos relevantes (tokens e custo) e tratar 429 com <code>@retry_count</code> e espera.</li>
+  </ul>
+  <pre><code>DECLARE @payload nvarchar(max) = JSON_OBJECT(
+  'messages': JSON_ARRAY(
+    JSON_OBJECT('role': 'system', 'content': 'Responda só com o contexto.'),
+    JSON_OBJECT('role': 'user',   'content': CONCAT('Contexto: ', @ctx, ' Pergunta: ', @pergunta))),
+  'temperature': 0.3);
+DECLARE @resp nvarchar(max), @ret int;
+EXEC @ret = sys.sp_invoke_external_rest_endpoint
+  @url = N'https://meu-recurso.openai.azure.com/openai/deployments/chat/chat/completions?api-version=2024-02-01',
+  @payload = @payload, @credential = [https://meu-recurso.openai.azure.com/], @response = @resp OUTPUT;
+SELECT JSON_VALUE(@resp, '$.result.choices[0].message.content');</code></pre>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Único tipo de <code>MODEL_TYPE</code></td><td><code>EMBEDDINGS</code></td></tr>
+    <tr><td>REST externo no SQL Server 2025</td><td>Desligado: <code>sp_configure 'external rest endpoint enabled', 1</code></td></tr>
+    <tr><td>Dimensão da coluna diferente do vetor</td><td>Erro de conversão (42204)</td></tr>
+    <tr><td><code>CHUNK_SIZE</code> e <code>OVERLAP</code></td><td>Caracteres e <b>porcentagem</b> (0 a 50)</td></tr>
+    <tr><td><code>AI_GENERATE_CHUNKS</code></td><td>Compatibilidade <b>170</b>, com <code>CROSS APPLY</code></td></tr>
+    <tr><td>Máximo de dimensões do <code>VECTOR</code></td><td><b>1.998</b> (float32) e <b>3.996</b> (float16)</td></tr>
+    <tr><td><code>VECTOR_DISTANCE</code></td><td>Exata, <b>nunca</b> usa índice; <code>dot</code> devolve valor negativo</td></tr>
+    <tr><td>Tipo de índice vetorial</td><td><b>DiskANN</b> (nada de HNSW ou IVFFlat)</td></tr>
+    <tr><td>Mínimo para criar o índice vetorial</td><td><b>100</b> linhas com vetor não nulo</td></tr>
+    <tr><td><code>VECTOR_SEARCH</code> sem índice compatível</td><td>Aviso e <b>kNN</b>, não erro</td></tr>
+    <tr><td>Tabela com índice vetorial</td><td>Sem <code>TRUNCATE</code>, sem partição, sem <code>.dacpac</code></td></tr>
+    <tr><td>RRF</td><td><code>1/(k + posição)</code>, k = <b>60</b>; sem normalizar score</td></tr>
+    <tr><td>Juntar os rankings da busca híbrida</td><td><code>FULL OUTER JOIN</code></td></tr>
+    <tr><td>Resposta do modelo em <code>@response</code></td><td><code>$.result.choices[0].message.content</code></td></tr>
+    <tr><td><code>sp_invoke_external_rest_endpoint</code> e 429</td><td>Retorna <b>429</b> (0 só em 2xx); <code>@retry_count</code> até 10</td></tr>
+    <tr><td><code>@timeout</code></td><td>Padrão <b>30</b> s, máximo <b>230</b> s</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Projetar e desenvolver</option><option value="2" selected>2 · Proteger, otimizar e implantar</option><option value="3">3 · Recursos de IA</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer numa assinatura Azure pessoal e no banco gratuito</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema da prova, com T-SQL, Azure CLI, dotnet e Data API builder. Quase tudo roda no <b>Azure SQL Database gratuito</b> (oferta com 100.000 vCore segundos e 32 GB por mês) e, quando a funcionalidade existir, no <b>SQL Server 2025 Developer</b>. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>1 resource group</b><span>tudo em <code>rg-dp800</code>; apague ao fim do curso</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0 e crie um <b>alerta de orçamento</b>. Use uma assinatura pessoal ou de estudo, nunca a da empresa, e nenhum dado real. O banco só é gratuito com <code>--use-free-limit true</code> e, com <code>AutoPause</code>, pausa ao esgotar o limite mensal; desconecte os clientes para ele poder pausar. O Azure OpenAI cobra por token (centavos nestes labs). Ao terminar, rode <code>az group delete -n rg-dp800 --yes --no-wait</code>.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Projeto</button>
+    <button class="chipbtn" data-lf="d2">2 · Segurança e deploy</button>
+    <button class="chipbtn" data-lf="d3">3 · IA</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">O guia do DP-800 indica três trilhas de treinamento no Microsoft Learn (uma por domínio) e o curso DP-800T00-A. A leitura de referência aqui é a documentação de cada comando e recurso citado nas skills. Algumas unidades de treinamento ainda mostram sintaxe antiga, como <code>TOP_N</code> em <code>VECTOR_SEARCH</code>: em caso de dúvida, vale a documentação de referência. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e versão do exame</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O DP-800 (Developing AI-Enabled Database Solutions) leva à certificação <b>Microsoft Certified: SQL AI Developer Associate</b>. O foco é o desenvolvedor de banco de dados que usa IA dentro do SQL Server 2025, do Azure SQL e do SQL no Fabric: modelos externos, embeddings, busca vetorial e híbrida, RAG, além de segurança, desempenho e CI/CD.</p>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Versão do guia:</b> "skills measured as of" <b>14 de janeiro de 2027</b>, publicada em dezembro de 2026 (página atualizada em 15/dez/2026). Em relação à data de conferência deste material (dez/2026), é uma versão <b>futura</b>. A página da certificação informa que a prova em inglês será atualizada em 14/jan/2027. Confira no guia qual versão vale na data em que você for fazer a prova.</li>
+    <li><b>Domínios:</b> Projetar e desenvolver soluções de banco de dados (35–40%), Proteger, otimizar e implantar (35–40%) e Implementar recursos de IA (25–30%).</li>
+    <li><b>Nota:</b> 700 em escala de 1000. A página da certificação indica 120 minutos para a avaliação; o número de questões não é divulgado ali.</li>
+    <li><b>Apoio oficial:</b> practice assessment gratuito no AI Skills Navigator (<code>aka.ms/DP800-PA</code>), sandbox da interface (<code>aka.ms/examdemo</code>), três trilhas de treinamento no Microsoft Learn e o curso instrutor DP-800T00-A. Não encontrei vídeo oficial de preparação para esta prova.</li>
+    <li><b>Mudança recente:</b> no registro de alterações do guia, o tema de RAG aparece com mudança <b>menor</b>. Releia a lista de skills do domínio 3 antes da prova.</li>
+  </ul>
+  <h2>O que a prova costuma exigir</h2>
+  <div class="tbl"><table>
+    <tr><th>Tema</th><th>Como aparece</th></tr>
+    <tr><td>T-SQL moderno</td><td>JSON, regex, <code>EDIT_DISTANCE</code>, janelas, grafos, CTE, tratamento de erro</td></tr>
+    <tr><td>Segurança</td><td>Always Encrypted, máscara, RLS, permissões, Entra, auditoria, credenciais de endpoint</td></tr>
+    <tr><td>Desempenho</td><td>Query Store, planos, isolamento, bloqueio e deadlock</td></tr>
+    <tr><td>Entrega</td><td>SQL database projects, <code>sqlpackage</code>, drift, pipelines, Data API builder, MCP</td></tr>
+    <tr><td>IA no banco</td><td><code>CREATE EXTERNAL MODEL</code>, <code>AI_GENERATE_EMBEDDINGS</code>, <code>VECTOR</code>, <code>VECTOR_SEARCH</code>, RRF, <code>sp_invoke_external_rest_endpoint</code></td></tr>
+  </table></div>
+  <div class="note"><b>Status dos recursos muda rápido:</b> o índice vetorial e <code>float16</code> são GA no Azure SQL Database e <i>preview</i> no SQL Server 2025; CES está em <i>preview</i>; as funções de similaridade de texto dependem da atualização do SQL Server 2025. Conferi estes status na documentação em dez/2026: veja a página de cada recurso antes da prova. Algumas unidades de treinamento ainda trazem <code>TOP_N</code> e "tabelas somente leitura" com índice vetorial, o que a referência atual já superou.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra sintaxe, parâmetros e decisões de projeto.</li>
+    <li>Faça o practice assessment oficial no dia 9 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame. As questões deste material são de estudo, escritas a partir do guia e da documentação. Confira qualquer resposta na documentação oficial.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-800" target="_blank" rel="noopener">Guia oficial de estudo do DP-800 (Microsoft Learn)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/developing-ai-enabled-database-solutions/" target="_blank" rel="noopener">Página da certificação SQL AI Developer Associate</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/training/paths/implement-ai-capabilities-database-solutions/" target="_blank" rel="noopener">Trilha: Implement AI capabilities in database solutions</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/azure/azure-sql/database/free-tier" target="_blank" rel="noopener">Oferta gratuita do Azure SQL Database</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é um erro comum de quem estuda só pela teoria ou pela memória de versões antigas do SQL Server.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Único com vários NULL</td><td>Índice único <b>filtrado</b></td></tr>
+    <tr><td>Provar integridade dos dados</td><td><b>Ledger</b>; temporal só guarda histórico</td></tr>
+    <tr><td>Servidor sem acesso ao texto claro</td><td><b>Always Encrypted</b>; igualdade só com criptografia determinística</td></tr>
+    <tr><td>Mascarar a saída</td><td>Dynamic Data Masking (não criptografa; <code>UNMASK</code> revela)</td></tr>
+    <tr><td>Filtrar linhas por usuário</td><td>RLS com <b>FILTER</b>; impedir gravação com <b>BLOCK</b></td></tr>
+    <tr><td>Acesso sem senha do app ao Azure SQL</td><td>Identidade gerenciada + <code>CREATE USER ... FROM EXTERNAL PROVIDER</code></td></tr>
+    <tr><td>Nome de <code>DATABASE SCOPED CREDENTIAL</code> para REST e modelos</td><td>A <b>URL</b> do endpoint, sem query string</td></tr>
+    <tr><td>Role para o servidor SQL usar Azure OpenAI</td><td><b>Cognitive Services OpenAI User</b></td></tr>
+    <tr><td><code>REGEXP_LIKE</code>, <code>REGEXP_MATCHES</code> e <code>REGEXP_SPLIT_TO_TABLE</code>, além de <code>AI_GENERATE_CHUNKS</code></td><td>Compatibilidade <b>170</b></td></tr>
+    <tr><td><code>JSON_OBJECT</code> com NULL</td><td>Padrão <code>NULL ON NULL</code>; <code>JSON_ARRAYAGG</code> usa <code>ABSENT ON NULL</code></td></tr>
+    <tr><td>Reaproveitar o frame de janela rápido</td><td><code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code></td></tr>
+    <tr><td>Erro 1205</td><td>Deadlock: o app <b>repete</b> a transação</td></tr>
+    <tr><td>Plano regrediu</td><td>Query Store: <b>forçar plano</b>; <code>FORCE_LAST_GOOD_PLAN</code> faz isso sozinho</td></tr>
+    <tr><td>Revisar o deploy sem aplicar</td><td><code>sqlpackage /Action:Script</code> ou <code>DeployReport</code></td></tr>
+    <tr><td>Dados de referência no deploy</td><td>Pós-implantação com <b>MERGE</b></td></tr>
+    <tr><td>Deploy no GitHub Actions sem segredo</td><td><b>OIDC</b> com <code>azure/login</code></td></tr>
+    <tr><td>Cache no Data API builder</td><td>Habilitar no <b>runtime</b> e na <b>entidade</b></td></tr>
+    <tr><td>Agente acessa o banco por MCP</td><td>SQL MCP Server (DAB): DML por entidades, sem NL2SQL, sem DDL</td></tr>
+    <tr><td>Quais linhas mudaram, sem valores</td><td><b>Change Tracking</b>; valores = CDC</td></tr>
+    <tr><td>Trigger do Azure Functions para SQL</td><td>Depende de Change Tracking</td></tr>
+    <tr><td>Busca exata com vetor</td><td><code>VECTOR_DISTANCE</code> (nunca usa índice)</td></tr>
+    <tr><td>Busca aproximada com índice</td><td><code>VECTOR_SEARCH</code> + <code>CREATE VECTOR INDEX</code> (DiskANN), mesma coluna e métrica</td></tr>
+    <tr><td>Busca com termo exato e significado</td><td><b>Híbrida</b> com RRF (k = 60)</td></tr>
+    <tr><td>RAG: ler a resposta do modelo</td><td><code>JSON_VALUE(@response, '$.result.choices[0].message.content')</code></td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>tabela temporal, tabela de razão (ledger)</td><td>temporal table, ledger table</td></tr>
+    <tr><td>criptografia sempre ativa</td><td>Always Encrypted</td></tr>
+    <tr><td>máscara dinâmica de dados</td><td>Dynamic Data Masking</td></tr>
+    <tr><td>segurança em nível de linha</td><td>Row-Level Security</td></tr>
+    <tr><td>identidade gerenciada, sem senha</td><td>managed identity, passwordless</td></tr>
+    <tr><td>desvio de esquema</td><td>schema drift</td></tr>
+    <tr><td>projeto de banco de dados SQL, pacote de aplicativo da camada de dados</td><td>SQL database project, dacpac</td></tr>
+    <tr><td>modelo externo, inserção (embedding)</td><td>external model, embedding</td></tr>
+    <tr><td>vizinho mais próximo aproximado / exato</td><td>approximate (ANN) / exact (kNN) nearest neighbor</td></tr>
+    <tr><td>busca híbrida, fusão de classificação recíproca</td><td>hybrid search, reciprocal rank fusion</td></tr>
+    <tr><td>geração aumentada por recuperação</td><td>retrieval-augmented generation (RAG)</td></tr>
+    <tr><td>divisão em partes</td><td>chunking</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>170</b></td><td>Nível de compatibilidade para <code>REGEXP_LIKE</code>, <code>REGEXP_MATCHES</code> e <code>REGEXP_SPLIT_TO_TABLE</code>, além de <code>AI_GENERATE_CHUNKS</code></td></tr>
+    <tr><td class="num"><b>100</b></td><td>Níveis padrão de recursão da CTE; também o mínimo de linhas para o índice vetorial</td></tr>
+    <tr><td class="num"><b>8</b></td><td>MAXDOP padrão no Azure SQL Database</td></tr>
+    <tr><td class="num"><b>1.998 / 3.996</b></td><td>Dimensões máximas do <code>VECTOR</code> em float32 / float16</td></tr>
+    <tr><td class="num"><b>0 a 2</b></td><td>Faixa da distância de cosseno</td></tr>
+    <tr><td class="num"><b>60</b></td><td>Constante k típica do RRF</td></tr>
+    <tr><td class="num"><b>0 a 100</b></td><td>Faixa de <code>EDIT_DISTANCE_SIMILARITY</code> (inteiro)</td></tr>
+    <tr><td class="num"><b>0 a 50</b></td><td>Porcentagem de <code>OVERLAP</code> em <code>AI_GENERATE_CHUNKS</code></td></tr>
+    <tr><td class="num"><b>30 / 230 s</b></td><td>Timeout padrão e máximo de <code>sp_invoke_external_rest_endpoint</code></td></tr>
+    <tr><td class="num"><b>0 a 10</b></td><td><code>@retry_count</code> da procedure REST</td></tr>
+    <tr><td class="num"><b>20</b></td><td>Conexões de saída simultâneas por banco na procedure REST</td></tr>
+    <tr><td class="num"><b>1205</b></td><td>Erro de vítima de deadlock</td></tr>
+    <tr><td class="num"><b>100.000 vCore s · 32 GB</b></td><td>Limites mensais por banco da oferta gratuita do Azure SQL Database</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: no máximo 90 segundos por questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>sem senha</i> → identidade gerenciada; <i>servidor não pode ver</i> → Always Encrypted; <i>exato</i> → <code>VECTOR_DISTANCE</code>; <i>aproximado e escala</i> → índice DiskANN; <i>termo exato e significado</i> → híbrida com RRF; <i>só o que mudou</i> → Change Tracking; <i>revisar antes de aplicar</i> → Script ou DeployReport.</li>
+    <li>Em T-SQL, confira a sintaxe e a ordem dos argumentos: <code>VECTOR_DISTANCE(metric, v1, v2)</code>, <code>JSON_CONTAINS(alvo, valor, caminho)</code>, <code>REGEXP_REPLACE(str, padrão, substituição)</code>.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa, para não perder o histórico se mudar de emprego.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>

@@ -1,0 +1,616 @@
+<div class="shell">
+<aside>
+  <div class="brandrow">
+    <div class="brand"><span class="code">DP-700</span><span class="sub">Fabric Data Engineer Associate · 3 domínios</span></div>
+    <div class="count"><b id="cd">Dia 1</b><span id="cdsub">de 10 · próximo passo do plano</span>
+      <div class="meter" aria-hidden="true"><i id="planbar"></i></div><span id="plantxt">0 de 0 tarefas do plano</span><span id="syncst" class="sync">Verificando sincronização…</span></div>
+  </div>
+  <nav aria-label="Seções">
+    <a href="#plano" data-nav="plano"><span>Plano de 10 dias</span></a>
+    <a href="#simulados" data-nav="simulados"><span>Simulados</span><span class="pct" id="navwrong"></span></a>
+    <a href="#pegadinhas" data-nav="pegadinhas"><span>Pegadinhas e cola</span></a>
+    <a href="#laboratorios" data-nav="laboratorios"><span>Laboratórios práticos</span><span class="pct" id="navlab"></span></a>
+    <a href="#marcadores" data-nav="marcadores"><span>Marcadores de estudo</span><span class="pct" id="navbm"></span></a>
+    <a href="#relatos" data-nav="relatos"><span>Sobre a prova</span></a>
+    <div class="navlabel">Domínios · peso na prova</div>
+    <a href="#d1" data-nav="d1"><span>1 · Implementar e gerenciar<span class="done" data-done="d1"></span></span><span class="pct">30–35%</span><span class="wbar"><i style="left:75%;width:12.5%"></i></span></a>
+    <a href="#d2" data-nav="d2"><span>2 · Ingerir e transformar<span class="done" data-done="d2"></span></span><span class="pct">30–35%</span><span class="wbar"><i style="left:75%;width:12.5%"></i></span></a>
+    <a href="#d3" data-nav="d3"><span>3 · Monitorar e otimizar<span class="done" data-done="d3"></span></span><span class="pct">30–35%</span><span class="wbar"><i style="left:75%;width:12.5%"></i></span></a>
+  </nav>
+  <div class="side-foot">Barras na escala 0–40% do exame. Conteúdo baseado no guia oficial do DP-700 (skills measured as of 19/out/2026), conferido em dez/2026.<br><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700" target="_blank" rel="noopener">Guia oficial de estudo</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/">← Microsoft Certification Learning Hub</a><br><a href="https://cleybersilva.github.io/simulados-microsoft/#acessibilidade">Tema e acessibilidade</a></div>
+</aside>
+
+<main>
+<div class="col">
+
+<!-- ============ PLANO ============ -->
+<section data-view="plano" class="col">
+  <div class="eyebrow">Microsoft Certified: Fabric Data Engineer Associate</div>
+  <h1>Plano de 10 dias</h1>
+  <p class="lead">Cerca de 2 a 3 horas por dia. O DP-700 mede como você ingere, transforma, protege, orquestra, monitora e otimiza dados no Microsoft Fabric, usando SQL, PySpark e KQL. Os três domínios pesam o mesmo (30 a 35% cada), então não há domínio para pular. Meta para agendar com tranquilidade: 85% nos Simulados 2 e 3 no modo prova.</p>
+  <div class="facts">
+    <div class="fact"><b>700/1000</b><span>nota mínima (escala, não é 70%)</span></div>
+    <div class="fact"><b>100 min</b><span>de duração da prova, segundo a página do exame</span></div>
+    <div class="fact"><b>SQL · PySpark · KQL</b><span>as três linguagens esperadas no exame</span></div>
+    <div class="fact"><b>1 ano</b><span>de validade; renovação online grátis</span></div>
+  </div>
+  <div class="exam-tip"><b class="t">Antes de começar</b><span>Quase tudo o que a prova pergunta é uma escolha: <b>qual ferramenta</b> (Dataflow Gen2, pipeline ou notebook), <b>qual armazenamento</b> (lakehouse, warehouse ou Eventhouse), <b>qual motor de streaming</b> e <b>qual ajuste de desempenho</b>. Estude cada tópico pela pergunta "quando eu uso isto e não aquilo". Veja <a href="#relatos" style="color:var(--accent)">o que mudou no guia de out/2026</a>.</span></div>
+  <div class="stats">
+    <div class="stat"><b id="stBest">—</b><span>melhor nota em simulado</span></div>
+    <div class="stat"><b id="stRuns">0</b><span>simulados feitos</span></div>
+    <div class="stat"><b id="stWrong">0</b><span>questões para revisar</span></div>
+  </div>
+  <div class="days" id="days"></div>
+  <p class="muted" style="font-size:13px">Aberto logado no claude.ai, seu progresso fica salvo na sua conta e acompanha você em qualquer computador; fora dele, fica só neste navegador. Cada dia é marcado como concluído quando todas as tarefas dele estiverem marcadas.</p>
+</section>
+
+<!-- ============ D1 ============ -->
+<section data-view="d1" class="col" hidden>
+  <div class="eyebrow">Domínio 1 · 30–35%</div>
+  <h1>Implementar e gerenciar uma solução de analytics</h1>
+  <p class="lead">Configurar o workspace, versionar e promover itens, proteger dados em todos os níveis, aplicar governança e orquestrar processos com pipelines, notebooks e dataflows.</p>
+  <div class="bm" data-d="d1"></div>
+
+  <h2 id="d1-1">1. Configurações do workspace: Spark, domain, OneLake e Airflow</h2>
+  <ul>
+    <li><b>Spark (Workspace settings &gt; Data Engineering/Science):</b> cada workspace nasce com um <b>Starter Pool</b>, cluster pré-aquecido de tamanho médio que inicia a sessão em segundos. Um <b>custom pool</b> permite escolher tamanho de nó, autoscale e alocação dinâmica de executores, mas a sessão demora alguns minutos. Custom pools dependem de o administrador da capacidade habilitar <i>Customized workspace pools</i>.</li>
+    <li><b>Environment:</b> item que reúne runtime, bibliotecas e configuração de compute. Pode ser o <b>padrão do workspace</b>. O admin também decide se usuários podem ajustar a configuração de compute por item.</li>
+    <li><b>Runtime:</b> o Runtime 2.0 (Spark 4.1, Delta Lake 4.2, Python 3.13) é GA e padrão em workspaces novos. Valide a compatibilidade antes de trocar o runtime de um workspace existente.</li>
+    <li><b>Resource profile</b> e <b>V-Order</b>: workspaces novos usam o perfil <code>writeHeavy</code>, com V-Order <b>desligado</b> (<code>spark.sql.parquet.vorder.default=false</code>). Há ainda <code>readHeavyForSpark</code> e <code>readHeavyForPBI</code>.</li>
+    <li><b>Domain:</b> agrupa workspaces por área de negócio. Associar um workspace dá o atributo de domínio aos itens, <b>sem mudar visibilidade nem acesso</b>. Admins do Fabric e do domain associam; um <b>domain contributor</b> (admin de workspace autorizado) associa pelas configurações do próprio workspace. Um <b>default domain</b> pode ser aplicado a workspaces ainda sem domínio.</li>
+    <li><b>OneLake:</b> o <b>OneLake diagnostics</b> é ligado por workspace e grava eventos de acesso (UI, APIs, pipelines, engines e shortcuts entre workspaces) como JSON em um lakehouse da mesma capacidade.</li>
+    <li><b>Apache Airflow job</b> (Data Factory): serviço gerenciado para DAGs Python. Pool <b>Starter</b> (padrão, inicia na hora, desliga após 20 min de inatividade) ou <b>Custom</b> (tamanho e autoscale configuráveis, fica ligado até ser pausado). Suporta Git sync e Key Vault como backend; ainda não suporta redes privadas nem virtuais.</li>
+  </ul>
+  <pre><code>spark.conf.get("spark.sql.parquet.vorder.default")   # 'false' em workspace novo
+spark.conf.set("spark.fabric.resourceProfile", "readHeavyForSpark")</code></pre>
+
+  <h2 id="d1-2">2. Controle de versão: Git integration e database projects</h2>
+  <ul>
+    <li><b>Provedores:</b> Azure DevOps e GitHub. Só o <b>Admin</b> do workspace conecta; depois, commit e update dependem das roles do workspace e do repositório. Um workspace aponta para <b>uma branch e uma pasta</b>.</li>
+    <li><b>Commit</b> envia mudanças do workspace ao repositório; <b>Update</b> traz o repositório para o workspace. Divergências geram conflito e você escolhe qual lado vale.</li>
+    <li>Cada item vira uma pasta <code>nome.Tipo</code> com <code>.platform</code> e a definição. Nem todo tipo de item é suportado, e dados nunca vão para o Git.</li>
+    <li><b>Desenvolvimento isolado:</b> cada pessoa usa seu workspace conectado a sua branch (<i>branch out</i> para novo workspace) e une por pull request.</li>
+    <li><b>Database projects</b> (Warehouse): projetos SQL no estilo <b>SDK</b> com plataforma de destino Synapse Data Warehouse in Microsoft Fabric, criados no VS Code (extensões SQL Database Projects e mssql) e publicados com build do .NET. A experiência era documentada como <b>preview</b>.</li>
+  </ul>
+
+  <h2 id="d1-3">3. Deployment pipelines</h2>
+  <ul>
+    <li>Promovem itens entre estágios (padrão <b>Development, Test, Production</b>), cada estágio ligado a um workspace. Se o estágio de destino ainda não tem workspace, o deploy cria um.</li>
+    <li>Copiam <b>definições</b> dos itens, <b>não dados</b>. A carga do estágio de destino é responsabilidade de pipelines e notebooks.</li>
+    <li><b>Deployment rules</b> trocam configuração por estágio: <b>data source</b>, <b>parameter</b> e <b>default lakehouse</b> (notebooks). São reaplicadas a cada deploy.</li>
+    <li><b>Compare</b> mostra diferenças entre estágios; é possível implantar itens selecionados. Git e deployment pipelines se complementam: Git versiona, pipeline promove.</li>
+    <li>Automação via REST API e Azure DevOps para CI/CD.</li>
+  </ul>
+
+  <h2 id="d1-4">4. Controle de acesso: workspace e item</h2>
+  <div class="tbl"><table>
+    <tr><th>Role</th><th>Pode</th></tr>
+    <tr><td>Admin</td><td>Tudo, inclusive excluir o workspace e gerenciar admins</td></tr>
+    <tr><td>Member</td><td>Criar e editar itens, compartilhar e adicionar pessoas com role igual ou menor</td></tr>
+    <tr><td>Contributor</td><td>Criar, editar e excluir itens; não gerencia acesso nem compartilha</td></tr>
+    <tr><td>Viewer</td><td>Somente leitura do conteúdo</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Item-level:</b> compartilhar um item dá permissões específicas. No lakehouse e no warehouse: <b>Read</b> (conectar), <b>ReadData</b> (consultar pelo SQL endpoint) e <b>ReadAll</b> (acessar dados do OneLake e Spark). Compartilhe o item, não o workspace, para o menor privilégio.</li>
+    <li>Warehouse com apenas Read conecta, mas só consulta com <code>ReadData</code> ou <code>GRANT SELECT</code> granular.</li>
+    <li>Roles de workspace são amplas; use item-level, T-SQL e OneLake security para refinar.</li>
+  </ul>
+
+  <h2 id="d1-5">5. RLS, CLS, OLS, arquivo/pasta e dynamic data masking</h2>
+  <ul>
+    <li><b>RLS (warehouse e SQL analytics endpoint):</b> função de predicado (inline TVF) + <code>CREATE SECURITY POLICY ... ADD FILTER PREDICATE</code>. No Fabric só existe <b>filter predicate</b> (afeta SELECT, UPDATE, DELETE); <b>não há block predicate</b>, então o INSERT é aceito. A policy vale até para Admin, Member e Contributor.</li>
+    <li><b>CLS:</b> permissões de coluna, <code>GRANT SELECT ON tabela (col1, col2) TO usuario</code> ou <code>DENY</code>.</li>
+    <li><b>OLS (nível de objeto):</b> <code>GRANT</code>, <code>DENY</code> ou <code>REVOKE SELECT ON OBJECT::esquema.tabela</code>.</li>
+    <li><b>Arquivo e pasta:</b> roles de <b>OneLake security</b> com Read na pasta (próximo tópico). RLS e DDM são de T-SQL e não protegem arquivos.</li>
+    <li><b>DDM:</b> funções <code>default()</code>, <code>email()</code> (aXXX@XXXX.com), <code>random(início, fim)</code> (numéricos) e <code>partial(prefixo, "padding", sufixo)</code>. <code>UNMASK</code> revela; <code>ALTER ANY MASK</code> gerencia máscaras. Admin, Member e Contributor têm CONTROL e veem sem máscara.</li>
+  </ul>
+  <pre><code>CREATE FUNCTION seg.fn_rls (@Vendedor varchar(100)) RETURNS TABLE WITH SCHEMABINDING AS
+  RETURN SELECT 1 AS permitido WHERE @Vendedor = USER_NAME();
+GO
+CREATE SECURITY POLICY seg.Pol ADD FILTER PREDICATE seg.fn_rls(Vendedor) ON seg.Vendas WITH (STATE = ON);
+GRANT SELECT ON seg.Vendas (Id, Cliente, Valor) TO [grupo];
+DENY SELECT ON OBJECT::seg.Salarios TO [grupo];
+ALTER TABLE seg.Vendas ALTER COLUMN Email ADD MASKED WITH (FUNCTION = 'email()');</code></pre>
+
+  <h2 id="d1-6">6. Sensitivity labels, endosso e audit logs</h2>
+  <ul>
+    <li><b>Sensitivity labels:</b> vêm do <b>Microsoft Purview Information Protection</b>; o admin precisa habilitar a configuração no tenant e publicar os labels. Aplicam-se a itens e acompanham os dados exportados.</li>
+    <li><b>Endosso:</b> <b>Promoted</b> (quem tem escrita no item), <b>Certified</b> (somente usuários de grupos autorizados pelo admin) e <b>Master data</b> para fontes de dados de referência.</li>
+    <li><b>Audit log:</b> pesquisa no portal do <b>Microsoft Purview</b> (ou PowerShell do Exchange Online). Exige a role <b>Audit Logs</b>. O padrão de busca é de 7 dias e as horas aparecem em UTC. Registra ações de usuários e administradores; o status de execução dos itens fica no Monitoring hub.</li>
+    <li>O Capacity Metrics app mostra capacidade e nome da capacidade quando o log não traz.</li>
+  </ul>
+
+  <h2 id="d1-7">7. OneLake security</h2>
+  <ul>
+    <li>Modelo <b>RBAC</b> sobre dados do OneLake: cada role tem <b>permissão</b> (Read ou ReadWrite), <b>dados</b> (tabelas, pastas, schemas, com RLS e CLS) e <b>membros</b> (identidades do Entra).</li>
+    <li><b>Deny-by-default</b> e apenas roles de <b>concessão</b>: não existe deny. Um usuário em várias roles recebe a <b>união</b> das permissões.</li>
+    <li><b>ReadWrite</b> dá escrita a quem só tem Read (por exemplo, Viewer); para Admin, Member e Contributor não muda nada.</li>
+    <li>Itens: lakehouse (Read, ReadWrite) e itens espelhados (Read). Funciona com Spark, SQL endpoint e Direct Lake conforme o modo de identidade.</li>
+    <li>Shortcuts internos usam a identidade do usuário que chama; o usuário precisa de acesso no destino.</li>
+  </ul>
+
+  <h2 id="d1-8">8. Dataflow Gen2, pipeline ou notebook?</h2>
+  <div class="tbl"><table>
+    <tr><th>Cenário</th><th>Escolha</th></tr>
+    <tr><td>Cópia em escala, sem transformação, ou incremental simples</td><td><b>Copy activity</b> ou <b>Copy job</b></td></tr>
+    <tr><td>Limpeza visual, low-code, Power Query, usuário de negócio</td><td><b>Dataflow Gen2</b></td></tr>
+    <tr><td>Lógica customizada, Python, grande volume, bibliotecas</td><td><b>Notebook</b> (Spark)</td></tr>
+    <tr><td>Coordenar etapas, condições, loops, notificações</td><td><b>Pipeline</b></td></tr>
+    <tr><td>DAGs Python já existentes</td><td><b>Apache Airflow job</b></td></tr>
+    <tr><td>Eventos em tempo real, sem código</td><td><b>Eventstream</b></td></tr>
+  </table></div>
+
+  <h2 id="d1-9">9. Schedules e triggers por evento</h2>
+  <ul>
+    <li>Um pipeline inicia <b>sob demanda</b>, por <b>schedule</b> ou por <b>evento</b>. Pode ter vários schedules.</li>
+    <li>O schedule exige <b>data/hora de início e de fim</b>, frequência e fuso. Não existe agendamento sem fim: use uma data distante. O schedule baseado em intervalo estava em preview.</li>
+    <li><b>Triggers de evento</b> iniciam o pipeline quando chega arquivo no OneLake ou no armazenamento, via eventos do Fabric e Activator.</li>
+    <li>Notebooks, dataflows e outros itens também têm schedule próprio. Para encadear execuções, use pipeline.</li>
+  </ul>
+
+  <h2 id="d1-10">10. Orquestração: parâmetros e expressões dinâmicas</h2>
+  <ul>
+    <li><b>Parâmetros</b> do pipeline: <code>@pipeline().parameters.nome</code>. <b>Variáveis</b>: <code>@variables('v')</code> e atividade Set variable.</li>
+    <li>Saída de atividade: <code>@activity('Nome').output...</code>. Lookup com <i>First row only</i> usa <code>output.firstRow.col</code>; sem a opção, <code>output.value</code>.</li>
+    <li><b>ForEach:</b> <code>Items</code> recebe um array e o elemento é <code>@item()</code>. Por padrão é paralelo, limitado por <b>Batch count</b>; marque <b>Sequential</b> para ordem.</li>
+    <li>Funções comuns: <code>@concat()</code>, <code>@formatDateTime(utcNow(),'yyyy-MM-dd')</code>, <code>@if()</code>, <code>@equals()</code>.</li>
+    <li><b>Notebook activity:</b> célula marcada como <i>parameters</i> + Base parameters. O notebook devolve valor com <code>notebookutils.notebook.exit(valor)</code>, lido em <code>@activity('nb').output.result.exitValue</code>.</li>
+    <li><b>Dependências:</b> On success, On fail, On completion, On skip. <b>Retry</b> e <b>Timeout</b> são da atividade.</li>
+    <li>Dentro do notebook: <code>notebookutils.notebook.run</code> (um) e <code>runMultiple</code> (vários em DAG, com dependências e concorrência).</li>
+  </ul>
+  <pre><code>@concat('Linhas: ', activity('nb_total').output.result.exitValue)
+notebookutils.notebook.runMultiple({"activities":[
+  {"name":"a","path":"nb_a"},{"name":"b","path":"nb_b","dependencies":["a"]}]})</code></pre>
+
+  <h2 id="d1-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Efeito de associar workspace a domain</td><td>Só o atributo de domínio; <b>não muda acesso</b></td></tr>
+    <tr><td>Deployment pipeline copia dados?</td><td><b>Não</b>, só definições; rules ajustam por estágio</td></tr>
+    <tr><td>RLS no Fabric Warehouse</td><td>Só <b>filter predicate</b>; sem block predicate</td></tr>
+    <tr><td>Revelar coluna mascarada</td><td><code>UNMASK</code></td></tr>
+    <tr><td>Role OneLake security que nega acesso</td><td>Não existe: só roles de <b>concessão</b>; acesso é a união</td></tr>
+    <tr><td>Certified</td><td>Só grupos autorizados pelo admin</td></tr>
+    <tr><td>Schedule de pipeline</td><td>Exige início <b>e fim</b></td></tr>
+    <tr><td>Valor de saída do notebook</td><td><code>exit()</code> e <code>output.result.exitValue</code></td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d1"></button><span class="spacer"></span><button data-quiz="d1">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section data-view="d2" class="col" hidden>
+  <div class="eyebrow">Domínio 2 · 30–35%</div>
+  <h1>Ingerir e transformar dados</h1>
+  <p class="lead">Padrões de carga, escolha de armazenamento e ferramenta, shortcuts e mirroring, ingestão por pipelines, transformação em PySpark, T-SQL e KQL, tratamento de qualidade e processamento de streaming.</p>
+  <div class="bm" data-d="d2"></div>
+
+  <h2 id="d2-1">1. Cargas completas e incrementais</h2>
+  <ul>
+    <li><b>Carga completa:</b> simples, repete todo o volume. Serve para tabelas pequenas ou quando não há como detectar mudança.</li>
+    <li><b>Incremental por watermark:</b> guarda o maior valor da coluna (data de modificação ou ID) já carregado e lê só o que passou dele. Não enxerga <b>deletes físicos</b>.</li>
+    <li><b>CDC:</b> o <b>Copy job</b> detecta tabelas com CDC e aplica inserts, updates e deletes; sem CDC usa watermark. O destino pode ser Merge, Append ou Overwrite.</li>
+    <li><b>Delta MERGE</b> é o upsert; <code>replaceWhere</code> sobrescreve só as linhas de um predicado (partições); <b>Change Data Feed</b> (<code>delta.enableChangeDataFeed</code>) expõe mudanças a jusante com <code>readChangeFeed</code> e <code>_change_type</code>.</li>
+    <li>No <b>Warehouse</b>, cargas em lote com <code>COPY INTO</code>, <code>INSERT...SELECT</code> e <code>CTAS</code>; <code>MERGE</code> é GA. Evite INSERTs de uma linha.</li>
+  </ul>
+  <pre><code>from delta.tables import DeltaTable
+(DeltaTable.forName(spark, "silver.cliente").alias("t")
+  .merge(novos.alias("s"), "t.id = s.id")
+  .whenMatchedUpdateAll().whenNotMatchedInsertAll().execute())
+(spark.read.format("delta").option("readChangeFeed", "true").option("startingVersion", 12).table("bronze.pedidos"))</code></pre>
+
+  <h2 id="d2-2">2. Preparar dados para o modelo dimensional e padrão de carga de streaming</h2>
+  <ul>
+    <li><b>Esquema estrela:</b> fatos (medidas, em um <b>grão</b> definido) e dimensões (contexto). Dimensões levam <b>chave substituta</b>; a carga da fato faz o <b>lookup</b> da chave natural na dimensão.</li>
+    <li><b>SCD tipo 1</b> sobrescreve; <b>tipo 2</b> cria nova linha com validade (início, fim, indicador de linha atual). Dimensão de data costuma ser gerada.</li>
+    <li><b>Dimensão tardia (late-arriving):</b> cria um <b>membro inferido</b> e o atualiza quando o dado real chega.</li>
+    <li><b>Streaming de carga:</b> escrita contínua em Delta com <code>writeStream</code>, <code>checkpointLocation</code> e modo append, ou <code>availableNow</code> agendado para microlotes incrementais. Eventstream pode gravar direto no lakehouse.</li>
+  </ul>
+
+  <h2 id="d2-3">3. Escolher repositório e ferramenta de transformação</h2>
+  <div class="tbl"><table>
+    <tr><th>Necessidade</th><th>Escolha</th></tr>
+    <tr><td>Arquivos + tabelas Delta, Spark, leitura SQL pelo endpoint</td><td><b>Lakehouse</b></td></tr>
+    <tr><td>T-SQL com DML completo, procedures, transações</td><td><b>Warehouse</b></td></tr>
+    <tr><td>Telemetria e séries temporais, KQL, segundos de latência</td><td><b>Eventhouse</b></td></tr>
+    <tr><td>Transacional (OLTP) no Fabric</td><td>SQL database</td></tr>
+  </table></div>
+  <ul>
+    <li>Transformar com: <b>Dataflow Gen2</b> (low-code), <b>notebook</b> (código e volume), <b>T-SQL</b> (equipe SQL, dados no warehouse) ou <b>KQL</b> (dados do Eventhouse).</li>
+    <li>O warehouse lê e grava dados do lakehouse por <b>nome de três partes</b> (<code>lh.dbo.tabela</code>), sem copiar.</li>
+    <li>O SQL analytics endpoint do lakehouse é <b>somente leitura</b> para dados de tabela.</li>
+  </ul>
+
+  <h2 id="d2-4">4. OneLake shortcuts e mirroring</h2>
+  <ul>
+    <li><b>Shortcut</b> é uma referência (como link simbólico) para dados internos (lakehouse, warehouse, KQL database) ou externos (ADLS Gen2, S3, S3 compatível, GCS, Dataverse e outros). Não copia dados.</li>
+    <li><b>Tables:</b> só no <b>nível superior</b>; destinos em formato suportado (Delta) são reconhecidos como tabela. <b>Files:</b> sem restrição, sem descoberta de tabelas.</li>
+    <li>Apagar o shortcut <b>não apaga</b> o destino; apagar arquivos <b>dentro</b> do caminho do shortcut, com permissão de escrita, apaga no destino.</li>
+    <li>Shortcuts internos usam a identidade de quem consulta. ADLS e S3 usam <b>conexão</b> (credencial). Há caching para S3, GCS e gateway.</li>
+    <li><b>Mirroring:</b> replica bancos para o OneLake em Delta, de forma contínua e gerenciada. <b>Database mirroring</b> (Azure SQL, Cosmos DB, PostgreSQL, SQL Server, Snowflake e outros), <b>metadata mirroring</b> (via shortcuts, ex.: Azure Databricks) e <b>open mirroring</b> (qualquer app grava mudanças na landing zone).</li>
+    <li>Armazenamento de réplicas é gratuito até <b>1 TB por CU</b> adquirida (F64 = 64 TB). O mirror cria um SQL analytics endpoint.</li>
+  </ul>
+
+  <h2 id="d2-5">5. Ingestão com pipelines</h2>
+  <ul>
+    <li><b>Copy activity:</b> mover dados em escala com mapeamento de colunas. Opções: <b>grau de paralelismo</b>, <b>partições de origem</b>, <b>Intelligent throughput optimization</b> (Auto, Standard, Balanced, Maximum). Fontes locais exigem <b>on-premises data gateway</b>.</li>
+    <li><b>Copy job:</b> experiência simplificada, em lote ou incremental (watermark ou CDC), com agendamento embutido.</li>
+    <li><b>Dataflow Gen2:</b> Power Query com destinos (lakehouse, warehouse e outros). <b>Fast copy</b> acelera a ingestão grande quando fonte e transformações são compatíveis.</li>
+    <li>Atividades auxiliares: <b>Lookup</b>, <b>Script</b>, <b>Stored procedure</b>, <b>Web</b>. O Lookup lê metadados, não volume.</li>
+  </ul>
+
+  <h2 id="d2-6">6. Transformar com PySpark, SQL e KQL</h2>
+  <ul>
+    <li><b>Desnormalizar:</b> joins para trazer atributos de dimensões a uma tabela larga. <code>union</code> empilha linhas.</li>
+    <li><b>Agrupar e agregar:</b> <code>groupBy().agg(F.sum(...).alias(...))</code>; no T-SQL, <code>GROUP BY</code> + <code>HAVING</code> para filtrar agregados; em KQL, <code>summarize ... by</code>.</li>
+    <li><b>Janela:</b> <code>row_number()</code>, <code>rank()</code> e agregações cumulativas com <code>Window.partitionBy().orderBy()</code>.</li>
+  </ul>
+  <pre><code>df.groupBy("regiao").agg(F.sum("valor").alias("total"), F.avg("valor").alias("media"))
+pedidos.join(clientes, "cliente_id", "left")
+
+SELECT Categoria, SUM(Valor) AS Total FROM dbo.Vendas GROUP BY Categoria HAVING SUM(Valor) &gt; 10000;
+
+Leituras | where Timestamp &gt; ago(2h) | summarize avg(Temperatura) by Sensor
+Leituras | summarize arg_max(Timestamp, *) by Sensor</code></pre>
+
+  <h2 id="d2-7">7. Duplicados, nulos e dados tardios</h2>
+  <ul>
+    <li><b>Duplicados:</b> <code>dropDuplicates(["chave"])</code> mantém uma linha qualquer; para manter a mais recente, <code>row_number()</code> ordenado e <code>rn = 1</code>. KQL: <code>arg_max</code>. T-SQL: <code>ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ... DESC)</code>.</li>
+    <li><b>Nulos:</b> <code>fillna({"col": 0})</code>, <code>dropna(subset=[...])</code>; <code>COALESCE</code> no T-SQL; <code>coalesce()</code> e <code>isnull()</code> em KQL.</li>
+    <li><b>Dados tardios em streaming:</b> <code>withWatermark("event_time", "10 minutes")</code> define o atraso aceito e permite descartar estado antigo.</li>
+    <li><b>Dimensão tardia:</b> membro inferido (tópico 2).</li>
+  </ul>
+
+  <h2 id="d2-8">8. Streaming: motor, tabelas nativas, shortcuts e query acceleration</h2>
+  <div class="tbl"><table>
+    <tr><th>Motor</th><th>Quando</th></tr>
+    <tr><td><b>Eventstream</b></td><td>Capturar, transformar sem código e rotear eventos a vários destinos</td></tr>
+    <tr><td><b>Spark Structured Streaming</b></td><td>Lógica customizada em Python, controle de estado e checkpoint, saída Delta</td></tr>
+    <tr><td><b>Eventhouse (KQL)</b></td><td>Análise de séries temporais com baixa latência sobre dados ingeridos</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Tabela nativa</b> do Eventhouse: dados ingeridos e indexados, com caching e retention policies, update policies e materialized views. Melhor desempenho.</li>
+    <li><b>Shortcut</b> no Eventhouse: dados ficam no OneLake, sem ingestão nem duplicação, mas sem índice; consultas via <code>external_table()</code> podem ser mais lentas.</li>
+    <li><b>Query acceleration</b> (policy com dias de cache, <code>Hot</code>) acelera shortcuts de tabelas Delta. Não suporta materialized views nem update policies sobre a tabela acelerada. Cobra no medidor de cache OneLake Premium.</li>
+    <li><b>OneLake availability</b> do Eventhouse expõe os dados nativos como Delta para Spark e SQL.</li>
+  </ul>
+
+  <h2 id="d2-9">9. Eventstream e Spark Structured Streaming</h2>
+  <ul>
+    <li><b>Fontes:</b> Event Hubs, IoT Hub, Kafka, Confluent, CDC de bancos, eventos do Fabric (OneLake, jobs, workspace), Blob Storage, endpoints customizados e dados de exemplo.</li>
+    <li><b>Operadores:</b> <b>Filter</b>, <b>Manage fields</b>, <b>Aggregate</b>, <b>Group by</b> (janelas de tempo), <b>Union</b>, <b>Expand</b> (array em linhas) e <b>Join</b>. Há operador SQL em preview.</li>
+    <li><b>Janelas do Group by:</b> tumbling (fixa, sem sobreposição), hopping (fixa com salto), sliding, session (por inatividade) e snapshot.</li>
+    <li><b>Destinos:</b> lakehouse, Eventhouse (<i>direct ingestion</i> ou <i>event processing before ingestion</i>), Activator, custom endpoint, derived stream e notebook Spark (preview).</li>
+    <li><b>Structured Streaming:</b> <code>readStream</code>/<code>writeStream</code>, <code>outputMode</code> (append, update, complete), <code>trigger</code> (<code>processingTime</code>, <code>availableNow</code>), <code>checkpointLocation</code> e watermark. Agregação em janela com append exige watermark.</li>
+  </ul>
+  <pre><code>(df.withWatermark("event_time", "10 minutes")
+   .groupBy(F.window("event_time", "10 minutes", "5 minutes"), "sensor").count()
+   .writeStream.format("delta").outputMode("append")
+   .option("checkpointLocation", "Files/chk/x").toTable("agg"))</code></pre>
+
+  <h2 id="d2-10">10. KQL e janelas de tempo</h2>
+  <ul>
+    <li><b>Tumbling:</b> <code>summarize ... by bin(Timestamp, 5m)</code>.</li>
+    <li><b>Sessão:</b> <code>row_window_session(Timestamp, MaxDistance, MinGap, Restart)</code> sobre dados <b>serializados</b> (<code>sort</code>/<code>serialize</code>).</li>
+    <li><b>Séries temporais:</b> <code>make-series</code> preenche intervalos vazios; <code>prev()</code> e <code>next()</code> acessam linhas vizinhas.</li>
+    <li><b>Tempo de ingestão:</b> <code>ingestion_time()</code> exige a ingestion time policy (padrão em tabelas novas).</li>
+    <li><b>Desempenho:</b> filtre cedo por tempo, prefira <code>has</code> a <code>contains</code>, use <code>project</code>, e coloque a tabela menor no lado esquerdo do <code>join</code>.</li>
+    <li><b>Políticas:</b> <b>update policy</b> transforma na ingestão; <b>materialized view</b> pré-agrega; <b>caching</b> define o hot cache; <b>retention</b> define quanto os dados existem.</li>
+  </ul>
+  <pre><code>Eventos | summarize count() by bin(Timestamp, 5m)
+Cliques | sort by Usuario asc, Timestamp asc
+| extend sessao = row_window_session(Timestamp, 1h, 30m, Usuario != prev(Usuario))
+Leituras | make-series media = avg(Valor) on Timestamp from ago(1d) to now() step 1h by Sensor</code></pre>
+
+  <h2 id="d2-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Carga incremental sem CDC</td><td><b>Watermark</b>; não detecta deletes físicos</td></tr>
+    <tr><td>Apagar um shortcut</td><td>Não apaga o destino (mas apagar arquivos dentro dele, sim)</td></tr>
+    <tr><td>Shortcut em Tables</td><td>Só <b>nível superior</b>; formato Delta vira tabela</td></tr>
+    <tr><td>Armazenamento gratuito de mirroring</td><td><b>1 TB por CU</b></td></tr>
+    <tr><td>SQL endpoint do lakehouse</td><td><b>Somente leitura</b>; DML completo é no warehouse</td></tr>
+    <tr><td>Última linha por chave</td><td><code>row_number</code> (Spark/T-SQL) ou <code>arg_max</code> (KQL), não <code>dropDuplicates</code></td></tr>
+    <tr><td>Agregação em janela com append</td><td>Precisa de <b>watermark</b></td></tr>
+    <tr><td>Acelerar shortcut no Eventhouse</td><td><b>Query acceleration</b>; sem materialized view nem update policy nele</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d2"></button><span class="spacer"></span><button data-quiz="d2">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section data-view="d3" class="col" hidden>
+  <div class="eyebrow">Domínio 3 · 30–35%</div>
+  <h1>Monitorar e otimizar uma solução de analytics</h1>
+  <p class="lead">Acompanhar execuções, criar alertas, diagnosticar erros de cada item e ajustar lakehouse, pipelines, warehouse, Eventhouse, Eventstream e Spark.</p>
+  <div class="bm" data-d="d3"></div>
+
+  <h2 id="d3-1">1. Monitorar itens: ingestão, transformação e refresh</h2>
+  <ul>
+    <li><b>Monitoring hub:</b> status, duração e detalhes das atividades (pipelines, notebooks, dataflows, Spark jobs, refresh de modelos semânticos). Em pipelines, o detalhe da <b>Copy activity</b> traz linhas lidas e gravadas, vazão e duração.</li>
+    <li><b>Workspace monitoring:</b> item de monitoramento com um <b>Eventhouse</b>; os itens suportados enviam logs e métricas e você consulta com <b>KQL</b> (Contributor ou superior). A coleta começa <b>desligada</b> e <b>não faz backfill</b>. Pode centralizar vários workspaces.</li>
+    <li><b>Capacity Metrics app:</b> consumo de CU por item e operação, picos, <b>throttling</b> e sobrecarga. Responde "por que está lento para todos".</li>
+    <li><b>Refresh de modelo semântico:</b> histórico de refresh (status, início, fim, erro) no modelo e no Monitoring hub.</li>
+    <li><b>Spark:</b> monitoramento da aplicação (stages, tasks, skew, Spark UI e history server) a partir do Monitoring hub ou do notebook.</li>
+    <li><b>Eventstream:</b> abas <b>Data insights</b> (métricas por nó) e <b>Runtime logs</b> (erros e avisos).</li>
+  </ul>
+
+  <h2 id="d3-2">2. Alertas</h2>
+  <ul>
+    <li><b>Activator:</b> regras sobre dados em tempo real (Eventhouse, real-time dashboards, Power BI, eventstreams). Ações: e-mail, Teams, Power Automate e <b>executar um item do Fabric</b> (pipeline ou notebook).</li>
+    <li><b>Job events:</b> eventos do Fabric emitidos por mudança de estado de jobs (refresh, pipeline, notebook), disponíveis no Real-Time hub e usáveis no Activator para reagir sem polling.</li>
+    <li><b>Dentro do pipeline:</b> atividades <b>Teams</b> ou <b>Office 365 Outlook</b> ligadas à condição <b>On fail</b>. <b>Retry</b> trata falha transitória, não notifica.</li>
+    <li><b>Workspace monitoring</b> pode alimentar alertas por consulta KQL.</li>
+  </ul>
+
+  <h2 id="d3-3">3. Erros de pipeline e Dataflow Gen2</h2>
+  <div class="tbl"><table>
+    <tr><th>Sintoma</th><th>Causa provável</th><th>Ação</th></tr>
+    <tr><td>Falhas intermitentes na Copy (rede, API)</td><td>Erro transitório</td><td>Retry e intervalo de retry; ajustar timeout</td></tr>
+    <tr><td>Expressão falha em Lookup</td><td>First row only usa <code>output.firstRow</code>, não <code>output.value</code></td><td>Corrigir a expressão</td></tr>
+    <tr><td>Fonte local inacessível</td><td>Gateway offline ou conexão errada</td><td>Verificar gateway e conexão</td></tr>
+    <tr><td>Etapa de limpeza deve rodar só na falha</td><td>Condição de dependência</td><td>On fail</td></tr>
+    <tr><td>Dataflow Gen2 falha após renomear coluna</td><td>Mapeamento manual do destino desatualizado</td><td>Atualizar o mapeamento ou usar configurações automáticas</td></tr>
+    <tr><td>Qual consulta do dataflow falhou?</td><td>Detalhe por consulta</td><td>Refresh history</td></tr>
+  </table></div>
+
+  <h2 id="d3-4">4. Erros de notebook, Eventhouse e Eventstream</h2>
+  <ul>
+    <li><b>Notebook:</b> <code>AnalysisException: Table or view not found</code> costuma ser lakehouse padrão não anexado ou nome sem qualificação. <b>OutOfMemory</b> no driver vem de <code>collect()</code> e <code>toPandas()</code> sobre volume grande: filtre e agregue antes.</li>
+    <li><b>HTTP 430 (TooManyRequestsForCapacity):</b> limite de compute Spark ou de taxa na capacidade; cancele jobs ativos, tente depois ou use SKU maior.</li>
+    <li><b>Eventhouse, ingestão:</b> <code>.show ingestion failures</code> (divergência de esquema ou de mapeamento). <b>Consulta:</b> resultado truncado por limite de linhas e tamanho; reduza com <code>where</code>, <code>project</code> e <code>summarize</code>.</li>
+    <li><b>Eventstream:</b> <b>Authoring errors</b> no editor (configuração incompleta), Data insights e Runtime logs, e mapeamento de campos do destino (Manage fields).</li>
+  </ul>
+  <pre><code>.show ingestion failures
+.show table Leituras details
+Leituras | summarize count() by bin(Timestamp, 1h)   // consulta que não estoura o limite</code></pre>
+
+  <h2 id="d3-5">5. Erros de T-SQL e de shortcuts</h2>
+  <ul>
+    <li><b>Conflito de escrita:</b> o warehouse usa <b>snapshot isolation</b> exclusivamente (mudar o nível é ignorado). Duas escritas na mesma tabela podem abortar uma delas ("update conflict"): repita a transação e evite transações longas.</li>
+    <li><b>Superfície T-SQL específica:</b> nem tudo do SQL Server existe (por exemplo, <b>triggers</b> não são suportados); <code>MERGE</code> e identity columns são suportados. Ajuste tamanho de <code>varchar(n)</code> para evitar truncamento.</li>
+    <li><b>SQL analytics endpoint atrasado:</b> a sincronização é automática (normalmente menos de 1 min), mas dá para forçar a <b>sincronização de metadados sob demanda</b> no portal ou pela API REST.</li>
+    <li><b>Shortcut quebrado:</b> destino movido ou apagado, <b>credencial da conexão</b> expirada (ADLS e S3), falta de permissão do usuário no destino, ou pasta em Tables sem formato suportado (não vira tabela).</li>
+  </ul>
+
+  <h2 id="d3-6">6. Otimizar tabela do lakehouse</h2>
+  <ul>
+    <li><b>Arquivos pequenos</b> (ingestão frequente, streaming) pioram leituras: <code>OPTIMIZE tabela</code> compacta. A tela <i>Maintenance</i> do lakehouse, notebooks e a atividade Lakehouse Maintenance (preview) do pipeline executam a manutenção.</li>
+    <li><code>OPTIMIZE tabela ZORDER BY (coluna)</code> co-localiza valores para melhorar o data skipping em filtros.</li>
+    <li><b>VACUUM</b> remove arquivos não referenciados. Retenção padrão: <b>7 dias (168 h)</b>; abaixo disso há trava de segurança, e reduzir arrisca time travel e leitores ativos.</li>
+    <li><b>V-Order:</b> reordena o Parquet para leitura (Power BI, Direct Lake), com escrita cerca de 15% mais lenta. Está <b>desligado</b> por padrão em workspaces novos. Controle por sessão (<code>spark.sql.parquet.vorder.default</code>), tabela (<code>delta.parquet.vorder.enabled</code>) ou escrita (<code>parquet.vorder.enabled</code>).</li>
+    <li><b>Optimize write</b> (<code>spark.databricks.delta.optimizeWrite.enabled</code>) gera arquivos maiores na escrita. Evite particionar em excesso.</li>
+  </ul>
+  <pre><code>OPTIMIZE gold.vendas ZORDER BY (cliente_id);
+VACUUM gold.vendas;                       -- retém 7 dias
+ALTER TABLE gold.vendas SET TBLPROPERTIES ('delta.parquet.vorder.enabled' = 'true');</code></pre>
+
+  <h2 id="d3-7">7. Otimizar pipeline e warehouse</h2>
+  <ul>
+    <li><b>Copy activity:</b> paralelismo de cópia, <b>partições de origem</b> (faixa dinâmica ou físicas), <b>ITO</b> em Auto e staging quando necessário.</li>
+    <li><b>ForEach:</b> desmarque Sequential e ajuste o <b>Batch count</b> para iterar em paralelo itens independentes.</li>
+    <li><b>Warehouse:</b> cargas em lote em vez de INSERTs unitários; compactação e checkpoint são automáticos; use o <b>menor tipo e tamanho</b> de coluna que serve (<code>varchar(n)</code> justo, inteiros em vez de decimal); mantenha tipos iguais em colunas de join.</li>
+    <li><b>Estatísticas</b> são criadas e mantidas automaticamente; <code>CREATE/UPDATE STATISTICS</code> existe para uma coluna.</li>
+    <li><b>Result set caching:</b> guarda o resultado de SELECT elegíveis; ligado por padrão, configurável com <code>ALTER DATABASE ... SET RESULT_SET_CACHING</code>.</li>
+    <li><b>Data clustering</b> (<code>CREATE TABLE ... WITH (CLUSTER BY (col))</code>, de 1 a 4 colunas) melhora o salto de arquivos; estava em preview.</li>
+    <li><b>Query insights:</b> views do esquema <code>queryinsights</code> (<code>exec_requests_history</code>, <code>long_running_queries</code>, <code>frequently_run_queries</code>). Um <code>data_scanned_remote_storage_mb</code> diferente de zero indica cold start.</li>
+    <li>No lakehouse, a compactação <b>não é automática</b> para o SQL endpoint: rode OPTIMIZE.</li>
+  </ul>
+
+  <h2 id="d3-8">8. Otimizar Eventstream e Eventhouse</h2>
+  <ul>
+    <li><b>Reduza o volume antes da gravação:</b> Filter e Manage fields no eventstream, com <i>event processing before ingestion</i> no Eventhouse.</li>
+    <li><b>Caching policy</b> (hot cache): dias de dados no SSD para consulta rápida; <b>retention policy:</b> tempo de vida dos dados. Dados fora do cache continuam consultáveis, mais devagar.</li>
+    <li><b>Materialized view</b> pré-agrega consultas repetidas; <b>update policy</b> transforma na ingestão; <b>partitioning policy</b> ajuda consultas por chave.</li>
+    <li>O Eventhouse suspende quando ocioso, com alguns segundos de latência ao reativar; configurar <b>capacidade mínima</b> (Capacity Planner) mantém o serviço sempre ativo.</li>
+    <li><b>Query acceleration</b> para shortcuts: defina o número de dias de cache (<code>Hot</code>).</li>
+  </ul>
+
+  <h2 id="d3-9">9. Otimizar Spark e consultas</h2>
+  <ul>
+    <li><b>Broadcast join</b> para dimensão pequena: <code>fato.join(F.broadcast(dim), "chave")</code>. Evite <code>collect()</code>, UDFs linha a linha e muitos <code>repartition</code> desnecessários.</li>
+    <li><b>Native execution engine</b> (GA): acelera DataFrame e SQL sem mudar código; habilite no Environment ou com <code>spark.native.enabled</code>.</li>
+    <li><b>High concurrency mode:</b> notebooks compatíveis compartilham a sessão, reduzindo tempo de início e custo.</li>
+    <li><b>Resource profiles:</b> <code>writeHeavy</code> (padrão), <code>readHeavyForSpark</code>, <code>readHeavyForPBI</code> e <code>custom</code>.</li>
+    <li><b>Pools:</b> Starter para início rápido; custom para tamanho específico, autoscale e alocação dinâmica; nó único para cargas pequenas.</li>
+    <li><b>AQE</b> (adaptive query execution) e partições de shuffle adequadas: ajuste <code>spark.sql.shuffle.partitions</code> só com evidência no Spark UI (skew, spill).</li>
+    <li><b>Consultas:</b> selecione só as colunas necessárias, filtre cedo (predicate pushdown, pruning). KQL: tempo primeiro, <code>has</code>, <code>project</code>. T-SQL: evite <code>SELECT *</code> e funções sobre colunas de filtro.</li>
+  </ul>
+
+  <h2 id="d3-peg">Pegadinhas deste domínio</h2>
+  <div class="tbl peg"><table><tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Ver consumo de CU e throttling</td><td><b>Capacity Metrics app</b>, não Monitoring hub</td></tr>
+    <tr><td>Workspace monitoring</td><td>Começa desligado; <b>sem backfill</b>; consulta em KQL</td></tr>
+    <tr><td>Avisar na falha do pipeline</td><td>Atividade na condição <b>On fail</b>; Retry não avisa</td></tr>
+    <tr><td>Lookup com First row only</td><td><code>output.firstRow</code></td></tr>
+    <tr><td>HTTP 430</td><td>Limite Spark da capacidade, não erro de código</td></tr>
+    <tr><td>VACUUM com retenção menor que 7 dias</td><td>Trava de segurança; arrisca time travel</td></tr>
+    <tr><td>V-Order em workspace novo</td><td><b>Desligado</b> por padrão (perfil writeHeavy)</td></tr>
+    <tr><td>Conflito de escrita no warehouse</td><td>Snapshot isolation: <b>repita</b> a transação</td></tr>
+    <tr><td>Triggers no warehouse</td><td><b>Não suportados</b>; MERGE é GA</td></tr>
+    <tr><td>Hot cache x retention</td><td>Cache = velocidade; retention = existência dos dados</td></tr>
+  </table></div>
+  <div class="row"><button class="study" data-d="d3"></button><span class="spacer"></span><button data-quiz="d3">Simulado deste domínio</button></div>
+</section>
+
+<!-- ============ SIMULADOS ============ -->
+<section data-view="simulados" class="col" hidden>
+  <div id="chooser" class="col">
+    <div class="eyebrow" id="bankinfo">Banco de questões</div>
+    <h1>Simulados</h1>
+    <p class="lead">Três simulados fixos, sem repetir questões entre eles, no peso dos domínios da prova. No modo treino você verifica cada resposta e vê a correta, o porquê e um link para a documentação oficial. São questões de estudo, escritas a partir do guia oficial, não questões reais do exame.</p>
+    <div class="vers">
+      <div class="mode"><h3>Simulado 1</h3><p class="vn">questões · peso da prova</p><p class="best" id="best0">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="0">Treino</button><button data-start="vp" data-ver="0" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 2</h3><p class="vn">questões · peso da prova</p><p class="best" id="best1">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="1">Treino</button><button data-start="vp" data-ver="1" class="vt">Prova</button></div></div>
+      <div class="mode"><h3>Simulado 3</h3><p class="vn">questões · peso da prova</p><p class="best" id="best2">Ainda não feito</p><div class="row"><button class="primary" data-start="v" data-ver="2">Treino</button><button data-start="vp" data-ver="2" class="vt">Prova</button></div></div>
+    </div>
+    <p class="muted" style="font-size:13px"><b>Treino:</b> escolha a alternativa e clique em Verificar resposta. <b>Prova:</b> cronômetro e correção só no fim, como no exame.</p>
+    <h2>Outros modos</h2>
+    <div class="modes">
+      <div class="mode"><h3>Aleatório</h3><p>20 questões sorteadas do banco inteiro, no peso da prova, com verificação a cada resposta.</p><div class="row"><button class="primary" data-start="aleatorio">Começar</button></div></div>
+      <div class="mode"><h3>Por domínio</h3><p>Só as questões de um domínio, com verificação a cada resposta.</p><div class="row"><select id="domsel" aria-label="Domínio"><option value="1">1 · Implementar e gerenciar</option><option value="2" selected>2 · Ingerir e transformar</option><option value="3">3 · Monitorar e otimizar</option></select><button class="primary" data-start="dominio">Começar</button></div></div>
+      <div class="mode"><h3>Revisar erros</h3><p id="errinfo">Questões que você errou e ainda não acertou.</p><div class="row"><button class="primary" data-start="erros" id="errbtn">Revisar</button></div></div>
+    </div>
+    <h2>Histórico</h2>
+    <div id="history" class="history"></div>
+  </div>
+  <div id="quiz" class="col" hidden></div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section data-view="laboratorios" class="col" hidden>
+  <div class="eyebrow">Para fazer em um trial do Microsoft Fabric</div>
+  <h1>Laboratórios práticos</h1>
+  <p class="lead">Um exercício para cada tema da prova, com lakehouse, pipelines, notebooks PySpark, T-SQL, Eventstream, Eventhouse e KQL. Você estuda a teoria aqui e na documentação e fixa com as próprias mãos. Cada lab termina com o que conferir e a pegadinha que ele fixa.</p>
+  <div class="stats">
+    <div class="stat"><b id="labDone">0/0</b><span>labs concluídos</span></div>
+    <div class="stat"><b id="labMin">0 h</b><span>tempo estimado restante</span></div>
+    <div class="stat"><b>60 dias</b><span>de trial gratuito do Fabric (F4 ou F64)</span></div>
+  </div>
+  <div class="note"><b>Antes de começar:</b> faça o Lab 0. Use um tenant de teste ou pessoal, nunca o da empresa, e nenhum dado real. O trial é gratuito por <b>60 dias</b> e não tem Copilot. Em uma capacidade paga (F2), o custo corre enquanto ela estiver ativa: <b>pause</b> a capacidade no portal do Azure ao fim de cada sessão e apague-a ao terminar (o armazenamento OneLake continua cobrado). Eventstream, Eventhouse e workspace monitoring consomem capacidade enquanto ativos: pare ou apague ao fim do lab.</div>
+  <div class="row" id="labfilter">
+    <button class="chipbtn on" data-lf="all">Todos</button>
+    <button class="chipbtn" data-lf="d1">1 · Implementar</button>
+    <button class="chipbtn" data-lf="d2">2 · Ingerir</button>
+    <button class="chipbtn" data-lf="d3">3 · Monitorar</button>
+    <button class="chipbtn" data-lf="pend">Pendentes</button>
+  </div>
+  <div id="lablist" class="col" style="gap:12px"></div>
+</section>
+
+<!-- ============ MARCADORES ============ -->
+<section data-view="marcadores" class="col" hidden>
+  <div class="eyebrow">Material oficial + material daqui</div>
+  <h1>Marcadores de estudo</h1>
+  <p class="lead">Para cada tema, marque quando estudou aqui e quando leu a documentação oficial no Microsoft Learn. Os mesmos marcadores aparecem no topo de cada domínio.</p>
+  <div class="stats">
+    <div class="stat"><b id="bmHere">0/0</b><span>temas estudados aqui</span></div>
+    <div class="stat"><b id="bmMs">0/0</b><span>temas lidos no Microsoft Learn</span></div>
+    <div class="stat"><b id="bmMod">0/0</b><span>páginas oficiais concluídas</span></div>
+  </div>
+  <h2>Documentação oficial por tema</h2>
+  <p class="muted" style="font-size:14px">A documentação do Microsoft Fabric no Microsoft Learn acompanha o guia de estudo. Marque quando concluir a página.</p>
+  <div id="modlist" class="tbl"></div>
+  <h2>Mapa por domínio</h2>
+  <div id="bmall" class="col" style="gap:14px"></div>
+</section>
+
+<!-- ============ RELATOS ============ -->
+<section data-view="relatos" class="col" hidden>
+  <div class="eyebrow">Guia oficial e página do exame</div>
+  <h1>Sobre a prova</h1>
+  <p class="lead">O DP-700 (Implementing Data Engineering Solutions Using Microsoft Fabric) leva à certificação <b>Microsoft Certified: Fabric Data Engineer Associate</b>. O guia atual traz as habilidades medidas a partir de 19/out/2026.</p>
+  <h2>O que o guia oficial diz</h2>
+  <ul>
+    <li><b>Público:</b> especialista em padrões de carga, arquiteturas de dados e processos de orquestração, que ingere e transforma dados, protege e gerencia a solução e a monitora e otimiza. Trabalha com engenheiros de analytics, arquitetos, analistas e administradores.</li>
+    <li><b>Proficiência esperada:</b> manipular e transformar dados com <b>SQL</b>, <b>PySpark</b> e <b>KQL</b>.</li>
+    <li><b>Três grupos de habilidades,</b> cada um com 30 a 35%: implementar e gerenciar a solução, ingerir e transformar dados, monitorar e otimizar.</li>
+    <li><b>Nota:</b> 700 ou mais. A maioria das questões cobre recursos <b>GA</b>; recursos em preview aparecem só se forem muito usados.</li>
+    <li><b>Duração:</b> a página do exame informa <b>100 minutos</b>. A prova é supervisionada e pode ter componentes interativos.</li>
+    <li><b>Idiomas:</b> inglês, japonês, chinês (simplificado e tradicional), alemão, francês, italiano, coreano, espanhol e português do Brasil. Versões traduzidas chegam cerca de oito semanas depois da atualização em inglês; se o seu idioma não estiver disponível, dá para pedir <b>30 minutos extras</b>.</li>
+    <li><b>Reprova:</b> nova tentativa depois de 24 horas; as seguintes seguem a política de retake.</li>
+    <li><b>Practice assessment</b> oficial no AI Skills Navigator (<code>aka.ms/DP700-PA</code>) e vídeos de preparação (<code>aka.ms/DP700-ExamPrep</code>). O practice antigo do Learn (<code>aka.ms/DP700-LearnPA</code>) não é mais atualizado.</li>
+    <li><b>Renovação:</b> associate expira em 1 ano; renova com avaliação online gratuita no Microsoft Learn.</li>
+  </ul>
+  <h2>Habilidades medidas (resumo)</h2>
+  <div class="tbl"><table>
+    <tr><th>Grupo</th><th>Itens do guia</th></tr>
+    <tr><td><b>Implementar e gerenciar</b></td><td>Configurações do workspace (Fabric, Spark, domain, OneLake, Apache Airflow); Git, database projects e deployment pipelines; acesso por workspace e item; RLS, CLS, OLS, pasta/arquivo e DDM; sensitivity labels, endosso, audit logs e OneLake security; escolha entre Dataflow Gen2, pipeline e notebook; schedules, triggers e parâmetros</td></tr>
+    <tr><td><b>Ingerir e transformar</b></td><td>Cargas completas, incrementais e de streaming; modelo dimensional; escolha de repositório e ferramenta; shortcuts e mirroring; pipelines; PySpark, SQL e KQL; duplicados, nulos e dados tardios; motor de streaming, tabelas nativas x shortcuts, query acceleration; Eventstream, Spark Structured Streaming, KQL e janelas</td></tr>
+    <tr><td><b>Monitorar e otimizar</b></td><td>Monitorar ingestão, transformação e refresh; alertas; erros de pipeline, Dataflow Gen2, notebook, Eventhouse, Eventstream, T-SQL e shortcuts; otimização de tabela do lakehouse, pipeline, warehouse, Eventstream, Eventhouse, Spark e consultas</td></tr>
+  </table></div>
+  <div class="note"><b>O que mudou em out/2026:</b> o quadro de mudanças do guia marca como <b>Minor</b> as alterações em "Configure Microsoft Fabric workspace settings" e em "Optimize performance"; o restante ficou sem mudança. Releia esses dois tópicos na documentação atual.</div>
+  <h2>Como usar este material</h2>
+  <ol>
+    <li>Faça o Simulado 1 em modo treino no primeiro dia, só para diagnóstico.</li>
+    <li>Estude os domínios na ordem do plano e faça os labs: a prova cobra escolhas de ferramenta, comandos e trechos de PySpark, T-SQL e KQL.</li>
+    <li>Faça o practice assessment oficial no dia 10 e trate a nota dele como piso, não como garantia.</li>
+    <li>Agende só com 85% ou mais nos Simulados 2 e 3 em modo prova.</li>
+  </ol>
+  <div class="note"><b>Cuidado com “dumps”:</b> violam o acordo de confidencialidade do exame. Confira qualquer resposta na documentação oficial, lembrando que o Fabric muda rápido: recursos em preview e nomes de itens podem mudar.</div>
+  <h2>Fontes</h2>
+  <ul>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700" target="_blank" rel="noopener">Guia oficial de estudo do DP-700 (Microsoft Learn)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/credentials/certifications/exams/dp-700/" target="_blank" rel="noopener">Página oficial do exame DP-700 (Microsoft Learn)</a></li>
+    <li><a style="color:var(--accent)" href="https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial" target="_blank" rel="noopener">Trial do Microsoft Fabric (Microsoft Learn)</a></li>
+  </ul>
+</section>
+
+<!-- ============ PEGADINHAS ============ -->
+<section data-view="pegadinhas" class="col" hidden>
+  <div class="eyebrow">Véspera e manhã da prova</div>
+  <h1>Pegadinhas e cola</h1>
+  <p class="lead">Cada linha é uma escolha ou um detalhe em que candidatos costumam errar.</p>
+  <div class="tbl peg"><table>
+    <tr><th>Pegadinha</th><th>Resposta certa</th></tr>
+    <tr><td>Starter Pool x custom pool</td><td>Starter inicia em segundos; custom demora minutos</td></tr>
+    <tr><td>Padrão de novos workspaces no Spark</td><td>Runtime 2.0, perfil <b>writeHeavy</b>, V-Order <b>desligado</b></td></tr>
+    <tr><td>Associar workspace a domain</td><td>Atributo de domínio; <b>não muda acesso</b></td></tr>
+    <tr><td>Quem conecta o Git</td><td>Admin do workspace; uma branch e uma pasta</td></tr>
+    <tr><td>Deployment pipeline</td><td>Copia definições, <b>não dados</b>; rules por estágio</td></tr>
+    <tr><td>Menor privilégio para consultar o SQL endpoint</td><td>Compartilhar o item com <b>ReadData</b></td></tr>
+    <tr><td>RLS no Fabric Warehouse</td><td>Só <b>filter predicate</b>; vale também para Admin</td></tr>
+    <tr><td>Revelar coluna mascarada</td><td><code>UNMASK</code></td></tr>
+    <tr><td>OneLake security</td><td>Deny-by-default, só concessão, roles se somam</td></tr>
+    <tr><td>Certified x Promoted</td><td>Certified só por grupos autorizados</td></tr>
+    <tr><td>Onde ver ações de usuários e admins</td><td>Audit log no <b>Purview</b> (role Audit Logs)</td></tr>
+    <tr><td>Transformação em Python de grande volume</td><td><b>Notebook</b>; Dataflow Gen2 é low-code</td></tr>
+    <tr><td>Schedule de pipeline</td><td>Início <b>e</b> fim obrigatórios</td></tr>
+    <tr><td>Valor de saída do notebook</td><td><code>notebookutils.notebook.exit</code> e <code>output.result.exitValue</code></td></tr>
+    <tr><td>Incremental sem CDC</td><td>Watermark; não vê deletes físicos</td></tr>
+    <tr><td>Shortcut em Tables</td><td>Nível superior; apagar o shortcut não apaga o destino</td></tr>
+    <tr><td>SQL endpoint do lakehouse x warehouse</td><td>Endpoint é somente leitura; DML no warehouse (MERGE é GA)</td></tr>
+    <tr><td>Última linha por chave</td><td><code>row_number</code> ou <code>arg_max</code>, não <code>dropDuplicates</code></td></tr>
+    <tr><td>Streaming sem código</td><td><b>Eventstream</b>; lógica customizada: Structured Streaming</td></tr>
+    <tr><td>Agregação em janela com append</td><td>Exige <b>watermark</b></td></tr>
+    <tr><td>Acelerar shortcut no Eventhouse</td><td>Query acceleration (sem materialized view nem update policy)</td></tr>
+    <tr><td>Consumo de CU e throttling</td><td>Capacity Metrics app</td></tr>
+    <tr><td>Avisar quando pipeline falha</td><td>Atividade na condição <b>On fail</b>; Job events + Activator</td></tr>
+    <tr><td>HTTP 430 no Spark</td><td>Limite de compute da capacidade</td></tr>
+    <tr><td>Arquivos pequenos no lakehouse</td><td><code>OPTIMIZE</code>; <code>ZORDER BY</code> para filtros; VACUUM só remove</td></tr>
+    <tr><td>Conflito de escrita no warehouse</td><td>Snapshot isolation: repetir a transação</td></tr>
+    <tr><td>Hot cache x retention</td><td>Velocidade x existência dos dados</td></tr>
+  </table></div>
+  <h2>Glossário da prova em português</h2>
+  <p>Na versão traduzida, os termos podem aparecer assim. Reconheça o original:</p>
+  <div class="tbl"><table>
+    <tr><th>Pode aparecer como</th><th>Termo original</th></tr>
+    <tr><td>pool inicial, pool personalizado</td><td>Starter pool, custom pool</td></tr>
+    <tr><td>pipelines de implantação</td><td>deployment pipelines</td></tr>
+    <tr><td>segurança em nível de linha, coluna e objeto</td><td>row-level, column-level, object-level security</td></tr>
+    <tr><td>máscara dinâmica de dados</td><td>dynamic data masking</td></tr>
+    <tr><td>rótulos de confidencialidade</td><td>sensitivity labels</td></tr>
+    <tr><td>atalhos do OneLake</td><td>OneLake shortcuts</td></tr>
+    <tr><td>espelhamento</td><td>mirroring</td></tr>
+    <tr><td>marca-d'água</td><td>watermark</td></tr>
+    <tr><td>janela de rolagem, de salto, deslizante e de sessão</td><td>tumbling, hopping, sliding, session window</td></tr>
+    <tr><td>fluxo de eventos</td><td>Eventstream</td></tr>
+    <tr><td>política de cache, de retenção, de atualização</td><td>caching, retention, update policy</td></tr>
+    <tr><td>exibição materializada</td><td>materialized view</td></tr>
+    <tr><td>hub de monitoramento</td><td>Monitoring hub</td></tr>
+  </table></div>
+  <h2>Números para decorar</h2>
+  <div class="tbl"><table>
+    <tr><th>Número</th><th>O quê</th></tr>
+    <tr><td class="num"><b>700 / 1000</b></td><td>Nota para passar</td></tr>
+    <tr><td class="num"><b>100 min</b></td><td>Duração da prova, segundo a página do exame</td></tr>
+    <tr><td class="num"><b>60 dias</b></td><td>Duração do trial do Fabric (F4 ou F64)</td></tr>
+    <tr><td class="num"><b>5–10 s</b></td><td>Início de sessão no Starter Pool</td></tr>
+    <tr><td class="num"><b>20 min</b></td><td>Inatividade que desliga o starter pool do Airflow job</td></tr>
+    <tr><td class="num"><b>1 TB por CU</b></td><td>Armazenamento gratuito de mirroring</td></tr>
+    <tr><td class="num"><b>7 dias (168 h)</b></td><td>Retenção padrão do VACUUM</td></tr>
+    <tr><td class="num"><b>~15%</b></td><td>Custo médio de escrita do V-Order</td></tr>
+    <tr><td class="num"><b>1 a 4</b></td><td>Colunas em CLUSTER BY no warehouse (preview)</td></tr>
+    <tr><td class="num"><b>7 dias</b></td><td>Busca padrão no audit log</td></tr>
+    <tr><td class="num"><b>&lt; 1 min</b></td><td>Atraso normal entre lakehouse e SQL analytics endpoint</td></tr>
+    <tr><td class="num"><b>900</b></td><td>Máximo de colunas em tabela com query acceleration</td></tr>
+  </table></div>
+  <h2>Na hora da prova</h2>
+  <ul>
+    <li>Antes, faça o practice assessment oficial e teste a interface no sandbox do exame (<code>aka.ms/examdemo</code>).</li>
+    <li>Primeira passada: cerca de 90 segundos por questão; marque e volte nas difíceis.</li>
+    <li>Procure a palavra decisiva: <i>low-code</i> → Dataflow Gen2; <i>sem código, eventos</i> → Eventstream; <i>Python e volume</i> → notebook; <i>sem copiar dados</i> → shortcut; <i>replicar banco continuamente</i> → mirroring; <i>repetir a mesma consulta</i> → result set caching; <i>arquivos pequenos</i> → OPTIMIZE.</li>
+    <li>Em código, confira nome de parâmetro e método: <code>replaceWhere</code>, <code>readChangeFeed</code>, <code>availableNow</code>, <code>withWatermark</code>, <code>arg_max</code>, <code>bin</code>.</li>
+    <li>Agende com uma conta Microsoft pessoal, não a da empresa.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
